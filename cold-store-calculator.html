@@ -3384,45 +3384,38 @@ function generateColdStorePDF(leadData, calcData) {
       requestAnimationFrame(step);
     };
 
-    window.shareWhatsApp = function() {
-      const value = id => (document.getElementById(id)?.textContent || '—').trim();
-      const rows = [
-        ['Product', 'sProduct'], ['Required storage temperature', 'sReqTemp'],
-        ['Thermal envelope area', 'sArea'], ['Approximate room volume', 'sVolume'],
-        ['Active wall panels', 'sWallPanels'], ['Roof panels', 'sRoofPanels'],
-        ['Total billed panels', 'sTotalPanels'], ['Billed panel area incl. wastage', 'sPanelArea'],
-        ['Panel weight', 'sPanelWeight'], ['Selected region', 'sRegion'],
-        ['Applicable fire standard (indicative)', 'sFireStandard'], ['Recommended core', 'sFireCore'],
-        ['Wall and roof transmission load', 'sTransLoad'], ['Floor/slab transmission load', 'sFloorLoad'],
-        ['Product pull-down load', 'sProdLoad'], ['Produce respiration load', 'sRespLoad'],
-        ['Infiltration load', 'sInfLoad'], ['Internal gains allowance', 'sEquipLoad'],
-        ['Safety factor', 'sSafetyLoad'], ['Total cooling load', 'sRefLoad'],
-        ['Design cooling capacity', 'sUnit'], ['Indicative compressor motor input', 'sMotorHP'],
-        ['Compressor selection basis', 'sCompressorBasis'], ['Refrigerant/system type', 'sSystemType'],
-        ['Panel cost', 'sPanelCost'], ['Panel installation', 'sInstallation'],
-        ['Doors cost', 'sDoorCost'], ['Condensing units cost', 'sCondCost'],
-        ['Evaporators cost', 'sEvapCost'], ['Refrigeration installation', 'sRefInstallCost'],
-        ['Transportation', 'sTransport'], ['Grand total', 'sGrandTotal']
-      ];
-      const lines = rows.map(([label,id]) => `${label}: ${value(id)}`);
-      const optional = document.getElementById('operatingCostSection');
-      if (optional && optional.style.display !== 'none') {
-        lines.push(`Electrical input power: ${value('sElecPower')}`);
-        lines.push(`Estimated daily energy: ${value('sDailyEnergy')}`);
-        lines.push(`Estimated monthly running cost: ${value('sMonthlyCost')}`);
+    // WhatsApp shares the complete designed report image. Never fall back to raw text.
+    window.shareWhatsApp = async function() {
+      try {
+        const canvas = await createColdStoreReportCanvas();
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob(result => result ? resolve(result) : reject(new Error('Could not create report image.')), 'image/jpeg', 0.94);
+        });
+        const file = new File([blob], 'ColdMatrix_ColdStore_Report.jpg', { type: 'image/jpeg' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'ColdMatrix Cold Storage Calculation Report'
+          });
+          return;
+        }
+
+        // Browsers without file-sharing support: save the image for manual attachment.
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        alert('Your complete report image has been saved. Attach ColdMatrix_ColdStore_Report.jpg in WhatsApp to share it.');
+      } catch (error) {
+        if (error && error.name === 'AbortError') return;
+        console.error('WhatsApp image sharing failed:', error);
+        alert('Could not prepare the report image. Please calculate again and retry.');
       }
-      const message = [
-        'COLDMATRIX — COLD STORAGE CALCULATION REPORT',
-        'Preliminary estimate based on the inputs entered:',
-        ...lines,
-        '',
-        'Engineering note: This is a preliminary calculator estimate, not a certified engineering design. Verify site conditions, product data, panel U-values, infiltration, humidity, equipment performance and local code requirements before procurement or installation.',
-        '',
-        'Thank you for using ColdMatrix Tools — Your 24/7 Business Companion.',
-        '+92 333 3228470 | contact@coldmatrixtools.com',
-        'coldmatrixtools.com'
-      ].join('\n');
-      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
     };
 
     async function createColdStoreReportCanvas() {
@@ -3497,31 +3490,26 @@ function generateColdStorePDF(leadData, calcData) {
       }
     };
 
-    async function downloadColdStoreImagePages(format) {
+    // JPG and PNG are each exported as ONE continuous, full-report image.
+    async function downloadColdStoreImage(format) {
       const canvas = await createColdStoreReportCanvas();
-      const pageHeight = Math.round(canvas.width * 297 / 210);
-      const totalPages = Math.ceil(canvas.height / pageHeight);
-      for (let pageIndex = 0; pageIndex < totalPages; pageIndex++) {
-        const y = pageIndex * pageHeight;
-        const sliceHeight = Math.min(pageHeight, canvas.height - y);
-        const page = document.createElement('canvas');
-        page.width = canvas.width;
-        page.height = pageHeight;
-        const ctx = page.getContext('2d');
-        ctx.fillStyle = '#101923';
-        ctx.fillRect(0, 0, page.width, page.height);
-        ctx.drawImage(canvas, 0, y, canvas.width, sliceHeight, 0, 0, page.width, sliceHeight);
-        const link = document.createElement('a');
-        const ext = format === 'jpeg' ? 'jpg' : 'png';
-        link.download = `ColdMatrix_ColdStore_Report_Page_${pageIndex + 1}.${ext}`;
-        link.href = format === 'jpeg' ? page.toDataURL('image/jpeg', 0.94) : page.toDataURL('image/png');
-        link.click();
-        await new Promise(resolve => setTimeout(resolve, 250));
-      }
+      const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+      const ext = format === 'jpeg' ? 'jpg' : 'png';
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(result => result ? resolve(result) : reject(new Error('Could not create report image.')), mime, format === 'jpeg' ? 0.94 : undefined);
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ColdMatrix_ColdStore_Report.${ext}`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     window.downloadJPG = async function() {
-      try { await downloadColdStoreImagePages('jpeg'); }
+      try { await downloadColdStoreImage('jpeg'); }
       catch (error) {
         console.error('JPG export failed:', error);
         alert('JPG export failed. Please calculate again and retry.');
@@ -3529,7 +3517,7 @@ function generateColdStorePDF(leadData, calcData) {
     };
 
     window.downloadPNG = async function() {
-      try { await downloadColdStoreImagePages('png'); }
+      try { await downloadColdStoreImage('png'); }
       catch (error) {
         console.error('PNG export failed:', error);
         alert('PNG export failed. Please calculate again and retry.');

@@ -1766,47 +1766,37 @@ select {
       document.getElementById('resultsContainer').scrollIntoView({behavior:'smooth'});
     };
 
-    window.shareWhatsAppSummary = function() {
-      const data = currentSandwichReportData();
-      if (document.getElementById('resultsContainer')?.style.display !== 'block' || !data || data.grandTotal === '—') { alert('Please calculate again before generating or sharing a report.'); return; }
-      const message = [
-        '*COLDMATRIX ADVANCED SOLUTIONS*',
-        '*Sandwich Panel BOQ & Fabrication Estimate*',
-        'Date: '+new Date().toLocaleDateString(), '',
-        '*PROJECT & PANEL SUMMARY*',
-        'Project application: '+data.projectType,
-        'Effective / entered area: '+data.netArea,
-        'Final panel material area: '+data.totalArea,
-        'Total panel quantity: '+data.panelCount,
-        'Weight per panel: '+data.singleWeight,
-        'Steel sheet weight: '+data.steelWeight,
-        'Core weight: '+data.coreWeight,
-        'Total order weight: '+data.totalWeight,
-        'Estimated project total: '+data.grandTotal, '',
-        '*PANEL SPECIFICATIONS*',
-        'Wall panel profile: '+data.wallPanelProfile,
-        'Roof panel profile: '+data.roofPanelProfile,
-        'Wall / flat-roof effective width: '+data.wallAndFlatRoofWidth,
-        'Corrugated roof width: '+data.corrugatedRoofWidth,
-        'Core material: '+data.coreMaterial,
-        'Core thickness: '+data.coreThickness,
-        'Wastage allowance: '+data.wastageAllowance, '',
-        '*FIRE SAFETY GUIDANCE*',
-        'Region: '+data.fireRegion,
-        'Reference standard: '+data.fireStandard,
-        'Recommended core: '+data.fireCore, '',
-        '*WALL FABRICATION SCHEDULE*', data.wallSchedule, '',
-        '*ROOF FABRICATION SCHEDULE*', data.roofSchedule, '',
-        '*INSULATED DOORS*', data.doorSummary, '',
-        '*COMPLETE PROJECT COST SUMMARY*', data.projectCosts, '',
-        '*PROJECT BOQ SUMMARY*', data.projectBOQ, '',
-        '*STRUCTURAL ADVISORY*', data.structuralAdvisory, '',
-        'Preliminary estimate only. Verify site dimensions, specifications, supplier rates, structural design and applicable approvals before procurement.', '',
-        '*Thank you for using ColdMatrix — Your 24/7 Business Companion.*',
-        'For queries: +92 333 3228470',
-        'ColdMatrix Advanced Solutions | coldmatrixtools.com'
-      ].join('\n');
-      window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
+    window.shareWhatsAppSummary = async function() {
+      const data=currentSandwichReportData();
+      if (document.getElementById('resultsContainer')?.style.display !== 'block' || !data || data.grandTotal === '—') {
+        alert('Please calculate again before generating or sharing a report.');
+        return;
+      }
+      let report;
+      try {
+        report=buildSandwichReportElement(data);
+        const canvas=await html2canvas(report,{scale:2,backgroundColor:'#FFFFFF',logging:false,useCORS:true});
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.94));
+        if(!blob) throw new Error('The report image could not be created.');
+        const file=new File([blob],'ColdMatrix_SandwichPanel_Report.jpg',{type:'image/jpeg'});
+        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'ColdMatrix Sandwich Panel Report'});
+        } else {
+          const url=URL.createObjectURL(blob);
+          const link=document.createElement('a');
+          link.href=url;link.download='ColdMatrix_SandwichPanel_Report.jpg';
+          document.body.appendChild(link);link.click();link.remove();
+          setTimeout(()=>URL.revokeObjectURL(url),1500);
+          alert('Image sharing is not supported by this browser. The complete report image has been downloaded; attach it to your WhatsApp message.');
+        }
+      } catch(e) {
+        if(e?.name!=='AbortError'){
+          console.error('WhatsApp image sharing failed',e);
+          alert('The report image could not be shared. Please try downloading the JPG report instead.');
+        }
+      } finally {
+        if(report) report.remove();
+      }
     };
 
     function buildSandwichReportElement(data) {
@@ -1837,28 +1827,36 @@ select {
 
     window.downloadResult = async function(type) {
       const data=currentSandwichReportData();
-      if (document.getElementById('resultsContainer')?.style.display !== 'block' || !data || data.grandTotal==='—') { alert('Please calculate again before generating a report.'); return; }
+      if (document.getElementById('resultsContainer')?.style.display !== 'block' || !data || data.grandTotal==='—') {
+        alert('Please calculate again before generating a report.');
+        return;
+      }
       if (type==='pdf') {
         if (!window.jspdf?.jsPDF) { alert('The PDF library did not load. Check your connection and try again.'); return; }
         try { generateSandwichPanelPDF({name:'Not supplied',email:'Not supplied',whatsapp:'',city:'',country:''},data); }
         catch (e) { console.error('PDF generation failed',e); alert('PDF generation failed. Please try again after the report libraries load.'); }
         return;
       }
-      const report=buildSandwichReportElement(data);
+      if(type!=='jpg' && type!=='png') return;
+      let report;
       try {
+        report=buildSandwichReportElement(data);
         const canvas=await html2canvas(report,{scale:2,backgroundColor:'#FFFFFF',logging:false,useCORS:true});
-        const pageHeight=Math.round(canvas.width*297/210);
-        const pages=Math.ceil(canvas.height/pageHeight);
-        for(let page=0;page<pages;page++){
-          const slice=document.createElement('canvas');slice.width=canvas.width;slice.height=Math.min(pageHeight,canvas.height-page*pageHeight);
-          const ctx=slice.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,slice.width,slice.height);
-          ctx.drawImage(canvas,0,page*pageHeight,canvas.width,slice.height,0,0,canvas.width,slice.height);
-          const link=document.createElement('a');link.download='ColdMatrix_SandwichPanel_Report_Page_'+(page+1)+'.'+type;
-          link.href=slice.toDataURL(type==='jpg'?'image/jpeg':'image/png',0.94);link.click();
-          if(page<pages-1) await new Promise(resolve=>setTimeout(resolve,300));
-        }
-      } catch(e) { alert('Report image generation failed. Please try again.'); }
-      finally { report.remove(); }
+        const mime=type==='jpg'?'image/jpeg':'image/png';
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,type==='jpg'?0.94:undefined));
+        if(!blob) throw new Error('The report image could not be created.');
+        const url=URL.createObjectURL(blob);
+        const link=document.createElement('a');
+        link.href=url;
+        link.download='ColdMatrix_SandwichPanel_Report.'+type;
+        document.body.appendChild(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+      } catch(e) {
+        console.error('Report image generation failed',e);
+        alert('Report image generation failed. The report may exceed this browser’s image-size limit. Please try PDF instead.');
+      } finally {
+        if(report) report.remove();
+      }
     };
 
     function currentSandwichReportData() {
