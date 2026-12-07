@@ -1663,9 +1663,15 @@ h3 { margin-bottom: 16px !important; }
       const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
       const navy = [13, 27, 46], gold = [190, 148, 43], ink = [42, 52, 65];
       const header = () => { doc.setFillColor(...navy); doc.rect(0, 0, 210, 18, 'F'); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.text('COLDMATRIX | PRELIMINARY COOLING LOAD ESTIMATE', 14, 11); };
+      const sectionBar = (label, y) => {
+        doc.setFillColor(...navy); doc.roundedRect(14, y-5, 182, 8, 1.2, 1.2, 'F');
+        doc.setFillColor(...gold); doc.rect(14, y-5, 2.2, 8, 'F');
+        doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(255,255,255); doc.text(label, 19, y+0.5);
+      };
       header();
       doc.setTextColor(...ink); doc.setFont('helvetica','normal'); doc.setFontSize(9);
       doc.text('Generated: ' + new Date().toLocaleString(), 14, 26);
+      sectionBar('ROOM & DESIGN INPUT SUMMARY',35);
       doc.text('Product / application: ' + m.productType, 14, 32);
       const inputRows = [
         ['Room dimensions', m.roomDimensions], ['Wall / roof surface area', m.areaM2.toFixed(2) + ' m²'], ['Floor area', m.floorM2.toFixed(2) + ' m²'], ['Room volume', m.volumeM3.toFixed(2) + ' m³'], ['Room / design ambient', m.roomTemp + ' °C / ' + m.amb + ' °C'],
@@ -1678,10 +1684,10 @@ h3 { margin-bottom: 16px !important; }
         ['Design margin', m.saf.toFixed(1) + '%'], ['Overall system COP assumption', m.cop.toFixed(2)],
         ['Motor efficiency assumption', (m.motorEfficiency * 100).toFixed(1) + '%']
       ];
-      doc.autoTable({ startY: 38, head: [['Design input / assumption','Value']], body: inputRows, theme: 'striped', headStyles: { fillColor: gold, textColor: [20,25,30] }, styles: { fontSize: 8, cellPadding: 2.2, textColor: ink }, columnStyles: { 0: { cellWidth: 95, fontStyle: 'bold' }, 1: { cellWidth: 85 } }, margin: { left: 14, right: 14, top: 22, bottom: 18 }, didDrawPage: (data) => { if (doc.internal.getCurrentPageInfo().pageNumber > 1) header(); } });
+      doc.autoTable({ startY: 40, head: [['Design input / assumption','Value']], body: inputRows, theme: 'striped', headStyles: { fillColor: gold, textColor: [20,25,30] }, styles: { fontSize: 8, cellPadding: 2.2, textColor: ink }, columnStyles: { 0: { cellWidth: 95, fontStyle: 'bold' }, 1: { cellWidth: 85 } }, margin: { left: 14, right: 14, top: 22, bottom: 18 }, didDrawPage: (data) => { if (doc.internal.getCurrentPageInfo().pageNumber > 1) header(); } });
       let y = doc.lastAutoTable.finalY + 8;
       if (y > 250) { doc.addPage(); header(); y = 27; }
-      doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(...navy); doc.text('Cooling load calculation breakdown',14,y);
+      sectionBar('COOLING LOAD CALCULATION BREAKDOWN',y);
       const loadRows = [
         ['Wall / roof transmission', m.qWallRoof.toFixed(0) + ' W'], ['Floor transmission (simplified UA)', m.qFloor.toFixed(0) + ' W'],
         ['Product cooling / freezing', m.qProduct.toFixed(0) + ' W'], ['Infiltration sensible', m.qInfSensible.toFixed(0) + ' W'],
@@ -1692,7 +1698,7 @@ h3 { margin-bottom: 16px !important; }
       doc.autoTable({ startY: y + 4, head: [['Load component','Calculated load']], body: loadRows, theme: 'striped', headStyles: { fillColor: navy, textColor: [255,255,255] }, styles: { fontSize: 8.2, cellPadding: 2.5, textColor: ink }, columnStyles: { 0: { cellWidth: 95, fontStyle: 'bold' }, 1: { cellWidth: 85 } }, margin: { left: 14, right: 14, top: 22, bottom: 20 }, didDrawPage: (data) => { if (doc.internal.getCurrentPageInfo().pageNumber > 1) header(); } });
       y = doc.lastAutoTable.finalY + 8;
       if (y > 245) { doc.addPage(); header(); y = 28; }
-      doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...navy); doc.text('Equipment estimate and commercial summary',14,y);
+      sectionBar('EQUIPMENT ESTIMATE & COMMERCIAL SUMMARY',y);
       const equipmentRows = [
         ['Indicative motor-shaft HP equivalent', m.autoHP.toFixed(2) + ' HP'], ['Estimated system electrical input', m.compressorInputKW.toFixed(2) + ' kW'],
         ['Selected equipment HP / capacity', m.unitDisplay], ['Estimated cost', String(m.currency) + ' ' + Number(m.cost).toLocaleString('en-US')],
@@ -1703,7 +1709,7 @@ h3 { margin-bottom: 16px !important; }
       const disclaimer = 'PRELIMINARY ESTIMATE ONLY. Wall/roof transmission uses entered core conductivity, nominal still-air surface resistances and the indicative thickness rule. Floor load uses a separate user-entered U-value and simple UA method; it is not a full ground-coupled slab calculation. Product pull-down assumes uniform daily throughput and the entered specific heat, freezing point, latent heat and time. Infiltration uses equivalent ACH, constant air properties and an entered humidity-ratio difference; detailed doorway psychrometrics are not modelled. The equipment percentage is an allowance, not measured motor/fan load. Compressor selection must be checked against manufacturer capacity tables at actual evaporating/condensing conditions, refrigerant, superheat/subcooling and operating envelope. Verify project geometry, solar exposure, thermal bridges, door schedule, defrost, piping, local codes and fire-tested assemblies with a qualified refrigeration designer.';
       const lines = doc.splitTextToSize(disclaimer,182);
       if (y + lines.length * 3.8 > 278) { doc.addPage(); header(); y = 28; }
-      doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(...gold); doc.text('ENGINEERING BASIS & LIMITATIONS',14,y);
+      sectionBar('ENGINEERING BASIS & LIMITATIONS',y);
       doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(...ink); doc.text(lines,14,y+5);
       const pages = doc.internal.getNumberOfPages();
       for (let i=1;i<=pages;i++) { doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(110); doc.text('ColdMatrix preliminary estimator | Verify with project-specific engineering and manufacturer data',14,289); doc.text('Page '+i+' of '+pages,196,289,{align:'right'}); }
@@ -1728,15 +1734,15 @@ h3 { margin-bottom: 16px !important; }
       if (typeof html2canvas !== 'function') throw new Error('The image export library did not load.');
 
       const box = document.createElement('div');
-      box.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;min-height:0;height:auto;overflow:visible;box-sizing:border-box;padding:38px 46px;background:linear-gradient(145deg,#F7F8FA,#E5EAF0 55%,#F8F9FB);color:#172235;font-family:Arial,sans-serif;line-height:1.45;';
+      box.style.cssText = 'position:fixed;left:-12000px;top:0;width:960px;min-height:0;height:auto;overflow:visible;box-sizing:border-box;padding:38px 46px;background:linear-gradient(145deg,#F7F8FA,#E5EAF0 55%,#F8F9FB);color:#172235;font-family:Arial,sans-serif;line-height:1.4;';
       const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      const row = (label, value) => '<tr><td style="padding:8px 10px;border-bottom:1px solid #D7DEE7;color:#475569;width:58%;vertical-align:top">' + esc(label) + '</td><td style="padding:8px 10px;border-bottom:1px solid #D7DEE7;color:#172235;font-weight:700;text-align:right;vertical-align:top;overflow-wrap:anywhere">' + esc(value) + '</td></tr>';
-      const table = rows => '<table style="width:100%;border-collapse:collapse;font-size:13px;background:rgba(255,255,255,.82);border:1px solid #D5DCE5">' + rows.join('') + '</table>';
-      const section = title => '<h2 style="font-size:16px;color:#8A6500;margin:22px 0 9px;padding-bottom:6px;border-bottom:2px solid #D4AF37">' + title + '</h2>';
+      const row = (label, value) => '<tr><td style="padding:11px 13px;border-bottom:1px solid #D2DBE6;color:#40536B;width:56%;vertical-align:top">' + esc(label) + '</td><td style="padding:11px 13px;border-bottom:1px solid #D2DBE6;color:#172235;font-weight:700;text-align:right;vertical-align:top;overflow-wrap:anywhere">' + esc(value) + '</td></tr>';
+      const table = rows => '<table style="width:100%;border-collapse:collapse;font-size:15px;background:#FFFFFF;border:1px solid #D0D9E4;margin:0 0 10px">' + rows.join('') + '</table>';
+      const section = title => '<h2 style="font-size:18px;color:#FFD76A;background:linear-gradient(100deg,#142B46 0%,#203B5B 72%,#142B46 100%);border-left:7px solid #D4AF37;border-bottom:2px solid #D4AF37;border-radius:6px;margin:18px 0 9px;padding:12px 16px;letter-spacing:.3px">' + title + '</h2>';
       const money = esc(m.currency) + ' ' + Number(m.cost).toLocaleString('en-US');
       box.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #D4AF37;padding-bottom:15px;gap:20px"><div><div style="font-size:17px;letter-spacing:3px;color:#9A7410;font-weight:900">❄ COLDMATRIX</div><h1 style="font-size:27px;line-height:1.15;margin:12px 0 5px;color:#172235">COOLING LOAD ESTIMATE</h1><div style="font-size:12px;color:#64748B">Preliminary engineering calculation report</div></div><div style="font-size:11px;color:#64748B;text-align:right;white-space:nowrap">' + esc(new Date().toLocaleDateString()) + '<br>Metric / SI basis</div></div>' +
-        '<div style="margin:20px 0;padding:18px 22px;background:linear-gradient(135deg,#FFF5CC,#E8EEF6);border:1px solid #C49A27;border-radius:12px"><div style="font-size:12px;color:#765600;font-weight:800;letter-spacing:1px">TOTAL CALCULATED COOLING LOAD</div><div style="font-size:39px;font-weight:900;color:#765600;margin:5px 0">' + m.totalTR.toFixed(2) + ' TR</div><div style="font-size:18px;color:#172235;font-weight:800">' + m.totalKW.toFixed(2) + ' kW &nbsp;|&nbsp; ' + m.totalBTU.toFixed(0) + ' BTU/hr</div></div>' +
+        '<div style="margin:12px 0;padding:22px 25px;background:linear-gradient(135deg,#FFF5CC,#E8EEF6);border:2px solid #C49A27;border-radius:12px"><div style="font-size:12px;color:#765600;font-weight:800;letter-spacing:1px">TOTAL CALCULATED COOLING LOAD</div><div style="font-size:44px;font-weight:900;color:#765600;margin:5px 0">' + m.totalTR.toFixed(2) + ' TR</div><div style="font-size:18px;color:#172235;font-weight:800">' + m.totalKW.toFixed(2) + ' kW &nbsp;|&nbsp; ' + m.totalBTU.toFixed(0) + ' BTU/hr</div></div>' +
         section('Room & design summary') +
         table([
           row('Room dimensions', m.roomDimensions),
@@ -1777,8 +1783,8 @@ h3 { margin-bottom: 16px !important; }
           row('Indicative fire-safety core', m.fireCore),
           row('Estimated cost', money)
         ]) +
-        '<div style="margin-top:20px;padding:14px 16px;background:#EDF1F5;border-left:4px solid #C49A27;border-radius:5px;font-size:11px;line-height:1.55;color:#475569"><strong style="color:#172235">ENGINEERING BASIS & LIMITATIONS:</strong> Preliminary estimate only. Wall/roof transmission uses entered core conductivity, nominal surface resistances and the indicative thickness rule. Floor load uses a separate user-entered U-value and simplified UA method, not a full ground-coupled slab calculation. Product pull-down assumes uniform daily throughput and entered product properties. Infiltration uses equivalent ACH and an entered humidity-ratio difference; detailed doorway psychrometrics are not modelled. Equipment allowance is not a measured fan/motor load. Verify project conditions, thermal bridges, solar exposure, door schedule, defrost, piping, refrigerant, operating conditions, manufacturer capacity data, tested fire assemblies and local requirements with a qualified refrigeration designer.</div>' +
-        '<div style="margin-top:18px;padding-top:10px;border-top:1px solid #CBD5E1;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#64748B"><span>ColdMatrix Tools · Preliminary estimate</span><span>Complete report · Continuous image</span></div>' +
+        '<div style="margin-top:14px;padding:16px 18px;background:#EDF1F5;border:1px solid #C49A27;border-left:6px solid #C49A27;border-radius:6px;font-size:11px;line-height:1.55;color:#475569"><strong style="color:#172235">ENGINEERING BASIS & LIMITATIONS:</strong> Preliminary estimate only. Wall/roof transmission uses entered core conductivity, nominal surface resistances and the indicative thickness rule. Floor load uses a separate user-entered U-value and simplified UA method, not a full ground-coupled slab calculation. Product pull-down assumes uniform daily throughput and entered product properties. Infiltration uses equivalent ACH and an entered humidity-ratio difference; detailed doorway psychrometrics are not modelled. Equipment allowance is not a measured fan/motor load. Verify project conditions, thermal bridges, solar exposure, door schedule, defrost, piping, refrigerant, operating conditions, manufacturer capacity data, tested fire assemblies and local requirements with a qualified refrigeration designer.</div>' +
+        '<div style="margin-top:12px;padding-top:10px;border-top:2px solid #D4AF37;display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#64748B"><span>ColdMatrix Tools · Preliminary estimate</span><span>Complete report · Continuous image</span></div>' +
         '<div style="margin-top:12px;text-align:center;font-size:10px;color:#64748B">coldmatrixtools.com · contact@coldmatrixtools.com</div>';
 
       document.body.appendChild(box);
@@ -1788,9 +1794,9 @@ h3 { margin-bottom: 16px !important; }
           scale: 1.75,
           backgroundColor: '#E9EDF2',
           useCORS: true,
-          width: 794,
+          width: 960,
           height: Math.ceil(box.scrollHeight),
-          windowWidth: 794,
+          windowWidth: 960,
           logging: false
         });
         const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';

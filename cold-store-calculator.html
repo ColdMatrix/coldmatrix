@@ -3427,19 +3427,48 @@ function generateColdStorePDF(leadData, calcData) {
       clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
       clone.style.cssText = [
         'display:block!important','position:fixed','left:-10000px','top:0',
-        'width:794px','max-width:none','height:auto','min-height:0',
-        'margin:0','padding:34px','box-sizing:border-box',
+        'width:960px','max-width:none','height:auto','min-height:0',
+        'margin:0','padding:42px 46px','box-sizing:border-box',
         'overflow:visible','background:#101923','color:#ffffff',
         'border:2px solid #D4AF37','border-radius:0',
         'box-shadow:none','transform:none'
       ].join(';');
-      clone.querySelectorAll('.result-row, .highlight-row').forEach(el => {
+      clone.querySelectorAll('.result-row').forEach(el => {
         el.style.breakInside = 'avoid';
         el.style.pageBreakInside = 'avoid';
+        el.style.borderBottom = '1px solid #CBD5E1';
+        el.style.padding = '15px 10px';
+        el.style.fontSize = '15px';
       });
-      clone.querySelectorAll('.result-section-title, .exec-summary').forEach(el => {
+      clone.querySelectorAll('.highlight-row').forEach(el => {
         el.style.breakInside = 'avoid';
         el.style.pageBreakInside = 'avoid';
+        el.style.border = '1.5px solid #D4AF37';
+        el.style.borderRadius = '10px';
+        el.style.padding = '18px 20px';
+        el.style.margin = '17px 0';
+      });
+      clone.querySelectorAll('.result-section-title').forEach(el => {
+        el.style.breakInside = 'avoid';
+        el.style.pageBreakInside = 'avoid';
+        el.style.display = 'block';
+        el.style.background = 'linear-gradient(100deg,#142B46 0%,#203B5B 72%,#142B46 100%)';
+        el.style.color = '#FFD76A';
+        el.style.borderLeft = '6px solid #D4AF37';
+        el.style.borderBottom = '1px solid #D4AF37';
+        el.style.borderRadius = '7px';
+        el.style.padding = '12px 16px';
+        el.style.margin = '26px 0 14px';
+        el.style.fontSize = '17px';
+        el.style.letterSpacing = '0.7px';
+      });
+      clone.querySelectorAll('.exec-summary').forEach(el => {
+        el.style.breakInside = 'avoid';
+        el.style.pageBreakInside = 'avoid';
+        el.style.padding = '26px';
+        el.style.border = '2px solid #D4AF37';
+        el.style.borderRadius = '13px';
+        el.style.background = 'linear-gradient(145deg,#172A40,#101923)';
       });
       const heading = document.createElement('div');
       heading.innerHTML = '<div style="font:700 26px Arial,sans-serif;color:#FFD700;margin-bottom:6px">COLDMATRIX</div><div style="font:700 18px Arial,sans-serif;color:#fff;margin-bottom:5px">COLD STORAGE CALCULATION REPORT</div><div style="font:12px Arial,sans-serif;color:#cbd5e1;margin-bottom:20px">Preliminary estimate • Generated '+new Date().toLocaleString()+'</div>';
@@ -3456,7 +3485,7 @@ function generateColdStorePDF(leadData, calcData) {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         return await html2canvas(clone, {
           scale: 2, backgroundColor: '#101923', logging: false,
-          width: 794, windowWidth: 794, useCORS: true
+          width: 960, windowWidth: 960, useCORS: true
         });
       } finally {
         clone.remove();
