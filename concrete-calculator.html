@@ -5,7 +5,8 @@
   <script>if(location.protocol==='file:'||(location.hostname!=='coldmatrixtools.com'&&location.hostname!=='www.coldmatrixtools.com')){window['ga-disable-G-DCJ7K7LSCF']=true;}</script>
   <script>
   (function(){
-    if (localStorage.getItem('cookieChoice') === 'accepted') {
+    let cookieAccepted = false; try { cookieAccepted = localStorage.getItem('cookieChoice') === 'accepted'; } catch (e) {}
+    if (cookieAccepted) {
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
@@ -20,7 +21,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Concrete Calculator — Cement, Sand & Aggregate Estimator | ColdMatrix</title>
-  <meta name="description" content="Estimate concrete volume, cement bags, sand, aggregate and total cost for slabs, footings and columns. Supports feet, metres and multiple currencies.">
+  <meta name="description" content="Free concrete calculator for slabs, footings, columns. Calculate cement bags, sand, aggregate quantity and total cost. Works with feet or meters, multiple currencies. Essential for construction and PEB projects.">
   <meta name="keywords" content="concrete calculator, cement calculator, sand calculator, aggregate calculator, concrete mix ratio, slab concrete volume, footing concrete, cement bags calculator, construction material calculator, concrete cost estimator">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
@@ -138,7 +139,7 @@
     .share-jpg, .share-png { background:#545860; color:#fff; border:1px solid var(--gold); }
 
     .note { font-size:0.75rem; color:var(--muted); margin-top:16px; border-top:1px solid var(--border); padding-top:12px; text-align:center; }
-    #shareCapture { display:none; position:absolute; left:-9999px; top:0; }
+    #shareCapture { display:block; visibility:hidden; position:fixed; left:-10000px; top:0; width:760px; z-index:-1; pointer-events:none; }
 
     /* ============================================ */
     /* EDUCATIONAL CONTENT — SILVER PREMIUM */
@@ -246,7 +247,7 @@ h3 { margin-bottom: 16px !important; }
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
-    <p class="subtitle">Calculate cement bags, sand, aggregate quantity, and total cost for slabs, footings, and columns. Supports feet or meters, multiple currencies, and 3 mix ratios. Built for engineers, contractors, and DIY builders.</p>
+    <p class="subtitle">Estimate cement bags, sand and coarse aggregate for rectangular concrete elements. Metric or imperial dimensions, weight display and optional cement-only pricing. Preliminary quantity estimate—not an approved mix design.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share Concrete Calculator</div>
@@ -275,7 +276,7 @@ h3 { margin-bottom: 16px !important; }
         </div>
       </div>
 
-      <h2>📐 Slab / Footing Dimensions</h2>
+      <h2>📐 Rectangular Element Dimensions</h2>
       <div class="grid3">
         <div class="field"><label id="lblLen">Length (m)</label><input type="number" id="cLen" value="10" step="any"></div>
         <div class="field"><label id="lblWid">Width (m)</label><input type="number" id="cWid" value="8" step="any"></div>
@@ -283,9 +284,9 @@ h3 { margin-bottom: 16px !important; }
       </div>
       <div class="grid2">
         <div class="field"><label>Mix Ratio (Cement : Sand : Aggregate)</label><select id="cMix">
-          <option value="1:2:4" selected>1:2:4 (General)</option>
-          <option value="1:1.5:3">1:1.5:3 (Strong)</option>
-          <option value="1:3:6">1:3:6 (Lean)</option>
+          <option value="1:2:4" selected>1:2:4 (Nominal estimate)</option>
+          <option value="1:1.5:3">1:1.5:3 (Nominal estimate)</option>
+          <option value="1:3:6">1:3:6 (Nominal lean estimate)</option>
         </select></div>
         <div class="field"><label>Cement Bag Weight (kg)</label><input type="number" id="cBagWt" value="50" step="any"></div>
       </div>
@@ -319,20 +320,40 @@ h3 { margin-bottom: 16px !important; }
         <div class="result-item"><div class="val" id="resBags">—</div><div class="lbl">Cement Bags</div></div>
         <div class="result-item"><div class="val" id="resSand">—</div><div class="lbl" id="lblSand">Sand</div></div>
         <div class="result-item"><div class="val" id="resAgg">—</div><div class="lbl" id="lblAgg">Aggregate</div></div>
-        <div class="result-item highlight" style="grid-column: span 2;"><div class="val" id="resCost">—</div><div class="lbl">Total Cost</div></div>
+        <div class="result-item highlight" style="grid-column: span 2;"><div class="val" id="resCost">—</div><div class="lbl">Estimated Cement Cost Only</div></div>
       </div>
-      <div class="note">⚠️ Based on nominal mix ratio. Actual quantities may vary slightly due to moisture and compaction.</div>
+      <div class="note">⚠️ Preliminary nominal-ratio estimate only. Cost covers cement only; confirm mix design, material data, moisture and yield before ordering.</div>
     </div>
 
-    <div id="shareCapture">
-      <div style="background:#fff;color:#111;border-radius:10px;padding:28px;font-family:'Inter',sans-serif;width:340px;">
-        <div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:14px;">❄️ ColdMatrix <span style="color:#2196F3;">Concrete Estimate</span></div>
-        <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
-          <tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Volume</td><td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvVol"></td></tr>
-          <tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Cement Bags</td><td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#2196F3;" id="pvBags"></td></tr>
-          <tr><td style="padding:10px 0;">Total Cost</td><td style="padding:10px 0;text-align:right;font-weight:800;color:#2196F3;" id="pvCost"></td></tr>
+    <div id="shareCapture" aria-hidden="true">
+      <div style="background:#fff;color:#172033;border:5px solid #D4AF37;border-radius:18px;padding:34px 38px;font-family:Arial,sans-serif;width:760px;box-sizing:border-box;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #D4AF37;padding-bottom:18px;margin-bottom:22px;">
+          <div><div style="font-size:30px;font-weight:800;color:#101827;">❄️ ColdMatrix</div><div style="font-size:13px;letter-spacing:2px;color:#526174;">ADVANCED SOLUTIONS</div></div>
+          <div style="text-align:right;"><div style="font-size:24px;font-weight:800;color:#1E4B78;">CONCRETE ESTIMATE</div><div id="pvDate" style="font-size:13px;color:#64748b;"></div></div>
+        </div>
+        <p style="font-size:15px;line-height:1.6;color:#475569;">Preliminary quantity estimate based on rectangular geometry, a nominal volume ratio and the assumptions listed below. Not an approved structural mix design.</p>
+        <h2 style="font-size:20px;color:#14243A;border-bottom:1px solid #CBD5E1;padding-bottom:8px;">Project Inputs</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:20px;">
+          <tbody id="pvInputs"></tbody>
         </table>
-        <div style="font-size:0.72rem;color:#666;margin-top:16px;border-top:1px solid #eee;padding-top:10px;">🙏 Thank you for using ColdMatrix Tools — your 24/7 business companion.<br>📧 contact@coldmatrixtools.com &nbsp;💬 +92 333 3228470</div>
+        <h2 style="font-size:20px;color:#14243A;border-bottom:1px solid #CBD5E1;padding-bottom:8px;">Estimated Quantities</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:20px;">
+          <tbody id="pvResults"></tbody>
+        </table>
+        <h2 style="font-size:20px;color:#14243A;border-bottom:1px solid #CBD5E1;padding-bottom:8px;">Calculation Basis & Assumptions</h2>
+        <ul style="font-size:14px;line-height:1.7;padding-left:22px;color:#334155;">
+          <li>Finished volume = length × width × thickness / height.</li>
+          <li>Dry loose-volume factor: 1.54 (estimating assumption).</li>
+          <li>Assumed loose bulk densities: cement 1,440 kg/m³; sand 1,600 kg/m³; coarse aggregate 1,500 kg/m³.</li>
+          <li>Cement bags are rounded up to whole bags; theoretical cement mass is shown separately.</li>
+          <li>Optional cost is cement bags × entered rate per bag. Sand, aggregate and other costs are excluded.</li>
+        </ul>
+        <div style="background:#FFF7E0;border-left:5px solid #D4AF37;padding:15px 17px;margin-top:18px;font-size:13px;line-height:1.65;color:#493B1D;">
+          <strong>Important:</strong> Nominal ratios do not guarantee a compressive strength. Actual yield and quantities vary with materials, grading, moisture, bulking, compaction, air and batching. Confirm structural requirements and approved mix design with the responsible engineer before construction or procurement.
+        </div>
+        <div style="margin-top:24px;padding-top:14px;border-top:2px solid #D4AF37;font-size:12px;color:#64748b;display:flex;justify-content:space-between;">
+          <span>ColdMatrix Tools · Preliminary estimating report</span><span>coldmatrixtools.com</span>
+        </div>
       </div>
     </div>
 
@@ -344,98 +365,93 @@ h3 { margin-bottom: 16px !important; }
     </div>
 
     <div class="detail-section">
-      <h2>📖 The Complete Concrete Calculation Guide</h2>
-      <p>Concrete is the most widely used construction material in the world — over 10 billion tons produced annually. This calculator helps you estimate cement bags, sand, aggregate, and cost for slabs, footings, columns, beams, and other concrete structures using standard industry formulas and mix ratios. Whether you're a professional engineer, contractor, or DIY builder, this tool gives you accurate material estimates in seconds.</p>
+      <h2>📘 Concrete Quantity Estimation: Practical Technical Guide</h2>
+      <p>Concrete is a composite construction material made by combining cementitious binder, fine aggregate (sand), coarse aggregate (gravel or crushed stone), water and, where specified, admixtures. This calculator estimates the geometric volume of a rectangular concrete element and then distributes an assumed loose-material volume across a selected nominal cement:sand:aggregate ratio. It is intended for preliminary quantity planning—not structural design, a laboratory mix design, or a guaranteed strength prediction.</p>
 
-      <h3>What Is Concrete?</h3>
-      <p>Concrete is a composite material made from cement, sand (fine aggregate), coarse aggregate (gravel or crushed stone), and water. When mixed, these materials form a workable paste that hardens into a strong, durable solid. The proportions of each material determine the concrete's strength, workability, and cost.</p>
+      <h3>1. Start with the finished concrete volume</h3>
+      <p>For a rectangular slab, pad, footing or rectangular column, calculate the volume from the dimensions entered:</p>
+      <p><strong>Wet / finished volume = Length × Width × Thickness (or height)</strong></p>
+      <p>All three dimensions must use the same selected unit. The calculator converts feet to metres internally, performs the material estimate in metric units, and then converts the displayed volume and aggregate weights to your chosen display units. For a round column, circular pier, tapered footing, stair, beam with varying section, or a structure with openings, split the geometry into simple shapes and add the volumes—or use a geometry-specific take-off. Do not enter a circular column as though it were a rectangular one.</p>
 
-      <h3>Concrete Mix Ratios Explained</h3>
+      <h3>2. Understand the dry-volume allowance</h3>
+      <p>This estimator uses a <strong>dry-volume factor of 1.54</strong>:</p>
+      <p><strong>Estimated loose ingredient volume = finished concrete volume × 1.54</strong></p>
+      <p>The multiplier is a common field-estimating convention for nominal volume-batched mixes. It allows for the difference between the summed loose bulk volumes of dry ingredients and the yield of the mixed, compacted concrete. It is not a universal material constant, a measured yield for every mix, or a replacement for a proper mix-proportioning method. Actual yield depends on aggregate grading and shape, moisture, sand bulking, entrained or entrapped air, compaction, admixtures and the specific materials. The factor is therefore an explicit estimate setting, not a guarantee.</p>
+
+      <h3>3. How the selected nominal ratio is applied</h3>
+      <p>The mix ratio is expressed by loose volume parts in the order <strong>cement : sand : coarse aggregate</strong>. The calculator adds the parts, divides the estimated loose volume into those shares, and converts each share to an estimated mass using assumed loose bulk densities.</p>
       <ul>
-        <li><strong>1:2:4 (General Purpose):</strong> 1 part cement, 2 parts sand, 4 parts aggregate. Strength: 15–20 MPa. Ideal for slabs, footings, driveways, and general construction.</li>
-        <li><strong>1:1.5:3 (Structural):</strong> Higher cement content. Strength: 20–25 MPa. Used for columns, beams, and load-bearing structures.</li>
-        <li><strong>1:3:6 (Lean Concrete):</strong> Lower cement content. Used for blinding, leveling courses, and non-structural fill.</li>
+        <li><strong>1:2:4:</strong> seven total parts; the calculator assigns 1/7 to cement, 2/7 to sand and 4/7 to coarse aggregate.</li>
+        <li><strong>1:1.5:3:</strong> 5.5 total parts; the corresponding shares are 1/5.5, 1.5/5.5 and 3/5.5.</li>
+        <li><strong>1:3:6:</strong> ten total parts; the corresponding shares are 1/10, 3/10 and 6/10.</li>
+      </ul>
+      <p>These are nominal estimating ratios. A ratio alone does <strong>not</strong> establish a reliable compressive strength class. Strength and durability depend on water-to-cementitious-materials ratio, cement type and content, aggregate properties and grading, air content, admixtures, batching accuracy, placing, compaction and curing. Use the project specification and an approved mix design for structural concrete.</p>
+
+      <h3>4. Material density assumptions used by this tool</h3>
+      <ul>
+        <li><strong>Cement:</strong> 1,440 kg/m³ assumed loose bulk density.</li>
+        <li><strong>Sand:</strong> 1,600 kg/m³ assumed loose bulk density.</li>
+        <li><strong>Coarse aggregate:</strong> 1,500 kg/m³ assumed loose bulk density.</li>
+      </ul>
+      <p>These are estimating inputs, not laboratory-measured values for your supplier's materials. Bulk density changes with moisture, grading, compaction and handling. The mass estimates should be checked against local material data, supplier information and actual site batching practice. The calculator uses the entered cement bag mass (50 kg by default) and rounds the required bag count <strong>up to the next whole bag</strong>; the theoretical cement mass is retained in the detailed report so the rounding is transparent.</p>
+
+      <h3>5. Worked example: 10 m × 8 m × 0.15 m, ratio 1:2:4</h3>
+      <p>For the sample dimensions, finished volume = 10 × 8 × 0.15 = <strong>12.00 m³</strong>. Estimated loose ingredient volume = 12.00 × 1.54 = <strong>18.48 m³</strong>. The ratio has seven total parts.</p>
+      <ul>
+        <li><strong>Cement:</strong> (1/7) × 18.48 × 1,440 = 3,798.86 kg. At 50 kg per bag, this is 75.98 theoretical bags, rounded up to <strong>76 bags</strong>.</li>
+        <li><strong>Sand:</strong> (2/7) × 18.48 × 1,600 = <strong>8,448 kg</strong> (8.448 metric tonnes).</li>
+        <li><strong>Coarse aggregate:</strong> (4/7) × 18.48 × 1,500 = <strong>15,840 kg</strong> (15.840 metric tonnes).</li>
+      </ul>
+      <p>This example reproduces the calculator's stated assumptions. It is not a verified batch design, and it does not include a separate wastage allowance, moisture correction, bulking correction or water calculation.</p>
+
+      <h3>6. Pricing: what the cost figure includes</h3>
+      <p>Enter a rate per cement bag to calculate <strong>cement cost only</strong>:</p>
+      <p><strong>Estimated cement cost = rounded cement bags × rate per bag</strong></p>
+      <p>The currency selector labels the entered rate; it does not convert exchange rates. Sand, aggregate, water, admixtures, transport, labour, formwork, reinforcement, pumping, placing, testing, taxes and wastage are not included. A blank/zero bag rate is shown as “Not entered” rather than implying a zero-cost project.</p>
+
+      <h3>7. Site checks before ordering</h3>
+      <ol>
+        <li>Confirm dimensions from current drawings and site measurements; deduct significant openings and account for irregular geometry separately.</li>
+        <li>Confirm the specified concrete strength, exposure class, workability/slump, aggregate size and approved mix design with the responsible engineer.</li>
+        <li>Ask the supplier for actual material bulk densities or the approved batch weights. For design mixes, use the approved batch sheet and yield—not a generic nominal-ratio estimate.</li>
+        <li>Measure sand moisture and bulking where volume batching is used. Moisture in aggregates changes both the batch mass and the water that must be added.</li>
+        <li>Plan a project-specific allowance for spillage, uneven excavation, formwork leakage, pump-line retention and site handling. Do not automatically add 5–10% without considering the job.</li>
+        <li>Check cement bag size and supplier rate. This tool rounds bags upward but does not add an extra contingency bag.</li>
+        <li>Place, compact and cure concrete in accordance with the approved method statement and project specification.</li>
+      </ol>
+
+      <h3>8. Water, workability and strength</h3>
+      <p>This calculator does <strong>not</strong> calculate mixing water or predict compressive strength. Water demand cannot safely be inferred from a simple nominal ratio: it depends on target workability, aggregate moisture and absorption, aggregate grading and shape, cementitious materials, air and admixtures. Adding water at site merely to make concrete easier to place can increase the water-to-cementitious-materials ratio and reduce performance. Follow the approved mix design and adjust aggregate moisture corrections through the responsible concrete technologist or engineer.</p>
+
+      <h3>9. Common estimation errors</h3>
+      <ul>
+        <li>Mixing feet and metres in the same calculation or entering thickness in millimetres while the unit is metres.</li>
+        <li>Using rectangular dimensions for circular or irregular elements without converting the geometry correctly.</li>
+        <li>Treating the 1.54 factor and assumed bulk densities as fixed standards for every source of material.</li>
+        <li>Assuming a nominal ratio guarantees a specified MPa strength or is automatically suitable for columns, beams or foundations.</li>
+        <li>Confusing cement-only cost with the full concrete or construction cost.</li>
+        <li>Ignoring moisture, sand bulking, aggregate absorption, compaction, yield and project-specific wastage.</li>
       </ul>
 
-      <h3>How the Calculator Works</h3>
-      <p>The calculator uses the <strong>dry volume method</strong> — an industry-standard approach that accounts for the fact that dry materials shrink when mixed with water:</p>
-      <ul>
-        <li><strong>Step 1:</strong> Calculate wet volume = Length × Width × Thickness</li>
-        <li><strong>Step 2:</strong> Convert to dry volume = Wet volume × 1.54</li>
-        <li><strong>Step 3:</strong> Distribute dry volume according to mix ratio (e.g., 1:2:4 = 7 total parts)</li>
-        <li><strong>Step 4:</strong> Convert volumes to weights using material densities</li>
-      </ul>
-      <p><strong>Material Densities Used:</strong> Cement 1440 kg/m³ | Sand 1600 kg/m³ | Aggregate 1500 kg/m³</p>
+      <h3>Frequently asked questions</h3>
+      <p><strong>Q: Is this a structural concrete mix-design calculator?</strong><br>A: No. It is a preliminary nominal-ratio quantity estimator. Structural concrete must follow the engineer's specified and approved mix design.</p>
+      <p><strong>Q: Why does it multiply finished volume by 1.54?</strong><br>A: It applies a commonly used dry loose-volume allowance for preliminary volume batching. The factor varies in practice and is not a universal constant or a measured yield.</p>
+      <p><strong>Q: How many 50 kg cement bags are estimated per cubic metre for 1:2:4?</strong><br>A: Under this calculator's assumptions, about 316.80 kg cement per m³, or 6.336 theoretical 50 kg bags (7 whole bags when rounded up for exactly 1 m³); the actual bag count for a project is rounded up after the total quantity is calculated. This is an estimate, not a prescribed mix.</p>
+      <p><strong>Q: Can I estimate a footing or rectangular column?</strong><br>A: Yes. Enter its three rectangular dimensions using one consistent unit. For circular or irregular shapes, calculate the correct geometric volume separately.</p>
+      <p><strong>Q: Does the cost include sand and aggregate?</strong><br>A: No. The optional price field calculates cement bag cost only. Sand, aggregate and all other project costs are excluded.</p>
+      <p><strong>Q: Does the calculator estimate water?</strong><br>A: No. Water demand and aggregate moisture corrections require project-specific material and mix-design information.</p>
+      <p><strong>Q: Why are cement bags rounded up?</strong><br>A: Cement is commonly purchased in whole bags. The estimator rounds the theoretical bag requirement upward so the displayed purchase quantity does not understate the calculated cement mass.</p>
+      <p><strong>Q: Can I use the result as a purchase order quantity?</strong><br>A: Use it as an initial planning figure only. Confirm geometry, actual material properties, yield, wastage and the approved mix/batch sheet before ordering.</p>
 
-      <h3>Material Requirements per m³ (1:2:4 Mix)</h3>
-      <ul>
-        <li><strong>Cement:</strong> 320–350 kg (6.4–7 bags of 50 kg)</li>
-        <li><strong>Sand:</strong> 650–700 kg</li>
-        <li><strong>Aggregate:</strong> 1,200–1,300 kg</li>
-        <li><strong>Water:</strong> 180–200 litres</li>
-      </ul>
-
-      <h3>Real-World Example — House Slab</h3>
-      <p>For a slab 10m × 8m × 0.15m using 1:2:4 mix:</p>
-      <ul>
-        <li>Wet volume = 10 × 8 × 0.15 = 12 m³</li>
-        <li>Dry volume = 12 × 1.54 = 18.48 m³</li>
-        <li>Cement = (1/7) × 18.48 × 1440 ≈ 3,802 kg ≈ 76 bags (50 kg)</li>
-        <li>Sand = (2/7) × 18.48 × 1600 ≈ 8,448 kg ≈ 8.45 tons</li>
-        <li>Aggregate = (4/7) × 18.48 × 1500 ≈ 15,840 kg ≈ 15.84 tons</li>
-      </ul>
-
-      <h3>Where Concrete Is Used</h3>
-      <ul>
-        <li><strong>Foundations &amp; Footings:</strong> Supporting walls and columns.</li>
-        <li><strong>Slabs:</strong> Floors, driveways, patios, and roofs.</li>
-        <li><strong>Columns &amp; Beams:</strong> Structural framework for buildings.</li>
-        <li><strong>Roads &amp; Pavements:</strong> Highways, sidewalks, and parking lots.</li>
-        <li><strong>Bridges &amp; Dams:</strong> Large-scale infrastructure projects.</li>
-        <li><strong>Precast Elements:</strong> Pipes, blocks, panels, and barriers.</li>
-      </ul>
-
-      <h3>Common Mistakes to Avoid</h3>
-      <ul>
-        <li><strong>Forgetting the 1.54 dry volume factor</strong> — leads to material shortage.</li>
-        <li><strong>Using the wrong mix ratio</strong> — structural elements need stronger mixes.</li>
-        <li><strong>Adding too much water</strong> — weakens the concrete and reduces strength.</li>
-        <li><strong>Not adding wastage allowance</strong> — always add 5–10% extra material.</li>
-        <li><strong>Mixing units</strong> — don't mix feet and meters; convert all dimensions to one unit.</li>
-      </ul>
-
-      <h3>Tips for Accurate Concrete Estimation</h3>
-      <ul>
-        <li>Measure dimensions carefully — even small errors compound over large areas.</li>
-        <li>Use the correct mix ratio for your structural element.</li>
-        <li>Account for formwork, reinforcement, and wastage.</li>
-        <li>Order slightly more concrete than calculated (5–10% buffer).</li>
-        <li>Consider weather conditions — hot weather accelerates setting.</li>
-        <li>Use clean, well-graded aggregates for better workability.</li>
-      </ul>
-
-      <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: What mix ratio should I use for a house slab?</strong><br>A: 1:2:4 is standard for house slabs. Use 1:1.5:3 for columns and structural beams.</p>
-      <p><strong>Q: Why multiply by 1.54?</strong><br>A: Dry materials occupy more volume. Adding water compacts them. The 1.54 factor accounts for this bulkage.</p>
-      <p><strong>Q: How many cement bags per m³ of concrete?</strong><br>A: Approximately 7 bags of 50 kg cement per m³ for 1:2:4 mix.</p>
-      <p><strong>Q: Can I use this for footings?</strong><br>A: Yes, enter footing dimensions as length, width, and thickness.</p>
-      <p><strong>Q: What is the strength of 1:2:4 concrete?</strong><br>A: Approximately 15–20 MPa after 28 days of curing.</p>
-      <p><strong>Q: How much water should I add?</strong><br>A: Water-cement ratio of 0.45–0.55 is typical. Too much water weakens concrete.</p>
-      <p><strong>Q: Does this calculator work for columns?</strong><br>A: Yes, enter column dimensions as length, width, and height.</p>
-      <p><strong>Q: What is the difference between cement and concrete?</strong><br>A: Cement is an ingredient. Concrete is the final mixture of cement, sand, aggregate, and water.</p>
-
-      <p><strong>Disclaimer:</strong> This tool provides preliminary estimates based on standard industry formulas. Results may vary due to material moisture, compaction, and local conditions. Always consult a licensed engineer for final design verification.</p>
+      <p><strong>Technical note:</strong> This tool is provided for preliminary educational and estimating use. It does not replace project drawings, an approved mix design, laboratory testing, supplier batch records or professional engineering judgement. Verify all quantities and specifications before construction.</p>
     </div>
 
-    <!-- Localized Pakistani Text — Concrete & Construction Services -->
-<div style="margin:30px 0; padding:24px 20px; background:#C8CDD4; background-image:linear-gradient(145deg, #D5D9DE, #C8CDD4); border:2px solid #D4AF37; border-radius:16px; line-height:1.8; font-size:0.95rem; color:#0A0F14; box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);">
-  <h2 style="font-size:1.3rem; margin-bottom:12px; color:#0A0F14; font-family:'Oswald',sans-serif; font-weight:800;">🏗️ Factory-Direct Concrete, Cement & Construction Materials in Pakistan</h2>
-  <p style="margin-top:10px; color:#0A0F14; font-weight:500;">While our Concrete Calculator serves engineers and contractors worldwide, <strong style="color:#0A0F14; font-weight:800;">ColdMatrix Advanced Solutions</strong> supplies premium construction materials and ready-mix concrete across Pakistan — from large infrastructure projects in Karachi to residential developments in Lahore and Islamabad. Our quality-certified cement, sand, and aggregate meet ASTM and PSQCA standards, ensuring consistent strength and workability in every batch.</p>
-  <p style="margin-top:10px; color:#0A0F14; font-weight:500;">Whether you are casting foundations for a cold storage warehouse, pouring slabs for a PEB industrial shed, or building residential footings, our material supply team ensures on-time delivery directly to your site — with verified quantities and quality test reports.</p>
-  <p style="margin-top:10px; color:#0A0F14; font-weight:500;">We also provide <strong style="color:#0A0F14; font-weight:800;">turnkey construction services</strong> — from site surveys and mix design consultation to full project execution. Our in-house engineering team can review your concrete calculations and recommend the optimal mix ratio for your specific structural requirements, ambient conditions, and budget.</p>
-  <p style="margin-top:10px; color:#0A0F14; font-weight:500;">Contact our <strong style="color:#0A0F14; font-weight:800;">Karachi engineering desk</strong> for material quotations, bulk delivery scheduling, and technical consultation on any concrete or construction project — big or small.</p>
-  <p style="margin-top:14px; font-weight:800; color:#0A0F14;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
-</div>
+    <div class="detail-section" style="margin-top:30px;">
+      <h2>🏗️ Applying Concrete Estimates to Construction Projects</h2>
+      <p>Use the calculator as an early quantity-planning aid when reviewing slabs, foundations, pads and other rectangular elements in industrial, prefabricated-building and general construction projects. Before procurement, reconcile the estimate with approved drawings, structural specifications, actual material data and the concrete supplier's confirmed yield or batch sheet.</p>
+      <p>For project coordination or general enquiries, contact ColdMatrix Advanced Solutions:</p>
+      <p><strong>Call / WhatsApp:</strong> +92 333 3228470 &nbsp;|&nbsp; <strong>Email:</strong> contact@coldmatrixtools.com</p>
+    </div>
 
     <!-- Related tools -->
     <div style="margin:20px 0 10px; padding:20px; background:rgba(255,255,255,0.03); border:2px solid #D4AF37; border-radius:12px;">
@@ -497,24 +513,66 @@ h3 { margin-bottom: 16px !important; }
     document.getElementById('lengthUnit').addEventListener('change', updateLabels);
     document.getElementById('weightDisplay').addEventListener('change', updateLabels);
 
+    let concreteLastResult = null;
+    const CM_DRY_FACTOR = 1.54;
+    const CM_DENSITY = Object.freeze({ cement: 1440, sand: 1600, aggregate: 1500 });
+    const CM_M3_PER_FT3 = 0.028316846592;
+    const CM_LB_PER_KG = 2.20462262185;
+    const CM_KG_PER_SHORT_TON = 907.18474;
+
     function updateLabels() {
-      const lenUnit = document.getElementById('lengthUnit').value;
-      const wtDisp = document.getElementById('weightDisplay').value;
-      const isMetricLen = lenUnit === 'meter';
-      const isMetricWt = wtDisp === 'kgton';
-      document.getElementById('lblLen').textContent = 'Length (' + (isMetricLen ? 'm' : 'ft') + ')';
-      document.getElementById('lblWid').textContent = 'Width (' + (isMetricLen ? 'm' : 'ft') + ')';
-      document.getElementById('lblThk').textContent = 'Thickness (' + (isMetricLen ? 'm' : 'ft') + ')';
-      document.getElementById('lblVol').textContent = 'Concrete Volume (' + (isMetricLen ? 'm³' : 'ft³') + ')';
-      document.getElementById('lblSand').textContent = 'Sand (' + (isMetricWt ? 'kg / tons' : 'lb / short tons') + ')';
-      document.getElementById('lblAgg').textContent = 'Aggregate (' + (isMetricWt ? 'kg / tons' : 'lb / short tons') + ')';
+      const metricLen = document.getElementById('lengthUnit').value === 'meter';
+      const metricWt = document.getElementById('weightDisplay').value === 'kgton';
+      document.getElementById('lblLen').textContent = 'Length (' + (metricLen ? 'm' : 'ft') + ')';
+      document.getElementById('lblWid').textContent = 'Width (' + (metricLen ? 'm' : 'ft') + ')';
+      document.getElementById('lblThk').textContent = 'Thickness / Height (' + (metricLen ? 'm' : 'ft') + ')';
+      document.getElementById('lblVol').textContent = 'Finished Concrete Volume (' + (metricLen ? 'm³' : 'ft³') + ')';
+      document.getElementById('lblSand').textContent = 'Sand (' + (metricWt ? 'kg / metric tonnes' : 'lb / short tons') + ')';
+      document.getElementById('lblAgg').textContent = 'Coarse Aggregate (' + (metricWt ? 'kg / metric tonnes' : 'lb / short tons') + ')';
       document.getElementById('lblRate').textContent = 'Rate per Cement Bag';
     }
-
-    function toMeter(val) { return document.getElementById('lengthUnit').value === 'meter' ? val : val * 0.3048; }
-    function fromKg(kg) { return document.getElementById('weightDisplay').value === 'kgton' ? kg : kg * 2.20462; }
-    function fromTons(kg) { return document.getElementById('weightDisplay').value === 'kgton' ? kg / 1000 : kg / 907.185; }
-
+    function toMeter(value) {
+      return document.getElementById('lengthUnit').value === 'meter' ? value : value * 0.3048;
+    }
+    function formatNumber(value, digits) {
+      return Number(value).toLocaleString(undefined, {minimumFractionDigits:digits, maximumFractionDigits:digits});
+    }
+    function kgForDisplay(kg) {
+      return document.getElementById('weightDisplay').value === 'kgton'
+        ? {mass:kg, tons:kg/1000, unit:'kg', tonUnit:'metric tonnes'}
+        : {mass:kg*CM_LB_PER_KG, tons:kg/CM_KG_PER_SHORT_TON, unit:'lb', tonUnit:'short tons'};
+    }
+    function setReportRow(target, label, value, highlight) {
+      const tr = document.createElement('tr');
+      const left = document.createElement('td');
+      const right = document.createElement('td');
+      left.textContent = label; right.textContent = value;
+      left.style.cssText = 'padding:10px 8px;border-bottom:1px solid #E2E8F0;color:#475569;';
+      right.style.cssText = 'padding:10px 8px;border-bottom:1px solid #E2E8F0;text-align:right;font-weight:700;color:'+(highlight?'#1E4B78':'#172033')+';';
+      tr.append(left,right); target.appendChild(tr);
+    }
+    function populateConcreteReport(r) {
+      const unit = r.lengthUnit === 'meter' ? 'm' : 'ft';
+      const volUnit = r.lengthUnit === 'meter' ? 'm³' : 'ft³';
+      const weight = r.weightDisplay === 'kgton';
+      const massUnit = weight ? 'kg' : 'lb';
+      const tonUnit = weight ? 'metric tonnes' : 'short tons';
+      document.getElementById('pvDate').textContent = new Date().toLocaleString();
+      const inputs = document.getElementById('pvInputs');
+      const results = document.getElementById('pvResults');
+      inputs.replaceChildren(); results.replaceChildren();
+      setReportRow(inputs, 'Length × Width × Thickness / Height', `${formatNumber(r.rawL,3)} × ${formatNumber(r.rawW,3)} × ${formatNumber(r.rawT,3)} ${unit}`);
+      setReportRow(inputs, 'Nominal mix ratio (cement : sand : aggregate)', r.mix);
+      setReportRow(inputs, 'Cement bag mass', `${formatNumber(r.bagWt,2)} kg`);
+      setReportRow(inputs, 'Dry-volume factor', `${CM_DRY_FACTOR.toFixed(2)} (assumed)`);
+      setReportRow(results, 'Finished concrete volume', `${formatNumber(r.volumeDisplay,3)} ${volUnit}`, true);
+      setReportRow(results, 'Estimated loose ingredient volume', `${formatNumber(r.dryVol,3)} m³`);
+      setReportRow(results, 'Cement (theoretical mass)', `${formatNumber(r.cementKg,2)} kg`);
+      setReportRow(results, 'Cement bags (rounded up)', `${r.cementBags} bags × ${formatNumber(r.bagWt,2)} kg`, true);
+      setReportRow(results, `Sand (${massUnit} / ${tonUnit})`, `${formatNumber(r.sand.mass,1)} ${massUnit} / ${formatNumber(r.sand.tons,3)} ${tonUnit}`);
+      setReportRow(results, `Coarse aggregate (${massUnit} / ${tonUnit})`, `${formatNumber(r.aggregate.mass,1)} ${massUnit} / ${formatNumber(r.aggregate.tons,3)} ${tonUnit}`);
+      setReportRow(results, 'Estimated cement cost only', r.cost);
+    }
     function resetConcreteForm() {
       document.getElementById('cLen').value = 10;
       document.getElementById('cWid').value = 8;
@@ -525,88 +583,135 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('lengthUnit').selectedIndex = 0;
       document.getElementById('weightDisplay').selectedIndex = 0;
       document.getElementById('resultCard').style.display = 'none';
-      const sb = document.getElementById('shareBarWrap'); if(sb) sb.style.display = 'none';
+      document.getElementById('shareBarWrap').style.display = 'none';
+      concreteLastResult = null;
       updateLabels();
     }
-
     function calculateConcrete() {
-      let L = parseFloat(document.getElementById('cLen').value) || 0;
-      let W = parseFloat(document.getElementById('cWid').value) || 0;
-      let T = parseFloat(document.getElementById('cThk').value) || 0;
+      const rawL = Number(document.getElementById('cLen').value);
+      const rawW = Number(document.getElementById('cWid').value);
+      const rawT = Number(document.getElementById('cThk').value);
+      const bagWt = Number(document.getElementById('cBagWt').value);
+      const rateText = document.getElementById('cRate').value.trim();
+      const rate = rateText === '' ? 0 : Number(rateText);
       const mix = document.getElementById('cMix').value;
-      const bagWt = parseFloat(document.getElementById('cBagWt').value) || 50;
-      const rate = parseFloat(document.getElementById('cRate').value) || 0;
       const sym = document.getElementById('cCurrency').value;
+      const lengthUnit = document.getElementById('lengthUnit').value;
+      const weightDisplay = document.getElementById('weightDisplay').value;
 
-      L = toMeter(L); W = toMeter(W); T = toMeter(T);
-      const volume = L * W * T;
-      if (volume <= 0) { alert('Please enter valid dimensions.'); return; }
-
+      if (![rawL,rawW,rawT].every(v => Number.isFinite(v) && v > 0)) {
+        alert('Enter a positive, valid value for length, width and thickness / height.');
+        return;
+      }
+      if (!Number.isFinite(bagWt) || bagWt <= 0) {
+        alert('Cement bag weight must be greater than zero.');
+        return;
+      }
+      if (!Number.isFinite(rate) || rate < 0) {
+        alert('Cement bag rate must be zero or a positive number.');
+        return;
+      }
       const parts = mix.split(':').map(Number);
-      const totalParts = parts[0] + parts[1] + parts[2];
-      const dryVol = volume * 1.54;
-      const cementKg = (parts[0] / totalParts) * dryVol * 1440;
-      const cementBags = Math.ceil(cementKg / bagWt);
-      const sandKg = (parts[1] / totalParts) * dryVol * 1600;
-      const aggKg = (parts[2] / totalParts) * dryVol * 1500;
-
-      const sandDisplay = fromKg(sandKg);
-      const sandTons = fromTons(sandKg);
-      const aggDisplay = fromKg(aggKg);
-      const aggTons = fromTons(aggKg);
-      const volDisplay = document.getElementById('lengthUnit').value === 'meter' ? volume : volume / 0.0283168;
-
-      const cost = rate > 0 ? sym + ' ' + Math.round(cementBags * rate).toLocaleString() : '—';
-
-      document.getElementById('resVol').textContent = volDisplay.toFixed(2);
-      document.getElementById('resBags').textContent = cementBags + ' bags';
-      document.getElementById('resSand').textContent = sandDisplay.toFixed(1) + ' / ' + sandTons.toFixed(3);
-      document.getElementById('resAgg').textContent = aggDisplay.toFixed(1) + ' / ' + aggTons.toFixed(3);
+      if (parts.length !== 3 || !parts.every(v => Number.isFinite(v) && v > 0)) {
+        alert('The selected mix ratio is invalid.');
+        return;
+      }
+      const [cementPart,sandPart,aggregatePart] = parts;
+      const totalParts = parts.reduce((sum,v)=>sum+v,0);
+      const L = toMeter(rawL), W = toMeter(rawW), T = toMeter(rawT);
+      const volume = L*W*T;
+      if (!Number.isFinite(volume) || volume <= 0) {
+        alert('The calculated volume is outside the supported range. Check the dimensions.');
+        return;
+      }
+      const dryVol = volume * CM_DRY_FACTOR;
+      const cementKg = (cementPart/totalParts)*dryVol*CM_DENSITY.cement;
+      const sandKg = (sandPart/totalParts)*dryVol*CM_DENSITY.sand;
+      const aggregateKg = (aggregatePart/totalParts)*dryVol*CM_DENSITY.aggregate;
+      const theoreticalBags = cementKg/bagWt;
+      const cementBags = Math.ceil(theoreticalBags);
+      const cost = rate > 0 ? `${sym} ${Math.round(cementBags*rate).toLocaleString()}` : 'Not entered';
+      const volumeDisplay = lengthUnit === 'meter' ? volume : volume/CM_M3_PER_FT3;
+      const result = {
+        rawL,rawW,rawT,bagWt,rate,mix,lengthUnit,weightDisplay,volume,dryVol,cementKg,
+        theoreticalBags,cementBags,sand:kgForDisplay(sandKg),aggregate:kgForDisplay(aggregateKg),
+        volumeDisplay,cost,currency:sym
+      };
+      concreteLastResult = result;
+      const massUnit = weightDisplay === 'kgton' ? 'kg / metric tonnes' : 'lb / short tons';
+      document.getElementById('resVol').textContent = formatNumber(volumeDisplay,2);
+      document.getElementById('resBags').textContent = `${cementBags} bags`;
+      document.getElementById('resSand').textContent = `${formatNumber(result.sand.mass,1)} / ${formatNumber(result.sand.tons,3)}`;
+      document.getElementById('resAgg').textContent = `${formatNumber(result.aggregate.mass,1)} / ${formatNumber(result.aggregate.tons,3)}`;
       document.getElementById('resCost').textContent = cost;
       document.getElementById('resultCard').style.display = 'block';
       document.getElementById('shareBarWrap').style.display = 'grid';
-
-      document.getElementById('pvVol').textContent = volDisplay.toFixed(2) + ' ' + (document.getElementById('lengthUnit').value === 'meter' ? 'm³' : 'ft³');
-      document.getElementById('pvBags').textContent = cementBags + ' bags (' + (cementBags * bagWt) + ' kg)';
-      document.getElementById('pvCost').textContent = cost;
+      document.getElementById('lblSand').textContent = `Sand (${massUnit})`;
+      document.getElementById('lblAgg').textContent = `Coarse Aggregate (${massUnit})`;
+      populateConcreteReport(result);
     }
 
-    async function captureCanvas(){
+    async function captureCanvas() {
+      if (!concreteLastResult) throw new Error('Calculate a concrete estimate before exporting.');
       const el = document.getElementById('shareCapture');
-      el.style.display = 'block';
-      const canvas = await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
-      el.style.display = 'none';
-      return canvas;
-    }
-
-    async function downloadResult(type){
-      const canvas = await captureCanvas();
-      if(type === 'pdf'){
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l':'p', unit:'px', format:[canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-Concrete-Estimate.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Concrete-Estimate.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
+      const previousVisibility = el.style.visibility;
+      el.style.visibility = 'visible';
+      try {
+        await document.fonts?.ready;
+        return await html2canvas(el, {backgroundColor:'#ffffff', scale:2, useCORS:true, logging:false, windowWidth:900});
+      } finally {
+        el.style.visibility = previousVisibility || 'hidden';
       }
     }
-
-    async function shareWhatsApp(){
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob)=>{
-        const file = new File([blob], 'ColdMatrix-Concrete-Estimate.png', {type:'image/png'});
-        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-          try{ await navigator.share({ files:[file], title:'Concrete Estimate', text:'Concrete estimate from ColdMatrix Tools' }); }catch(e){}
+    async function downloadResult(type) {
+      try {
+        const canvas = await captureCanvas();
+        if (type === 'pdf') {
+          if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF library is unavailable. Please try again when online.');
+          const {jsPDF} = window.jspdf;
+          const pdf = new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+          const pageWidth = 210, pageHeight = 297, margin = 10;
+          const usableWidth = pageWidth - margin*2, usableHeight = pageHeight - margin*2;
+          const sourceSliceHeight = Math.floor(canvas.width * usableHeight / usableWidth);
+          let y = 0, page = 0;
+          while (y < canvas.height) {
+            const sliceHeight = Math.min(sourceSliceHeight, canvas.height-y);
+            const slice = document.createElement('canvas');
+            slice.width = canvas.width; slice.height = sliceHeight;
+            slice.getContext('2d').drawImage(canvas,0,y,canvas.width,sliceHeight,0,0,canvas.width,sliceHeight);
+            if (page > 0) pdf.addPage('a4','p');
+            pdf.addImage(slice.toDataURL('image/jpeg',0.94),'JPEG',margin,margin,usableWidth,usableWidth*sliceHeight/canvas.width,undefined,'FAST');
+            y += sliceHeight; page++;
+          }
+          pdf.save('ColdMatrix-Concrete-Estimate.pdf');
         } else {
-          const link = document.createElement('a'); link.download='ColdMatrix-Concrete-Estimate.png'; link.href = canvas.toDataURL('image/png'); link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent('Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  💬 +92 333 3228470'), '_blank');
+          const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
+          const link = document.createElement('a');
+          link.download = `ColdMatrix-Concrete-Estimate.${type}`;
+          link.href = canvas.toDataURL(mime,0.95);
+          link.click();
         }
-      });
+      } catch (error) { alert(error.message || 'Unable to create the report. Please try again.'); }
+    }
+    async function shareWhatsApp() {
+      try {
+        const canvas = await captureCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+        if (!blob) throw new Error('Could not create the report image.');
+        const file = new File([blob],'ColdMatrix-Concrete-Estimate.png',{type:'image/png'});
+        if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+          try { await navigator.share({files:[file],title:'ColdMatrix Concrete Estimate',text:'Preliminary concrete quantity estimate from ColdMatrix Tools.'}); return; }
+          catch (error) { if (error.name === 'AbortError') return; }
+        }
+        const link = document.createElement('a');
+        link.download = 'ColdMatrix-Concrete-Estimate.png';
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        const message = 'I have downloaded my ColdMatrix concrete estimate. Please attach the downloaded ColdMatrix-Concrete-Estimate.png file to this WhatsApp message.';
+        window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
+        alert('The report image has been downloaded. Attach ColdMatrix-Concrete-Estimate.png in the WhatsApp chat.');
+      } catch (error) { alert(error.message || 'Unable to prepare WhatsApp sharing.'); }
     }
 
 window.deferredPrompt = null;
@@ -631,10 +736,19 @@ if ('serviceWorker' in navigator) {
       const text = encodeURIComponent('Check out this Concrete Calculator from ColdMatrix Tools! ' + window.location.href);
       window.open('https://wa.me/?text='+text, '_blank');
     }
-    function copyToolLink(){
-      navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>{ alert(window.location.href); });
+    async function copyToolLink(){
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          alert('Link copied!');
+          return;
+        }
+      } catch (e) {}
+      window.prompt('Copy this calculator link:', window.location.href);
     }
 
+    document.getElementById('lengthUnit').addEventListener('change', updateLabels);
+    document.getElementById('weightDisplay').addEventListener('change', updateLabels);
     updateLabels();
   </script>
 
@@ -645,41 +759,57 @@ if ('serviceWorker' in navigator) {
     "name": "ColdMatrix Concrete Calculator",
     "url": "https://coldmatrixtools.com/concrete-calculator.html",
     "applicationCategory": "EngineeringApplication",
-    "description": "Calculate cement bags, sand, aggregate, and cost for slabs and footings. Works with feet or meters, multiple currencies.",
+    "description": "Preliminary concrete quantity estimator for rectangular elements. Estimates cement, sand and coarse aggregate using stated nominal-ratio assumptions; optional cement-only pricing.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What mix ratio should I use for a house slab?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "1:2:4 is standard for general house slabs. For structural elements like columns, use 1:1.5:3."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why multiply by 1.54 in concrete calculation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Dry materials occupy more volume. Adding water compacts them. The 1.54 factor accounts for this bulkage."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use this for footings?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, just enter the footing dimensions as length, width, and thickness."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this a structural concrete mix-design calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a preliminary nominal-ratio quantity estimator. Structural concrete must follow the engineer's specified and approved mix design."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator multiply finished volume by 1.54?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It applies a commonly used dry loose-volume allowance for preliminary volume batching. The factor varies in practice and is not a universal constant or a measured yield."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the cost include sand and coarse aggregate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The optional price field calculates cement bag cost only. Sand, aggregate and all other project costs are excluded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I estimate a footing or rectangular column?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter its three rectangular dimensions using one consistent unit. For circular or irregular shapes, calculate the correct geometric volume separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator estimate mixing water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Water demand and aggregate moisture corrections require project-specific material and mix-design information."
+      }
+    }
+  ]
+}
   </script>
 <!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
 <style>

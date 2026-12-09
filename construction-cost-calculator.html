@@ -5,7 +5,8 @@
   <script>if(location.protocol==='file:'||(location.hostname!=='coldmatrixtools.com'&&location.hostname!=='www.coldmatrixtools.com')){window['ga-disable-G-DCJ7K7LSCF']=true;}</script>
   <script>
   (function(){
-    if (localStorage.getItem('cookieChoice') === 'accepted') {
+    var consent = null; try { consent = localStorage.getItem('cookieChoice'); } catch (e) {}
+    if (consent === 'accepted') {
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
@@ -19,16 +20,16 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Construction Cost Calculator | Building Estimates</title>
+  <title>ColdMatrix Construction Cost Calculator — Estimate Building Cost by Area, Quality & Currency</title>
   <meta name="description" content="Free construction cost calculator. Estimate total building cost by area, quality, structure type & MEP. Supports 10 currencies including USD, PKR, AED.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="ColdMatrix Construction Cost Calculator — Estimate Building Cost">
-  <meta property="og:description" content="Estimate total construction cost with detailed breakdown: structure, foundation, finishing, MEP, fees & material quantities. 10 currencies supported.">
+  <meta property="og:description" content="Prepare a preliminary building budget by area, structural system, finishes, building services and project allowances. Editable rates and transparent assumptions.">
   <meta property="og:url" content="https://coldmatrixtools.com/construction-cost-calculator.html">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ColdMatrix Construction Cost Calculator — Estimate Building Cost">
-  <meta name="twitter:description" content="Estimate total construction cost with detailed breakdown: structure, foundation, finishing, MEP, fees & material quantities. 10 currencies supported.">
+  <meta name="twitter:description" content="Prepare a preliminary building budget by area, structural system, finishes, building services and project allowances. Editable rates and transparent assumptions.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +37,7 @@
     "name": "ColdMatrix Construction Cost Calculator",
     "url": "https://coldmatrixtools.com/construction-cost-calculator.html",
     "applicationCategory": "Utility",
-    "description": "A comprehensive construction cost estimator covering structure, foundation, finishing, MEP works, professional fees and material quantities, with multi-currency and multi-unit support.",
+    "description": "A preliminary area-based construction budget estimator with editable rates, cost breakdowns, allowances, currency conversion and clearly stated assumptions.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -133,17 +134,17 @@
       font-size: 1.15rem;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      background: #C8CDD4;
-      color: #0A0F14;
-      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #FFE9A3 0%, #E8B93A 42%, #C9971A 100%);
+      color: #10151C;
+      border: 2px solid #FFD700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35), 0 0 10px var(--gold-glow);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.38), 0 0 16px rgba(212,175,55,0.42), inset 0 1px 0 rgba(255,255,255,0.55);
       transition: all 0.25s ease;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .btn-calc:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); box-shadow:0 0 22px var(--gold-glow); transform:translateY(-2px); }
+    .btn-calc:hover { background: linear-gradient(135deg, #FFF1BF 0%, #F2CC62 45%, #D4A52A 100%); border-color: #FFF0A8; box-shadow:0 0 24px rgba(212,175,55,0.62), inset 0 1px 0 rgba(255,255,255,0.65); transform:translateY(-2px); }
     .btn-reset {
       width: 100%;
       min-height: 46px;
@@ -170,6 +171,7 @@
     .result-hero .lbl { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; }
     .result-hero .sub { font-size:0.85rem; color:var(--text); margin-top:8px; }
 
+    .rate-hint{display:block;font-size:.68rem;color:var(--muted);font-weight:500;margin-top:2px}
     .breakdown-table { width:100%; border-collapse:collapse; font-size:0.85rem; margin-top:6px; }
     .breakdown-table td { padding:9px 4px; border-bottom:1px solid var(--border); }
     .breakdown-table td:last-child { text-align:right; font-weight:700; white-space:nowrap; }
@@ -193,6 +195,20 @@
     .share-jpg, .share-png { background:var(--surface2); color:var(--text); border:1px solid var(--gold); }
 
     .note { font-size:0.72rem; color:var(--muted); margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
+    .cm-report-image{width:760px;max-width:760px;background:#fff;color:#17212b;padding:34px 38px;font-family:Arial,sans-serif;line-height:1.45;box-sizing:border-box;}
+    .cm-report-head{background:#0A0F14;color:#fff;padding:24px 26px;border-left:7px solid #D4AF37;margin-bottom:24px;}
+    .cm-report-brand{font-size:25px;font-weight:900;letter-spacing:1px;color:#FFD700;}
+    .cm-report-sub{font-size:18px;font-weight:800;margin-top:8px;letter-spacing:.6px;}
+    .cm-report-status{display:inline-block;margin-top:10px;padding:5px 9px;background:#fff2cc;color:#765400;font-size:10px;font-weight:800;letter-spacing:.7px;}
+    .cm-report-image h2{font-size:16px;color:#12233a;border-bottom:2px solid #D4AF37;padding-bottom:6px;margin:20px 0 9px;}
+    .cm-report-image table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;}
+    .cm-report-image td,.cm-report-image th{padding:7px 8px;border-bottom:1px solid #dce2e8;text-align:left;vertical-align:top;}
+    .cm-report-image th{text-align:right;color:#152b45;}
+    .cm-report-image tr.sum td,.cm-report-image tr.sum th{font-weight:800;background:#edf2f7;}
+    .cm-report-image tr.grand td,.cm-report-image tr.grand th{font-weight:900;background:#fff2cc;color:#604600;border-top:2px solid #D4AF37;}
+    .cm-report-image ul{padding-left:20px;margin:6px 0 18px;font-size:11px;}
+    .cm-report-image li{margin:5px 0;}
+    .cm-report-foot{border-top:2px solid #D4AF37;padding-top:12px;font-size:10px;color:#52606d;margin-top:22px;}
     #shareCapture { display:none; }
     footer { text-align:center; color:var(--muted); font-size:0.75rem; padding:30px 0 20px; border-top:1px solid var(--border); margin-top:40px; }
     footer a { color:var(--gold-bright); text-decoration:none; }
@@ -266,27 +282,6 @@
       border-radius: 12px;
     }
     .related-tools h3 { color:#FFD700; font-size:1rem; margin-bottom:10px; }
-
-    /* Lead Capture Modal */
-    .lead-modal-overlay {
-      position: fixed; top:0; left:0; width:100%; height:100%;
-      background: rgba(0,0,0,0.75); z-index:10000;
-      display:flex; align-items:center; justify-content:center;
-      backdrop-filter: blur(6px);
-    }
-    .lead-modal {
-      background: #12181F; border: 2px solid #D4AF37; border-radius: 16px;
-      padding: 28px; max-width: 480px; width: 90%;
-      box-shadow: 0 0 40px rgba(212,175,55,0.4), 0 20px 60px rgba(0,0,0,0.8);
-      position: relative; text-align: center;
-    }
-    .lead-modal-close { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #D4AF37; font-size: 2rem; cursor: pointer; line-height: 1; }
-    .lead-modal h3 { font-family: 'Oswald', sans-serif; color: #FFD700; font-size: 1.5rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .lead-modal p { color: #cfd6dd; font-size: 0.9rem; margin-bottom: 20px; }
-    .lead-form input { width: 100%; background: #1B232C; border: 2px solid #D4AF37; color: #fff; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 0.95rem; }
-    .lead-form input:focus { outline: none; border-color: #FFD700; box-shadow: 0 0 15px rgba(212,175,55,0.5); }
-    .lead-form .btn-primary { width: 100%; padding: 14px; background: #C8CDD4; color: #0A0F14; border: 2px solid #D4AF37; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 8px; }
-    .privacy-note { margin-top: 10px; font-size: 0.7rem; color: #8B98A5; }
 
     @media (max-width:460px) {
       .row2, .row3, .row4 { grid-template-columns:1fr 1fr; }
@@ -363,7 +358,7 @@ h3 { margin-bottom: 16px !important; }
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
-    <p class="subtitle">A complete building cost estimator — structure, foundation, finishing, MEP works, professional fees & material quantities. 10 currencies, metric & imperial units.</p>
+    <p class="subtitle">Prepare a preliminary building budget by area, structural system, finishes, building services and project allowances. Edit unit rates, compare currencies and review the assumptions before using the estimate.</p>
 
 
     <div class="share-tool-card">
@@ -380,7 +375,7 @@ h3 { margin-bottom: 16px !important; }
       <div class="card-sub">Change these first — rates below adjust automatically.</div>
       <div class="row3">
         <div class="field">
-          <label>Currency</label>
+          <label for="currency">Currency</label>
           <select id="currency">
             <option value="PKR" selected>🇵🇰 PKR</option>
             <option value="USD">🇺🇸 USD</option>
@@ -395,21 +390,21 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
         <div class="field">
-          <label>Area Unit</label>
+          <label for="areaUnit">Area Unit</label>
           <select id="areaUnit">
             <option value="sqft" selected>Square Feet (ft²)</option>
             <option value="sqm">Square Meters (m²)</option>
           </select>
         </div>
         <div class="field">
-          <label>Weight Unit</label>
+          <label for="weightUnit">Steel Weight Display</label>
           <select id="weightUnit">
             <option value="kg" selected>Kilograms (kg)</option>
             <option value="lb">Pounds (lb)</option>
           </select>
         </div>
       </div>
-      <div class="note">💱 Live currency rates loaded automatically. Always adjust the rate fields to match your local market for an accurate estimate.</div>
+      <div class="note">💱 Exchange-rate conversion is fetched when available; a fallback rate table is used if the service is unavailable. This converts currencies only—it does not update construction market prices. Always replace suggested unit rates with dated local quotations.</div>
     </div>
 
     <!-- CARD: Project Details -->
@@ -417,7 +412,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>Project Details</h2>
       <div class="row2">
         <div class="field">
-          <label>Building Type</label>
+          <label for="buildingType">Building Type</label>
           <select id="buildingType">
             <option value="residential" selected>Residential</option>
             <option value="commercial">Commercial</option>
@@ -426,7 +421,7 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
         <div class="field">
-          <label>Structure Type</label>
+          <label for="structureType">Structure Type</label>
           <select id="structureType">
             <option value="rcc" selected>RCC Framed Structure</option>
             <option value="loadbearing">Load Bearing (Brick/Block)</option>
@@ -435,10 +430,14 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
       </div>
+      <div class="row2">
+        <div class="field"><label for="projectLocation">Project Location <span class="tag">(optional)</span></label><input type="text" id="projectLocation" value="" placeholder="City, region, country"></div>
+        <div class="field"><label for="rateDate">Rate Reference Date</label><input type="date" id="rateDate"></div>
+      </div>
       <div class="row3">
-        <div class="field"><label>Covered Area (per floor)</label><input type="number" id="coveredArea" value="1500" step="any" min="0"></div>
-        <div class="field"><label>Number of Floors</label><input type="number" id="floors" value="1" step="1" min="1"></div>
-        <div class="field"><label>Plot Area <span class="tag">(reference only)</span></label><input type="number" id="plotArea" value="" step="any" min="0" placeholder="optional"></div>
+        <div class="field"><label for="coveredArea">Covered Area (per floor)</label><input type="number" id="coveredArea" value="1500" step="any" min="0"></div>
+        <div class="field"><label for="floors">Number of Floors</label><input type="number" id="floors" value="1" step="1" min="1"></div>
+        <div class="field"><label for="plotArea">Plot Area <span class="tag">(reference only)</span></label><input type="number" id="plotArea" value="" step="any" min="0" placeholder="optional"></div>
       </div>
     </div>
 
@@ -447,7 +446,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>Construction Quality Grade</h2>
       <div class="card-sub">Sets the base structure rate — this is your grey-structure cost before finishing.</div>
       <div class="field">
-        <label>Quality Grade</label>
+        <label for="qualityGrade">Quality Grade</label>
         <select id="qualityGrade">
           <option value="economy">Economy — basic materials, minimal finishing</option>
           <option value="standard" selected>Standard — good quality, common choice</option>
@@ -456,7 +455,7 @@ h3 { margin-bottom: 16px !important; }
         </select>
       </div>
       <div class="field">
-        <label>Base Structure Rate <span class="tag">(auto-suggested, editable)</span></label>
+        <label for="baseRate">Base Structure Rate <span class="tag">(auto-suggested, editable)</span></label>
         <input type="number" id="baseRate" step="any" min="0">
       </div>
     </div>
@@ -466,7 +465,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>Foundation & Structure</h2>
       <div class="row3">
         <div class="field">
-          <label>Foundation Type</label>
+          <label for="foundationType">Foundation Type</label>
           <select id="foundationType">
             <option value="shallow" selected>Shallow / Isolated Footing</option>
             <option value="strip">Strip Foundation</option>
@@ -475,7 +474,7 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
         <div class="field">
-          <label>Wall Material</label>
+          <label for="wallMaterial">Wall Material</label>
           <select id="wallMaterial">
             <option value="brick" selected>Brick Masonry</option>
             <option value="block">Concrete Block</option>
@@ -484,7 +483,7 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
         <div class="field">
-          <label>Roofing Type</label>
+          <label for="roofType">Roofing Type</label>
           <select id="roofType">
             <option value="rcc" selected>RCC Slab</option>
             <option value="steeltruss">Steel Truss + Sheet</option>
@@ -500,7 +499,7 @@ h3 { margin-bottom: 16px !important; }
       <div class="card-sub">Each rate auto-suggests based on your grade & currency — edit any field to match your actual quotes.</div>
 
       <div class="row2">
-        <div class="field"><label>Flooring</label>
+        <div class="field"><label for="flooringType">Flooring</label>
           <select id="flooringType">
             <option value="ceramic" selected>Ceramic Tile</option>
             <option value="vitrified">Vitrified Tile</option>
@@ -510,61 +509,61 @@ h3 { margin-bottom: 16px !important; }
             <option value="concrete">Polished Concrete</option>
           </select>
         </div>
-        <div class="field"><label>Flooring Rate <span class="tag">(per area)</span></label><input type="number" id="flooringRate" step="any" min="0"></div>
+        <div class="field"><label for="flooringRate">Flooring Rate <span class="tag">(per area)</span></label><input type="number" id="flooringRate" step="any" min="0"></div>
       </div>
 
       <div class="row2">
-        <div class="field"><label>Electrical Installation</label>
+        <div class="field"><label for="electricalGrade">Electrical Installation</label>
           <select id="electricalGrade">
             <option value="basic">Basic</option>
             <option value="standard" selected>Standard</option>
             <option value="premium">Premium</option>
           </select>
         </div>
-        <div class="field"><label>Electrical Rate <span class="tag">(per area)</span></label><input type="number" id="electricalRate" step="any" min="0"></div>
+        <div class="field"><label for="electricalRate">Electrical Rate <span class="tag">(per area)</span></label><input type="number" id="electricalRate" step="any" min="0"></div>
       </div>
 
       <div class="row2">
-        <div class="field"><label>Plumbing & Sanitary</label>
+        <div class="field"><label for="plumbingGrade">Plumbing & Sanitary</label>
           <select id="plumbingGrade">
             <option value="basic">Basic</option>
             <option value="standard" selected>Standard</option>
             <option value="premium">Premium</option>
           </select>
         </div>
-        <div class="field"><label>Plumbing Rate <span class="tag">(per area)</span></label><input type="number" id="plumbingRate" step="any" min="0"></div>
+        <div class="field"><label for="plumbingRate">Plumbing Rate <span class="tag">(per area)</span></label><input type="number" id="plumbingRate" step="any" min="0"></div>
       </div>
 
       <div class="row2">
-        <div class="field"><label>HVAC / Air Conditioning</label>
+        <div class="field"><label for="hvacType">HVAC / Air Conditioning</label>
           <select id="hvacType">
             <option value="none">None</option>
             <option value="split" selected>Split AC Provision</option>
             <option value="central">Ducted Central HVAC</option>
           </select>
         </div>
-        <div class="field"><label>HVAC Rate <span class="tag">(per area)</span></label><input type="number" id="hvacRate" step="any" min="0"></div>
+        <div class="field"><label for="hvacRate">HVAC Rate <span class="tag">(per area)</span></label><input type="number" id="hvacRate" step="any" min="0"></div>
       </div>
 
       <div class="row2">
-        <div class="field"><label>Doors & Windows</label>
+        <div class="field"><label for="doorsGrade">Doors & Windows</label>
           <select id="doorsGrade">
             <option value="standard" selected>Standard</option>
             <option value="premium">Premium (Aluminum/UPVC)</option>
           </select>
         </div>
-        <div class="field"><label>Doors/Windows Rate <span class="tag">(per area)</span></label><input type="number" id="doorsRate" step="any" min="0"></div>
+        <div class="field"><label for="doorsRate">Doors/Windows Rate <span class="tag">(per area)</span></label><input type="number" id="doorsRate" step="any" min="0"></div>
       </div>
 
       <div class="row2">
-        <div class="field"><label>Paint & Wall Finishing</label>
+        <div class="field"><label for="paintGrade">Paint & Wall Finishing</label>
           <select id="paintGrade">
             <option value="basic">Basic Distemper</option>
             <option value="premium" selected>Premium Emulsion</option>
             <option value="textured">Textured Finish</option>
           </select>
         </div>
-        <div class="field"><label>Paint Rate <span class="tag">(per area)</span></label><input type="number" id="paintRate" step="any" min="0"></div>
+        <div class="field"><label for="paintRate">Paint Rate <span class="tag">(per area)</span></label><input type="number" id="paintRate" step="any" min="0"></div>
       </div>
     </div>
 
@@ -572,14 +571,14 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>Professional Fees & Extras</h2>
       <div class="row4">
-        <div class="field"><label>Architectural Fee %</label><input type="number" id="archFee" value="3" step="any" min="0"></div>
-        <div class="field"><label>Structural Fee %</label><input type="number" id="structFee" value="2" step="any" min="0"></div>
-        <div class="field"><label>Overhead & Profit %</label><input type="number" id="overheadFee" value="10" step="any" min="0"></div>
-        <div class="field"><label>Contingency %</label><input type="number" id="contingencyFee" value="5" step="any" min="0"></div>
+        <div class="field"><label for="archFee">Architectural Fee %</label><input type="number" id="archFee" value="3" step="any" min="0"></div>
+        <div class="field"><label for="structFee">Structural Fee %</label><input type="number" id="structFee" value="2" step="any" min="0"></div>
+        <div class="field"><label for="overheadFee">Overhead & Profit %</label><input type="number" id="overheadFee" value="10" step="any" min="0"></div>
+        <div class="field"><label for="contingencyFee">Contingency %</label><input type="number" id="contingencyFee" value="5" step="any" min="0"></div>
       </div>
       <div class="checkline"><input type="checkbox" id="siteDevEnable"> Include Site Development / Boundary Wall</div>
-      <div class="field" id="siteDevField" style="display:none;"><label>Site Development Cost <span class="tag">(fixed amount)</span></label><input type="number" id="siteDevAmount" value="0" step="any" min="0"></div>
-      <div class="field"><label>Government Approval / NOC Fees <span class="tag">(fixed amount, optional)</span></label><input type="number" id="govFees" value="0" step="any" min="0"></div>
+      <div class="field" id="siteDevField" style="display:none;"><label for="siteDevAmount">Site Development Cost <span class="tag">(fixed amount)</span></label><input type="number" id="siteDevAmount" value="0" step="any" min="0"></div>
+      <div class="field"><label for="govFees">Government Approval / NOC Fees <span class="tag">(fixed amount, optional)</span></label><input type="number" id="govFees" value="0" step="any" min="0"></div>
     </div>
 
     <div class="btn-stack">
@@ -602,7 +601,7 @@ h3 { margin-bottom: 16px !important; }
 
       <div class="card">
         <h2>Estimated Material Quantities</h2>
-        <div class="card-sub">Approximate industry rule-of-thumb figures based on structure type — for preliminary planning only.</div>
+        <div class="card-sub">Illustrative area-based benchmarks only—not a measured BOQ or purchasing schedule. See the technical limitations in the guide and report.</div>
         <div class="result-grid">
           <div class="result-item"><div class="val" id="matCement">—</div><div class="lbl">Cement</div></div>
           <div class="result-item"><div class="val" id="matSteel">—</div><div class="lbl">Steel / Reinforcement</div></div>
@@ -614,8 +613,8 @@ h3 { margin-bottom: 16px !important; }
       </div>
 
       <div style="margin-top: 20px; text-align: center;">
-        <button class="btn-primary" style="width:100%; padding:14px; font-size:1rem; background:#C8CDD4; color:#0A0F14; border:2px solid #D4AF37; border-radius:10px; font-weight:800; cursor:pointer;" onclick="openLeadModal()">
-          📥 Download Certified Technical Estimate & Material Specification PDF
+        <button class="btn-primary" style="width:100%; padding:14px; font-size:1rem; background:#C8CDD4; color:#0A0F14; border:2px solid #D4AF37; border-radius:10px; font-weight:800; cursor:pointer;" onclick="downloadResult('pdf')">
+          📥 Download Detailed Preliminary Estimate PDF
         </button>
       </div>
 
@@ -627,151 +626,130 @@ h3 { margin-bottom: 16px !important; }
       </div>
     </div>
 
-    <div id="shareCapture">
-      <div style="background:#fff;color:#111;border-radius:10px;padding:24px;font-family:'Inter',sans-serif;width:360px;">
-        <div style="font-size:1.2rem;font-weight:800;color:#0A0F14;margin-bottom:12px;">❄️ <span style="color:#2196F3;">ColdMatrix</span> Construction Estimate</div>
-        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
-          <tr><td style="padding:7px 0;border-bottom:1px solid #eee;">Building Type</td><td style="padding:7px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvType"></td></tr>
-          <tr><td style="padding:7px 0;border-bottom:1px solid #eee;">Total Covered Area</td><td style="padding:7px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvArea"></td></tr>
-          <tr><td style="padding:7px 0;border-bottom:1px solid #eee;">Quality Grade</td><td style="padding:7px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvGrade"></td></tr>
-          <tr><td style="padding:7px 0;">Total Estimated Cost</td><td style="padding:7px 0;text-align:right;font-weight:800;color:#2196F3;" id="pvTotal"></td></tr>
-        </table>
-        <div style="font-size:0.66rem;color:#666;margin-top:14px;border-top:1px solid #eee;padding-top:10px;">🙏 Thank you for using ColdMatrix Tools — your 24/7 business companion.<br>📧 contact@coldmatrixtools.com &nbsp;💬 +92 333 3228470</div>
-      </div>
-    </div>
+    <div id="shareCapture" aria-hidden="true"></div>
 
-<!-- ⬇️⬇️⬇️ END OF PART 1 — CONTINUE WITH PART 2 IN NEXT MESSAGE ⬇️⬇️⬇️ -->
+
 
     <!-- ============================================ -->
     <!-- EDUCATIONAL CONTENT — MERGED, NO DUPLICATES, SILVER -->
     <!-- ============================================ -->
-    <div class="edu-content">
-      <h2>🏗️ Construction Cost Estimation: The Complete Professional Guide</h2>
+    <div class="edu-content" id="constructionGuide">
+      <h2>Construction Cost Estimation: A Practical Technical Guide</h2>
+      <p>A construction cost estimate is a reasoned forecast of the money required to deliver a defined scope of work at a stated location and price date. It is not simply a floor-area figure multiplied by a universal rate. A useful estimate connects the project brief, drawings or preliminary design, measured quantities, specifications, labour and plant requirements, supplier quotations, project risks and commercial allowances. The less complete the design and scope information, the greater the uncertainty that should be communicated with the estimate.</p>
 
-      <p>Construction is one of the largest investments most people will ever make. Whether building a family home, a commercial plaza, a factory, or a cold storage facility, the difference between a successful project and a financial disaster often comes down to accurate cost estimation. This guide explains the key principles behind our construction cost calculator and helps you understand where every rupee, dollar, or dirham goes.</p>
+      <h3>1. What this calculator estimates</h3>
+      <p>This tool uses an area-based, early-stage estimating method. You enter the covered floor area per level, number of floors, building and structural categories, quality grade, selected finish and service categories, and editable unit rates. The calculator applies the entered rates to the total covered floor area, adds the selected planning adjustments and then calculates percentage allowances and fixed costs. It is intended for feasibility discussions, initial budget planning and comparing scenarios—not for tender pricing, a bill of quantities (BOQ), a bank valuation, a certified cost plan or a construction contract.</p>
+      <p>An area-based estimate is useful when detailed drawings and measured quantities are not yet available. It is less reliable when the building has unusual geometry, long spans, heavy industrial loads, high floor-to-floor heights, basements, complex façades, specialist process equipment, cold-room envelopes, extensive external works or demanding fire, hygiene, seismic or environmental requirements. Those items need to be described and priced separately.</p>
 
-      <h3>1. The True Cost of Construction: Beyond Materials</h3>
-      <p>Many people think construction cost = bricks + cement + steel. The reality is far more complex. A proper construction budget includes:</p>
+      <h3>2. Understand the total covered area</h3>
+      <p>The calculator treats <strong>covered area per floor</strong> as the gross floor area input for one typical level and multiplies it by the number of floors:</p>
+      <p><strong>Total covered area = covered area per floor × number of floors.</strong></p>
+      <p>For example, a building with 1,500 ft² on each of two levels has 3,000 ft² total covered area. If the footprint changes from floor to floor, do not multiply one floor's area by the total number of floors; calculate the actual sum of all levels and enter that total as the covered area with one floor, or use a separate detailed estimate. Be consistent about whether the measurement includes wall thicknesses, shafts, balconies, covered parking, plant rooms and other semi-enclosed spaces. The plot area is recorded for reference only and does not enter the cost calculation.</p>
+      <p>Area conversion is exact in principle: 1 m² = 10.7639104167 ft². The selected area unit controls both the display and the rate basis. The calculator converts its PKR-per-square-foot reference rates to the selected currency and area unit; you can then edit the displayed rates to match your own quotations.</p>
+
+      <h3>3. Area-rate estimating versus a measured BOQ</h3>
+      <p>In an area-rate method, a benchmark rate from a comparable completed project is applied to the gross floor area. The benchmark must be adjusted for building function, location, specification, structural system, procurement route, construction date and scope inclusions. A rate taken from a house cannot automatically be applied to a factory, warehouse, hospital or cold storage facility. A benchmark is only meaningful when its scope and measurement basis are comparable.</p>
+      <p>A measured BOQ takes a different approach: each work item is quantified from drawings and specifications—for example, cubic metres of concrete, tonnes of reinforcement, square metres of blockwork or cladding, metres of pipework and numbers of doors. Each quantity is multiplied by a corresponding rate that states what it includes, such as material, wastage, labour, plant, delivery, installation, testing and contractor attendance. As design information improves, an estimate should move from broad benchmarks toward measured quantities and supplier or subcontractor quotations.</p>
+      <p>Professional measurement guidance such as RICS New Rules of Measurement describes floor-area, functional-unit and elemental approaches, and explains how measured quantities and unit rates are assembled into an order-of-cost estimate. It also stresses the need to identify allowances and exclusions rather than hide them inside a single total.</p>
+
+      <h3>4. Base structure rate and quality grade</h3>
+      <p>The base structure rate is the starting allowance per unit of covered area for the selected building category and quality grade. The built-in reference rates are illustrative starting values in PKR/ft², not current verified market quotations and not a published national price index. Actual rates vary by city, access, soil, design, material source, labour productivity, contractor capacity, taxes, procurement timing and the exact work included. Check the rate date and scope before relying on it.</p>
       <ul>
-        <li><strong>Direct Costs:</strong> Materials, labor, equipment — the visible expenses.</li>
-        <li><strong>Indirect Costs:</strong> Permits, design fees, inspections, insurance — often 10–20% of total.</li>
-        <li><strong>Professional Fees:</strong> Architects, structural engineers, project managers.</li>
-        <li><strong>Contingency Reserve:</strong> 5–15% for unexpected issues, design changes, and market fluctuations.</li>
-        <li><strong>Government Fees:</strong> Approvals, NOCs, municipal taxes, and utility connections.</li>
+        <li><strong>Economy:</strong> A restrained specification with basic finishes and standard, locally available components. It does not mean compromising structural safety, code compliance or workmanship.</li>
+        <li><strong>Standard:</strong> A mid-range specification selected for ordinary functional requirements. The term is not a technical grade unless the materials and performance criteria are defined.</li>
+        <li><strong>Premium:</strong> Higher-cost finishes, fixtures, envelope components or service selections. The actual premium depends on the selected products and installation requirements.</li>
+        <li><strong>Luxury:</strong> Bespoke or high-specification finishes, fittings, controls and architectural details. This category is not a guarantee of a particular lifespan or resale value.</li>
+      </ul>
+      <p>Quality labels are descriptive only. A structural concrete grade, reinforcement grade, steel specification, fire rating, insulation performance, waterproofing system or electrical protection level must be specified separately. A more expensive finish does not automatically make the structure safer or more durable.</p>
+
+      <h3>5. Structural systems and building use</h3>
+      <p><strong>RCC framed construction</strong> uses reinforced concrete columns, beams and slabs to carry structural loads, with walls generally acting as enclosure or partitions. Its cost depends on spans, storey height, loads, concrete and reinforcement quantities, formwork, foundation design and construction sequence.</p>
+      <p><strong>Load-bearing masonry</strong> transfers some or all vertical loads through masonry walls. Its suitability depends on the building layout, wall materials, openings, storey count, lateral stability and local structural requirements. It should not be selected solely because an area-rate benchmark appears lower.</p>
+      <p><strong>Structural steel buildings</strong> use fabricated steel members and connections. Their cost depends on the frame geometry, design loads, steel grade, connection detailing, corrosion protection, fire protection, fabrication complexity, transport, erection equipment and access.</p>
+      <p><strong>Pre-engineered buildings (PEB)</strong> are a form of engineered steel building system, often using optimized tapered members and standardized components. The word “pre-engineered” does not mean that every project has the same rate or that engineering can be omitted. Clear span, eave height, wind and seismic loads, collateral loads, crane requirements, mezzanines, cladding, insulation, drainage and foundations all affect cost.</p>
+      <p>The calculator groups RCC and load-bearing projects under one broad illustrative material benchmark, and steel and PEB projects under another. That grouping is a rough planning convention only; it is not a structural design model and does not calculate member sizes, reinforcement schedules or foundation quantities.</p>
+
+      <h3>6. Foundation, wall and roof selections</h3>
+      <p>Foundation cost is strongly influenced by geotechnical conditions and structural reactions. Isolated or strip footings may be appropriate for some shallow-foundation conditions; rafts may be considered where loads, settlement behaviour or soil conditions justify them; piles transfer loads to deeper strata where required. None is universally cheapest or suitable. A geotechnical investigation and structural design are required to select and size the foundation.</p>
+      <p>Wall options—brick, concrete block, AAC or insulated sandwich panels—have different unit weights, thermal performance, fire characteristics, acoustic properties, moisture behaviour, installation methods and supporting details. A panel wall may reduce dead load or construction time in some applications, but its cost must include the correct panel specification, joints, flashings, trims, openings, supports, sealants, fire requirements and installation.</p>
+      <p>Roof options such as an RCC slab, steel truss with sheeting or insulated roof panels differ in structural support, waterproofing, drainage, insulation, condensation control, fire performance and maintenance. The calculator applies only a broad adjustment to the selected base rate; it does not design the roof or quantify its components.</p>
+
+      <h3>7. Finishes and building services (MEP)</h3>
+      <p>Finishes include floor coverings, wall finishes, ceilings, paint, doors, windows, hardware and specialist coatings. Compare rates only when the specification is equivalent: product brand and grade, thickness, substrate preparation, adhesives, trims, wastage, labour, access and protection should be stated. A flooring rate per square foot should specify whether it includes skirting, levelling, waterproofing, grout and installation.</p>
+      <p>MEP means mechanical, electrical and plumbing services. Electrical costs depend on connected load, distribution boards, cable sizes and routes, containment, earthing, protection devices, lighting, emergency systems, testing and authority requirements. Plumbing costs depend on fixture counts, pipe materials, diameters, hot-water requirements, drainage gradients, pumps, tanks, valves, testing and sanitaryware. HVAC costs depend on cooling and heating loads, ventilation, fresh air, filtration, ducting or refrigerant piping, controls, electrical supply, commissioning and operating conditions. A simple area rate cannot replace load calculations, coordinated drawings or equipment schedules.</p>
+      <p>For industrial buildings and cold stores, consider process loads, refrigeration plant, insulated envelopes, vapour barriers, hygienic finishes, floor insulation, underfloor heating where needed, fire protection, emergency power and specialist controls as separate scope items. They can materially change the budget.</p>
+
+      <h3>8. Foundation, wall and roof adjustments in this tool</h3>
+      <p>The calculator uses fixed percentage and per-area adjustments for the selected foundation, wall and roof categories. These are transparent modelling allowances used to illustrate how a scenario changes the base rate. They are not measured quantities, supplier prices or engineering-derived cost coefficients. In particular, the same adjustment should not be assumed valid for every building size, soil condition or specification. For a project budget, replace these assumptions by a documented rate derived from drawings, a comparable project or a quotation.</p>
+
+      <h3>9. Professional fees, overhead, profit and contingency</h3>
+      <p>Architectural and structural fees are entered as percentages of the calculator's construction subtotal. Contractor overhead and profit and the contingency allowance are also calculated against that same subtotal. Government approval/NOC fees are added as a fixed amount after those percentage allowances. If site development is enabled, its fixed amount is included in the subtotal and therefore also forms part of the percentage-fee bases.</p>
+      <p>This is one simplified calculation convention, not a universal fee schedule. Real fee agreements may use fixed sums, staged payments, percentages of different cost bases or separate reimbursable expenses. Contractor preliminaries, overhead and profit may already be included in quoted unit rates; adding them again would double-count them. Check each rate's inclusions before adding percentage allowances.</p>
+      <p>Contingency is an allowance for identified uncertainty and risk; it is not a substitute for missing scope or an arbitrary profit margin. Risk should be considered in relation to design maturity, ground conditions, market volatility, programme, procurement, interfaces and project complexity. A mature estimate records the risks, assumptions, exclusions and basis of each allowance. Where uncertainty is material, communicate a range or scenarios rather than implying that one number is certain.</p>
+
+      <h3>10. Currency conversion and rate maintenance</h3>
+      <p>The calculator stores its built-in reference rates in PKR per square foot and converts them for display. If the currency service is available, the conversion uses a retrieved exchange-rate feed; otherwise the page uses a clearly identified fallback table. Exchange rates are not construction price indices. Currency conversion does not update local labour, material, freight, tax or contractor prices. The user-entered unit rates should be replaced with current local quotations and the date, source and tax basis should be recorded for any serious estimate.</p>
+      <p>When comparing projects or quotations, use a consistent price date, currency, area unit, tax treatment and scope. Clarify whether rates include sales tax, withholding tax, customs duties, transport, unloading, storage, wastage, testing, commissioning, insurance and escalation.</p>
+
+      <h3>11. Indicative material quantities: important limitation</h3>
+      <p>The material cards in this calculator use broad area-based factors for cement bags, reinforcement steel, sand, aggregate and bricks. These factors are illustrative planning benchmarks only. They are not derived from the building's structural drawings, foundation schedule, wall lengths, slab thicknesses, concrete mix design, reinforcement detailing or measured BOQ. The tool does not know the actual number of columns, beams, walls, openings, footing sizes, spans or structural loads.</p>
+      <p>Consequently, these outputs must not be used to purchase materials, prepare a contractor's bill, certify a quantity, or assess structural adequacy. Steel and concrete consumption can vary substantially between otherwise similar buildings. Brick quantities depend on wall area, thickness, unit size, mortar joints, openings and breakage. Sand and aggregate depend on the actual concrete and masonry volumes and specified mix proportions. For procurement, prepare measured take-offs from coordinated drawings and add justified wastage based on material, handling and site practice.</p>
+      <p>The steel-weight unit selector changes the display of the steel benchmark only. Cement remains shown in 50 kg bag equivalents and sand/aggregate remain in cubic feet. The material cards are not a complete material schedule and do not include every item needed to construct the building.</p>
+
+      <h3>12. Worked example: interpreting an area estimate</h3>
+      <p>Assume a hypothetical single-storey building has 1,500 ft² covered area. If a user enters a base structure rate of PKR 3,200/ft², the base structure amount is 1,500 × 3,200 = PKR 4,800,000. If the flooring rate is PKR 150/ft², its amount is PKR 225,000. The calculator performs the same rate-times-area operation for the other selected categories, then adds the stated adjustments, fixed site-development amount, percentage allowances and government fees according to the calculation sequence described above.</p>
+      <p>This example demonstrates arithmetic only; it is not a current Lahore, Karachi or Pakistan market quotation. It deliberately does not state a universal final construction cost because the result depends on the user's rates, scope and selections. A useful estimate should show the rates and assumptions alongside the total so another person can review and update them.</p>
+
+      <h3>13. How to prepare a more reliable project estimate</h3>
+      <ol>
+        <li>Define the building use, location, floor count, approximate dimensions and intended performance.</li>
+        <li>Prepare a scope statement listing included work, exclusions, provisional sums and client-supplied items.</li>
+        <li>Use the same measurement rules and area definition for all benchmark comparisons.</li>
+        <li>Obtain geotechnical information and preliminary structural, architectural and MEP design inputs.</li>
+        <li>Break major elements into quantities where drawings permit; do not rely only on a single area rate.</li>
+        <li>Obtain dated quotations from suppliers and subcontractors and verify delivery, installation, taxes and payment terms.</li>
+        <li>Check for double-counted items, omitted preliminaries, temporary works, testing, commissioning and external works.</li>
+        <li>Record the currency, exchange-rate date, price base date, assumptions, exclusions and contingency basis.</li>
+        <li>Review the estimate as the design develops and replace broad allowances with measured quantities.</li>
+      </ol>
+
+      <h3>14. Common estimating errors</h3>
+      <ul>
+        <li><strong>Mixing scope:</strong> Comparing a grey-structure rate with a turnkey rate produces a misleading comparison.</li>
+        <li><strong>Double counting:</strong> Adding overhead, profit, fees or contingency when they are already included in a quoted rate inflates the total.</li>
+        <li><strong>Wrong area basis:</strong> Confusing plot area, footprint and total covered floor area can multiply or understate the estimate.</li>
+        <li><strong>Outdated rates:</strong> An old benchmark or exchange rate may no longer reflect procurement conditions.</li>
+        <li><strong>Ignoring site constraints:</strong> Access, excavation, groundwater, utilities, logistics and working-hour restrictions can affect cost.</li>
+        <li><strong>Assuming material factors are a BOQ:</strong> Area-based consumption factors cannot replace measured quantities.</li>
+        <li><strong>Omitting specialist systems:</strong> Fire protection, lifts, generators, refrigeration, process utilities, security and IT may be outside a generic rate.</li>
+        <li><strong>False precision:</strong> A total displayed to the nearest rupee is not accurate to the nearest rupee when its inputs are broad assumptions.</li>
       </ul>
 
-      <h3>2. Global Construction Cost Benchmarks (2026)</h3>
+      <h3>15. Frequently asked questions</h3>
+      <p><strong>Is this a certified construction estimate?</strong><br>No. It is an automated preliminary area-based estimate. It is not a signed, certified, tender or contract estimate and has not been checked against project drawings or a site inspection.</p>
+      <p><strong>Does the calculator use current construction prices?</strong><br>It begins with illustrative PKR reference rates and can retrieve currency conversion data. The construction rates themselves are not live supplier quotations. Enter current local rates before using the result for budgeting.</p>
+      <p><strong>Does changing the currency update the local market price?</strong><br>No. It converts the reference rate for display. It does not reprice materials, labour, transport, duties or taxes in another country.</p>
+      <p><strong>Are the material quantities suitable for purchasing?</strong><br>No. They are broad area-based indicators only. Procurement quantities require a measured take-off based on drawings, specifications and actual design.</p>
+      <p><strong>Does the total include land?</strong><br>No. Land acquisition is excluded. Financing, interest, legal costs, utility connection charges, taxes and other development costs should be added if applicable and not already included.</p>
+      <p><strong>Does the calculator include all MEP and specialist equipment?</strong><br>No. It applies editable area rates to selected service categories. Detailed equipment schedules, load calculations, fire systems, lifts, generators, refrigeration and process systems may require separate allowances or quotations.</p>
+      <p><strong>How should contingency be selected?</strong><br>Base it on the project's identified risks and design maturity. Do not treat one percentage as universally correct. Record what the allowance covers and avoid using it to conceal undefined scope.</p>
+      <p><strong>Why does the estimate change when I change the building type or quality?</strong><br>The calculator selects a different starting benchmark rate. These defaults are modelling assumptions and should be checked against comparable projects and current quotations.</p>
+      <p><strong>Can I use this for a warehouse, PEB or cold storage project?</strong><br>You can use it for an early scenario comparison, but specialist structural, insulated-envelope, refrigeration, fire, floor-loading and process requirements should be separately measured and priced.</p>
+      <p><strong>What should I send to a quantity surveyor or contractor?</strong><br>Provide the drawings, specifications, scope inclusions and exclusions, site location, area schedule, required completion date, procurement assumptions and the rate sources used. A transparent basis makes the estimate easier to verify.</p>
+
+      <p><strong>Technical basis:</strong> The guide follows established cost-estimating principles: define scope, quantify work where possible, use applicable and current unit rates, document assumptions and exclusions, and communicate uncertainty. Further reading:</p>
       <ul>
-        <li><strong>Pakistan:</strong> PKR 2,500–6,500 per sq ft (residential, depending on quality)</li>
-        <li><strong>India:</strong> INR 1,500–4,000 per sq ft</li>
-        <li><strong>USA:</strong> USD 150–300 per sq ft</li>
-        <li><strong>UK:</strong> GBP 120–250 per sq ft</li>
-        <li><strong>UAE:</strong> AED 200–450 per sq ft</li>
-        <li><strong>Saudi Arabia:</strong> SAR 150–350 per sq ft</li>
+        <li><a href="https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm" target="_blank" rel="noopener noreferrer">RICS New Rules of Measurement (NRM)</a> — order-of-cost estimating, floor-area and elemental methods, measurement and cost planning.</li>
+        <li><a href="https://www.gov.uk/government/publications/cost-estimating-guidance/cost-estimating-guidance" target="_blank" rel="noopener noreferrer">UK Government Cost Estimating Guidance</a> — evidence, assumptions, exclusions, risk and uncertainty.</li>
+        <li><a href="https://library.aacei.org/pgd01/pgd01.shtml" target="_blank" rel="noopener noreferrer">AACE International: Guide to Cost Estimate Classification Systems</a> — how estimate maturity relates to scope definition and uncertainty.</li>
       </ul>
-      <p><strong>Note:</strong> These are general ranges. Actual costs vary significantly by city, design complexity, material quality, and labor availability.</p>
-
-      <h3>3. Cost Breakdown: Where the Money Goes</h3>
-      <ul>
-        <li><strong>Structure &amp; Foundation (40–50%):</strong> The skeleton of your building — concrete, steel, bricks, formwork.</li>
-        <li><strong>Finishing (20–25%):</strong> Flooring, walls, paint, ceilings — what makes it look good.</li>
-        <li><strong>MEP Systems (15–20%):</strong> Electrical, plumbing, HVAC — what makes it functional.</li>
-        <li><strong>Doors &amp; Windows (5–10%):</strong> Often underestimated but significant.</li>
-        <li><strong>Fees &amp; Contingency (10–15%):</strong> Professional services and reserves.</li>
-      </ul>
-
-      <h3>4. Quality Grades Explained</h3>
-      <ul>
-        <li><strong>Economy:</strong> Basic materials, minimal finishing. Suitable for rental properties or budget constraints. Expect 10–15 year lifespan before renovations.</li>
-        <li><strong>Standard:</strong> Good quality materials, decent finishing. Most common choice for family homes. 20–25 year lifespan.</li>
-        <li><strong>Premium:</strong> High-end materials, superior finishing. Marble flooring, premium fixtures, better insulation. 30+ year lifespan.</li>
-        <li><strong>Luxury:</strong> Top-tier everything — imported materials, custom design, smart home systems. 40+ year lifespan.</li>
-      </ul>
-
-      <h3>5. Structure Types: RCC vs Steel vs PEB</h3>
-      <ul>
-        <li><strong>RCC (Reinforced Cement Concrete):</strong> Most common for residential and small commercial. Strong, durable, but slow to build. Good for 1–10 floors.</li>
-        <li><strong>Load Bearing:</strong> Traditional brick/block walls carrying the load. Cheapest for small buildings (1–2 floors). Limited heights.</li>
-        <li><strong>Steel Structure:</strong> Faster than RCC, lighter, better for large spans. More expensive for small buildings. Common for warehouses and factories.</li>
-        <li><strong>PEB (Pre-Engineered Building):</strong> Fastest construction (weeks, not months). Ideal for warehouses, factories, cold storage. Lower cost for large clear spans.</li>
-      </ul>
-
-      <h3>6. Foundation Types: The Hidden Cost</h3>
-      <ul>
-        <li><strong>Shallow / Isolated Footing:</strong> Most common. Suitable for normal soil conditions. Cheapest option.</li>
-        <li><strong>Strip Foundation:</strong> For load-bearing walls. Slightly more concrete required.</li>
-        <li><strong>Raft Foundation:</strong> For weak soils or heavy loads. Costlier but provides uniform support.</li>
-        <li><strong>Pile Foundation:</strong> For very weak soils or high-rise buildings. Most expensive, requires specialized equipment.</li>
-      </ul>
-      <p><strong>Pro tip:</strong> Soil testing before design saves money. Building on poor soil without proper foundation design leads to structural issues that cost 10x more to fix later.</p>
-
-      <h3>7. How the Calculator Works</h3>
-      <p>This tool uses industry-standard rule-of-thumb rates and material factors to give a preliminary estimate. You enter the building type, structure type, quality grade, covered area, and finishing choices. The calculator then applies local market rates and generates a detailed cost breakdown along with approximate material quantities.</p>
-
-      <h3>8. Key Inputs Explained</h3>
-      <ul>
-        <li><strong>Building Type:</strong> Residential, commercial, industrial, or warehouse. Different types have different structural requirements.</li>
-        <li><strong>Structure Type:</strong> RCC, load bearing, steel, or PEB. Steel/PEB is faster but may cost more for small buildings.</li>
-        <li><strong>Covered Area &amp; Floors:</strong> Determines total floor area, which is the main cost driver.</li>
-        <li><strong>Quality Grade:</strong> Economy, standard, premium, or luxury. This affects material and finishing costs significantly.</li>
-        <li><strong>Foundation, Wall, Roof Types:</strong> These adjust the base structure cost based on complexity.</li>
-        <li><strong>Finishing &amp; MEP:</strong> Flooring, electrical, plumbing, HVAC, doors, and paint — each adds to the total.</li>
-      </ul>
-
-      <h3>9. Real-World Example: 1,500 sq ft Standard Home in Lahore</h3>
-      <p>Using our calculator with standard quality, RCC structure, and typical finishes:</p>
-      <ul>
-        <li><strong>Base structure rate:</strong> PKR 3,200/sq ft</li>
-        <li><strong>Total covered area:</strong> 1,500 sq ft</li>
-        <li><strong>Estimated total cost:</strong> PKR 6.5–7.5 million</li>
-        <li><strong>Includes:</strong> Foundation, structure, finishing, MEP, fees, and 5% contingency</li>
-      </ul>
-
-      <h3>10. Common Cost Overrun Causes</h3>
-      <ul>
-        <li><strong>Design Changes Mid-Construction:</strong> Every change after work begins costs 2–3x the original price.</li>
-        <li><strong>Material Price Fluctuations:</strong> Steel, cement, and fuel prices change. Lock in rates with suppliers where possible.</li>
-        <li><strong>Site Conditions:</strong> Poor soil, water table issues, or hidden obstacles add unexpected costs.</li>
-        <li><strong>Weather Delays:</strong> Rain, extreme heat, or cold stops work and extends timelines.</li>
-        <li><strong>Labor Shortages:</strong> Skilled labor availability affects both cost and schedule.</li>
-        <li><strong>Scope Creep:</strong> "While we're building, let's also add..." — every addition increases cost.</li>
-      </ul>
-
-      <h3>11. Common Mistakes to Avoid</h3>
-      <ul>
-        <li>Forgetting contingency — always add 5–10% for unforeseen issues.</li>
-        <li>Not adjusting rates to local market — always update suggested rates with actual local quotes.</li>
-        <li>Ignoring MEP costs — electrical, plumbing, and HVAC can be 20% or more of the total.</li>
-        <li>Using wrong area units — mixing feet and meters can cause large errors.</li>
-      </ul>
-
-      <h3>12. Extended FAQ</h3>
-      <p><strong>Q: How accurate is this calculator?</strong><br>A: It gives a preliminary estimate suitable for budgeting and early planning. Final costs require detailed design and local contractor quotes.</p>
-      <p><strong>Q: Does it include land cost?</strong><br>A: No. Land cost is separate and varies dramatically by location.</p>
-      <p><strong>Q: Can I use it for commercial projects?</strong><br>A: Yes, select the commercial building type and adjust rates accordingly.</p>
-      <p><strong>Q: What's the best way to reduce construction cost?</strong><br>A: Value engineering — optimize design, use locally available materials, and avoid unnecessary features. Quality control prevents costly rework.</p>
-      <p><strong>Q: Should I hire a contractor or manage myself?</strong><br>A: For projects over $50,000, a professional contractor saves more through efficiency than their fees cost. Self-management works for small projects if you have construction experience.</p>
-      <p><strong>Q: How much contingency should I add?</strong><br>A: Standard: 5–10%. For renovation projects or uncertain sites: 15–20%.</p>
-      <p><strong>Q: Can I build in phases to reduce upfront cost?</strong><br>A: Yes. Many builders complete the structure first, then finish one floor at a time as funds allow. This calculator works for phased construction too.</p>
-      <p><strong>Q: What's the typical construction timeline?</strong><br>A: Small house (1–2 floors): 6–12 months. Commercial building: 12–24 months. PEB warehouse: 8–16 weeks.</p>
-      <p><strong>Q: How do I prevent cost overruns?</strong><br>A: Finalize designs before starting. Get detailed written quotes. Add 10% contingency. Monitor progress weekly. Avoid mid-construction changes.</p>
-      <p><strong>Q: Does building quality affect resale value?</strong><br>A: Yes. Premium quality construction can increase property value by 20–30%. Cheap construction often costs more in repairs than the initial savings.</p>
-      <p><strong>Q: What currencies are supported?</strong><br>A: USD, PKR, EUR, GBP, AED, SAR, INR, CNY, AUD, CAD.</p>
-
-      <p style="margin-top:15px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you a solid foundation for construction cost planning.</p>
     </div>
 
-    <!-- ============================================ -->
-    <!-- PAKISTANI SERVICES BLOCK — SILVER -->
-    <!-- ============================================ -->
     <div class="pakistani-block">
-      <h2>🏗️ Pre-Engineered Steel Buildings (PEB) &amp; Industrial Civil Contracting in Pakistan</h2>
-      <p>Planning an industrial production facility, multi-story factory layout, or logistical hub in Pakistan? Our Construction Cost Calculator provides accurate cost baselines using international AISC and RCC standards, fine-tuned for local construction realities. <strong>ColdMatrix Advanced Solutions</strong> offers complete turnkey solutions from concrete foundation casting to final structural steel erection.</p>
-      <p>Our portfolio covers a wide range of industrial structures — from clear-span warehouses and cold storage PEB halls to factory sheds, textile units, packaging plants, and aircraft hangars. Whether your project is in Karachi, Lahore, Islamabad, Faisalabad, or the industrial corridors of Balochistan, we deliver construction projects engineered to international standards and executed locally for cost efficiency.</p>
-      <p>We work with premium-grade structural steel (ASTM A36, A572, and equivalent), quality-certified cement and aggregates (ASTM and PSQCA standards), and precision bolted connections tested for wind and seismic loads. Our in-house team ensures dimensional accuracy, on-time delivery, and strict quality control at every stage — from shop drawings to final bolt torque verification on site.</p>
-      <p>Every project begins with a <strong>free preliminary consultation</strong>. Our engineers match your building dimensions, foundation requirements, and site conditions against real material pricing — giving you an honest, transparent estimate before you commit to a single rupee.</p>
-      <p>Contact our <strong>Karachi engineering desk</strong> for site evaluations, soil test matching, formal commercial bidding documentation, and factory-stamped technical drawings ready for submission to your project consultant.</p>
-      <p style="margin-top:14px; font-weight:800; color:#0A0F14;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
+      <h2>Planning Construction and Industrial Projects</h2>
+      <p>ColdMatrix Tools provides online calculators for preliminary planning across construction, steel structures, insulated panels and cold-storage applications. This estimator is a starting point for organizing project assumptions—not a substitute for project-specific engineering, a measured bill of quantities or a contractor's quotation.</p>
+      <p>For a meaningful review, prepare the building dimensions, drawings, location, structural system, envelope specification, service requirements, scope inclusions and exclusions, and current supplier rates. Specialist requirements such as PEB framing, sandwich-panel systems, refrigeration, fire protection and industrial flooring should be assessed as separate work packages.</p>
+      <p style="margin-top:14px;font-weight:800;color:#0A0F14;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
     </div>
 
     <!-- ============================================ -->
@@ -843,8 +821,7 @@ h3 { margin-bottom: 16px !important; }
       <h3 style="color: #FFD700; margin-top: 0; font-family:'Oswald',sans-serif;">📱 Discuss Your Industrial Project Locally</h3>
       <p style="color:#cfd6dd; margin-bottom:15px;">Need urgent technical verification, physical material samples delivered to your office, or a verified commercial invoice layout? Skip the automated queue and connect directly with our head engineering office in Karachi.</p>
       <div style="display: flex; gap: 20px; flex-wrap: wrap; font-weight: bold; margin-top: 15px;">
-        <span style="color:#EAEDF0;">📞 Office Phone: <a href="tel:+923333228470" style="color:#FFD700;">+92 333 3228470</a></span>
-        <span style="color: #25d366;">💬 WhatsApp Desk: <a href="https://wa.me/923333228470" target="_blank" style="color:#25d366;">+92 333 3228470</a></span>
+        <span style="color:#EAEDF0;">📞 Call / WhatsApp: <a href="tel:+923333228470" style="color:#FFD700;">+92 333 3228470</a> <a href="https://wa.me/923333228470" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp chat" style="color:#25d366; text-decoration:none;">WhatsApp</a></span>
         <span style="color:#EAEDF0;">📍 Factory/H.Q: Karachi, Pakistan</span>
       </div>
     </div>
@@ -891,560 +868,455 @@ h3 { margin-bottom: 16px !important; }
     <p style="color:#8B98A5; font-size:0.8rem;">Powered by <a href="index.html" style="color:#FFD700; text-decoration:none; font-weight:600;">ColdMatrix</a> — Free tools for everyone.</p>
 </footer>
 
-  <!-- LEAD CAPTURE MODAL -->
-  <div id="leadModal" class="lead-modal-overlay" style="display:none;">
-    <div class="lead-modal">
-      <button class="lead-modal-close" onclick="closeLeadModal()">×</button>
-      <h3>📥 Download Your Certified Construction Estimate</h3>
-      <p>Get a professional PDF report you can share with your team, contractors, or investors. We'll also send you a copy by email.</p>
-      <div class="lead-form">
-        <input type="text" id="leadName" placeholder="Full Name *" required>
-        <input type="email" id="leadEmail" placeholder="Business Email *" required>
-        <input type="text" id="leadWhatsApp" placeholder="WhatsApp (with country code)">
-        <div style="display:flex; gap:10px;">
-          <input type="text" id="leadCity" placeholder="City" style="flex:1;">
-          <input type="text" id="leadCountry" placeholder="Country" style="flex:1;">
-        </div>
-        <button class="btn-primary" onclick="submitLeadAndDownload()">📥 Download PDF Now</button>
-        <div class="privacy-note">🔒 We respect your privacy. Your data is only used to send your report and relevant project information.</div>
-      </div>
-    </div>
-  </div>
-
 <script>
-  // ============================================
-  // LIVE CURRENCY API INTEGRATION
-  // ============================================
+  // ColdMatrix Construction Cost Calculator — audited estimating and reporting logic
   const FALLBACK_FX = { PKR:1, USD:285, EUR:310, GBP:360, AED:77.6, SAR:76, INR:3.42, CNY:39.6, AUD:187.5, CAD:208 };
   let FX = { ...FALLBACK_FX };
-  let liveRatesLoaded = false;
+  let fxSource = 'Fallback reference rates (not live)';
+  let fxUpdated = 'Not available';
+  let lastEstimate = null;
+  let normalizedRatesPKR = {};
+
+  const CUR_SYMBOL = { PKR:'PKR', USD:'USD', EUR:'EUR', GBP:'GBP', AED:'AED', SAR:'SAR', INR:'INR', CNY:'CNY', AUD:'AUD', CAD:'CAD' };
+  const BASE_RATES = {
+    residential:{economy:2200,standard:3200,premium:4500,luxury:6500},
+    commercial:{economy:2800,standard:3800,premium:5200,luxury:7500},
+    industrial:{economy:1800,standard:2500,premium:3500,luxury:5000},
+    warehouse:{economy:1600,standard:2200,premium:3000,luxury:4200}
+  };
+  const FOUNDATION_PCT = {shallow:0,strip:0.03,raft:0.08,pile:0.15};
+  const WALL_ADJ = {brick:0,block:-50,aac:80,panel:150};
+  const ROOF_ADJ = {rcc:0,steeltruss:-200,panelroof:50};
+  const FLOOR_RATE = {ceramic:150,vitrified:250,marble:450,granite:500,wood:350,concrete:80};
+  const ELEC_RATE = {basic:80,standard:150,premium:280};
+  const PLUMB_RATE = {basic:70,standard:130,premium:220};
+  const HVAC_RATE = {none:0,split:60,central:350};
+  const DOORS_RATE = {standard:120,premium:280};
+  const PAINT_RATE = {basic:30,premium:60,textured:100};
+  // These are indicative planning factors from the original tool, not measured quantities.
+  const MATERIAL_FACTORS = {
+    concrete:{cementBagsPerSqft:0.40,steelKgPerSqft:4,sandCftPerSqft:1.5,aggCftPerSqft:1.3,brickPerSqft:8},
+    steel:{cementBagsPerSqft:0.15,steelKgPerSqft:8,sandCftPerSqft:0.5,aggCftPerSqft:0.4,brickPerSqft:0}
+  };
+  const RATE_IDS = ['baseRate','flooringRate','electricalRate','plumbingRate','hvacRate','doorsRate','paintRate'];
+  const FEE_IDS = ['archFee','structFee','overheadFee','contingencyFee'];
+  const $ = id => document.getElementById(id);
+  const num = id => Number($(id).value);
+  const fmt = n => Number(n).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+  const fmt2 = n => Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  const money = n => (CUR_SYMBOL[$('currency').value] || $('currency').value) + ' ' + fmt(n);
+  const areaLabel = () => $('areaUnit').value === 'sqm' ? 'm²' : 'ft²';
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const selectedText = id => $(id).selectedOptions[0]?.text || $(id).value;
+
+  function convertRate(pkrPerSqft) {
+    const areaFactor = $('areaUnit').value === 'sqm' ? 10.7639104167 : 1;
+    return (pkrPerSqft * areaFactor) / FX[$('currency').value];
+  }
+  function setRate(id, pkrPerSqft) {
+    normalizedRatesPKR[id] = pkrPerSqft;
+    $(id).value = convertRate(pkrPerSqft).toFixed(2);
+  }
+  function refreshDisplayedRates() {
+    const areaFactor = $('areaUnit').value === 'sqm' ? 10.7639104167 : 1;
+    RATE_IDS.forEach(id => {
+      if (Number.isFinite(normalizedRatesPKR[id])) {
+        $(id).value = (normalizedRatesPKR[id] * areaFactor / FX[$('currency').value]).toFixed(2);
+      }
+    });
+  }
+  function captureEditedRate(id) {
+    const value = Number($(id).value);
+    const areaFactor = $('areaUnit').value === 'sqm' ? 10.7639104167 : 1;
+    if (Number.isFinite(value)) normalizedRatesPKR[id] = value * FX[$('currency').value] / areaFactor;
+  }
+  function updateSuggestedRates() {
+    const type = $('buildingType').value, grade = $('qualityGrade').value;
+    setRate('baseRate', BASE_RATES[type][grade]);
+    setRate('flooringRate', FLOOR_RATE[$('flooringType').value]);
+    setRate('electricalRate', ELEC_RATE[$('electricalGrade').value]);
+    setRate('plumbingRate', PLUMB_RATE[$('plumbingGrade').value]);
+    setRate('hvacRate', HVAC_RATE[$('hvacType').value]);
+    setRate('doorsRate', DOORS_RATE[$('doorsGrade').value]);
+    setRate('paintRate', PAINT_RATE[$('paintGrade').value]);
+  }
+  function invalidateEstimate() {
+    lastEstimate = null;
+    $('resultsWrap').style.display = 'none';
+    $('shareBarWrap').style.display = 'none';
+  }
+  function bindRateSelector(selectId, rateId, table) {
+    $(selectId).addEventListener('change', () => { setRate(rateId, table[$(selectId).value]); invalidateEstimate(); });
+  }
 
   async function initLiveCurrencyRates() {
     try {
-      const res = await fetch('https://open.er-api.com/v6/latest/PKR');
-      const data = await res.json();
-      if(data && data.rates) {
-        FX = {
-          PKR: 1,
-          USD: 1 / data.rates.USD,
-          EUR: 1 / data.rates.EUR,
-          GBP: 1 / data.rates.GBP,
-          AED: 1 / data.rates.AED,
-          SAR: 1 / data.rates.SAR,
-          INR: 1 / data.rates.INR,
-          CNY: 1 / data.rates.CNY,
-          AUD: 1 / data.rates.AUD,
-          CAD: 1 / data.rates.CAD
-        };
-        liveRatesLoaded = true;
-        console.log('✅ Live currency rates loaded successfully');
-        updateSuggestedRates();
+      const response = await fetch('https://open.er-api.com/v6/latest/PKR', {cache:'no-store'});
+      if (!response.ok) throw new Error('Currency service returned HTTP ' + response.status);
+      const data = await response.json();
+      const required = ['USD','EUR','GBP','AED','SAR','INR','CNY','AUD','CAD'];
+      if (!data || !data.rates || required.some(code => !Number.isFinite(Number(data.rates[code])) || Number(data.rates[code]) <= 0)) {
+        throw new Error('Currency response was incomplete');
       }
-    } catch(e) {
-      console.log('⚠️ Using fallback currency rates');
-      FX = { ...FALLBACK_FX };
+      const next = {PKR:1};
+      required.forEach(code => next[code] = 1 / Number(data.rates[code]));
+      FX = next;
+      fxSource = 'Exchange-rate feed (PKR base)';
+      fxUpdated = data.time_last_update_utc || 'Feed timestamp not supplied';
+      if ($('currency') && $('areaUnit')) refreshDisplayedRates();
+      updateFxNote();
+    } catch (error) {
+      FX = {...FALLBACK_FX};
+      fxSource = 'Fallback reference rates (not live)';
+      fxUpdated = 'Not available';
+      updateFxNote();
+      console.warn('Currency conversion fallback active:', error);
     }
   }
-
-  initLiveCurrencyRates();
-
-  const CUR_SYMBOL = { PKR:'PKR', USD:'USD', EUR:'EUR', GBP:'GBP', AED:'AED', SAR:'SAR', INR:'INR', CNY:'CNY', AUD:'AUD', CAD:'CAD' };
-
-  const BASE_RATES = {
-    residential: { economy:2200, standard:3200, premium:4500, luxury:6500 },
-    commercial:  { economy:2800, standard:3800, premium:5200, luxury:7500 },
-    industrial:  { economy:1800, standard:2500, premium:3500, luxury:5000 },
-    warehouse:   { economy:1600, standard:2200, premium:3000, luxury:4200 }
-  };
-
-  const FOUNDATION_PCT = { shallow:0, strip:0.03, raft:0.08, pile:0.15 };
-  const WALL_ADJ = { brick:0, block:-50, aac:80, panel:150 };
-  const ROOF_ADJ = { rcc:0, steeltruss:-200, panelroof:50 };
-
-  const FLOOR_RATE   = { ceramic:150, vitrified:250, marble:450, granite:500, wood:350, concrete:80 };
-  const ELEC_RATE     = { basic:80, standard:150, premium:280 };
-  const PLUMB_RATE    = { basic:70, standard:130, premium:220 };
-  const HVAC_RATE      = { none:0, split:60, central:350 };
-  const DOORS_RATE    = { standard:120, premium:280 };
-  const PAINT_RATE    = { basic:30, premium:60, textured:100 };
-
-  const MATERIAL_FACTORS = {
-    concrete: { cementBagsPerSqft:0.40, steelKgPerSqft:4,  sandCftPerSqft:1.5, aggCftPerSqft:1.3, brickPerSqft:8 },
-    steel:    { cementBagsPerSqft:0.15, steelKgPerSqft:8,  sandCftPerSqft:0.5, aggCftPerSqft:0.4, brickPerSqft:0 }
-  };
-
-  function structFactorKey(structureType){
-    return (structureType === 'steel' || structureType === 'peb') ? 'steel' : 'concrete';
+  function localDateISO() {
+    const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function updateFxNote() {
+    const note = document.querySelector('.card .note');
+    if (note) note.textContent = 'Currency conversion: ' + fxSource + (fxUpdated !== 'Not available' ? ' · Updated: ' + fxUpdated : '') + '. Exchange rates do not update construction prices. Replace suggested unit rates with dated local quotations.';
   }
 
-  function convertRate(pkrPerSqft){
-    const areaUnit = document.getElementById('areaUnit').value;
-    const currency = document.getElementById('currency').value;
-    let val = pkrPerSqft;
-    if(areaUnit === 'sqm') val = val * 10.7639;
-    return val / FX[currency];
-  }
-
-  function fmt(num){
-    return num.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:0});
-  }
-  function money(num){
-    const cur = CUR_SYMBOL[document.getElementById('currency').value];
-    return cur + ' ' + fmt(num);
-  }
-
-  function updateSuggestedRates(){
-    const buildingType = document.getElementById('buildingType').value;
-    const grade = document.getElementById('qualityGrade').value;
-
-    document.getElementById('baseRate').value = convertRate(BASE_RATES[buildingType][grade]).toFixed(2);
-    document.getElementById('flooringRate').value = convertRate(FLOOR_RATE[document.getElementById('flooringType').value]).toFixed(2);
-    document.getElementById('electricalRate').value = convertRate(ELEC_RATE[document.getElementById('electricalGrade').value]).toFixed(2);
-    document.getElementById('plumbingRate').value = convertRate(PLUMB_RATE[document.getElementById('plumbingGrade').value]).toFixed(2);
-    document.getElementById('hvacRate').value = convertRate(HVAC_RATE[document.getElementById('hvacType').value]).toFixed(2);
-    document.getElementById('doorsRate').value = convertRate(DOORS_RATE[document.getElementById('doorsGrade').value]).toFixed(2);
-    document.getElementById('paintRate').value = convertRate(PAINT_RATE[document.getElementById('paintGrade').value]).toFixed(2);
-  }
-
-  ['buildingType','qualityGrade','currency','areaUnit'].forEach(id=>{
-    document.getElementById(id).addEventListener('change', updateSuggestedRates);
-  });
-  document.getElementById('flooringType').addEventListener('change', ()=>{ document.getElementById('flooringRate').value = convertRate(FLOOR_RATE[document.getElementById('flooringType').value]).toFixed(2); });
-  document.getElementById('electricalGrade').addEventListener('change', ()=>{ document.getElementById('electricalRate').value = convertRate(ELEC_RATE[document.getElementById('electricalGrade').value]).toFixed(2); });
-  document.getElementById('plumbingGrade').addEventListener('change', ()=>{ document.getElementById('plumbingRate').value = convertRate(PLUMB_RATE[document.getElementById('plumbingGrade').value]).toFixed(2); });
-  document.getElementById('hvacType').addEventListener('change', ()=>{ document.getElementById('hvacRate').value = convertRate(HVAC_RATE[document.getElementById('hvacType').value]).toFixed(2); });
-  document.getElementById('doorsGrade').addEventListener('change', ()=>{ document.getElementById('doorsRate').value = convertRate(DOORS_RATE[document.getElementById('doorsGrade').value]).toFixed(2); });
-  document.getElementById('paintGrade').addEventListener('change', ()=>{ document.getElementById('paintRate').value = convertRate(PAINT_RATE[document.getElementById('paintGrade').value]).toFixed(2); });
-
-  document.getElementById('siteDevEnable').addEventListener('change', function(){
-    document.getElementById('siteDevField').style.display = this.checked ? 'block' : 'none';
-  });
-
-  window.addEventListener('DOMContentLoaded', updateSuggestedRates);
-
-  function calculateConstruction(){
-    const buildingType = document.getElementById('buildingType').value;
-    const structureType = document.getElementById('structureType').value;
-    const coveredArea = parseFloat(document.getElementById('coveredArea').value) || 0;
-    const floors = parseFloat(document.getElementById('floors').value) || 1;
-    const areaUnit = document.getElementById('areaUnit').value;
-    const areaUnitLabel = areaUnit === 'sqm' ? 'm²' : 'ft²';
-    const weightUnit = document.getElementById('weightUnit').value;
-
-    if(coveredArea <= 0){
-      alert('Please enter a valid covered area.');
-      return;
+  function readPositive(id, label, allowZero=false) {
+    const raw = $(id).value.trim();
+    const value = raw === '' ? NaN : Number(raw);
+    if (!Number.isFinite(value) || (allowZero ? value < 0 : value <= 0)) {
+      throw new Error(label + (allowZero ? ' must be zero or greater.' : ' must be greater than zero.'));
     }
+    return value;
+  }
+  function readPercent(id, label) {
+    const value = readPositive(id,label,true);
+    if (value > 100) throw new Error(label + ' must be between 0 and 100%.');
+    return value;
+  }
+  function calculateConstruction() {
+    try {
+      const coveredArea = readPositive('coveredArea','Covered area');
+      const floorsRaw = readPositive('floors','Number of floors');
+      if (!Number.isInteger(floorsRaw)) throw new Error('Number of floors must be a whole number.');
+      const floors = floorsRaw;
+      if ($('plotArea').value.trim() !== '') readPositive('plotArea','Plot area');
+      const totalArea = coveredArea * floors;
+      if (!Number.isFinite(totalArea) || totalArea <= 0) throw new Error('Total covered area is outside the supported calculation range.');
+      const areaUnit = $('areaUnit').value;
+      const areaUnitLabel = areaUnit === 'sqm' ? 'm²' : 'ft²';
+      const areaSqft = areaUnit === 'sqm' ? totalArea * 10.7639104167 : totalArea;
+      const currency = $('currency').value;
+      const structureType = $('structureType').value;
+      const buildingType = $('buildingType').value;
+      const quality = $('qualityGrade').value;
+      const baseRate = readPositive('baseRate','Base structure rate');
+      const rates = {};
+      RATE_IDS.slice(1).forEach(id => rates[id] = readPositive(id, $(id).previousElementSibling?.textContent || id, true));
+      const feePct = {};
+      FEE_IDS.forEach(id => feePct[id] = readPercent(id, $(id).previousElementSibling?.textContent || id));
+      const siteDevEnabled = $('siteDevEnable').checked;
+      const siteDevAmount = siteDevEnabled ? readPositive('siteDevAmount','Site development cost',true) : 0;
+      const govFees = readPositive('govFees','Government approval / NOC fees',true);
 
-    const totalArea = coveredArea * floors;
+      const foundationType = $('foundationType').value;
+      const wallMaterial = $('wallMaterial').value;
+      const roofType = $('roofType').value;
+      const foundationAdj = baseRate * FOUNDATION_PCT[foundationType];
+      const wallAdj = convertRate(WALL_ADJ[wallMaterial]);
+      const roofAdj = convertRate(ROOF_ADJ[roofType]);
+      const items = [
+        {label:'Base Structure (' + quality + ')', rate:baseRate, amount:baseRate*totalArea},
+        {label:'Foundation Adjustment (' + selectedText('foundationType') + ')', rate:foundationAdj, amount:foundationAdj*totalArea},
+        {label:'Wall Material Adjustment (' + selectedText('wallMaterial') + ')', rate:wallAdj, amount:wallAdj*totalArea},
+        {label:'Roofing Adjustment (' + selectedText('roofType') + ')', rate:roofAdj, amount:roofAdj*totalArea},
+        {label:'Flooring (' + selectedText('flooringType') + ')', rate:rates.flooringRate, amount:rates.flooringRate*totalArea},
+        {label:'Electrical Installation (' + selectedText('electricalGrade') + ')', rate:rates.electricalRate, amount:rates.electricalRate*totalArea},
+        {label:'Plumbing & Sanitary (' + selectedText('plumbingGrade') + ')', rate:rates.plumbingRate, amount:rates.plumbingRate*totalArea},
+        {label:'HVAC / Air Conditioning (' + selectedText('hvacType') + ')', rate:rates.hvacRate, amount:rates.hvacRate*totalArea},
+        {label:'Doors & Windows (' + selectedText('doorsGrade') + ')', rate:rates.doorsRate, amount:rates.doorsRate*totalArea},
+        {label:'Paint & Wall Finishing (' + selectedText('paintGrade') + ')', rate:rates.paintRate, amount:rates.paintRate*totalArea}
+      ];
+      if (items.some(item => !Number.isFinite(item.amount))) throw new Error('One or more calculated cost items exceed the supported range.');
+      const itemSubtotal = items.reduce((sum,item)=>sum+item.amount,0);
+      const subtotal = itemSubtotal + siteDevAmount;
+      if (subtotal < 0) throw new Error('The calculated construction subtotal is negative. Review the entered rates and adjustments.');
+      const archFeeAmt = subtotal * feePct.archFee / 100;
+      const structFeeAmt = subtotal * feePct.structFee / 100;
+      const overheadAmt = subtotal * feePct.overheadFee / 100;
+      const contingencyAmt = subtotal * feePct.contingencyFee / 100;
+      const total = subtotal + archFeeAmt + structFeeAmt + overheadAmt + contingencyAmt + govFees;
+      if (!Number.isFinite(total)) throw new Error('The total estimate exceeds the supported calculation range.');
+      const perAreaCost = total / totalArea;
+      const feeRows = [
+        {label:'Architectural Fee ('+feePct.archFee+'%)',amount:archFeeAmt},
+        {label:'Structural Engineering Fee ('+feePct.structFee+'%)',amount:structFeeAmt},
+        {label:'Contractor Overhead & Profit ('+feePct.overheadFee+'%)',amount:overheadAmt},
+        {label:'Contingency Reserve ('+feePct.contingencyFee+'%)',amount:contingencyAmt}
+      ];
+      const extraRows = [];
+      if (siteDevEnabled) extraRows.push({label:'Site Development / Boundary Wall',amount:siteDevAmount});
+      if (govFees > 0) extraRows.push({label:'Government Approval / NOC Fees',amount:govFees});
 
-    const baseRate = parseFloat(document.getElementById('baseRate').value) || 0;
-    const foundationType = document.getElementById('foundationType').value;
-    const wallMaterial = document.getElementById('wallMaterial').value;
-    const roofType = document.getElementById('roofType').value;
+      const factKey = (structureType === 'steel' || structureType === 'peb') ? 'steel' : 'concrete';
+      const factor = MATERIAL_FACTORS[factKey];
+      const cementBagsRaw = areaSqft * factor.cementBagsPerSqft;
+      const materials = {
+        basis: factKey === 'steel' ? 'Steel / PEB benchmark factor' : 'RCC / load-bearing benchmark factor',
+        cementBags: Math.ceil(cementBagsRaw),
+        cementBagsRaw,
+        cementKg: cementBagsRaw * 50,
+        steelKg: areaSqft * factor.steelKgPerSqft,
+        sandCft: areaSqft * factor.sandCftPerSqft,
+        aggregateCft: areaSqft * factor.aggCftPerSqft,
+        bricks: wallMaterial === 'brick' ? areaSqft * factor.brickPerSqft : null
+      };
+      const steelDisplay = $('weightUnit').value === 'lb' ? fmt(materials.steelKg*2.20462262185)+' lb' : fmt(materials.steelKg)+' kg ('+fmt2(materials.steelKg/1000)+' metric tonnes)';
+      $('matCement').textContent = fmt(materials.cementBags)+' bags (approx. '+fmt(materials.cementKg)+' kg equivalent)';
+      $('matSteel').textContent = steelDisplay;
+      $('matBricks').textContent = materials.bricks === null ? 'Not estimated for selected wall type' : fmt(materials.bricks)+' indicative units';
+      $('matSand').textContent = fmt(materials.sandCft)+' ft³';
+      $('matAgg').textContent = fmt(materials.aggregateCft)+' ft³';
+      $('matArea').textContent = fmt(totalArea)+' '+areaUnitLabel;
 
-    const foundationAdj = baseRate * FOUNDATION_PCT[foundationType];
-    const wallAdj = convertRate(WALL_ADJ[wallMaterial]);
-    const roofAdj = convertRate(ROOF_ADJ[roofType]);
-
-    const flooringRate = parseFloat(document.getElementById('flooringRate').value) || 0;
-    const electricalRate = parseFloat(document.getElementById('electricalRate').value) || 0;
-    const plumbingRate = parseFloat(document.getElementById('plumbingRate').value) || 0;
-    const hvacRate = parseFloat(document.getElementById('hvacRate').value) || 0;
-    const doorsRate = parseFloat(document.getElementById('doorsRate').value) || 0;
-    const paintRate = parseFloat(document.getElementById('paintRate').value) || 0;
-
-    const archFeePct = parseFloat(document.getElementById('archFee').value) || 0;
-    const structFeePct = parseFloat(document.getElementById('structFee').value) || 0;
-    const overheadPct = parseFloat(document.getElementById('overheadFee').value) || 0;
-    const contingencyPct = parseFloat(document.getElementById('contingencyFee').value) || 0;
-    const siteDevEnabled = document.getElementById('siteDevEnable').checked;
-    const siteDevAmount = siteDevEnabled ? (parseFloat(document.getElementById('siteDevAmount').value) || 0) : 0;
-    const govFees = parseFloat(document.getElementById('govFees').value) || 0;
-
-    const items = [
-      { label:'Base Structure (' + document.getElementById('qualityGrade').selectedOptions[0].text.split(' —')[0] + ')', rate: baseRate },
-      { label:'Foundation Adjustment', rate: foundationAdj },
-      { label:'Wall Material Adjustment', rate: wallAdj },
-      { label:'Roofing Adjustment', rate: roofAdj },
-      { label:'Flooring', rate: flooringRate },
-      { label:'Electrical Installation', rate: electricalRate },
-      { label:'Plumbing & Sanitary', rate: plumbingRate },
-      { label:'HVAC / Air Conditioning', rate: hvacRate },
-      { label:'Doors & Windows', rate: doorsRate },
-      { label:'Paint & Wall Finishing', rate: paintRate }
-    ];
-
-    let subtotal = 0;
-    items.forEach(it=>{ it.amount = it.rate * totalArea; subtotal += it.amount; });
-    subtotal += siteDevAmount;
-
-    const archFeeAmt = subtotal * archFeePct / 100;
-    const structFeeAmt = subtotal * structFeePct / 100;
-    const overheadAmt = subtotal * overheadPct / 100;
-    const contingencyAmt = subtotal * contingencyPct / 100;
-
-    const total = subtotal + archFeeAmt + structFeeAmt + overheadAmt + contingencyAmt + govFees;
-    const perAreaCost = total / totalArea;
-
-    const rows = [];
-    rows.push('<tr class="section-head"><td colspan="2">Construction Cost Items</td></tr>');
-    items.forEach(it=>{
-      rows.push('<tr><td>' + it.label + '</td><td>' + money(it.amount) + '</td></tr>');
-    });
-    if(siteDevEnabled){ rows.push('<tr><td>Site Development / Boundary Wall</td><td>' + money(siteDevAmount) + '</td></tr>'); }
-    rows.push('<tr class="subtotal"><td>Subtotal</td><td>' + money(subtotal) + '</td></tr>');
-    rows.push('<tr class="section-head"><td colspan="2">Professional Fees & Extras</td></tr>');
-    rows.push('<tr><td>Architectural Fee (' + archFeePct + '%)</td><td>' + money(archFeeAmt) + '</td></tr>');
-    rows.push('<tr><td>Structural Engineering Fee (' + structFeePct + '%)</td><td>' + money(structFeeAmt) + '</td></tr>');
-    rows.push('<tr><td>Contractor Overhead & Profit (' + overheadPct + '%)</td><td>' + money(overheadAmt) + '</td></tr>');
-    rows.push('<tr><td>Contingency Reserve (' + contingencyPct + '%)</td><td>' + money(contingencyAmt) + '</td></tr>');
-    if(govFees > 0){ rows.push('<tr><td>Government Approval / NOC Fees</td><td>' + money(govFees) + '</td></tr>'); }
-    rows.push('<tr class="total"><td>TOTAL ESTIMATED COST</td><td>' + money(total) + '</td></tr>');
-    document.getElementById('breakdownTable').innerHTML = rows.join('');
-
-    document.getElementById('resTotal').textContent = money(total);
-    document.getElementById('resSummaryLine').textContent = fmt(totalArea) + ' ' + areaUnitLabel + ' total covered area  ·  ' + money(perAreaCost) + ' per ' + areaUnitLabel;
-
-    const factKey = structFactorKey(structureType);
-    const f = MATERIAL_FACTORS[factKey];
-    const areaSqft = areaUnit === 'sqm' ? totalArea * 10.7639 : totalArea;
-
-    const cementBags = areaSqft * f.cementBagsPerSqft;
-    const cementKg = cementBags * 50;
-    const steelKgTotal = areaSqft * f.steelKgPerSqft;
-    const sandCft = areaSqft * f.sandCftPerSqft;
-    const aggCft = areaSqft * f.aggCftPerSqft;
-    const bricksTotal = (wallMaterial === 'brick') ? areaSqft * f.brickPerSqft : 0;
-
-    document.getElementById('matCement').textContent = fmt(cementBags) + ' bags (' + fmt(cementKg) + ' kg)';
-    if(weightUnit === 'lb'){
-      document.getElementById('matSteel').textContent = fmt(steelKgTotal * 2.20462) + ' lb';
-    } else {
-      document.getElementById('matSteel').textContent = fmt(steelKgTotal) + ' kg (' + (steelKgTotal/1000).toFixed(2) + ' tons)';
+      const inputSnapshot = {
+        buildingType:selectedText('buildingType'),structureType:selectedText('structureType'),quality:selectedText('qualityGrade'),
+        foundation:selectedText('foundationType'),wall:selectedText('wallMaterial'),roof:selectedText('roofType'),
+        flooring:selectedText('flooringType'),electrical:selectedText('electricalGrade'),plumbing:selectedText('plumbingGrade'),
+        hvac:selectedText('hvacType'),doors:selectedText('doorsGrade'),paint:selectedText('paintGrade'),
+        coveredArea, floors, totalArea, areaUnitLabel, currency,
+        projectLocation:$('projectLocation').value.trim() || 'Not supplied',
+        rateDate:$('rateDate').value || 'Not supplied',
+        plotArea:$('plotArea').value.trim() || 'Not supplied',
+        rateBasis:currency+'/'+areaUnitLabel,
+        fxSource, fxUpdated,
+        rates:Object.fromEntries(RATE_IDS.map(id=>[id,Number($(id).value)])),
+        feePct, siteDevEnabled, siteDevAmount, govFees
+      };
+      lastEstimate = {
+        inputs:inputSnapshot, items, feeRows, extraRows, subtotal, itemSubtotal, total, perAreaCost,
+        totalArea, areaUnitLabel, currency, materials, createdAt:new Date()
+      };
+      const rows = [];
+      rows.push('<tr class="section-head"><td colspan="2">Construction Cost Items · '+esc(currency)+' / '+esc(areaUnitLabel)+'</td></tr>');
+      items.forEach(item=>rows.push('<tr><td>'+esc(item.label)+' <span class="rate-hint">('+money(item.rate)+' / '+esc(areaUnitLabel)+')</span></td><td>'+money(item.amount)+'</td></tr>'));
+      extraRows.filter(r=>r.label.startsWith('Site Development')).forEach(r=>rows.push('<tr><td>'+esc(r.label)+'</td><td>'+money(r.amount)+'</td></tr>'));
+      rows.push('<tr class="subtotal"><td>Construction Subtotal</td><td>'+money(subtotal)+'</td></tr>');
+      rows.push('<tr class="section-head"><td colspan="2">Fees & Allowances</td></tr>');
+      feeRows.forEach(r=>rows.push('<tr><td>'+esc(r.label)+'</td><td>'+money(r.amount)+'</td></tr>'));
+      extraRows.filter(r=>r.label.startsWith('Government')).forEach(r=>rows.push('<tr><td>'+esc(r.label)+'</td><td>'+money(r.amount)+'</td></tr>'));
+      rows.push('<tr class="total"><td>TOTAL PRELIMINARY ESTIMATE</td><td>'+money(total)+'</td></tr>');
+      $('breakdownTable').innerHTML = rows.join('');
+      $('resTotal').textContent = money(total);
+      $('resSummaryLine').textContent = fmt(totalArea)+' '+areaUnitLabel+' total covered area · '+money(perAreaCost)+' per '+areaUnitLabel;
+      $('resultsWrap').style.display = 'block';
+      $('shareBarWrap').style.display = 'flex';
+      $('resultsWrap').scrollIntoView({behavior:'smooth',block:'start'});
+      buildShareCapture();
+    } catch (error) {
+      alert(error.message || 'Please review the entered values and try again.');
     }
-    document.getElementById('matBricks').textContent = (wallMaterial === 'brick') ? fmt(bricksTotal) + ' bricks' : '— (using ' + document.getElementById('wallMaterial').selectedOptions[0].text + ')';
-    document.getElementById('matSand').textContent = fmt(sandCft) + ' cft';
-    document.getElementById('matAgg').textContent = fmt(aggCft) + ' cft';
-    document.getElementById('matArea').textContent = fmt(totalArea) + ' ' + areaUnitLabel;
-
-    document.getElementById('pvType').textContent = document.getElementById('buildingType').selectedOptions[0].text;
-    document.getElementById('pvArea').textContent = fmt(totalArea) + ' ' + areaUnitLabel;
-    document.getElementById('pvGrade').textContent = document.getElementById('qualityGrade').selectedOptions[0].text.split(' —')[0];
-    document.getElementById('pvTotal').textContent = money(total);
-
-    document.getElementById('resultsWrap').style.display = 'block';
-    document.getElementById('shareBarWrap').style.display = 'flex';
-    document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
   }
 
   function resetConstructionForm() {
-    document.getElementById('coveredArea').value = 1500;
-    document.getElementById('floors').value = 1;
-    document.getElementById('plotArea').value = '';
-    document.getElementById('archFee').value = 3;
-    document.getElementById('structFee').value = 2;
-    document.getElementById('overheadFee').value = 10;
-    document.getElementById('contingencyFee').value = 5;
-    document.getElementById('siteDevEnable').checked = false;
-    document.getElementById('siteDevField').style.display = 'none';
-    document.getElementById('siteDevAmount').value = 0;
-    document.getElementById('govFees').value = 0;
-
-    document.getElementById('buildingType').value = 'residential';
-    document.getElementById('structureType').value = 'rcc';
-    document.getElementById('qualityGrade').value = 'standard';
-    document.getElementById('foundationType').value = 'shallow';
-    document.getElementById('wallMaterial').value = 'brick';
-    document.getElementById('roofType').value = 'rcc';
-    document.getElementById('flooringType').value = 'ceramic';
-    document.getElementById('electricalGrade').value = 'standard';
-    document.getElementById('plumbingGrade').value = 'standard';
-    document.getElementById('hvacType').value = 'split';
-    document.getElementById('doorsGrade').value = 'standard';
-    document.getElementById('paintGrade').value = 'premium';
-    document.getElementById('currency').value = 'PKR';
-    document.getElementById('areaUnit').value = 'sqft';
-    document.getElementById('weightUnit').value = 'kg';
-
-    document.getElementById('resultsWrap').style.display = 'none';
-    document.getElementById('shareBarWrap').style.display = 'none';
-
-    updateSuggestedRates();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('coveredArea').value=1500; $('floors').value=1; $('plotArea').value=''; $('projectLocation').value=''; $('rateDate').value=localDateISO();
+    $('archFee').value=3; $('structFee').value=2; $('overheadFee').value=10; $('contingencyFee').value=5;
+    $('siteDevEnable').checked=false; $('siteDevField').style.display='none'; $('siteDevAmount').value=0; $('govFees').value=0;
+    $('buildingType').value='residential'; $('structureType').value='rcc'; $('qualityGrade').value='standard';
+    $('foundationType').value='shallow'; $('wallMaterial').value='brick'; $('roofType').value='rcc';
+    $('flooringType').value='ceramic'; $('electricalGrade').value='standard'; $('plumbingGrade').value='standard';
+    $('hvacType').value='split'; $('doorsGrade').value='standard'; $('paintGrade').value='premium';
+    $('currency').value='PKR'; $('areaUnit').value='sqft'; $('weightUnit').value='kg';
+    updateSuggestedRates(); invalidateEstimate(); window.scrollTo({top:0,behavior:'smooth'});
   }
 
-  async function captureCanvas(){
-    const el = document.getElementById('shareCapture');
-    el.style.display = 'block';
-    const canvas = await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
-    el.style.display = 'none';
-    return canvas;
+  function buildShareCapture() {
+    if (!lastEstimate) return;
+    const e = lastEstimate, i = e.inputs, m = e.materials;
+    const factor = MATERIAL_FACTORS[m.basis.startsWith('Steel') ? 'steel' : 'concrete'];
+    const wallMaterial = $('wallMaterial').value;
+    const rows = e.items.map(x=>'<tr><td>'+esc(x.label)+'<br><small>'+esc(money(x.rate))+' / '+esc(i.areaUnitLabel)+'</small></td><td>'+esc(money(x.amount))+'</td></tr>').join('');
+    const fees = e.feeRows.map(x=>'<tr><td>'+esc(x.label)+'</td><td>'+esc(money(x.amount))+'</td></tr>').join('');
+    const extras = e.extraRows.map(x=>'<tr><td>'+esc(x.label)+'</td><td>'+esc(money(x.amount))+'</td></tr>').join('');
+    const steel = $('weightUnit').value === 'lb' ? fmt(m.steelKg*2.20462262185)+' lb' : fmt(m.steelKg)+' kg';
+    const brick = m.bricks === null ? 'Not estimated' : fmt(m.bricks)+' indicative units';
+    const el = $('shareCapture');
+    el.innerHTML = `<div class="cm-report-image">
+      <div class="cm-report-head"><div class="cm-report-brand">❄ COLDMATRIX</div><div class="cm-report-sub">CONSTRUCTION COST ESTIMATE</div><div class="cm-report-status">PRELIMINARY · NOT CERTIFIED</div></div>
+      <h2>Project Summary</h2><table><tr><td>Building type</td><th>${esc(i.buildingType)}</th></tr><tr><td>Structure</td><th>${esc(i.structureType)}</th></tr><tr><td>Quality grade</td><th>${esc(i.quality)}</th></tr><tr><td>Project location</td><th>${esc(i.projectLocation)}</th></tr><tr><td>Rate reference date</td><th>${esc(i.rateDate)}</th></tr><tr><td>Covered area / floor</td><th>${fmt(i.coveredArea)} ${esc(i.areaUnitLabel)}</th></tr><tr><td>Number of floors</td><th>${i.floors}</th></tr><tr><td>Total covered area</td><th>${fmt(i.totalArea)} ${esc(i.areaUnitLabel)}</th></tr><tr><td>Rate basis</td><th>${esc(i.rateBasis)}</th></tr></table>
+      <h2>Detailed Cost Breakdown</h2><table>${rows}<tr class="sum"><td>Construction subtotal</td><th>${esc(money(e.subtotal))}</th></tr>${fees}${extras}<tr class="grand"><td>Total preliminary estimate</td><th>${esc(money(e.total))}</th></tr></table>
+      <h2>Indicative Material Benchmarks</h2><p>Basis: ${esc(m.basis)}. Factor set: cement ${factor.cementBagsPerSqft} bags/ft²; steel ${factor.steelKgPerSqft} kg/ft²; sand ${factor.sandCftPerSqft} ft³/ft²; aggregate ${factor.aggCftPerSqft} ft³/ft²${wallMaterial==='brick'?'; bricks '+factor.brickPerSqft+' units/ft²':''}. These are broad screening assumptions, not measured quantities.</p><table><tr><td>Cement</td><th>${fmt(m.cementBags)} bags (50 kg basis)</th></tr><tr><td>Reinforcement steel</td><th>${esc(steel)}</th></tr><tr><td>Sand</td><th>${fmt(m.sandCft)} ft³</th></tr><tr><td>Coarse aggregate</td><th>${fmt(m.aggregateCft)} ft³</th></tr><tr><td>Bricks</td><th>${esc(brick)}</th></tr></table>
+      <h2>Basis, Assumptions & Exclusions</h2><ul><li>Area-based preliminary estimate using user-editable unit rates.</li><li>Reference rates and category adjustments are illustrative, not verified local quotations.</li><li>Material quantities are broad area-based factors, not measured BOQ quantities or procurement advice.</li><li>Percentage fees and allowances are calculated on the construction subtotal, including site development when enabled; government fees are added afterward.</li><li>Land, financing, taxes, utility connections, specialist systems and unlisted scope are excluded unless included in user rates or fixed costs.</li><li>Verify drawings, quantities, specifications, site conditions, rate inclusions and current supplier quotations before commitment.</li></ul>
+      <div class="cm-report-foot">Generated ${esc(e.createdAt.toLocaleString())} · Currency conversion: ${esc(i.fxSource)} · ColdMatrix Tools · coldmatrixtools.com<br>Preliminary planning aid only. Not a certified, tender, contract or engineer-approved estimate.</div>
+    </div>`;
   }
-  async function downloadResult(type){
-    const canvas = await captureCanvas();
-    if(type === 'pdf'){
-      const { jsPDF } = window.jspdf;
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l':'p', unit:'px', format:[canvas.width, canvas.height] });
-      pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-      pdf.save('ColdMatrix-Construction-Estimate.pdf');
-    } else {
-      const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-      const link = document.createElement('a');
-      link.download = 'ColdMatrix-Construction-Estimate.' + type;
-      link.href = canvas.toDataURL(mime, 0.95);
-      link.click();
+
+  async function captureCanvas() {
+    if (!lastEstimate) throw new Error('Please calculate the estimate before exporting.');
+    if (typeof html2canvas !== 'function') throw new Error('The report image library did not load. Check your internet connection and try again.');
+    const el = $('shareCapture');
+    const previous = {display:el.style.display,position:el.style.position,left:el.style.left,top:el.style.top,zIndex:el.style.zIndex,width:el.style.width};
+    el.style.display='block'; el.style.position='fixed'; el.style.left='0'; el.style.top='0'; el.style.zIndex='-1'; el.style.width='800px';
+    try { return await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false,windowWidth:900}); }
+    finally { Object.assign(el.style,previous); }
+  }
+  function addPdfHeaderFooter(doc) {
+    const pages = doc.internal.getNumberOfPages();
+    for (let page=1; page<=pages; page++) {
+      doc.setPage(page);
+      doc.setFillColor(10,15,20); doc.rect(0,0,210,12,'F');
+      doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(255,215,0);
+      doc.text('COLDMATRIX ADVANCED SOLUTIONS',14,8);
+      doc.setFont('helvetica','normal'); doc.setFontSize(7); doc.setTextColor(110,120,130);
+      doc.text('Preliminary construction estimate · Not certified',14,290);
+      doc.text('Page '+page+' of '+pages,196,290,{align:'right'});
     }
   }
-  async function shareWhatsApp(){
-    const canvas = await captureCanvas();
-    canvas.toBlob(async (blob)=>{
-      const file = new File([blob], 'ColdMatrix-Construction-Estimate.png', {type:'image/png'});
-      if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-        try{ await navigator.share({ files:[file], title:'Construction Cost Estimate', text:'Construction cost estimate from ColdMatrix Tools' }); }catch(e){}
-      } else {
-        const link = document.createElement('a'); link.download='ColdMatrix-Construction-Estimate.png'; link.href = canvas.toDataURL('image/png'); link.click();
-        window.open('https://wa.me/?text=' + encodeURIComponent('Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  💬 +92 333 3228470'), '_blank');
-      }
-    });
+  function generateConstructionPDF() {
+    if (!lastEstimate) throw new Error('Please calculate first.');
+    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('The PDF library did not load. Check your internet connection and try again.');
+    const e=lastEstimate,i=e.inputs,m=e.materials;
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+    doc.setFont('helvetica','bold'); doc.setFontSize(17); doc.setTextColor(10,15,20);
+    doc.text('CONSTRUCTION COST ESTIMATE',14,23);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(80,90,100);
+    doc.text('Preliminary area-based planning report',14,29);
+    doc.text('Generated: '+e.createdAt.toLocaleString(),196,29,{align:'right'});
+    doc.setFillColor(255,247,220); doc.roundedRect(14,34,182,12,2,2,'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.setTextColor(125,83,0);
+    doc.text('TOTAL ESTIMATED COST: '+money(e.total),18,42);
+    doc.autoTable({startY:52,head:[['PROJECT INPUT','VALUE']],body:[
+      ['Building type',i.buildingType],['Structural system',i.structureType],['Quality grade',i.quality],['Project location',i.projectLocation],['Rate reference date',i.rateDate],
+      ['Covered area per floor',fmt(i.coveredArea)+' '+i.areaUnitLabel],['Number of floors',String(i.floors)],
+      ['Total covered area',fmt(i.totalArea)+' '+i.areaUnitLabel],['Unit-rate basis',i.rateBasis],
+      ['Foundation / wall / roof',i.foundation+' / '+i.wall+' / '+i.roof]
+    ],theme:'grid',headStyles:{fillColor:[20,35,55]},styles:{fontSize:8,cellPadding:2.5},margin:{left:14,right:14}});
+    let y=doc.lastAutoTable.finalY+8;
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(10,15,20);doc.text('Detailed Cost Breakdown',14,y);
+    doc.autoTable({startY:y+3,head:[['Cost item','Unit rate / basis','Amount ('+e.currency+')']],body:[
+      ...e.items.map(x=>[x.label,money(x.rate)+' / '+e.areaUnitLabel,money(x.amount)]),
+      ...(e.extraRows.filter(x=>x.label.startsWith('Site Development')).map(x=>[x.label,'Fixed amount',money(x.amount)])),
+      ['Construction subtotal','',money(e.subtotal)],
+      ...e.feeRows.map((x,index)=>[x.label,[i.feePct.archFee,i.feePct.structFee,i.feePct.overheadFee,i.feePct.contingencyFee][index]+'% of subtotal',money(x.amount)]),
+      ...(e.extraRows.filter(x=>x.label.startsWith('Government')).map(x=>[x.label,'Fixed amount',money(x.amount)])),
+      [{content:'TOTAL PRELIMINARY ESTIMATE',styles:{fontStyle:'bold'}},'',{content:money(e.total),styles:{fontStyle:'bold'}}]
+    ],theme:'striped',headStyles:{fillColor:[20,35,55]},styles:{fontSize:7.5,cellPadding:2},columnStyles:{1:{halign:'right',cellWidth:42},2:{halign:'right',cellWidth:48}},margin:{left:14,right:14}});
+    y=doc.lastAutoTable.finalY+8;
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(10,15,20);doc.text('Indicative Material Benchmarks',14,y);
+    const steel=$('weightUnit').value==='lb'?fmt(m.steelKg*2.20462262185)+' lb':fmt(m.steelKg)+' kg';
+    doc.autoTable({startY:y+3,head:[['Material','Indicative quantity']],body:[
+      ['Cement',fmt(m.cementBags)+' bags (50 kg basis)'],
+      ['Reinforcement steel',steel],['Sand',fmt(m.sandCft)+' ft³'],['Coarse aggregate',fmt(m.aggregateCft)+' ft³'],
+      ['Bricks',m.bricks===null?'Not estimated':fmt(m.bricks)+' indicative units']
+    ],theme:'grid',headStyles:{fillColor:[20,35,55]},styles:{fontSize:8,cellPadding:2.5},margin:{left:14,right:14}});
+    y=doc.lastAutoTable.finalY+5;
+    const factorKey=(i.structureType.includes('Steel') || i.structureType.includes('Pre-Engineered'))?'steel':'concrete';
+    const mf=MATERIAL_FACTORS[factorKey];
+    const factorNote='Benchmark factors used ('+factorKey+'): cement '+mf.cementBagsPerSqft+' bags/ft²; steel '+mf.steelKgPerSqft+' kg/ft²; sand '+mf.sandCftPerSqft+' ft³/ft²; aggregate '+mf.aggCftPerSqft+' ft³/ft². These are illustrative area factors, not measured quantities.';
+    doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(70,80,90);
+    const factorLines=doc.splitTextToSize(factorNote,182);doc.text(factorLines,14,y);y+=factorLines.length*3.5+5;
+    if(y>255){doc.addPage();y=22;}
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(10,15,20);doc.text('Calculation Basis, Assumptions & Exclusions',14,y);
+    const notes=[
+      'Area-based preliminary estimate using user-editable rates; not a measured quantity survey or BOQ.',
+      'Built-in rates and foundation, wall and roof adjustments are illustrative assumptions, not verified market quotations.',
+      'Material quantities use broad area-based factors and must not be used for procurement or structural verification.',
+      'Percentage fees and allowances are applied to the construction subtotal; site development is included when enabled. Government fees are added after percentage allowances.',
+      'Land, financing, taxes, utility connections, specialist equipment and unlisted work are excluded unless specifically included in entered rates or fixed costs.',
+      'Verify drawings, specifications, site conditions, rate inclusions, taxes, current quotations and risk allowances before making commitments.',
+      'Currency conversion is an exchange-rate conversion only and does not update construction market prices.'
+    ];
+    doc.autoTable({startY:y+3,body:notes.map(x=>[x]),theme:'plain',styles:{fontSize:7.5,cellPadding:2.2,textColor:[55,65,75]},margin:{left:14,right:14}});
+    addPdfHeaderFooter(doc);
+    doc.save('ColdMatrix-Construction-Preliminary-Estimate.pdf');
   }
-
-  function shareToolWhatsApp(){
-    const text = encodeURIComponent('Check out this Construction Cost Calculator from ColdMatrix Tools! ' + window.location.href);
-    window.open('https://wa.me/?text='+text, '_blank');
-  }
-  function copyToolLink(){
-    navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>{
-      alert(window.location.href);
-    });
-  }
-
-  function openLeadModal() {
-    const resultsWrap = document.getElementById('resultsWrap');
-    if (!resultsWrap || resultsWrap.style.display === 'none' || resultsWrap.style.display === '') {
-      alert('Please calculate first to generate the PDF report.');
-      return;
-    }
-    document.getElementById('leadModal').style.display = 'flex';
-  }
-
-  function closeLeadModal() {
-    document.getElementById('leadModal').style.display = 'none';
-  }
-
-  async function submitLeadAndDownload() {
-    const leadData = {
-      name: document.getElementById('leadName').value.trim(),
-      email: document.getElementById('leadEmail').value.trim(),
-      whatsapp: document.getElementById('leadWhatsApp').value.trim(),
-      city: document.getElementById('leadCity').value.trim(),
-      country: document.getElementById('leadCountry').value.trim()
-    };
-
-    if (!leadData.name || !leadData.email) {
-      alert('Please enter your name and business email.');
-      return;
-    }
-
-    const calcData = {
-      currency: document.getElementById('currency').value,
-      buildingType: document.getElementById('buildingType').selectedOptions[0].text,
-      structureType: document.getElementById('structureType').selectedOptions[0].text,
-      qualityGrade: document.getElementById('qualityGrade').selectedOptions[0].text.split(' —')[0],
-      totalArea: document.getElementById('matArea').textContent,
-      totalCost: document.getElementById('resTotal').textContent,
-      summary: document.getElementById('resSummaryLine').textContent
-    };
-
+  async function downloadResult(type) {
     try {
-      await fetch('https://formsubmit.co/ajax/contact@coldmatrixtools.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'New Lead from Construction Cost Calculator',
-          name: leadData.name,
-          email: leadData.email,
-          whatsapp: leadData.whatsapp,
-          city: leadData.city,
-          country: leadData.country,
-          currency: calcData.currency,
-          message: JSON.stringify(calcData)
-        })
-      });
-    } catch (e) {
-      console.warn('Lead delivery failed, but PDF still generated');
-    }
-
-    generateConstructionPDF(leadData, calcData);
-    closeLeadModal();
+      if (type==='pdf') { generateConstructionPDF(); return; }
+      const canvas=await captureCanvas();
+      const mime=type==='jpg'?'image/jpeg':'image/png';
+      const data=canvas.toDataURL(mime,type==='jpg'?0.94:undefined);
+      const link=document.createElement('a');
+      link.download='ColdMatrix-Construction-Estimate.'+(type==='jpg'?'jpg':'png');
+      link.href=data; document.body.appendChild(link); link.click(); link.remove();
+    } catch(error) { alert(error.message || 'Unable to create the report. Please try again.'); }
+  }
+  async function shareWhatsApp() {
+    const waWindow = window.open('about:blank','_blank');
+    try {
+      const canvas=await captureCanvas();
+      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not prepare the report image.')),'image/png'));
+      const file=typeof File!=='undefined'?new File([blob],'ColdMatrix-Construction-Estimate.png',{type:'image/png'}):null;
+      const message='ColdMatrix preliminary construction estimate. Please review the attached report. This is an indicative area-based estimate, not a certified BOQ.';
+      if (file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+        try { await navigator.share({files:[file],title:'ColdMatrix Construction Estimate',text:message}); if(waWindow) waWindow.close(); return; }
+        catch(error) { if (error && error.name==='AbortError') { if(waWindow) waWindow.close(); return; } }
+      }
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');link.href=url;link.download=file.name;document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      const waUrl='https://wa.me/?text='+encodeURIComponent(message+' The report image has been downloaded; please attach it to this chat.');
+      if(waWindow) waWindow.location.href=waUrl; else window.open(waUrl,'_blank','noopener');
+    } catch(error) { if(waWindow) waWindow.close(); alert(error.message || 'Unable to prepare the WhatsApp report.'); }
+  }
+  function shareToolWhatsApp() {
+    const text=encodeURIComponent('Try this preliminary Construction Cost Calculator from ColdMatrix Tools: '+window.location.href);
+    window.open('https://wa.me/?text='+text,'_blank','noopener');
+  }
+  async function copyToolLink() {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(window.location.href);
+      } else {
+        const field=document.createElement('textarea');field.value=window.location.href;field.style.position='fixed';field.style.opacity='0';
+        document.body.appendChild(field);field.select();
+        const copied=document.execCommand('copy');field.remove();
+        if(!copied) throw new Error('Copy is unavailable in this browser.');
+      }
+      alert('Calculator link copied.');
+    } catch(error) { alert('Copy is unavailable. You can copy this link manually: '+window.location.href); }
   }
 
-  function generateConstructionPDF(leadData, calcData) {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-
-    const PRIMARY = [26, 54, 93];
-    const SECONDARY = [224, 86, 36];
-    const TEXT_DARK = [45, 55, 72];
-    const WHITE = [255, 255, 255];
-    const LIGHT_BG = [247, 250, 252];
-
-    doc.setFillColor(...PRIMARY);
-    doc.rect(0, 0, 210, 8, 'F');
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(22);
-    doc.setTextColor(...PRIMARY);
-    doc.text("COLDMATRIX ADVANCED SOLUTIONS", 14, 25);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.setTextColor(128, 128, 128);
-    doc.text("Construction Cost Estimation & Material Specification", 14, 30);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
-    doc.setTextColor(...TEXT_DARK);
-    doc.text("CONSTRUCTION ESTIMATE REPORT", 200, 25, { align: "right" });
-    doc.setFont("helvetica", "normal");
-    doc.text(`Date: ${new Date().toLocaleDateString()}`, 200, 30, { align: "right" });
-    doc.text(`Ref ID: CM-${Math.floor(100000 + Math.random() * 900000)}`, 200, 35, { align: "right" });
-
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.5);
-    doc.line(14, 40, 196, 40);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(...PRIMARY);
-    doc.text("1. Project & Client Information", 14, 50);
-
-    const clientMeta = [
-      ["Client Name:", leadData.name, "Country:", leadData.country],
-      ["Business Email:", leadData.email, "City:", leadData.city],
-      ["WhatsApp:", leadData.whatsapp, "Currency:", calcData.currency]
-    ];
-
-    doc.autoTable({
-      startY: 54,
-      body: clientMeta,
-      theme: 'plain',
-      styles: { fontSize: 10, cellPadding: 2, textColor: TEXT_DARK },
-      columnStyles: {
-        0: { fontStyle: 'bold', cellWidth: 40 },
-        2: { fontStyle: 'bold', cellWidth: 35 }
-      },
-      margin: { left: 14 }
-    });
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(...PRIMARY);
-    doc.text("2. Construction Project Metrics", 14, doc.lastAutoTable.finalY + 12);
-
-    const engineeringMetrics = [
-      ["Parameter", "Value", "Notes"],
-      ["Building Type", calcData.buildingType, "Project category"],
-      ["Structure Type", calcData.structureType, "Framing system"],
-      ["Quality Grade", calcData.qualityGrade, "Material standard"],
-      ["Total Covered Area", calcData.totalArea, "Including all floors"],
-      ["Total Estimated Cost", calcData.totalCost, "Preliminary estimate"],
-      ["Cost Summary", calcData.summary, "Per area cost"]
-    ];
-
-    doc.autoTable({
-      startY: doc.lastAutoTable.finalY + 16,
-      head: [engineeringMetrics[0]],
-      body: engineeringMetrics.slice(1),
-      theme: 'striped',
-      headStyles: { fillColor: PRIMARY, textColor: WHITE, fontStyle: 'bold' },
-      styles: { fontSize: 10, cellPadding: 4, textColor: TEXT_DARK },
-      columnStyles: {
-        0: { fontStyle: 'bold', cellWidth: 45 },
-        1: { cellWidth: 55 },
-        2: { cellWidth: 60 }
-      },
-      margin: { left: 14, right: 14 }
-    });
-
-    let finalY = doc.lastAutoTable.finalY + 15;
-    doc.setFillColor(...LIGHT_BG);
-    doc.rect(14, finalY, 182, 28, 'F');
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.setTextColor(...SECONDARY);
-    doc.text("⚠️ ENGINEERING NOTICE:", 18, finalY + 6);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(...TEXT_DARK);
-    const splitDisclaimer = doc.splitTextToSize(
-      "This construction estimate is generated by the ColdMatrix Construction Cost Calculator. It is intended for preliminary planning only and should not replace detailed takeoffs, structural drawings, or professional contractor quotations. Actual costs may vary due to local market conditions, site constraints, and design changes.",
-      174
-    );
-    doc.text(splitDisclaimer, 18, finalY + 12);
-
-    finalY += 38;
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.setTextColor(...PRIMARY);
-    doc.text("Ready to Build Your Project?", 14, finalY);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9.5);
-    doc.setTextColor(...TEXT_DARK);
-    doc.text(
-      "Contact our engineering desk for a factory-stamped technical drawing, detailed material schedule, and competitive construction quotation.",
-      14, finalY + 6, { maxWidth: 182 }
-    );
-
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(...SECONDARY);
-    doc.text("📧 Global Desk: engineering@coldmatrixtools.com", 14, finalY + 20);
-    doc.text("🌐 Office: Karachi, Pakistan", 14, finalY + 25);
-
-    doc.setFillColor(...PRIMARY);
-    doc.rect(0, 287, 210, 10, 'F');
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(...WHITE);
-    doc.text("ColdMatrix Advanced Solutions © 2026 | Automated Global Engineering Tools Infrastructure", 105, 293, { align: "center" });
-
-    doc.save(`ColdMatrix_Construction_Estimate_${leadData.name.replace(/\s+/g, '_')}.pdf`);
-  }
+  // Recalculate/rebase rates without silently discarding manually edited values.
+  $('currency').addEventListener('change',()=>{refreshDisplayedRates();invalidateEstimate();});
+  $('areaUnit').addEventListener('change',()=>{refreshDisplayedRates();invalidateEstimate();});
+  $('buildingType').addEventListener('change',()=>{setRate('baseRate',BASE_RATES[$('buildingType').value][$('qualityGrade').value]);invalidateEstimate();});
+  $('qualityGrade').addEventListener('change',()=>{setRate('baseRate',BASE_RATES[$('buildingType').value][$('qualityGrade').value]);invalidateEstimate();});
+  bindRateSelector('flooringType','flooringRate',FLOOR_RATE);
+  bindRateSelector('electricalGrade','electricalRate',ELEC_RATE);
+  bindRateSelector('plumbingGrade','plumbingRate',PLUMB_RATE);
+  bindRateSelector('hvacType','hvacRate',HVAC_RATE);
+  bindRateSelector('doorsGrade','doorsRate',DOORS_RATE);
+  bindRateSelector('paintGrade','paintRate',PAINT_RATE);
+  RATE_IDS.forEach(id => $(id).addEventListener('input',()=>{captureEditedRate(id);invalidateEstimate();}));
+  $('siteDevEnable').addEventListener('change',()=>{$('siteDevField').style.display=$('siteDevEnable').checked?'block':'none';invalidateEstimate();});
+  document.querySelectorAll('#coveredArea,#floors,#plotArea,#projectLocation,#rateDate,#structureType,#foundationType,#wallMaterial,#roofType,#baseRate,#flooringRate,#electricalRate,#plumbingRate,#hvacRate,#doorsRate,#paintRate,#archFee,#structFee,#overheadFee,#contingencyFee,#siteDevAmount,#govFees,#weightUnit').forEach(el=>{
+    el.addEventListener('input',invalidateEstimate);el.addEventListener('change',invalidateEstimate);
+  });
+  if (!$('rateDate').value) $('rateDate').value=localDateISO();
+  updateSuggestedRates(); updateFxNote(); initLiveCurrencyRates();
+  window.calculateConstruction=calculateConstruction;
+  window.resetConstructionForm=resetConstructionForm;
+  window.downloadResult=downloadResult;
+  window.shareWhatsApp=shareWhatsApp;
+  window.shareToolWhatsApp=shareToolWhatsApp;
+  window.copyToolLink=copyToolLink;
 </script>
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Are ColdMatrix tools free to use?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, all ColdMatrix tools are 100% free, ad-free, and require no registration. All calculations happen instantly in your browser."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How accurate are ColdMatrix calculators?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ColdMatrix calculators use standard engineering formulas and over 10 years of hands-on field experience. For critical projects, we recommend consulting a licensed engineer."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does ColdMatrix store my data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. All calculations are performed locally in your browser. Your data never leaves your device, ensuring maximum privacy."
-      }
-    }
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Is this a certified construction estimate?","acceptedAnswer":{"@type":"Answer","text":"No. It is an automated preliminary area-based estimate, not a signed, certified, tender or contract estimate and has not been checked against project drawings or a site inspection."}},
+    {"@type":"Question","name":"Does the calculator use current construction prices?","acceptedAnswer":{"@type":"Answer","text":"It begins with illustrative PKR reference rates and can retrieve currency conversion data. The construction rates themselves are not live supplier quotations. Enter current local rates before using the result for budgeting."}},
+    {"@type":"Question","name":"Does changing the currency update local market prices?","acceptedAnswer":{"@type":"Answer","text":"No. Currency conversion changes the displayed currency only. It does not reprice materials, labour, transport, duties or taxes in another country."}},
+    {"@type":"Question","name":"Are the material quantities suitable for purchasing?","acceptedAnswer":{"@type":"Answer","text":"No. They are broad area-based indicators only. Procurement quantities require a measured take-off based on drawings, specifications and actual design."}},
+    {"@type":"Question","name":"Does the total include land?","acceptedAnswer":{"@type":"Answer","text":"No. Land acquisition is excluded. Financing, legal costs, utility connection charges, taxes and other development costs should be added if applicable and not already included."}},
+    {"@type":"Question","name":"Does the calculator include all MEP and specialist equipment?","acceptedAnswer":{"@type":"Answer","text":"No. It applies editable area rates to selected service categories. Detailed equipment schedules, load calculations, fire systems, lifts, generators, refrigeration and process systems may require separate allowances or quotations."}},
+    {"@type":"Question","name":"How should contingency be selected?","acceptedAnswer":{"@type":"Answer","text":"Base contingency on identified project risks and design maturity. Record what the allowance covers and avoid using it to conceal undefined scope."}},
+    {"@type":"Question","name":"Can I use this for a warehouse, PEB or cold storage project?","acceptedAnswer":{"@type":"Answer","text":"It can support early scenario comparison, but specialist structural, insulated-envelope, refrigeration, fire, floor-loading and process requirements should be separately measured and priced."}}
   ]
 }
 </script>
@@ -1477,13 +1349,18 @@ h3 { margin-bottom: 16px !important; }
 
   /* 3. Fix Sleek Install Button */
   .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+    display: flex !important; width: fit-content !important; max-width: calc(100% - 28px) !important;
+    margin: 10px auto 14px !important; padding: 7px 12px !important;
+    border-radius: 999px !important; align-items: center !important; justify-content: center !important;
+    flex-direction: row !important; gap: 9px !important; box-sizing: border-box !important;
+    height: auto !important; min-height: 0 !important; line-height: 1.25 !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .install-bar { font-size: 0.78rem !important; font-weight: 700 !important; }
+  .install-bar button, #cmInstallBar button {
+    padding: 4px 11px !important; font-size: 0.75rem !important; border-radius: 999px !important;
+    white-space: nowrap !important; width: auto !important; height: auto !important;
+    min-height: 27px !important; margin-left: 2px !important;
+  }
 </style>
 
 <div id="cookie-notice">
@@ -1519,7 +1396,7 @@ document.addEventListener("DOMContentLoaded", function() {
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
 <!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
-<script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
+<script>function resetCookieConsent() { try { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); } catch (e) {} location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
 </body>
 </html>

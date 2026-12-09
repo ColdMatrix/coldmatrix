@@ -5,7 +5,8 @@
   <script>if(location.protocol==='file:'||(location.hostname!=='coldmatrixtools.com'&&location.hostname!=='www.coldmatrixtools.com')){window['ga-disable-G-DCJ7K7LSCF']=true;}</script>
   <script>
   (function(){
-    if (localStorage.getItem('cookieChoice') === 'accepted') {
+    let cookieChoice = null; try { cookieChoice = localStorage.getItem('cookieChoice'); } catch(e) {}
+    if (cookieChoice === 'accepted') {
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
@@ -20,7 +21,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Electrical Load & Solar System Calculator | ColdMatrix</title>
-  <meta name="description" content="Calculate electrical and solar system requirements using your load and usage details. Plan capacity and estimate energy needs with this tool.">
+  <meta name="description" content="Free solar system calculator — electrical load, solar panel sizing, battery backup, inverter capacity, and cable size. Design your complete solar system with peak sun hours, battery voltage, and panel wattage.">
   <meta name="keywords" content="solar calculator, solar panel calculator, electrical load calculator, battery backup calculator, inverter sizing, cable size calculator, solar system design, off-grid solar, home solar calculator, solar panel sizing">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
@@ -335,7 +336,7 @@
         <li><a href="solutions.html">❄️ Cold Matrix</a></li>
         <li><a href="blog.html">📝 Blog</a></li>
         <li><a href="about.html">ℹ️ About</a></li>
-        <li><a href="contact.html">?? Contact</a></li>
+        <li><a href="contact.html">✉️ Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -397,13 +398,13 @@ h3 { margin-bottom: 16px !important; }
     <!-- SECTION 1: APPLIANCES -->
     <div class="card">
       <h2>1. 🔌 Appliances / Load</h2>
-      <div id="applianceRows"></div>
+      <p class="field-hint">Enter each appliance's rated input watts, quantity, average operating hours per day and operating days per month. Daily energy is averaged over a 30-day month.</p><div id="applianceRows"></div>
       <button class="btn-add" onclick="addAppliance()">+ Add Appliance</button>
     </div>
 
     <!-- SECTION 3: SOLAR -->
     <div class="card">
-      <h2>3. ☀️ Solar Panel Requirement</h2>
+      <h2>2. ☀️ Solar Panel Requirement</h2>
       <div class="row2">
         <div class="field"><label>Average Peak Sun Hours</label><input type="number" id="sunHours" value="5" step="any"></div>
         <div class="field"><label>System Efficiency (%)</label><input type="number" id="sysEfficiency" value="80" step="any"></div>
@@ -424,39 +425,49 @@ h3 { margin-bottom: 16px !important; }
 
     <!-- SECTION 4: BATTERY -->
     <div class="card">
-      <h2>4. 🔋 Battery Backup</h2>
+      <h2>3. 🔋 Battery Backup</h2>
       <div class="row2">
-        <div class="field"><label>Backup Hours</label><input type="number" id="backupHours" value="4" step="any"></div>
-        <div class="field"><label>Battery Voltage (V)</label><select id="battVoltage">
-          <option value="12">12V</option>
-          <option value="24">24V</option>
-          <option value="48" selected>48V</option>
+        <div class="field"><label for="backupLoad">Essential backup load (W)</label><input type="number" id="backupLoad" value="400" min="1" step="any"></div>
+        <div class="field"><label for="backupHours">Required backup duration (hours)</label><input type="number" id="backupHours" value="4" min="0.1" step="any"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="battVoltage">Battery bank voltage (V DC)</label><select id="battVoltage">
+          <option value="12">12V</option><option value="24">24V</option><option value="48" selected>48V</option>
+        </select></div>
+        <div class="field"><label for="batteryUnitVoltage">Individual battery voltage (V)</label><select id="batteryUnitVoltage">
+          <option value="12" selected>12V</option><option value="24">24V</option><option value="48">48V</option>
         </select></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Battery Capacity (Ah)</label><input type="number" id="battAh" value="200" step="any"></div>
-        <div class="field"><label>Depth of Discharge (%)</label><input type="number" id="dod" value="50" step="any"></div>
+        <div class="field"><label for="battAh">Individual battery capacity (Ah)</label><input type="number" id="battAh" value="200" min="1" step="any"></div>
+        <div class="field"><label for="dod">Design depth of discharge (%)</label><input type="number" id="dod" value="80" min="1" max="100" step="any"></div>
       </div>
-      <div class="field"><label>Battery Type</label><select id="battType">
-        <option value="lead">Lead Acid</option>
-        <option value="lithium" selected>Lithium-ion</option>
-        <option value="gel">Gel</option>
-      </select></div>
+      <div class="row2">
+        <div class="field"><label for="battType">Battery chemistry</label><select id="battType">
+          <option value="lead">Flooded / lead-acid</option><option value="lithium" selected>LiFePO₄ / lithium</option><option value="gel">GEL / AGM</option>
+        </select></div>
+        <div class="field"><label for="batteryEfficiency">Battery discharge efficiency (%)</label><input type="number" id="batteryEfficiency" value="90" min="50" max="100" step="any"></div>
+      </div>
+      <p class="field-hint">Battery quantity is estimated from bank voltage, individual battery voltage, Ah rating, usable DoD and efficiency. Confirm the manufacturer's discharge limits and inverter compatibility.</p>
     </div>
 
     <!-- SECTION 5: INVERTER -->
     <div class="card">
-      <h2>5. 🔄 Inverter Sizing</h2>
+      <h2>4. 🔄 Inverter Sizing</h2>
       <div class="row2">
-        <div class="field"><label>Maximum Expected Load (W)</label><input type="number" id="maxLoad" value="3000" step="any"></div>
+        <div class="field"><label>Maximum Expected Load (W)</label><input type="number" id="maxLoad" value="500" step="any"></div>
         <div class="field"><label>Surge Requirement (%)</label><input type="number" id="surge" value="25" step="any"></div>
       </div>
-      <div class="field"><label>Safety Margin (%)</label><input type="number" id="safetyMargin" value="20" step="any"></div>
+      <div class="row2">
+        <div class="field"><label for="safetyMargin">Design safety margin (%)</label><input type="number" id="safetyMargin" value="20" min="0" max="100" step="any"></div>
+        <div class="field"><label for="powerFactor">Load power factor (PF)</label><input type="number" id="powerFactor" value="0.90" min="0.1" max="1" step="0.01"></div>
+      </div>
+      <p class="field-hint">Enter the expected maximum simultaneous AC load. The calculator estimates both real power (kW) and apparent power (kVA); motor starting and inverter surge limits must be checked separately.</p>
     </div>
 
     <!-- SECTION 6: CABLE -->
     <div class="card">
-      <h2>6. 🔗 Cable Sizing</h2>
+      <h2>5. 🔗 Cable Sizing</h2>
       <div class="row2">
         <div class="field"><label>Load Current (A)</label><input type="number" id="loadCurrent" value="20" step="any"></div>
         <div class="field"><label>Voltage (V)</label><input type="number" id="voltage" value="220" step="any"></div>
@@ -498,6 +509,7 @@ h3 { margin-bottom: 16px !important; }
       <div class="chart-wrap">
         <canvas id="solarChart"></canvas>
       </div>
+      <p class="field-hint">Results are preliminary estimates. The detailed report records your appliance schedule, calculation inputs, assumptions and engineering checks that remain outstanding.</p>
 
       <div class="report-label">💎 Take Your Solar System Report</div>
       <div class="action-buttons">
@@ -516,110 +528,71 @@ h3 { margin-bottom: 16px !important; }
     <!-- EDUCATIONAL CONTENT — SILVER PREMIUM -->
     <!-- ============================================ -->
     <div class="edu-content">
-      <h2>📖 The Complete Solar System Design Guide</h2>
-
-      <p>This comprehensive calculator helps you plan every aspect of your electrical and solar energy system — from calculating your daily electrical load to sizing solar panels, batteries, inverters, and cables. Whether you're designing a home backup system, an off-grid cabin, or a commercial solar installation, this guide and calculator give you the knowledge and tools you need.</p>
-
-      <h3>What Is an Electrical Load?</h3>
-      <p>Electrical load is the total amount of power consumed by all your electrical appliances and devices, measured in watts (W) or kilowatts (kW). Understanding your load is the foundation of any solar system design because it determines how much energy you need to generate, store, and distribute.</p>
-      <p><strong>Connected Load</strong> is the sum of all appliance wattages if everything runs at once. <strong>Actual Consumption</strong> is what you really use based on hours of operation. The difference is significant — most homes only use 30–50% of their connected load at any time.</p>
-
-      <h3>Step 1: Calculating Daily Energy Consumption</h3>
-      <p>Daily energy consumption = Sum of (Quantity × Wattage × Hours per day) for all appliances.</p>
-      <p><strong>Example:</strong></p>
-      <ul>
-        <li>5 LED lights × 15W × 6 hours = 450 Wh</li>
-        <li>3 fans × 75W × 8 hours = 1,800 Wh</li>
-        <li>1 refrigerator × 200W × 24 hours = 4,800 Wh</li>
-        <li>1 TV × 100W × 4 hours = 400 Wh</li>
-      </ul>
-      <p>Total = <strong>7,450 Wh = 7.45 kWh per day</strong></p>
-
-      <h3>Step 2: Solar Panel Sizing</h3>
-      <p>Solar panels convert sunlight into DC electricity. To size your array:</p>
-      <p><strong>Required Solar Capacity (kW) = Daily Consumption (kWh) ÷ (Peak Sun Hours × System Efficiency)</strong></p>
-      <p>Peak sun hours vary by location — typically 4–6 hours in Pakistan, India, and the Middle East. System efficiency (75–85%) accounts for losses from wiring, inverters, temperature, and panel degradation.</p>
-      <p><strong>Example:</strong> 7.45 kWh ÷ (5 × 0.8) = 1.86 kW. With 550W panels: 1860 ÷ 550 ≈ 4 panels.</p>
-
-      <h3>Step 3: Battery Backup Sizing</h3>
-      <p>Batteries store solar energy for use at night or during outages. Sizing depends on backup hours, voltage, capacity, and depth of discharge (DoD).</p>
-      <p><strong>Battery Energy (Wh) = (Connected Load × Backup Hours) ÷ (DoD × Efficiency)</strong></p>
-      <ul>
-        <li><strong>Lead Acid:</strong> 50% DoD — cheaper but shorter life</li>
-        <li><strong>Lithium-ion:</strong> 80–90% DoD — higher efficiency, longer life</li>
-        <li><strong>Gel:</strong> 50% DoD — maintenance-free</li>
-      </ul>
-
-      <h3>Step 4: Inverter Sizing</h3>
-      <p>The inverter converts DC to AC. It must handle your maximum load plus surge for motors and compressors.</p>
-      <p><strong>Inverter Size = Maximum Load × (1 + Surge%) × (1 + Safety Margin%)</strong></p>
-      <p><strong>Example:</strong> 3000W × 1.25 × 1.20 = 4,500W ≈ 5 kVA inverter.</p>
-
-      <h3>Step 5: Cable Sizing</h3>
-      <p>Proper cable sizing prevents overheating, voltage drop, and fire risk. Cable area depends on current, voltage, length, conductor material (copper vs aluminum), and allowable voltage drop (2–3% typical).</p>
-
-      <h3>Solar Panel Types Comparison</h3>
-      <ul>
-        <li><strong>Monocrystalline:</strong> Highest efficiency (18–22%). Best for limited space.</li>
-        <li><strong>Polycrystalline:</strong> Lower cost, slightly lower efficiency (15–17%).</li>
-        <li><strong>Thin-Film:</strong> Flexible, lightweight, lower efficiency (10–12%).</li>
-      </ul>
-
-      <h3>Battery Types Comparison</h3>
-      <ul>
-        <li><strong>Lead Acid:</strong> $100–200/kWh, 3–5 year life, 50% DoD</li>
-        <li><strong>Lithium-ion:</strong> $300–500/kWh, 10–15 year life, 90% DoD</li>
-        <li><strong>Gel:</strong> $150–250/kWh, 5–7 year life, 50% DoD</li>
-      </ul>
-
-      <h3>Common Mistakes to Avoid</h3>
-      <ul>
-        <li><strong>Underestimating consumption:</strong> Add 20–25% margin for future needs.</li>
-        <li><strong>Using wrong battery type:</strong> Match DoD and cycle life to your budget.</li>
-        <li><strong>Ignoring peak sun hours:</strong> Generation varies by season and location.</li>
-        <li><strong>Undersized cables:</strong> Causes overheating, fire risk, and voltage loss.</li>
-        <li><strong>Not considering surge requirements:</strong> Motors and pumps draw extra starting current.</li>
-        <li><strong>Forgetting system losses:</strong> Every component has efficiency losses.</li>
-      </ul>
-
-      <h3>Real-World Applications</h3>
-      <ul>
-        <li><strong>Home Backup:</strong> Power essential appliances during outages.</li>
-        <li><strong>Off-Grid Homes:</strong> Complete self-sufficient energy systems.</li>
-        <li><strong>Commercial Solar:</strong> Reduce electricity bills for businesses.</li>
-        <li><strong>Agricultural:</strong> Power water pumps, irrigation, and farm equipment.</li>
-        <li><strong>Telecom Towers:</strong> Reliable remote power for communication.</li>
-      </ul>
-
-      <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: Can I run my entire house on solar?</strong><br>A: Yes, if your solar capacity and battery storage match your daily consumption and backup needs.</p>
-      <p><strong>Q: How many solar panels do I need for a home?</strong><br>A: An average home using 10 kWh/day needs 8–12 panels of 550W each.</p>
-      <p><strong>Q: What battery type is best?</strong><br>A: Lithium-ion — higher efficiency, longer life, and deeper discharge. Lead acid is cheaper but requires more maintenance.</p>
-      <p><strong>Q: Does this calculator work for three-phase systems?</strong><br>A: Yes, it supports single-phase and three-phase cable sizing.</p>
-      <p><strong>Q: Is solar power worth it in Pakistan?</strong><br>A: Yes, Pakistan receives 5–6 peak sun hours daily, making solar highly viable with payback periods of 3–5 years.</p>
-      <p><strong>Q: How long do solar panels last?</strong><br>A: Most panels come with 25-year performance warranties, with 80% output guaranteed after 25 years.</p>
-      <p><strong>Q: What maintenance does a solar system need?</strong><br>A: Periodic panel cleaning, checking connections, and monitoring battery health.</p>
-      <p><strong>Q: Can I expand my solar system later?</strong><br>A: Yes, if your inverter and charge controller have spare capacity.</p>
-
-      <h3>Why Choose ColdMatrix Electrical &amp; Solar Calculator?</h3>
-      <p>This tool brings together five essential calculations in one place — load analysis, solar sizing, battery backup, inverter capacity, and cable estimation. It saves you time, prevents costly mistakes, and gives you a complete picture of your energy needs. Whether you're planning a home solar system or a commercial installation, this calculator makes the process simple and understandable.</p>
-
-      <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you a complete solar system design toolkit — from load analysis to final cable sizing.</p>
+      <h2>📖 Complete Electrical Load & Solar System Design Guide</h2>
+      <p>This guide explains how to turn an appliance schedule into a preliminary electrical and solar-system estimate. The calculator combines five related tasks: appliance energy auditing, photovoltaic (PV) array sizing, battery-bank estimation, inverter sizing and an indicative AC cable voltage-drop calculation. Each task uses different inputs and checks. A result in one section is not proof that every other component is correctly selected.</p>
+      <h3>1. Power, energy and electrical load</h3>
+      <p><strong>Power</strong> is the rate at which an appliance uses energy, measured in watts (W) or kilowatts (kW). <strong>Energy</strong> is power accumulated over time, measured in watt-hours (Wh) or kilowatt-hours (kWh). One kW equals 1,000 W and one kWh equals 1,000 Wh. A 100 W appliance running for five hours consumes 500 Wh, or 0.5 kWh, before system losses.</p>
+      <p><strong>Connected load</strong> is the sum of appliance nameplate input watts multiplied by quantity. It is not necessarily the demand at one instant. <strong>Maximum simultaneous demand</strong> is the load expected to operate together and is entered separately for inverter sizing. <strong>Daily energy</strong> accounts for how long each appliance actually operates.</p>
+      <h3>2. Completing the appliance schedule</h3>
+      <p>Enter the appliance name, number of units, rated input watts per unit, average hours of operation per day and operating days in a typical 30-day month. Use the electrical input rating on the appliance nameplate or manufacturer data—not cooling capacity, horsepower or an unconverted estimate.</p>
+      <p><strong>Average daily energy (Wh/day)</strong> = Quantity × Input watts × Hours/day × Days/month ÷ 30. For example, three 75 W fans used eight hours per day for 30 days consume 3 × 75 × 8 × 30 ÷ 30 = 1,800 Wh/day (1.8 kWh/day). If used only 20 days per month, the 30-day average is 1.2 kWh/day.</p>
+      <p>For refrigerators, freezers, pumps and air conditioners, nameplate watts may not represent average energy use because compressors and motors cycle. Where available, use measured kWh/day, smart-meter data or manufacturer consumption figures. Record seasonal loads separately if summer and winter usage differs.</p>
+      <h3>3. Connected load versus essential backup load</h3>
+      <p>The connected-load total describes the full appliance inventory. A backup system may support only essential circuits—selected lights, fans, a refrigerator, communications equipment or a water pump—while other appliances remain off. Therefore the battery section asks for an <strong>essential simultaneous backup load</strong>. Enter the realistic demand that will actually run during an outage, not the sum of every appliance unless all are expected to operate together.</p>
+      <h3>4. PV array sizing and peak sun hours</h3>
+      <p>Solar modules are rated in DC watts-peak (Wp) under defined Standard Test Conditions. Actual production varies with solar irradiation, module temperature, tilt and azimuth, shading, soiling, wiring, mismatch, inverter conversion and availability. <strong>Peak sun hours (PSH)</strong> are equivalent full-sun hours derived from daily solar irradiation; they are not the number of daylight hours.</p>
+      <p><strong>Indicative PV capacity (kWp)</strong> = Daily energy to be supplied by PV (kWh/day) ÷ [Design-month PSH (h/day) × Overall system performance factor]. The performance factor is the combined efficiency/derating assumption entered as a percentage. Do not count the same loss twice. Use conservative solar-resource data for the design month and actual array orientation; an annual average can conceal a poor winter month.</p>
+      <p><strong>Panel count</strong> = Round up [Required PV capacity (W) ÷ Selected module wattage (W)]. Whole modules mean installed capacity will usually exceed the calculated minimum. The tool reports required capacity and installed DC nameplate capacity separately.</p>
+      <p><strong>Example:</strong> a 7.5 kWh/day target, 5.0 PSH and 80% overall performance factor gives 7.5 ÷ (5 × 0.80) = 1.875 kWp. Four 550 W modules provide 2.20 kWp installed. This is a simplified energy-balance estimate, not an hourly yield simulation or final string design.</p>
+      <h3>5. Battery bank sizing and autonomy</h3>
+      <p>Battery sizing starts with the energy that must be delivered during an outage. Backup load multiplied by backup hours gives required AC energy before conversion losses. The calculator estimates nominal DC battery energy using the entered depth of discharge (DoD), battery efficiency and an assumed 92% inverter efficiency.</p>
+      <p><strong>Nominal battery energy (Wh)</strong> = Backup load (W) × Backup hours (h) ÷ [DoD fraction × Battery efficiency fraction × Inverter efficiency fraction]. <strong>Required bank capacity (Ah)</strong> = Nominal battery energy (Wh) ÷ Bank voltage (V).</p>
+      <p>DoD is the portion of nominal capacity intended to be used. A 80% DoD assumption leaves 20% nominal capacity unused at the design limit; it does not mean every battery should routinely be discharged to that point. Actual limits, charge rates, cycle life, temperature limits and warranty conditions are manufacturer-specific. The chemistry selector supplies a starting assumption (50% for lead-acid/GEL and 80% for lithium); the DoD remains editable to match the actual battery datasheet.</p>
+      <p>The estimated battery configuration calculates units in series as bank voltage divided by individual battery voltage. Parallel strings are rounded up from required bank Ah divided by the Ah rating of each unit. Total units = series units × parallel strings. Use identical compatible units and confirm permitted series/parallel arrangements, BMS limits, balancing requirements and inverter compatibility. Never mix different battery chemistries, ages or capacities in one bank.</p>
+      <p><strong>Example:</strong> a 1,000 W essential load for four hours requires 4,000 Wh AC. At 80% DoD, 90% battery efficiency and 92% inverter efficiency, nominal battery energy is about 6,038 Wh. At 48 V this is about 126 Ah. Four 12 V, 200 Ah batteries in series form a 48 V, 200 Ah string. This arithmetic does not replace checking discharge-current ratings and the battery's actual usable-energy curve.</p>
+      <h3>6. Inverter real power, apparent power and surge</h3>
+      <p>An inverter converts DC power into AC power. Real power is measured in kW; apparent power is measured in kVA. For a simplified power-factor estimate, <strong>kVA = kW ÷ power factor</strong>. The calculator applies the entered surge allowance and safety margin to maximum expected real load, then converts the result to kVA using the entered PF.</p>
+      <p>Power factor describes the relationship between real and apparent AC power. Motor and electronic loads can have lower or changing PF. This simplified estimate does not model harmonics, unbalanced phases or motor-starting waveforms. Pumps, refrigerators and air conditioners may draw substantially more current during starting. Check an inverter's continuous kW and kVA limits, surge magnitude and duration, DC input range/current, overload behaviour, temperature derating and battery/BMS compatibility.</p>
+      <h3>7. Cable cross-section and voltage drop</h3>
+      <p>Current flowing through conductor resistance causes voltage drop and heating. Longer routes, higher current and smaller cross-sections increase voltage drop. This calculator estimates minimum cross-section from conductor resistivity, one-way route length, current, operating voltage and allowable voltage-drop percentage.</p>
+      <p>For a simplified resistive calculation at approximately 20°C, the single-phase relationship is <strong>A = 2 × ρ × L × I ÷ ΔV</strong>. For a balanced three-phase circuit using line-to-line voltage, it is <strong>A = √3 × ρ × L × I ÷ ΔV</strong>. A is cross-section in mm², ρ is resistivity in Ω·mm²/m, L is one-way length in metres, I is current in amperes and ΔV is permitted drop in volts. The calculator rounds up to the next size in its standard-size list.</p>
+      <p>This is a voltage-drop estimate only. It does not check ampacity, conductor operating temperature, installation method, grouping, ambient temperature, insulation, short-circuit withstand, protective-device coordination, earthing or local wiring rules. AC cable impedance also includes reactance, especially on long or large circuits. PV DC strings and battery cables need the appropriate DC design method and equipment limits; do not treat this AC estimate as a universal DC cable selector.</p>
+      <h3>8. On-grid, off-grid and hybrid systems</h3>
+      <p><strong>Grid-tied systems</strong> use a grid-interactive inverter and must meet utility interconnection, anti-islanding and protection requirements. A standard grid-tied inverter normally shuts down during a grid outage unless it has an approved backup function and suitable isolation. <strong>Off-grid systems</strong> must meet loads from PV, storage and sometimes a generator, making autonomy and seasonal resource planning critical. <strong>Hybrid systems</strong> combine grid interaction, PV and storage; operating modes depend on the inverter and installation. This calculator does not configure a utility interconnection application.</p>
+      <h3>9. PV string and charge-controller compatibility</h3>
+      <p>Total panel wattage is not enough to select a safe string configuration. Check each module's open-circuit voltage (Voc), maximum-power voltage (Vmp), short-circuit current (Isc), maximum-power current (Imp), temperature coefficients and maximum series-fuse rating. Cold conditions can increase Voc; high cell temperature can reduce operating voltage. String voltage must remain inside the inverter/MPPT operating window. Also verify maximum PV input power, voltage, MPPT current, short-circuit current, number of trackers, strings per tracker, DC isolators, fuses and surge protection.</p>
+      <h3>10. Practical site and installation checks</h3>
+      <ul><li>Prepare an appliance inventory and confirm nameplate input ratings and operating schedules.</li><li>Separate essential backup circuits from discretionary and high-demand loads.</li><li>Review roof orientation, tilt, shading at different times, structural capacity and safe access.</li><li>Confirm battery location, ventilation/temperature requirements, clearances and manufacturer's instructions.</li><li>Plan AC/DC cable routes, isolators, overcurrent protection, earthing/bonding and surge protection.</li><li>Verify model numbers and every voltage, current, power and environmental rating from datasheets.</li><li>Commission and test polarity, insulation, earthing, protection, inverter settings and monitoring.</li></ul>
+      <h3>11. Common sizing mistakes</h3>
+      <ul><li>Confusing kW (power) with kWh (energy).</li><li>Using all connected appliances as the backup load without deciding which will run together.</li><li>Ignoring operating days, seasonal use or compressor duty cycles.</li><li>Using annual-average sunshine when a critical winter month governs the design.</li><li>Choosing strings from panel wattage alone while ignoring voltage, current and temperature.</li><li>Calling an inverter's kW rating its kVA rating without applying power factor.</li><li>Selecting cable from voltage drop alone without checking ampacity and protection.</li><li>Assuming all advertised battery Ah is usable at every discharge rate and temperature.</li><li>Assuming a grid-tied inverter automatically supplies power during a grid failure.</li></ul>
+      <h3>12. Understanding the report and results</h3>
+      <p>The results are preliminary estimates based on entered values. PV sizing is a simplified daily-energy balance; battery sizing uses an explicit essential backup load and an assumed inverter efficiency; inverter sizing uses a single power-factor estimate; cable sizing estimates voltage drop only. The report records the input schedule, outputs and assumptions so the estimate can be reviewed. Replace uncertain values with measured or manufacturer data before procurement.</p>
+      <h3>13. Worked system outline</h3>
+      <p>Assume an appliance schedule totals 7.5 kWh/day, design-month solar resource is 5 PSH/day and combined performance factor is 80%. The estimated PV requirement is 1.875 kWp; four 550 W modules provide 2.20 kWp installed. If the essential outage load is 1.0 kW for four hours, battery energy must be based on 4.0 kWh AC—not the entire 7.5 kWh daily energy figure. If maximum simultaneous load is 3.0 kW at PF 0.90, apparent power before surge and margin is about 3.33 kVA. Final equipment selection still requires datasheets and code checks.</p>
+      <h3>14. Frequently asked questions</h3>
+      <p><strong>Q: Is this a certified solar design?</strong><br>A: No. It provides preliminary estimates. Final design, protection, wiring, PV strings and utility compliance require qualified professional review.</p>
+      <p><strong>Q: Why are connected load and backup load separate?</strong><br>A: Connected load totals appliance ratings; backup load is the simultaneous demand the battery must support during an outage.</p>
+      <p><strong>Q: Why enter days per month?</strong><br>A: It averages part-time appliance use over a 30-day month.</p>
+      <p><strong>Q: What are peak sun hours?</strong><br>A: Equivalent full-sun hours derived from solar irradiation, not total daylight hours.</p>
+      <p><strong>Q: Does a 5 kWp array always produce 5 kW?</strong><br>A: No. It is a DC nameplate rating at standard test conditions; actual output varies with irradiance, temperature, shading and losses.</p>
+      <p><strong>Q: Does the calculator choose the exact battery count?</strong><br>A: It estimates series/parallel unit counts from entered ratings. Confirm the manufacturer's configuration and current limits.</p>
+      <p><strong>Q: Why show both kW and kVA?</strong><br>A: kW is real power and kVA is apparent power; their relationship depends on power factor.</p>
+      <p><strong>Q: Is the cable result a final recommendation?</strong><br>A: No. It estimates voltage drop only. Ampacity, installation conditions, protection, temperature and local rules must also be checked.</p>
+      <p><strong>Q: Can a grid-tied system run during a power cut?</strong><br>A: Usually not unless it has an approved backup function and safe grid isolation.</p>
+      <p><strong>Q: Can I use this for three-phase circuits?</strong><br>A: The cable section includes a simplified balanced three-phase voltage-drop relationship, not a complete phase-balance or protection study.</p>
+      <p><strong>Q: What should I verify before buying equipment?</strong><br>A: Module Voc/Vmp/Isc/Imp, inverter PV and battery limits, battery BMS/discharge ratings, cable ampacity, protective devices, earthing and local requirements.</p>
     </div>
 
     <!-- ============================================ -->
     <!-- PAKISTANI SERVICES BLOCK — SILVER -->
     <!-- ============================================ -->
     <div class="pakistani-block">
-      <h2>☀️ ColdMatrix Advanced Solutions — Solar &amp; Electrical System Design in Pakistan</h2>
-      <p>Whether you are sizing a residential solar system in Karachi, designing a commercial rooftop installation in Lahore, or planning an off-grid solar solution for an agricultural site in Balochistan, <strong>ColdMatrix Advanced Solutions</strong> provides end-to-end solar engineering across Pakistan. We handle everything from load analysis and system design to procurement, installation, and commissioning.</p>
-      <p>Our portfolio includes <strong>on-grid, off-grid, and hybrid solar systems</strong> with lithium-ion and lead-acid battery banks, tier-1 solar panels (Jinko, Longi, Canadian Solar), and premium inverters (SMA, Huawei, Growatt, Tesla Powerwall). Every installation is designed to comply with NEPRA standards and local DISCO net-metering requirements.</p>
-      <p>Pakistan receives 5–6 peak sun hours daily, making solar one of the most financially attractive investments available today. With payback periods of 3–5 years and 25-year panel warranties, a properly designed solar system can eliminate your electricity bill for decades.</p>
-      <p>Contact our <strong>Karachi engineering desk</strong> for site surveys, load assessments, solar system proposals, and factory-stamped technical drawings ready for submission to your bank or DISCO.</p>
-      <p style="margin-top:14px; font-weight:800;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
+      <h2>☀️ Solar & Electrical Planning for Pakistan</h2>
+      <p>Solar performance and electrical-system requirements vary across Pakistan with location, season, roof orientation, temperature, dust, shading, utility supply conditions and equipment selection. A reliable estimate should use the actual appliance schedule and conservative design-month solar-resource data rather than a single nationwide sunshine or payback assumption.</p>
+      <p>For projects in Karachi and elsewhere, confirm site conditions, roof structure, inverter and battery datasheets, protection devices, cable routes, earthing, utility interconnection requirements and applicable local regulations before procurement or installation. This calculator is an educational planning aid and does not certify a design or imply a site survey has been completed.</p>
+      <p><strong>Cold Matrix Advanced Solutions</strong><br>For project enquiries and technical coordination, contact: <strong>+92 333 3228470</strong> · contact@coldmatrixtools.com</p>
     </div>
 
-    <!-- ============================================ -->
     <!-- RELATED TOOLS -->
     <!-- ============================================ -->
     <div class="related-tools-section">
@@ -683,241 +656,207 @@ h3 { margin-bottom: 16px !important; }
 </footer>
 
   <script>
-    let appCount = 0;
-
+    let appCount = 0, chartInstance = null, lastSolarResult = null;
+    const $ = id => document.getElementById(id);
+    const num = (id, label, min=0, max=Infinity) => {
+      const raw = $(id).value.trim();
+      if (raw === '') throw new Error(label + ' is required.');
+      const value = Number(raw);
+      if (!Number.isFinite(value) || value < min || value > max) throw new Error(label + ' must be between ' + min + ' and ' + max + '.');
+      return value;
+    };
+    const fmt = (v, d=2) => Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
     function addAppliance() {
       appCount++;
-      document.getElementById('applianceRows').innerHTML += `<div class="row5" id="app${appCount}">
-        <div class="field"><input type="text" id="appName${appCount}" placeholder="Appliance"></div>
-        <div class="field"><input type="number" id="appQty${appCount}" value="1" placeholder="Qty"></div>
-        <div class="field"><input type="number" id="appWatt${appCount}" value="0" placeholder="Watt"></div>
-        <div class="field"><input type="number" id="appHours${appCount}" value="0" placeholder="Hrs/day"></div>
-        <div class="field"><input type="number" id="appDays${appCount}" value="30" placeholder="Days/mo"></div>
-      </div>`;
+      const row=document.createElement('div'); row.className='row5'; row.id='app'+appCount;
+      row.innerHTML=`<div class="field"><label for="appName${appCount}">Appliance</label><input type="text" id="appName${appCount}" placeholder="Appliance"></div>
+      <div class="field"><label for="appQty${appCount}">Quantity</label><input type="number" id="appQty${appCount}" value="1" min="1" step="1"></div>
+      <div class="field"><label for="appWatt${appCount}">Watts each</label><input type="number" id="appWatt${appCount}" value="0" min="0" step="any"></div>
+      <div class="field"><label for="appHours${appCount}">Hours/day</label><input type="number" id="appHours${appCount}" value="0" min="0" max="24" step="any"></div>
+      <div class="field"><label for="appDays${appCount}">Days/month</label><input type="number" id="appDays${appCount}" value="30" min="0" max="31" step="any"></div>`;
+      $('applianceRows').appendChild(row);
     }
-
-    function getConnectedLoad() {
-      let total = 0;
+    function readAppliances(){
+      if(!appCount) throw new Error('Add at least one appliance.');
+      const items=[]; let connected=0, monthlyWh=0;
       for(let i=1;i<=appCount;i++){
-        const qty = parseFloat(document.getElementById('appQty'+i)?.value) || 0;
-        const watt = parseFloat(document.getElementById('appWatt'+i)?.value) || 0;
-        total += qty * watt;
+        const row=$('app'+i); if(!row) continue;
+        const name=$('appName'+i).value.trim()||('Appliance '+i);
+        const qty=Number($('appQty'+i).value), watts=Number($('appWatt'+i).value), hours=Number($('appHours'+i).value), days=Number($('appDays'+i).value);
+        if(!Number.isInteger(qty)||qty<1) throw new Error(name+': quantity must be a whole number of at least 1.');
+        if(!Number.isFinite(watts)||watts<=0) throw new Error(name+': enter rated watts greater than zero.');
+        if(!Number.isFinite(hours)||hours<0||hours>24) throw new Error(name+': hours per day must be from 0 to 24.');
+        if(!Number.isFinite(days)||days<0||days>31) throw new Error(name+': days per month must be from 0 to 31.');
+        const connectedW=qty*watts, monthWh=connectedW*hours*days;
+        connected+=connectedW; monthlyWh+=monthWh;
+        items.push({name,qty,watts,hours,days,connectedW,monthWh});
       }
-      return total;
+      return {items,connected,monthlyWh,dailyWh:monthlyWh/30};
     }
+    function getConnectedLoad(){return readAppliances().connected;}
+    function getDailyConsumption(){return readAppliances().dailyWh;}
+    function calculateSolar(){
+      try{
+        const load=readAppliances(), dailyKWh=load.dailyWh/1000;
+        if(load.connected<=0||dailyKWh<=0) throw new Error('Your appliance schedule must produce a positive daily energy requirement.');
+        const sunHours=num('sunHours','Peak sun hours',0.1,12);
+        const efficiency=num('sysEfficiency','System efficiency',1,100)/100;
+        const solarShare=num('solarShare','Solar energy share',0,100)/100;
+        const panelSelect=$('panelWatt').value;
+        const panelWatt=panelSelect==='custom'?num('customPanelWatt','Custom panel wattage',1,3000):Number(panelSelect);
+        const solarCapacityKW=(dailyKWh*solarShare)/(sunHours*efficiency);
+        const panelCount=solarCapacityKW>0?Math.ceil(solarCapacityKW*1000/panelWatt):0;
+        const installedPV=panelCount*panelWatt/1000;
 
-    function getDailyConsumption() {
-      let total = 0;
-      for(let i=1;i<=appCount;i++){
-        const qty = parseFloat(document.getElementById('appQty'+i)?.value) || 0;
-        const watt = parseFloat(document.getElementById('appWatt'+i)?.value) || 0;
-        const hours = parseFloat(document.getElementById('appHours'+i)?.value) || 0;
-        total += qty * watt * hours;
-      }
-      return total;
+        const backupLoad=num('backupLoad','Essential backup load',1);
+        const backupHours=num('backupHours','Backup duration',0.1,120);
+        if(backupLoad>load.connected) throw new Error('Essential backup load cannot exceed the total connected appliance load. Check your appliance list or backup-load entry.');
+        const bankV=Number($('battVoltage').value), unitV=Number($('batteryUnitVoltage').value);
+        const battAh=num('battAh','Individual battery capacity',1,10000);
+        const dod=num('dod','Depth of discharge',1,100)/100;
+        const battEff=num('batteryEfficiency','Battery efficiency',50,100)/100;
+        if(bankV<unitV||bankV%unitV!==0) throw new Error('Individual battery voltage must divide evenly into the selected battery-bank voltage.');
+        const inverterEff=0.92;
+        const requiredNominalWh=(backupLoad*backupHours)/(dod*battEff*inverterEff);
+        const requiredBankAh=requiredNominalWh/bankV;
+        const seriesCount=bankV/unitV;
+        const parallelStrings=Math.ceil(requiredBankAh/battAh);
+        const batteryUnits=seriesCount*parallelStrings;
+        const installedBankAh=parallelStrings*battAh;
+        const installedBankKWh=bankV*installedBankAh/1000;
+        const usableACkWh=installedBankKWh*dod*battEff*inverterEff;
+
+        const maxLoad=num('maxLoad','Maximum expected simultaneous load',1);
+        const pf=num('powerFactor','Power factor',0.1,1);
+        const surge=num('surge','Surge allowance',0,300)/100;
+        const safety=num('safetyMargin','Safety margin',0,100)/100;
+        const inverterKW=maxLoad*(1+surge)*(1+safety)/1000;
+        const inverterKVA=inverterKW/pf;
+
+        const current=num('loadCurrent','Cable load current',0.1,2000);
+        const voltage=num('voltage','Cable operating voltage',1,100000);
+        const runLength=num('cableLength','One-way cable route length',0.1,10000);
+        const phase=$('phase').value, conductor=$('conductor').value;
+        const dropPct=num('voltDrop','Allowable voltage drop',0.1,10)/100;
+        const rho=conductor==='copper'?0.0175:0.0282;
+        const allowedDropV=voltage*dropPct;
+        const phaseFactor=phase==='three'?Math.sqrt(3):2;
+        const requiredArea=(phaseFactor*rho*runLength*current)/allowedDropV;
+        const standardSizes=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+        const recommendedCable=standardSizes.find(x=>x>=requiredArea)||null;
+        const estimatedDropAtSelected=recommendedCable?phaseFactor*rho*runLength*current/recommendedCable:NaN;
+        const actualDropPct=estimatedDropAtSelected/voltage*100;
+
+        const result={load,dailyKWh,sunHours,efficiency,solarShare,panelWatt,solarCapacityKW,panelCount,installedPV,
+          backupLoad,backupHours,bankV,unitV,battAh,dod,battEff,requiredNominalWh,requiredBankAh,seriesCount,parallelStrings,batteryUnits,installedBankAh,installedBankKWh,usableACkWh,
+          maxLoad,pf,surge,safety,inverterKW,inverterKVA,current,voltage,runLength,phase,conductor,dropPct,requiredArea,recommendedCable,actualDropPct};
+        lastSolarResult=result; renderSolarResult(result);
+      }catch(err){alert(err.message||'Please check the entered values.');}
     }
-
-    function calculateSolar() {
-      const connected = getConnectedLoad();
-      const dailyWh = getDailyConsumption();
-      const dailyKWh = dailyWh / 1000;
-
-      const sunHours = parseFloat(document.getElementById('sunHours').value) || 5;
-      const efficiency = (parseFloat(document.getElementById('sysEfficiency').value) || 80) / 100;
-      const solarShare = (parseFloat(document.getElementById('solarShare').value) || 100) / 100;
-      let panelWatt = document.getElementById('panelWatt').value;
-      if(panelWatt === 'custom') panelWatt = parseFloat(document.getElementById('customPanelWatt').value) || 550;
-      else panelWatt = parseFloat(panelWatt);
-
-      const solarCapacity = (dailyKWh * solarShare) / (sunHours * efficiency);
-      const panels = Math.ceil((solarCapacity * 1000) / panelWatt);
-
-      const backupHours = parseFloat(document.getElementById('backupHours').value) || 4;
-      const battVoltage = parseFloat(document.getElementById('battVoltage').value) || 48;
-      const battAh = parseFloat(document.getElementById('battAh').value) || 200;
-      const dod = (parseFloat(document.getElementById('dod').value) || 50) / 100;
-      const batteryEnergy = (connected * backupHours) / (dod * efficiency);
-      const batteries = Math.ceil(batteryEnergy / (battVoltage * battAh));
-
-      const maxLoad = parseFloat(document.getElementById('maxLoad').value) || 3000;
-      const surge = (parseFloat(document.getElementById('surge').value) || 25) / 100;
-      const safety = (parseFloat(document.getElementById('safetyMargin').value) || 20) / 100;
-      const inverter = Math.ceil((maxLoad * (1 + surge) * (1 + safety)) / 1000);
-
-      const loadCurrent = parseFloat(document.getElementById('loadCurrent').value) || 20;
-      const voltage = parseFloat(document.getElementById('voltage').value) || 220;
-      const cableLength = parseFloat(document.getElementById('cableLength').value) || 30;
-      const phase = document.getElementById('phase').value;
-      const conductor = document.getElementById('conductor').value;
-      const voltDropPct = (parseFloat(document.getElementById('voltDrop').value) || 3) / 100;
-      const resistivity = conductor === 'copper' ? 0.017 : 0.028;
-      const factor = phase === 'three' ? 1.732 : 1;
-      const cableArea = (2 * resistivity * cableLength * loadCurrent) / (voltage * voltDropPct * factor);
-      const cableSize = Math.ceil(cableArea);
-
-      document.getElementById('rConnected').textContent = (connected/1000).toFixed(2) + ' kW';
-      document.getElementById('rDaily').textContent = dailyKWh.toFixed(2) + ' kWh';
-      document.getElementById('rSolarCap').textContent = solarCapacity.toFixed(2) + ' kW';
-      document.getElementById('rPanels').textContent = panels + ' × ' + panelWatt + 'W';
-      document.getElementById('rBattery').textContent = (batteryEnergy/1000).toFixed(2) + ' kWh (' + batteries + ' batteries)';
-      document.getElementById('rInverter').textContent = inverter + ' kW / kVA';
-      document.getElementById('rCable').textContent = cableSize + ' mm²';
-
-      document.getElementById('resultCard').style.display = 'block';
-      document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
-
-      drawChart(connected, dailyWh, solarCapacity, batteryEnergy);
+    function renderSolarResult(r){
+      $('rConnected').textContent=fmt(r.load.connected/1000)+' kW';
+      $('rDaily').textContent=fmt(r.dailyKWh)+' kWh/day';
+      $('rSolarCap').textContent=fmt(r.solarCapacityKW)+' kWp required';
+      $('rPanels').textContent=r.panelCount+' × '+fmt(r.panelWatt,0)+' W ('+fmt(r.installedPV)+' kWp installed)';
+      $('rBattery').textContent=fmt(r.requiredBankAh,0)+' Ah required; '+r.batteryUnits+' batteries ('+r.seriesCount+'S × '+r.parallelStrings+'P)';
+      $('rInverter').textContent=fmt(r.inverterKW)+' kW / '+fmt(r.inverterKVA)+' kVA';
+      $('rCable').textContent=r.recommendedCable?fmt(r.recommendedCable,1)+' mm² (voltage-drop estimate)':'Above 300 mm² — specialist design required';
+      $('resultCard').style.display='block'; $('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
+      drawChart(r);
     }
-
-    function resetSolar() {
-      // Reset all input fields to their original defaults
-      document.getElementById('sunHours').value = 5;
-      document.getElementById('sysEfficiency').value = 80;
-      document.getElementById('solarShare').value = 100;
-      document.getElementById('panelWatt').value = '550';
-      document.getElementById('customPanelWrap').style.display = 'none';
-      document.getElementById('customPanelWatt').value = 550;
-      document.getElementById('backupHours').value = 4;
-      document.getElementById('battVoltage').value = '48';
-      document.getElementById('battAh').value = 200;
-      document.getElementById('dod').value = 50;
-      document.getElementById('battType').value = 'lithium';
-      document.getElementById('maxLoad').value = 3000;
-      document.getElementById('surge').value = 25;
-      document.getElementById('safetyMargin').value = 20;
-      document.getElementById('loadCurrent').value = 20;
-      document.getElementById('voltage').value = 220;
-      document.getElementById('cableLength').value = 30;
-      document.getElementById('phase').value = 'single';
-      document.getElementById('conductor').value = 'copper';
-      document.getElementById('voltDrop').value = 3;
-
-      // Reset appliances — clear and re-add defaults
-      document.getElementById('applianceRows').innerHTML = '';
-      appCount = 0;
-
-      addAppliance();
-      document.getElementById('appName1').value = 'Lights';
-      document.getElementById('appQty1').value = 5;
-      document.getElementById('appWatt1').value = 15;
-      document.getElementById('appHours1').value = 6;
-      document.getElementById('appDays1').value = 30;
-
-      addAppliance();
-      document.getElementById('appName2').value = 'Fan';
-      document.getElementById('appQty2').value = 3;
-      document.getElementById('appWatt2').value = 75;
-      document.getElementById('appHours2').value = 8;
-      document.getElementById('appDays2').value = 30;
-
-      addAppliance();
-      document.getElementById('appName3').value = 'Refrigerator';
-      document.getElementById('appQty3').value = 1;
-      document.getElementById('appWatt3').value = 200;
-      document.getElementById('appHours3').value = 24;
-      document.getElementById('appDays3').value = 30;
-
-      // Hide results
-      document.getElementById('resultCard').style.display = 'none';
-
-      // Scroll to top
-      window.scrollTo({top:0, behavior:'smooth'});
+    function drawChart(r){
+      if(!window.Chart)return;
+      const ctx=$('solarChart').getContext('2d'); if(chartInstance)chartInstance.destroy();
+      chartInstance=new Chart(ctx,{type:'bar',data:{labels:['Connected load (kW)','Daily energy (kWh)','PV array (kWp)','Battery bank (kWh)'],datasets:[{label:'Sizing indicators (different units)',data:[r.load.connected/1000,r.dailyKWh,r.installedPV,r.installedBankKWh],backgroundColor:['#4FC3F7','#FFD700','#34D399','#FFA726']}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#EAEDF0'}},y:{beginAtZero:true,ticks:{color:'#EAEDF0'}}}}});
     }
-
-    let chartInstance = null;
-    function drawChart(connected, daily, solar, battery) {
-      const ctx = document.getElementById('solarChart').getContext('2d');
-      if(chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: 'pie',
-        data: {
-          labels: ['Connected Load (W)', 'Daily Energy (Wh)', 'Solar Capacity (W)', 'Battery (Wh)'],
-          datasets: [{
-            data: [connected, daily, solar*1000, battery],
-            backgroundColor: ['#4FC3F7', '#FFD700', '#34D399', '#FFA726']
-          }]
-        },
-        options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#EAEDF0' } } } }
-      });
+    function resetSolar(){
+      $('applianceRows').innerHTML='';appCount=0;
+      const defaults=[['Lights',5,15,6,30],['Fan',3,75,8,30],['Refrigerator',1,200,24,30]];
+      defaults.forEach(a=>{addAppliance();const i=appCount;['appName','appQty','appWatt','appHours','appDays'].forEach((id,j)=>$(id+i).value=a[j]);});
+      const vals={sunHours:5,sysEfficiency:80,solarShare:100,panelWatt:'550',customPanelWatt:550,backupLoad:1500,backupHours:4,battVoltage:'48',batteryUnitVoltage:'12',battAh:200,dod:80,battType:'lithium',batteryEfficiency:90,maxLoad:500,surge:25,safetyMargin:20,powerFactor:.9,loadCurrent:20,voltage:220,cableLength:30,phase:'single',conductor:'copper',voltDrop:3};
+      Object.entries(vals).forEach(([id,v])=>$(id).value=v);
+      $('customPanelWrap').style.display='none';$('resultCard').style.display='none';lastSolarResult=null;
+      window.scrollTo({top:0,behavior:'smooth'});
     }
-
-    function shareSolar(){
-      const conn = document.getElementById('rConnected').textContent;
-      const daily = document.getElementById('rDaily').textContent;
-      const solarCap = document.getElementById('rSolarCap').textContent;
-      const panels = document.getElementById('rPanels').textContent;
-      const battery = document.getElementById('rBattery').textContent;
-      const inverter = document.getElementById('rInverter').textContent;
-      const cable = document.getElementById('rCable').textContent;
-      const msg = `⚡ Solar System Report\n\nConnected Load: ${conn}\nDaily: ${daily}\nSolar: ${solarCap}\nPanels: ${panels}\nBattery: ${battery}\nInverter: ${inverter}\nCable: ${cable}\n\n🔗 coldmatrixtools.com/electrical-solar-calculator.html`;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    function buildReportHTML(r){
+      const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const rows=r.load.items.map(x=>`<tr><td>${safe(x.name)}</td><td>${x.qty}</td><td>${fmt(x.watts,1)} W</td><td>${fmt(x.hours,1)}</td><td>${fmt(x.days,1)}</td><td>${fmt(x.monthWh/30)} Wh/day</td></tr>`).join('');
+      return `<div class="report-brand"><div style="font-size:13px;letter-spacing:2px;color:#9A7415;font-weight:bold">COLDMATRIX TOOLS</div><h1>Electrical Load & Solar System Estimate</h1><p>Preliminary planning report · Generated ${new Date().toLocaleString()}</p></div>
+      <p><b>Important:</b> This is an indicative sizing worksheet, not an electrical design certificate, construction drawing or equipment approval.</p>
+      <h2>1. Appliance schedule and load assessment</h2><table><thead><tr><th>Appliance</th><th>Qty</th><th>Watts each</th><th>Hours/day</th><th>Days/month</th><th>Average Wh/day</th></tr></thead><tbody>${rows}</tbody></table>
+      <p><b>Total connected load:</b> ${fmt(r.load.connected/1000)} kW · <b>Average daily energy:</b> ${fmt(r.dailyKWh)} kWh/day · <b>30-day average:</b> ${fmt(r.load.monthlyWh/1000)} kWh/month</p>
+      <h2>2. PV array estimate</h2><table><tr><th>Daily energy share from PV</th><td>${fmt(r.solarShare*100,1)}%</td></tr><tr><th>Peak sun hours</th><td>${fmt(r.sunHours,1)} h/day</td></tr><tr><th>Assumed overall system performance factor</th><td>${fmt(r.efficiency*100,1)}%</td></tr><tr><th>Calculated PV capacity</th><td>${fmt(r.solarCapacityKW)} kWp</td></tr><tr><th>Selected module</th><td>${fmt(r.panelWatt,0)} W</td></tr><tr><th>Panel count / installed DC capacity</th><td>${r.panelCount} modules / ${fmt(r.installedPV)} kWp</td></tr></table>
+      <h2>3. Battery bank estimate</h2><table><tr><th>Essential backup load and duration</th><td>${fmt(r.backupLoad)} W × ${fmt(r.backupHours,1)} h</td></tr><tr><th>Bank voltage</th><td>${r.bankV} V DC</td></tr><tr><th>Battery unit specification</th><td>${r.unitV} V, ${fmt(r.battAh,0)} Ah each</td></tr><tr><th>Design DoD / battery efficiency</th><td>${fmt(r.dod*100,1)}% / ${fmt(r.battEff*100,1)}%</td></tr><tr><th>Required bank capacity</th><td>${fmt(r.requiredBankAh,0)} Ah</td></tr><tr><th>Indicative battery configuration</th><td>${r.seriesCount} in series × ${r.parallelStrings} parallel strings = ${r.batteryUnits} units</td></tr><tr><th>Installed bank rating</th><td>${fmt(r.installedBankKWh)} kWh nominal; estimated usable AC energy ${fmt(r.usableACkWh)} kWh</td></tr></table>
+      <h2>4. Inverter estimate</h2><table><tr><th>Maximum simultaneous AC load</th><td>${fmt(r.maxLoad)} W</td></tr><tr><th>Power factor</th><td>${fmt(r.pf,2)}</td></tr><tr><th>Surge allowance / safety margin</th><td>${fmt(r.surge*100,1)}% / ${fmt(r.safety*100,1)}%</td></tr><tr><th>Indicative inverter rating</th><td>${fmt(r.inverterKW)} kW real power / ${fmt(r.inverterKVA)} kVA apparent power</td></tr></table>
+      <h2>5. Cable voltage-drop estimate</h2><table><tr><th>Supply configuration</th><td>${r.phase==='three'?'Three-phase (line-to-line voltage entered)':'Single-phase'}</td></tr><tr><th>Conductor / route length</th><td>${r.conductor} / ${fmt(r.runLength,1)} m one-way</td></tr><tr><th>Current / voltage / permitted drop</th><td>${fmt(r.current,1)} A / ${fmt(r.voltage,1)} V / ${fmt(r.dropPct*100,1)}%</td></tr><tr><th>Calculated minimum cross-section</th><td>${fmt(r.requiredArea,2)} mm²</td></tr><tr><th>Next listed standard size</th><td>${r.recommendedCable?fmt(r.recommendedCable,1)+' mm²':'Above 300 mm²; specialist design required'}</td></tr><tr><th>Estimated drop at selected size</th><td>${r.recommendedCable?fmt(r.actualDropPct,2)+'%':'Not available'}</td></tr></table>
+      <h2>6. Assumptions, limitations and engineering checks</h2><ul><li>Appliance daily energy is averaged over a 30-day month using the entered operating days per month.</li><li>PV sizing uses a simplified peak-sun-hours method and one overall performance factor. Seasonal solar resource, orientation, shading, temperature, soiling, degradation, clipping and system architecture require site-specific review.</li><li>Battery sizing is based on the entered essential backup load, DoD, battery efficiency and an assumed 92% inverter efficiency. Battery manufacturer's discharge curves, temperature, ageing, BMS limits and autonomy requirements must be checked.</li><li>Battery string arithmetic assumes compatible identical units and a bank voltage that is an integer multiple of individual battery voltage. Confirm the battery/inverter manufacturer's permitted series/parallel configurations.</li><li>Inverter sizing is an estimate using entered real load, power factor, surge allowance and safety margin. Motor starting current, overload duration, kVA limits and DC input current must be checked against datasheets.</li><li>Cable area is estimated from conductor resistivity and voltage drop only. It does not verify ampacity, short-circuit withstand, protective-device coordination, installation method, ambient temperature, grouping, insulation rating, earthing or local electrical regulations.</li><li>Final design, protection, isolators, fuses, breakers, earthing, PV string voltage/current, MPPT window, charge-controller limits and grid-interconnection requirements must be verified by a qualified electrical/solar professional.</li></ul>
+      <div style="border-top:2px solid #D4AF37;margin-top:22px;padding-top:12px"><b>ColdMatrix Tools</b><p>coldmatrixtools.com · contact@coldmatrixtools.com · +92 333 3228470</p></div>`;
     }
-
-    function downloadSolar(type) {
-      const el = document.getElementById('resultCard');
-      html2canvas(el, { backgroundColor: '#0B0F14', scale: 2, logging: false }).then(canvas => {
-        if (type === 'pdf') {
-          const imgData = canvas.toDataURL('image/jpeg', 0.92);
-          const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF('p', 'mm', 'a4');
-          const imgWidth = 210;
-          const pageHeight = 297;
-          const imgHeight = (canvas.height * imgWidth) / canvas.width;
-          let heightLeft = imgHeight;
-          let position = 0;
-          pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-          heightLeft -= pageHeight;
-          while (heightLeft > 0) {
-            position = heightLeft - imgHeight;
-            pdf.addPage();
-            pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
-            heightLeft -= pageHeight;
+    async function createReportCanvas(){
+      if(!lastSolarResult)throw new Error('Calculate the system before creating a report.');
+      if(!window.html2canvas)throw new Error('Report renderer did not load. Check your internet connection and try again.');
+      let sheet=document.getElementById('solarReportSheet');
+      if(!sheet){sheet=document.createElement('div');sheet.id='solarReportSheet';sheet.className='report-sheet';document.body.appendChild(sheet);}
+      sheet.innerHTML=buildReportHTML(lastSolarResult);
+      return await html2canvas(sheet,{backgroundColor:'#FFFFFF',scale:2,useCORS:true,logging:false});
+    }
+    async function downloadSolar(type){
+      try{
+        const canvas=await createReportCanvas();
+        if(type==='pdf'){
+          if(!window.jspdf?.jsPDF)throw new Error('PDF library did not load. Check your connection and try again.');
+          const {jsPDF}=window.jspdf, pdf=new jsPDF('p','mm','a4');
+          const pageW=210,pageH=297,margin=10,usableW=pageW-margin*2,usableH=pageH-margin*2;
+          const pxPerPage=canvas.width*(usableH/usableW);
+          let y=0,page=0;
+          while(y<canvas.height){
+            const h=Math.min(pxPerPage,canvas.height-y);
+            const slice=document.createElement('canvas');slice.width=canvas.width;slice.height=h;
+            slice.getContext('2d').drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+            if(page>0)pdf.addPage();
+            pdf.addImage(slice.toDataURL('image/jpeg',.94),'JPEG',margin,margin,usableW,(h/canvas.width)*usableW);
+            y+=h;page++;
           }
-          pdf.save('ColdMatrix-Solar-Report.pdf');
-        } else {
-          const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-          const link = document.createElement('a');
-          link.download = 'ColdMatrix-Solar-Report.' + type;
-          link.href = canvas.toDataURL(mime, 0.92);
-          link.click();
+          pdf.save('ColdMatrix-Electrical-Solar-Report.pdf');
+        }else{
+          const mime=type==='jpg'?'image/jpeg':'image/png';
+          const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Image export failed.')),mime,.94));
+          const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ColdMatrix-Electrical-Solar-Report.'+type;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
         }
-      }).catch(() => alert('Could not generate image. Try again.'));
+      }catch(e){alert(e.message||'Could not create the report. Please try again.');}
     }
-
-    function shareToolWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent('Check out this Electrical Load & Solar Calculator from ColdMatrix Tools! ' + window.location.href)); }
-    function copyToolLink(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>alert(window.location.href)); }
-
-   let d; const bar = document.getElementById('cmInstallBar');
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); d = e; });
-window.cmInstallApp = function(){
-  if(d){ d.prompt(); d.userChoice.then(()=>{ d = null; }); }
-  else { alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge'); }
-};
-    // Initial appliance rows
-    addAppliance();
-    document.getElementById('appName1').value = 'Lights';
-    document.getElementById('appQty1').value = 5;
-    document.getElementById('appWatt1').value = 15;
-    document.getElementById('appHours1').value = 6;
-    document.getElementById('appDays1').value = 30;
-
-    addAppliance();
-    document.getElementById('appName2').value = 'Fan';
-    document.getElementById('appQty2').value = 3;
-    document.getElementById('appWatt2').value = 75;
-    document.getElementById('appHours2').value = 8;
-    document.getElementById('appDays2').value = 30;
-
-    addAppliance();
-    document.getElementById('appName3').value = 'Refrigerator';
-    document.getElementById('appQty3').value = 1;
-    document.getElementById('appWatt3').value = 200;
-    document.getElementById('appHours3').value = 24;
-    document.getElementById('appDays3').value = 30;
-
-    document.getElementById('panelWatt').addEventListener('change', function() {
-      document.getElementById('customPanelWrap').style.display = this.value === 'custom' ? 'block' : 'none';
-    });
+    async function shareSolar(){
+      try{
+        const canvas=await createReportCanvas();
+        const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not prepare report image.')),'image/png'));
+        const file=new File([blob],'ColdMatrix-Electrical-Solar-Report.png',{type:'image/png'});
+        if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'ColdMatrix Solar System Report',text:'My preliminary electrical load and solar sizing report.'});}
+        else{
+          const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();
+          const msg='My ColdMatrix Electrical & Solar System Report is ready. I have downloaded the PNG report; please find it attached. '+location.href;
+          window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+          setTimeout(()=>URL.revokeObjectURL(url),10000);
+        }
+      }catch(e){if(e.name!=='AbortError')alert(e.message||'WhatsApp sharing could not be started.');}
+    }
+    function shareToolWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent('Explore the ColdMatrix Electrical Load & Solar System Calculator: '+location.href),'_blank','noopener');}
+    async function copyToolLink(){
+      try{await navigator.clipboard.writeText(location.href);alert('Calculator link copied.');}
+      catch(e){window.prompt('Copy this calculator link:',location.href);}
+    }
+    $('panelWatt').addEventListener('change',function(){$('customPanelWrap').style.display=this.value==='custom'?'block':'none';});
+    $('battType').addEventListener('change',function(){const v={lead:50,gel:50,lithium:80};$('dod').value=v[this.value]||80;});
+    let deferredInstallPrompt=null;
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;});
+    window.cmInstallApp=async function(){
+      if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;}
+      else alert('To install: open your browser menu and choose Install app or Add to Home Screen.');
+    };
+    function initDefaultAppliances(){
+      const defaults=[['Lights',5,15,6,30],['Fan',3,75,8,30],['Refrigerator',1,200,24,30]];
+      defaults.forEach(a=>{addAppliance();const i=appCount;['appName','appQty','appWatt','appHours','appDays'].forEach((id,j)=>$(id+i).value=a[j]);});
+    }
+    initDefaultAppliances();
   </script>
 
   <!-- HTML2Canvas + jsPDF for report generation -->
@@ -941,30 +880,12 @@ window.cmInstallApp = function(){
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How many solar panels do I need for a home?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "An average home using 10 kWh/day might need 8–12 panels of 550W each, depending on peak sun hours."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What battery type is best for solar systems?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Lithium-ion is best for most solar systems due to higher efficiency, longer life, and deeper discharge capability."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does this calculator work for three-phase systems?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, it supports single-phase and three-phase cable sizing."
-        }
-      }
+      {"@type":"Question","name":"Is this a certified solar design?","acceptedAnswer":{"@type":"Answer","text":"No. It provides preliminary estimates. Final design, protection, wiring, PV strings and utility compliance require qualified professional review."}},
+      {"@type":"Question","name":"Why are connected load and backup load separate?","acceptedAnswer":{"@type":"Answer","text":"Connected load totals appliance ratings; backup load is the simultaneous demand the battery must support during an outage."}},
+      {"@type":"Question","name":"What are peak sun hours?","acceptedAnswer":{"@type":"Answer","text":"Peak sun hours are equivalent full-sun hours derived from solar irradiation, not total daylight hours."}},
+      {"@type":"Question","name":"Why show both kW and kVA?","acceptedAnswer":{"@type":"Answer","text":"kW is real power and kVA is apparent power; their relationship depends on power factor."}},
+      {"@type":"Question","name":"Is the cable result a final recommendation?","acceptedAnswer":{"@type":"Answer","text":"No. It estimates voltage drop only. Ampacity, installation conditions, protection, temperature and local rules must also be checked."}},
+      {"@type":"Question","name":"Can a grid-tied system run during a power cut?","acceptedAnswer":{"@type":"Answer","text":"Usually not unless it has an approved backup function and safe grid isolation."}}
     ]
   }
   </script>
@@ -994,15 +915,27 @@ window.cmInstallApp = function(){
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
+  /* 3. Compact single-row install bar; preserve existing PWA action */
   .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+    width: 92% !important; max-width: 420px !important; margin: 12px auto !important;
+    padding: 8px 12px !important; border-radius: 50px !important; display: flex !important;
+    flex-direction: row !important; flex-wrap: nowrap !important;
+    justify-content: space-between !important; align-items: center !important;
+    gap: 8px !important; box-sizing: border-box !important; height: auto !important;
+    min-height: 0 !important; text-align: left !important; line-height: 1.15 !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .install-bar { font-size: 0.78rem !important; font-weight: 700 !important; }
+  .install-bar button, #cmInstallBar button {
+    flex: 0 0 auto !important; margin: 0 !important; padding: 5px 12px !important;
+    font-size: 0.75rem !important; border-radius: 999px !important;
+    white-space: nowrap !important; width: auto !important; height: auto !important;
+    min-height: 28px !important;
+  }
+  @media (max-width: 380px) {
+    .install-bar, #cmInstallBar { width: 94% !important; padding: 7px 9px !important; gap: 6px !important; }
+    .install-bar { font-size: 0.72rem !important; }
+    .install-bar button, #cmInstallBar button { padding: 5px 9px !important; font-size: 0.7rem !important; }
+  }
 </style>
 
 <div id="cookie-notice">
@@ -1038,7 +971,13 @@ document.addEventListener("DOMContentLoaded", function() {
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
 <!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
-<script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
+<script>function resetCookieConsent() { try { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); } catch(e) {} location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+<style>
+.btn-calc,.btn-calc:hover,.btn-calc:focus{background:linear-gradient(135deg,#FFE680 0%,#D4AF37 52%,#A77B16 100%)!important;color:#111827!important;border:2px solid #F7D979!important}
+.install-bar,#cmInstallBar{border-radius:999px!important}
+.install-bar button,#cmInstallBar button{border-radius:999px!important}
+.whatsapp-float i{font-size:1.55rem}
+</style>
 </body>
 </html>

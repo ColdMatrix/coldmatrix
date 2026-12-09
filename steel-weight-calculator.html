@@ -20,16 +20,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Steel Weight Calculator – Plates, Bars, Pipes & Beams | ColdMatrix</title>
-  <meta name="description" content="Calculate the weight of steel plates, round bars, pipes and beams using metric or imperial dimensions and weight units.">
+  <meta name="description" content="Estimate theoretical weight for steel plates, round bars, pipes and selected IPE, HEA, UPN and angle sections. Supports metres or feet, kilograms, tonnes, pounds and short tons.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="ColdMatrix Steel Weight Calculator — Plates, Bars, Pipes & Beams">
-  <meta property="og:description" content="Calculate steel weight in kg/tons or lb/short tons. Works with feet or meters.">
+  <meta property="og:description" content="Estimate plate, bar, pipe and selected rolled-section weight in metric or imperial units.">
   <meta property="og:url" content="https://coldmatrixtools.com/steel-weight-calculator.html">
   <meta property="og:image" content="https://coldmatrixtools.com/steel_weight_calc.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ColdMatrix Steel Weight Calculator — Plates, Bars, Pipes & Beams">
-  <meta name="twitter:description" content="Calculate steel weight in kg/tons or lb/short tons. Works with feet or meters.">
+  <meta name="twitter:description" content="Estimate plate, bar, pipe and selected rolled-section weight in metric or imperial units.">
   <meta name="twitter:image" content="https://coldmatrixtools.com/steel_weight_calc.jpg">
   <meta name="theme-color" content="#0A0F14">
   <link rel="manifest" href="manifest.json">
@@ -316,7 +316,16 @@
     footer a { color:var(--gold-bright); text-decoration:none; font-weight:600; }
     .whatsapp-float { position:fixed; bottom:20px; right:20px; z-index:999; width:48px; height:48px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,0.4); text-decoration:none; color:#fff; font-size:1.3rem; }
 
-    #shareCapture { display:none !important; position:absolute !important; left:-9999px !important; visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+    #shareCapture { position:absolute !important; left:-100000px !important; top:0 !important; width:794px !important; display:block !important; visibility:visible !important; opacity:1 !important; pointer-events:none !important; z-index:-1 !important; }
+    .steel-report{width:794px;min-height:1123px;background:#fff;color:#182230;padding:42px 48px;font-family:Arial,sans-serif;font-size:13px;line-height:1.55;box-sizing:border-box}
+    .sr-head{background:#101c31;color:#fff;padding:28px 30px;border-bottom:5px solid #d4af37;margin-bottom:22px}
+    .sr-brand{font-size:22px;font-weight:900;letter-spacing:2px;color:#f0c64d}.sr-kicker{font-size:10px;letter-spacing:2px;margin-top:15px;color:#d6dce5}
+    .sr-head-small{padding-bottom:22px}.sr-head h1{font-size:27px!important;color:#fff;margin:8px 0!important}.sr-head p{margin:0;color:#d6dce5}
+    .steel-report section{margin:20px 0;break-inside:avoid}.steel-report h2{font-size:16px!important;color:#14243c;border-bottom:2px solid #d4af37;padding-bottom:7px;margin:0 0 10px!important}
+    .steel-report table{width:100%;border-collapse:collapse}.steel-report th,.steel-report td{padding:8px 10px;border-bottom:1px solid #e3e7ec;text-align:left;vertical-align:top}
+    .steel-report th{width:38%;color:#536174;font-weight:600}.steel-report td{font-weight:700;color:#172437}
+    .sr-meta{display:flex;justify-content:space-between;gap:20px;padding:12px 14px;background:#f2f5f8}.sr-meta div{display:flex;flex-direction:column}.sr-meta span{font-size:10px;color:#6a7685}.sr-total{background:#edf4fb;border-left:5px solid #d4af37;padding:15px 18px;margin-bottom:12px;display:flex;flex-direction:column}.sr-total span{font-size:11px;color:#566477}.sr-total strong{font-size:27px;color:#122b4b}.sr-total small{font-size:12px;color:#536174}
+    .steel-report li{margin:5px 0}.sr-page{margin:0 0 24px 0}.sr-note{margin-top:28px;padding:12px 14px;background:#fff8e5;border-left:4px solid #d4af37;color:#5b4b24;font-size:11px}.steel-report footer{border-top:2px solid #d4af37;margin-top:26px;padding-top:15px;text-align:center;color:#536174;font-size:11px}.steel-report footer strong{color:#122b4b;font-size:14px}
 
     @media (max-width:600px){
       .grid2, .grid3 { grid-template-columns:1fr; }
@@ -395,7 +404,7 @@ h3 { margin-bottom: 16px !important; }
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
-    <p class="subtitle">Calculate the exact weight of steel plates, round bars, pipes, and beams instantly — with support for meters or feet, kg/tons or lb/short tons, and 9 material types. Built for engineers, fabricators, and builders.</p>
+    <p class="subtitle">Estimate the theoretical weight of plates, round bars, pipes and selected standard sections. Work in metres or feet, with results in kilograms, metric tonnes, pounds or US short tons.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share Steel Weight Calculator</div>
@@ -455,7 +464,7 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label id="lblPiLen">Length (m)</label><input type="number" id="piLen" value="6" step="any"></div>
       </div>
       <div class="grid3" id="dimBeam" style="display:none;">
-        <div class="field"><label>Beam Type</label><select id="bType"><option value="ipe">IPE / I-Beam</option><option value="he">HE / H-Beam</option><option value="channel">C-Channel</option><option value="angle">L-Angle</option></select></div>
+        <div class="field"><label>Beam Type</label><select id="bType"><option value="ipe">IPE / I-Beam</option><option value="hea">HEA / H-Beam</option><option value="channel">UPN Channel</option><option value="angle">L-Angle</option></select></div>
         <div class="field"><label>Size / Section (mm)</label><input type="text" id="bSize" value="IPE 200" placeholder="e.g. IPE 200"></div>
         <div class="field"><label id="lblBLen">Length (m)</label><input type="number" id="bLen" value="6" step="any"></div>
       </div>
@@ -464,8 +473,8 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label>Material</label>
           <select id="material" onchange="toggleCustomDensity()">
             <option value="7850" selected>Mild Steel (7850 kg/m³)</option>
-            <option value="8030">Stainless Steel 304 (8030 kg/m³)</option>
-            <option value="7980">Stainless Steel 316 (7980 kg/m³)</option>
+            <option value="8000">Stainless Steel 304 (8000 kg/m³, approximate)</option>
+            <option value="8000">Stainless Steel 316 (8000 kg/m³, approximate)</option>
             <option value="7800">Carbon Steel (7800 kg/m³)</option>
             <option value="7700">Alloy Steel (7700 kg/m³)</option>
             <option value="2700">Aluminum (2700 kg/m³)</option>
@@ -509,10 +518,10 @@ h3 { margin-bottom: 16px !important; }
         <div class="result-item"><div class="val" id="resUnitWt">—</div><div class="lbl" id="lblUnitWt">Unit Weight</div></div>
         <div class="result-item highlight"><div class="val" id="resCost">—</div><div class="lbl">Estimated Cost</div></div>
       </div>
-      <div style="font-size:0.75rem;color:var(--muted);margin-top:16px;border-top:1px solid var(--border);padding-top:12px;text-align:center;">⚠️ Based on nominal dimensions. Actual weight may vary by ±3%.</div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:16px;border-top:1px solid var(--border);padding-top:12px;text-align:center;">⚠️ Theoretical estimate from entered dimensions and selected density. Actual supplied weight varies with product tolerances, section standard and mill data.</div>
     </div>
 
-    <div id="shareCapture"><div style="background:#fff;color:#111;border-radius:10px;padding:28px;font-family:'Inter',sans-serif;width:340px;"><div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:14px;">❄️ ColdMatrix <span style="color:#2196F3;">Steel Weight</span></div><table style="width:100%;border-collapse:collapse;font-size:0.95rem;"><tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Shape</td><td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvShape"></td></tr><tr><td style="padding:10px 0;border-bottom:1px solid #eee;">Weight</td><td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#2196F3;" id="pvWeight"></td></tr><tr><td style="padding:10px 0;">Estimated Cost</td><td style="padding:10px 0;text-align:right;font-weight:800;color:#2196F3;" id="pvCost"></td></tr></table><div style="font-size:0.72rem;color:#666;margin-top:16px;border-top:1px solid #eee;padding-top:10px;">🙏 Thank you for using ColdMatrix Tools — your 24/7 business companion.<br>📧 contact@coldmatrixtools.com &nbsp;💬 +92 333 3228470</div></div></div>
+    <div id="shareCapture" aria-hidden="true"></div>
 
     <div class="share-bar" id="shareBarWrap" style="display:none;">
       <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
@@ -526,100 +535,80 @@ h3 { margin-bottom: 16px !important; }
     <!-- EDUCATIONAL CONTENT — MERGED, NO DUPLICATES, SILVER -->
     <!-- ============================================ -->
     <div class="edu-content">
-      <h2>📖 Steel Weight Calculation — Complete Engineering Guide</h2>
-
-      <p>Steel weight calculation is the process of determining the mass of a steel component based on its shape, dimensions, and material density. It is a fundamental task in construction, fabrication, and engineering projects — helping you estimate material requirements, transportation loads, and overall project costs accurately. Even small errors in weight estimation can lead to significant budget differences or structural safety risks.</p>
-
-      <h3>Why Accurate Weight Matters</h3>
+      <h2>Steel Weight Calculation: Practical Engineering Guide</h2>
+      <p>Steel weight estimation converts a component's geometry into mass using material density. The governing relationship is <strong>mass = volume × density</strong>. For prismatic products, volume is cross-sectional area multiplied by length. This calculator applies that principle to flat plates, solid round bars, circular hollow pipes and a limited catalogue of rolled sections.</p>
+      <h3>1. What the result represents</h3>
+      <p>The result is a <strong>theoretical mass</strong> based on nominal dimensions and selected density. It is useful for preliminary quantity take-offs, transport estimates, comparing alternatives and budgetary costing. It is not a weighbridge reading, mill-certified mass, structural capacity check or substitute for a supplier's current section table and material certificate.</p>
+      <h3>2. Material density and selection</h3>
+      <p>Typical carbon/mild steel density is about <strong>7,850 kg/m³</strong> (7.85 g/cm³). Stainless steel grades, aluminium, copper and brass have different densities. The selector values are representative calculation values, not grade-specific guarantees. If a material certificate or project specification provides a density, use the custom-density option.</p>
       <ul>
-        <li><strong>Cost estimation:</strong> Steel is usually priced by weight. Accurate calculation ensures correct budgeting.</li>
-        <li><strong>Structural safety:</strong> Knowing the exact weight helps engineers design safe foundations and support structures.</li>
-        <li><strong>Transportation planning:</strong> Correct weight ensures you select the right vehicle and avoid overloading.</li>
-        <li><strong>Inventory management:</strong> Accurate weight helps track material usage and reduce wastage.</li>
+        <li><strong>Mild/carbon steel:</strong> commonly estimated at 7,850 kg/m³.</li>
+        <li><strong>Stainless steel 304 and 316:</strong> use the approximate selected value; verify exact grade data for detailed work.</li>
+        <li><strong>Aluminium:</strong> 2,700 kg/m³ is a common general-purpose estimate; alloys vary.</li>
+        <li><strong>Copper and brass:</strong> use the selected nominal density; composition can change the value.</li>
+        <li><strong>Custom density:</strong> enter a positive value in kg/m³ from a reliable material datasheet.</li>
       </ul>
-
-      <h3>Steel Types and Their Densities</h3>
+      <h3>3. Formula for each supported shape</h3>
+      <p><strong>Plate or sheet:</strong> mass = length × width × thickness × density. Length and width are converted to metres; thickness is entered in millimetres and converted to metres. For carbon steel at 7,850 kg/m³, a 1 m² plate weighs approximately 7.85 kg per millimetre of thickness.</p>
+      <p><strong>Solid round bar:</strong> mass = π × (diameter ÷ 2)² × length × density. Diameter is entered in millimetres and converted to metres. For carbon steel, kg/m ≈ diameter² × 0.006165, with diameter in millimetres.</p>
+      <p><strong>Round pipe/tube:</strong> mass = π × (OD² − ID²) ÷ 4 × length × density, where ID = OD − 2 × wall thickness. OD and wall thickness are entered in millimetres. Wall thickness must be positive and less than half the outside diameter. This assumes a uniform circular wall; it does not model weld seam, bevels, coatings or manufacturing tolerances.</p>
+      <p><strong>Rolled beam/section:</strong> mass = published nominal section mass (kg/m) × length. The lookup table contains selected IPE, HEA, UPN and angle sizes. Catalogue mass is used because rolled profiles have fillets and detailed geometry that a simple rectangular approximation cannot capture. Verify the exact designation and current manufacturer's table before ordering.</p>
+      <h3>4. Worked examples (carbon steel at 7,850 kg/m³)</h3>
       <ul>
-        <li><strong>Mild Steel (MS):</strong> 7850 kg/m³ — most common for construction and fabrication</li>
-        <li><strong>Stainless Steel 304:</strong> 8030 kg/m³ — corrosion-resistant, food-grade applications</li>
-        <li><strong>Stainless Steel 316:</strong> 7980 kg/m³ — marine-grade, chemical processing</li>
-        <li><strong>Carbon Steel:</strong> 7800 kg/m³ — high strength, used in structural applications</li>
-        <li><strong>Alloy Steel:</strong> 7700 kg/m³ — enhanced properties for specific uses</li>
-        <li><strong>Aluminum:</strong> 2700 kg/m³ — lightweight, corrosion-resistant</li>
-        <li><strong>Copper:</strong> 8960 kg/m³ — electrical and plumbing applications</li>
-        <li><strong>Brass:</strong> 8500 kg/m³ — decorative, low-friction applications</li>
+        <li><strong>Plate:</strong> 2,000 × 1,000 × 10 mm = 0.020 m³; 0.020 × 7,850 = <strong>157 kg per plate</strong>. Five plates weigh 785 kg theoretically.</li>
+        <li><strong>Round bar:</strong> Ø20 mm × 6 m; mass ≈ <strong>14.80 kg</strong>.</li>
+        <li><strong>Pipe:</strong> OD 60 mm, wall 3 mm, length 6 m; ID = 54 mm; mass ≈ <strong>25.3 kg</strong>.</li>
+        <li><strong>IPE 200:</strong> nominal table mass 22.4 kg/m × 6 m = <strong>134.4 kg</strong>.</li>
       </ul>
-
-      <h3>Common Steel Shapes &amp; Formulas</h3>
+      <h3>5. Units and pricing</h3>
+      <p>Length inputs can be metres or feet. Diameter, wall thickness and plate thickness remain in millimetres. Weight can be displayed as kilograms and metric tonnes, or pounds and US short tons (1 short ton = 2,000 lb; 1 metric tonne = 1,000 kg). The optional rate is interpreted per displayed primary weight unit: per kilogram in metric mode or per pound in imperial mode. Currency is only a label; no foreign-exchange conversion is performed.</p>
+      <h3>6. Quantity, cutting and procurement</h3>
+      <p>Quantity multiplies single-piece mass to give the total. The result does not automatically add cutting loss, scrap, paint, galvanizing, packing or accessories. If a procurement allowance is needed, calculate and state it separately so net theoretical mass is not confused with gross purchase quantity. For fabricated assemblies, include weld metal, plates, stiffeners, bolts and attachments only when they are part of the defined scope.</p>
+      <h3>7. Why theoretical and delivered weights differ</h3>
       <ul>
-        <li><strong>Plate / Sheet:</strong> Weight = Length × Width × Thickness × Density</li>
-        <li><strong>Round Bar:</strong> Weight = π × (Diameter/2)² × Length × Density</li>
-        <li><strong>Pipe / Tube:</strong> Weight = π × ((Outer Diameter/2)² − (Inner Diameter/2)²) × Length × Density</li>
-        <li><strong>Beam / Section:</strong> Uses standard published weight per meter (kg/m) for sections like IPE, HE, Channel, and Angle</li>
+        <li>Manufacturing tolerances affect actual thickness, diameter, wall and section mass.</li>
+        <li>Rolled sections have standard-specific dimensions, root radii and mass tables.</li>
+        <li>Pipe schedules and nominal pipe sizes are not interchangeable with measured outside diameter and wall thickness.</li>
+        <li>Coatings, lining, galvanizing, attachments and fabrication details may change delivered mass.</li>
+        <li>Supplier billing may follow actual scale weight, theoretical weight or contract-specific rules.</li>
       </ul>
-
-      <h3>Applications in Different Industries</h3>
-      <ul>
-        <li><strong>Construction:</strong> Estimating steel for columns, beams, slabs, and reinforcement.</li>
-        <li><strong>PEB (Pre-Engineered Buildings):</strong> Calculating weight of structural components.</li>
-        <li><strong>Fabrication:</strong> Material procurement and cutting plans.</li>
-        <li><strong>Manufacturing:</strong> Raw material costing and inventory management.</li>
-        <li><strong>Logistics:</strong> Determining transport requirements and load capacity.</li>
-        <li><strong>Welding:</strong> Estimating filler material and labor costs based on steel weight.</li>
-      </ul>
-
-      <h3>Unit Conversion Reference</h3>
-      <ul>
-        <li>1 meter = 3.28084 feet</li>
-        <li>1 kg = 2.20462 pounds (lb)</li>
-        <li>1 metric ton = 1000 kg = 2204.62 lb</li>
-        <li>1 short ton = 2000 lb = 907.185 kg</li>
-        <li>1 mm = 0.001 meter</li>
-        <li>1 m³ = 1,000,000,000 mm³</li>
-      </ul>
-
-      <h3>Real-World Example</h3>
-      <p>Suppose you need to calculate the weight of 5 mild steel plates, each 2 meters long, 1 meter wide, and 10 mm thick:</p>
-      <ul>
-        <li>Volume of one plate = 2 × 1 × 0.010 = 0.02 m³</li>
-        <li>Weight of one plate = 0.02 × 7850 = 157 kg</li>
-        <li>Total weight = 157 × 5 = 785 kg</li>
-      </ul>
-
-      <h3>Common Mistakes to Avoid</h3>
-      <ul>
-        <li>Forgetting to convert dimensions to the same unit before calculating.</li>
-        <li>Using the wrong material density (e.g., mild steel vs stainless steel).</li>
-        <li>Ignoring quantity — always multiply by the number of pieces.</li>
-        <li>Not accounting for beams' published weight per meter vs manual volume calculation.</li>
-        <li>Not adding 5–10% wastage for cutting and fabrication losses.</li>
-      </ul>
-
-      <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: How do I know which density to use?</strong><br>A: Mild steel is 7850 kg/m³. Stainless steel is around 8000 kg/m³. Aluminum is 2700 kg/m³. Choose the material that matches your actual component.</p>
-      <p><strong>Q: Can I use feet instead of meters?</strong><br>A: Yes, the calculator has a length unit selector so you can work in meters or feet.</p>
-      <p><strong>Q: What about beams like IPE 200?</strong><br>A: For beams, the calculator uses standard published weight per meter. Just enter the section name (e.g., IPE 200, HE 200A, U 200, L 50x5).</p>
-      <p><strong>Q: How accurate is this steel weight calculator?</strong><br>A: It uses standard industry formulas with ±3% accuracy for nominal dimensions. Actual weight may vary slightly due to manufacturing tolerances.</p>
-      <p><strong>Q: Can I calculate hollow sections?</strong><br>A: Yes, use the Pipe/Tube option and enter outer diameter and wall thickness.</p>
-      <p><strong>Q: What is the rate field for?</strong><br>A: Enter the price per kg (or lb) to get an estimated total cost for your steel.</p>
-      <p><strong>Q: Do I need to add wastage percentage?</strong><br>A: Yes, for project planning, add 5–10% wastage to the calculated weight for cutting and fabrication losses.</p>
-
-      <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you a complete understanding of steel weight estimation — from theory to real-world application.</p>
+      <h3>8. Practical checking procedure</h3>
+      <ol>
+        <li>Confirm product type, grade, section designation and applicable product standard.</li>
+        <li>Use consistent units and verify dimensions from the approved drawing or supplier datasheet.</li>
+        <li>Check quantity and confirm whether the rate is per kg or per lb.</li>
+        <li>For standard rolled sections, compare the lookup value with the supplier's current catalogue.</li>
+        <li>For purchase orders and invoices, use the contractual weighing and tolerance basis.</li>
+      </ol>
+      <h3>9. Rolled-section designations and catalogue checks</h3>
+      <p>Section families are not interchangeable simply because their nominal depth is similar. IPE denotes a European parallel-flange I-section family; HEA is a wide-flange H-section family; UPN is a channel family; and L denotes an angle. Within a family, the suffix and series identify a particular geometry and nominal mass. A designation such as HEA 200 should not be treated as the same item as HEB 200 or HEM 200. Likewise, UPN and other channel series can have different dimensions and kg/m values.</p>
+      <p>The built-in lookup intentionally covers only selected sizes. If the exact section is not listed, do not choose a nearby size as a substitute. Obtain the exact kg/m value from the manufacturer or supplier catalogue and verify the series, dimensional standard and material grade. For non-standard fabricated or welded sections, calculate from the approved cross-section geometry or use the fabricator's verified mass take-off.</p>
+      <h3>10. Metric and imperial pricing example</h3>
+      <p>If a component weighs 100 kg and the display is metric, a rate of PKR 500/kg gives PKR 50,000. If the same component is displayed in pounds, its mass is approximately 220.46 lb; a rate of PKR 2.27/lb gives approximately the same total. The calculator uses the selected display unit as the rate basis, so always confirm the label beside the rate field before entering a quotation rate. Selecting USD, EUR or another currency does not convert a PKR rate.</p>
+      <h3>11. Limits of simplified geometric models</h3>
+      <p>The pipe calculation treats the cross-section as a perfect annulus. It does not account for internal lining, corrosion allowance, ovality, weld bead or end preparation. Plate calculations use a rectangular solid and do not deduct holes, cut-outs or bevels. Round-bar calculations use a perfect circular section. For components with holes, slots, tapers, machined features or complex welded assemblies, break the drawing into measurable simple parts and subtract openings where appropriate, or use a CAD/BOM take-off validated by the responsible engineer.</p>
+      <h3>Frequently asked questions</h3>
+      <p><strong>Can I enter feet?</strong> Yes. Select feet for length fields; thickness, diameter and wall thickness remain in millimetres.</p>
+      <p><strong>Why does the beam result use a table?</strong> Rolled sections have complex geometry. A published nominal kg/m value is more appropriate than treating an I-beam as a solid rectangle.</p>
+      <p><strong>Can I use custom density?</strong> Yes, for plate, round bar and pipe. Beam lookup masses are scaled by selected density relative to 7,850 kg/m³ as an estimate; use a verified section/material table for procurement.</p>
+      <p><strong>Does the price convert currencies?</strong> No. Currency selection labels the entered rate only. Enter the rate in the currency and per-unit basis shown.</p>
+      <p><strong>Will the answer match the weighbridge?</strong> Not necessarily. It is a theoretical estimate; confirm actual mass against supplier documentation or a calibrated scale.</p>
+      <p><strong>Does the calculator include wastage?</strong> No. Add a separately justified allowance when preparing a cutting or procurement schedule.</p>
+      <p style="margin-top:18px;font-weight:800;">Use this calculator for transparent preliminary estimates, and verify final procurement quantities against the applicable product standard, supplier catalogue and mill documentation.</p>
     </div>
 
     <!-- ============================================ -->
     <!-- PAKISTANI SERVICES BLOCK — SILVER -->
     <!-- ============================================ -->
     <div class="pakistani-block">
-      <h2>🏗️ ColdMatrix Advanced Solutions — Steel Fabrication &amp; Structural Supply in Pakistan</h2>
-      <p>Whether you are estimating plates for a Karachi shipyard, round bars for a Lahore fabrication workshop, or beams for a PEB warehouse in Faisalabad, <strong>ColdMatrix Advanced Solutions</strong> provides engineering-grade steel supply and turnkey structural fabrication across Pakistan. We source ASTM A36, A572, and equivalent grades from certified mills — with full mill test certificates on request.</p>
-      <p>Our portfolio includes <strong>PEB warehouses, cold storage steel structures, sandwich panel buildings, industrial sheds, and heavy fabrication</strong> for factories and logistics hubs. Every project is delivered with dimensional accuracy, on-time fabrication, and strict quality control at every stage — from shop drawings to final bolt torque verification on site.</p>
-      <p>Contact our <strong>Karachi engineering desk</strong> for steel weight verification, material quotations, section takeoffs, and factory-stamped technical drawings ready for submission to your consultant or bank.</p>
-      <p style="margin-top:14px; font-weight:800;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
+      <h2>Steel Weight Estimation for Engineering &amp; Fabrication Projects</h2>
+      <p>Steel weight calculations support material take-offs, fabrication planning, preliminary cost estimates and transport planning for warehouses, industrial buildings, cold stores and general fabrication work.</p>
+      <p>For procurement or construction, confirm the material grade, product standard, section designation, nominal dimensions and applicable tolerances with the supplier. Use approved drawings, current manufacturer tables and mill test documentation where required.</p>
+      <p style="margin-top:14px;font-weight:800;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
     </div>
 
     <!-- ============================================ -->
-    <!-- RELATED TOOLS -->
+        <!-- RELATED TOOLS -->
     <!-- ============================================ -->
     <div class="related-tools-section">
         <h3>🔗 Related Tools You Might Need</h3>
@@ -691,7 +680,7 @@ h3 { margin-bottom: 16px !important; }
 
     function densityVal() {
       if (materialSelect.value === 'custom') {
-        return parseFloat(customDensityInput.value) || 7850;
+        return Number(customDensityInput.value);
       }
       return parseFloat(materialSelect.value) || 7850;
     }
@@ -715,6 +704,7 @@ h3 { margin-bottom: 16px !important; }
     document.getElementById('shapeTabs').addEventListener('click', function(e) {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
+      invalidateResult();
       currentShape = btn.dataset.shape;
       document.querySelectorAll('#shapeTabs .tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -748,139 +738,203 @@ h3 { margin-bottom: 16px !important; }
     }
 
     function toMeter(val) { return document.getElementById('lengthUnit').value === 'meter' ? val : val * 0.3048; }
-    function displayWeight(kgValue) { return document.getElementById('weightDisplay').value === 'kgton' ? kgValue : kgValue * 2.20462; }
+    function displayWeight(kgValue) { return document.getElementById('weightDisplay').value === 'kgton' ? kgValue : kgValue * 2.20462262185; }
     function displayTons(kgValue) { return document.getElementById('weightDisplay').value === 'kgton' ? kgValue / 1000 : kgValue / 907.185; }
 
+    // Nominal masses for selected European rolled sections (kg/m).
+    // Verify exact series/designation against the supplier's current catalogue.
     const beamWeights = {
       'IPE 80':6.0, 'IPE 100':8.1, 'IPE 120':10.4, 'IPE 140':12.9, 'IPE 160':15.8, 'IPE 180':18.8, 'IPE 200':22.4,
       'IPE 220':26.2, 'IPE 240':30.7, 'IPE 270':36.1, 'IPE 300':42.2, 'IPE 330':49.1, 'IPE 360':57.1,
       'IPE 400':66.3, 'IPE 450':77.6, 'IPE 500':90.7, 'IPE 550':106, 'IPE 600':122,
-      'HE 100A':16.7, 'HE 120A':19.9, 'HE 140A':24.7, 'HE 160A':30.4, 'HE 180A':35.5, 'HE 200A':42.3,
-      'HE 220A':50.5, 'HE 240A':60.3, 'HE 260A':68.2, 'HE 280A':76.4, 'HE 300A':88.3,
-      'U 80':8.64, 'U 100':10.6, 'U 120':13.4, 'U 140':16.0, 'U 160':18.8, 'U 180':22.0, 'U 200':25.3,
-      'U 220':29.4, 'U 240':33.2, 'U 260':37.9, 'U 280':41.8, 'U 300':46.2,
-      'L 40x4':2.42, 'L 50x5':3.77, 'L 60x6':5.42, 'L 75x6':6.85, 'L 80x8':9.66, 'L 100x10':15.1
+      'HEA 100':16.7, 'HEA 120':19.9, 'HEA 140':24.7, 'HEA 160':30.4, 'HEA 180':35.5, 'HEA 200':42.3,
+      'HEA 220':50.5, 'HEA 240':60.3, 'HEA 260':68.2, 'HEA 280':76.4, 'HEA 300':88.3,
+      'UPN 80':8.64, 'UPN 100':10.6, 'UPN 120':13.4, 'UPN 140':16.0, 'UPN 160':18.8, 'UPN 180':22.0, 'UPN 200':25.3,
+      'UPN 220':29.4, 'UPN 240':33.2, 'UPN 260':37.9, 'UPN 280':41.8, 'UPN 300':46.2,
+      'L 40X4':2.42, 'L 50X5':3.77, 'L 60X6':5.42, 'L 75X6':6.85, 'L 80X8':9.66, 'L 100X10':15.1
     };
 
     function calculate() {
-      const qty = parseFloat(document.getElementById('qty').value) || 1;
-      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const qtyRaw = Number(document.getElementById('qty').value);
+      const rateRaw = Number(document.getElementById('rate').value);
+      const qty = qtyRaw;
+      const rate = rateRaw;
       const sym = document.getElementById('currency').value;
+      const density = densityVal();
       let weightKg = 0;
       let unitDesc = '';
+      const positive = v => Number.isFinite(v) && v > 0;
+      const read = id => Number(document.getElementById(id).value);
+      if (!positive(qty)) { alert('Quantity must be greater than zero.'); return; }
+      if (!Number.isFinite(rate) || rate < 0) { alert('Please enter a valid non-negative rate.'); return; }
+      if (!positive(density)) { alert('Material density must be greater than zero.'); return; }
 
       if (currentShape === 'plate') {
-        let l = toMeter(parseFloat(document.getElementById('pLen').value) || 0);
-        let w = toMeter(parseFloat(document.getElementById('pWid').value) || 0);
-        let t = parseFloat(document.getElementById('pThk').value) || 0;
-        weightKg = l * w * (t/1000) * densityVal() * qty;
-        unitDesc = `${l.toFixed(2)}m × ${w.toFixed(2)}m × ${t.toFixed(1)}mm plate`;
+        const rawL=read('pLen'), rawW=read('pWid'), t=read('pThk');
+        if (![rawL,rawW,t].every(positive)) { alert('Enter positive plate length, width and thickness.'); return; }
+        const l=toMeter(rawL), w=toMeter(rawW);
+        weightKg=l*w*(t/1000)*density*qty;
+        unitDesc=`${rawL} ${document.getElementById('lengthUnit').value==='meter'?'m':'ft'} × ${rawW} ${document.getElementById('lengthUnit').value==='meter'?'m':'ft'} × ${t} mm plate`;
       } else if (currentShape === 'roundbar') {
-        let d = parseFloat(document.getElementById('rDia').value) || 0;
-        let l = toMeter(parseFloat(document.getElementById('rLen').value) || 0);
-        weightKg = Math.PI * (d/2000)**2 * l * densityVal() * qty;
-        unitDesc = `⌀${d.toFixed(1)}mm × ${l.toFixed(2)}m round bar`;
+        const d=read('rDia'), rawL=read('rLen');
+        if (![d,rawL].every(positive)) { alert('Enter a positive round-bar diameter and length.'); return; }
+        const l=toMeter(rawL);
+        weightKg=Math.PI*(d/2000)**2*l*density*qty;
+        unitDesc=`Ø${d} mm × ${rawL} ${document.getElementById('lengthUnit').value==='meter'?'m':'ft'} round bar`;
       } else if (currentShape === 'pipe') {
-        let od = parseFloat(document.getElementById('piOD').value) || 0;
-        let wt = parseFloat(document.getElementById('piWT').value) || 0;
-        let l = toMeter(parseFloat(document.getElementById('piLen').value) || 0);
-        const id = od - 2*wt;
-        weightKg = Math.PI * ((od/2000)**2 - (id/2000)**2) * l * densityVal() * qty;
-        unitDesc = `⌀${od.toFixed(1)}mm × ${wt.toFixed(1)}mm × ${l.toFixed(2)}m pipe`;
+        const od=read('piOD'), wt=read('piWT'), rawL=read('piLen');
+        if (![od,wt,rawL].every(positive) || wt*2>=od) { alert('Pipe dimensions are invalid. Wall thickness must be positive and less than half the outside diameter.'); return; }
+        const l=toMeter(rawL), id=od-2*wt;
+        weightKg=Math.PI*((od/2000)**2-(id/2000)**2)*l*density*qty;
+        unitDesc=`Ø${od} mm OD × ${wt} mm wall × ${rawL} ${document.getElementById('lengthUnit').value==='meter'?'m':'ft'} pipe`;
       } else if (currentShape === 'beam') {
-        const sizeKey = document.getElementById('bSize').value.trim().toUpperCase();
-        let l = toMeter(parseFloat(document.getElementById('bLen').value) || 0);
-        const kgPerM = beamWeights[sizeKey];
-        if (!kgPerM) { alert('Beam size not found. Try e.g. IPE 200, HE 200A, U 200, or L 50x5'); return; }
-        weightKg = kgPerM * l * qty;
-        unitDesc = `${sizeKey} × ${l.toFixed(2)}m beam`;
+        const sizeKey=document.getElementById('bSize').value.trim().toUpperCase().replace(/\s+/g,' ');
+        const rawL=read('bLen');
+        if (!positive(rawL)) { alert('Enter a positive section length.'); return; }
+        const chosenType=document.getElementById('bType').value;
+        const expectedPrefix={ipe:'IPE',hea:'HEA',channel:'UPN',angle:'L'}[chosenType];
+        if(!sizeKey.startsWith(expectedPrefix+' ')){alert('The section designation does not match the selected beam type.');return;}
+        const kgPerM=beamWeights[sizeKey];
+        if (!kgPerM) { alert('Section not found in the built-in table. Check the designation or use a verified catalogue value.'); return; }
+        const l=toMeter(rawL);
+        weightKg=kgPerM*l*(density/7850)*qty;
+        unitDesc=`${sizeKey} × ${rawL} ${document.getElementById('lengthUnit').value==='meter'?'m':'ft'} section`;
       }
+      if (!Number.isFinite(weightKg) || weightKg<=0) { alert('Please enter valid dimensions.'); return; }
 
-      if (weightKg <= 0) { alert('Please enter valid dimensions.'); return; }
+      const unitWt=weightKg/qty;
+      const wtDisp=document.getElementById('weightDisplay').value;
+      const weightPrimary=displayWeight(weightKg);
+      const weightSecondary=displayTons(weightKg);
+      const unitWtDisp=displayWeight(unitWt);
+      const rateBasis=wtDisp==='kgton'?'kg':'lb';
+      const costAmount=rate>0 ? (wtDisp==='kgton'?weightKg:weightKg*2.20462262185)*rate : null;
+      const costStr=costAmount===null?'Not entered':sym+' '+costAmount.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 
-      const unitWt = weightKg / qty;
-      const wtDisp = document.getElementById('weightDisplay').value;
-      const weightPrimary = displayWeight(weightKg);
-      const weightSecondary = displayTons(weightKg);
-      const unitWtDisp = displayWeight(unitWt);
+      document.getElementById('resWeight').textContent=weightPrimary.toLocaleString(undefined,{maximumFractionDigits:2});
+      document.getElementById('resWeight2').textContent=weightSecondary.toLocaleString(undefined,{minimumFractionDigits:3,maximumFractionDigits:3});
+      document.getElementById('resUnitWt').textContent=unitWtDisp.toLocaleString(undefined,{maximumFractionDigits:2});
+      document.getElementById('resCost').textContent=costStr;
+      document.getElementById('resultCard').style.display='block';
+      document.getElementById('shareBarWrap').style.display='grid';
 
-      let costStr = '—';
-      if (rate > 0) {
-        const totalCost = weightKg * rate;
-        costStr = sym + ' ' + Math.round(totalCost).toLocaleString();
-      }
-
-      document.getElementById('resWeight').textContent = weightPrimary >= 1000 ? weightPrimary.toFixed(1) : weightPrimary.toFixed(2);
-      document.getElementById('resWeight2').textContent = weightSecondary.toFixed(3);
-      document.getElementById('resUnitWt').textContent = unitWtDisp.toFixed(2);
-      document.getElementById('resCost').textContent = costStr;
-      document.getElementById('resultCard').style.display = 'block';
-      document.getElementById('shareBarWrap').style.display = 'grid';
-
-      document.getElementById('pvShape').textContent = unitDesc + (qty > 1 ? ` (×${qty})` : '');
-      document.getElementById('pvWeight').textContent = weightPrimary.toFixed(1) + ' ' + (wtDisp === 'kgton' ? 'kg' : 'lb') + ' / ' + weightSecondary.toFixed(3) + ' ' + (wtDisp === 'kgton' ? 'tons' : 'short tons');
-      document.getElementById('pvCost').textContent = costStr;
+      window.currentSteelResult={shape:currentShape,description:unitDesc,quantity:qty,density,weightKg,weightPrimary,weightSecondary,unitWtDisp,weightUnit:wtDisp==='kgton'?'kg':'lb',tonUnit:wtDisp==='kgton'?'metric tonnes':'US short tons',rate,rateBasis,currency:sym,costAmount,costStr,lengthUnit:document.getElementById('lengthUnit').value,material:materialSelect.options[materialSelect.selectedIndex].text,section:currentShape==='beam'?document.getElementById('bSize').value.trim().toUpperCase():''};
+      buildSteelReport();
     }
 
     function resetForm() {
-      document.getElementById('lengthUnit').value = 'meter';
-      document.getElementById('weightDisplay').value = 'kgton';
-      document.getElementById('pLen').value = 2;
-      document.getElementById('pWid').value = 1;
-      document.getElementById('pThk').value = 10;
-      document.getElementById('rDia').value = 20;
-      document.getElementById('rLen').value = 6;
-      document.getElementById('piOD').value = 60;
-      document.getElementById('piWT').value = 3;
-      document.getElementById('piLen').value = 6;
-      document.getElementById('bSize').value = 'IPE 200';
-      document.getElementById('bLen').value = 6;
-      document.getElementById('qty').value = 1;
-      document.getElementById('material').value = '7850';
-      document.getElementById('customDensity').value = 7850;
-      document.getElementById('rate').value = 0;
-      document.getElementById('currency').value = 'PKR';
-      document.getElementById('resultCard').style.display = 'none';
-      document.getElementById('shareBarWrap').style.display = 'none';
+      document.getElementById('lengthUnit').value='meter';
+      document.getElementById('weightDisplay').value='kgton';
+      document.getElementById('pLen').value=2;
+      document.getElementById('pWid').value=1;
+      document.getElementById('pThk').value=10;
+      document.getElementById('rDia').value=20;
+      document.getElementById('rLen').value=6;
+      document.getElementById('piOD').value=60;
+      document.getElementById('piWT').value=3;
+      document.getElementById('piLen').value=6;
+      document.getElementById('bType').value='ipe';
+      document.getElementById('bSize').value='IPE 200';
+      document.getElementById('bLen').value=6;
+      document.getElementById('qty').value=1;
+      document.getElementById('material').value='7850';
+      document.getElementById('customDensity').value=7850;
+      document.getElementById('rate').value=0;
+      document.getElementById('currency').value='PKR';
+      currentShape='plate';
+      document.querySelectorAll('#shapeTabs .tab-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.shape==='plate'));
+      document.querySelectorAll('[id^="dim"]').forEach(el=>el.style.display='none');
+      document.getElementById('dimPlate').style.display='';
+      toggleCustomDensity();
+      document.getElementById('resultCard').style.display='none';
+      document.getElementById('shareBarWrap').style.display='none';
+      window.currentSteelResult=null;
+      document.getElementById('shareCapture').innerHTML='';
       updateLabels();
-      updateShapeVisual(currentShape);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateShapeVisual('plate');
+      window.scrollTo({top:0,behavior:'smooth'});
     }
 
+    function invalidateResult(){
+      window.currentSteelResult=null;
+      document.getElementById('resultCard').style.display='none';
+      document.getElementById('shareBarWrap').style.display='none';
+      document.getElementById('shareCapture').innerHTML='';
+    }
+
+
+    function escHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function buildSteelReport(){
+      const r=window.currentSteelResult;if(!r)return;
+      const date=new Date().toLocaleString();
+      const row=(label,value)=>`<tr><th>${escHTML(label)}</th><td>${escHTML(value)}</td></tr>`;
+      const rateText=r.rate>0?`${r.currency} ${r.rate.toLocaleString()} per ${r.rateBasis}`:'Not provided';
+      const costText=r.costAmount===null?'Not calculated':`${r.currency} ${r.costAmount.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+      const page1=`<article class="steel-report sr-page">
+        <header class="sr-head"><div class="sr-brand">❄ COLDMATRIX</div><div class="sr-kicker">ENGINEERING CALCULATION REPORT</div><h1>Steel Weight Estimate</h1><p>Preliminary theoretical material-weight calculation</p></header>
+        <section class="sr-meta"><div><span>Report generated</span><strong>${escHTML(date)}</strong></div><div><span>Calculation type</span><strong>${escHTML(r.shape.toUpperCase())}</strong></div></section>
+        <section><h2>Calculation Summary</h2><table>${row('Shape / section',r.description)}${row('Quantity',r.quantity)}${row('Material / density selection',r.material)}${row('Density used',`${r.density.toLocaleString()} kg/m³`)}${row('Length input unit',r.lengthUnit==='meter'?'Metres':'Feet')}</table></section>
+        <section><h2>Calculated Results</h2><div class="sr-total"><span>Total estimated weight</span><strong>${r.weightPrimary.toLocaleString(undefined,{maximumFractionDigits:2})} ${r.weightUnit}</strong><small>${r.weightSecondary.toLocaleString(undefined,{minimumFractionDigits:3,maximumFractionDigits:3})} ${r.tonUnit}</small></div><table>${row('Weight per piece',`${r.unitWtDisp.toLocaleString(undefined,{maximumFractionDigits:2})} ${r.weightUnit}`)}${row('Rate basis',rateText)}${row('Estimated material cost',costText)}</table></section>
+        <section><h2>Calculation Method</h2><p>For plates, round bars and pipes, theoretical mass is calculated from nominal geometry × selected density. Standard rolled-section mass is taken from the calculator's limited nominal kg/m lookup table and scaled by selected density relative to 7,850 kg/m³ when a non-default density is selected.</p><p>Length is converted to metres internally. Plate thickness, bar diameter, pipe outside diameter and wall thickness are entered in millimetres. Quantity multiplies single-piece theoretical mass.</p></section>
+        <div class="sr-note">This report is a preliminary estimating aid. Confirm dimensions, grade, product standard and supplier data before procurement.</div>
+      </article>`;
+      const page2=`<article class="steel-report sr-page">
+        <header class="sr-head sr-head-small"><div class="sr-brand">❄ COLDMATRIX</div><div class="sr-kicker">TECHNICAL NOTES &amp; VERIFICATION</div><h1>Assumptions &amp; Limitations</h1><p>Steel Weight Estimate — ${escHTML(date)}</p></header>
+        <section><h2>Important Limitations</h2><ul><li>This is a theoretical estimate, not a mill-certified or weighbridge mass.</li><li>Actual mass may vary with manufacturing tolerances, product standard, section series, material composition and supplier practice.</li><li>Rolled-section values are limited to listed designations. Confirm the exact series and current manufacturer's catalogue before procurement.</li><li>No allowance is included for cutting waste, coating, galvanizing, weld metal, attachments, packing or accessories.</li><li>Currency selection is a label only. No foreign-exchange conversion is applied.</li><li>Use approved drawings, applicable product standards and supplier documentation for final purchase quantities.</li></ul></section>
+        <section><h2>Verification Checklist</h2><ol><li>Confirm product type, grade and section designation.</li><li>Check dimensions against the approved drawing or supplier datasheet.</li><li>Confirm rate basis is per kg or per lb and currency is correct.</li><li>Compare rolled-section mass with the current supplier catalogue.</li><li>Agree whether procurement is based on theoretical or actual scale weight.</li></ol></section>
+        <section><h2>Reference Guidance</h2><p>Use the applicable product standard and manufacturer's current section tables for rolled profiles. Use mill test certificates and contractual weighing/tolerance provisions for acceptance and invoicing. This calculator's built-in section list is a convenience reference, not a complete steel catalogue.</p></section>
+        <footer><strong>ColdMatrix Tools</strong><br>contact@coldmatrixtools.com · +92 333 3228470<br><small>Preliminary estimating aid — verify all dimensions and material data before commercial or engineering use.</small></footer>
+      </article>`;
+      const html=page1+page2;
+      document.getElementById('shareCapture').innerHTML=html;
+    }
     async function captureCanvas(){
-      const el = document.getElementById('shareCapture');
-      el.style.display = 'block';
-      const canvas = await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
-      el.style.display = 'none';
+      if(!window.currentSteelResult)throw new Error('Calculate a result before exporting.');
+      buildSteelReport();
+      const el=document.getElementById('shareCapture');
+      const canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
       return canvas;
     }
+    function canvasToBlob(canvas,type,quality){return new Promise(resolve=>canvas.toBlob(resolve,type,quality));}
     async function downloadResult(type){
-      const canvas = await captureCanvas();
-      if(type === 'pdf'){
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l':'p', unit:'px', format:[canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-Steel-Weight.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Steel-Weight.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
-      }
+      try{
+        const canvas=await captureCanvas();
+        if(type==='pdf'){
+          const {jsPDF}=window.jspdf;
+          const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+          const pages=Array.from(document.querySelectorAll('#shareCapture .sr-page'));
+          for(let i=0;i<pages.length;i++){
+            const pageCanvas=await html2canvas(pages[i],{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
+            if(i>0)pdf.addPage();
+            const usableW=190,usableH=277;
+            const ratio=Math.min(usableW/pageCanvas.width,usableH/pageCanvas.height);
+            const w=pageCanvas.width*ratio,h=pageCanvas.height*ratio;
+            pdf.addImage(pageCanvas.toDataURL('image/jpeg',0.95),'JPEG',(210-w)/2,10,w,h);
+          }
+          pdf.save('ColdMatrix-Steel-Weight-Report.pdf');
+        }else{
+          const mime=type==='jpg'?'image/jpeg':'image/png';
+          const blob=await canvasToBlob(canvas,mime,type==='jpg'?0.94:undefined);
+          const url=URL.createObjectURL(blob),link=document.createElement('a');
+          link.href=url;link.download=`ColdMatrix-Steel-Weight-Report.${type}`;link.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1500);
+        }
+      }catch(err){console.error(err);alert('The report could not be generated. Please check that the export libraries are loaded and try again.');}
     }
     async function shareWhatsApp(){
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob)=>{
-        const file = new File([blob], 'ColdMatrix-Steel-Weight.png', {type:'image/png'});
-        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-          try{ await navigator.share({ files:[file], title:'Steel Weight', text:'Steel weight calculation from ColdMatrix Tools' }); }catch(e){}
-        } else {
-          const link = document.createElement('a'); link.download='ColdMatrix-Steel-Weight.png'; link.href = canvas.toDataURL('image/png'); link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent('Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  💬 +92 333 3228470'), '_blank');
+      try{
+        const canvas=await captureCanvas();
+        const blob=await canvasToBlob(canvas,'image/png');
+        if(!blob)throw new Error('Image export failed');
+        const file=new File([blob],'ColdMatrix-Steel-Weight-Report.png',{type:'image/png'});
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'Steel Weight Estimate',text:'Steel weight estimate from ColdMatrix Tools'});
+        }else{
+          const url=URL.createObjectURL(blob),link=document.createElement('a');
+          link.href=url;link.download=file.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+          window.open('https://wa.me/?text='+encodeURIComponent('I have downloaded the Steel Weight Estimate. Please attach the downloaded report image.'),'_blank');
         }
-      });
+      }catch(err){if(err.name!=='AbortError'){console.error(err);alert('WhatsApp sharing is not available. You can download the report as PDF or image instead.');}}
     }
 
 window.deferredPrompt = null;
@@ -907,57 +961,80 @@ if ('serviceWorker' in navigator) {
       window.open('https://wa.me/?text='+text, '_blank');
     }
     function copyToolLink(){
-      navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>{ alert(window.location.href); });
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>alert(window.location.href));}else{alert(window.location.href);}
     }
 
+    document.querySelectorAll('.card input, .card select').forEach(el=>{
+      el.addEventListener('input',invalidateResult);
+      el.addEventListener('change',invalidateResult);
+    });
     updateLabels();
     updateShapeVisual('plate');
   </script>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ColdMatrix Steel Weight Calculator",
-    "url": "https://coldmatrixtools.com/steel-weight-calculator.html",
-    "applicationCategory": "EngineeringApplication",
-    "description": "Free steel weight calculator for plates, round bars, pipes, and beams. Supports feet or meters, kg/tons or lb/short tons.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ColdMatrix Steel Weight Calculator",
+  "url": "https://coldmatrixtools.com/steel-weight-calculator.html",
+  "applicationCategory": "EngineeringApplication",
+  "description": "Estimate theoretical weight for plates, round bars, pipes and selected IPE, HEA, UPN and angle sections in metric or imperial units.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I know which steel density to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Mild steel is 7850 kg/m³. Stainless steel is around 8000 kg/m³. Aluminum is 2700 kg/m³. Choose the material that matches your actual component."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use feet instead of meters?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, the calculator has a length unit selector so you can work in meters or feet."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does the calculator support beam sections like IPE 200?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, for beams the calculator uses standard published weight per meter. Just enter the section name like IPE 200."
-        }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I enter feet instead of metres?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select feet for length inputs. Plate thickness, diameter and pipe wall thickness remain in millimetres."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "How is steel weight calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator determines theoretical mass from geometry and selected material density. For listed rolled sections it uses a nominal published mass per metre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include cutting wastage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The displayed weight is a theoretical estimate from entered dimensions and quantity. Add any justified cutting or procurement allowance separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does currency selection convert the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Currency is a label only. The rate is interpreted per kilogram in metric display mode or per pound in imperial display mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the calculated weight match the supplier weighbridge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Actual weight can vary with manufacturing tolerances, product standards, material composition and supplier weighing basis. Verify procurement quantities with supplier documentation."
+      }
+    }
+  ]
+}
+</script>
 <!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
 <style>
   /* 1. Premium Cookie Banner */
