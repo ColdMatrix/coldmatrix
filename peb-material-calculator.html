@@ -21,9 +21,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <meta name="robots" content="index, follow">
-  <title>PEB Material Calculator — Steel &amp; Cladding Estimator | ColdMatrix</title>
-  <meta name="description" content="Estimate PEB steel tonnage, roof and wall cladding quantities, and project costs with flexible units and currency options.">
-  <meta name="keywords" content="PEB calculator, pre-engineered building, steel structure calculator, PEB steel weight, warehouse steel estimate, cold storage PEB">
+  <title>PEB Material Calculator: Steel Weight &amp; Cladding Estimate | ColdMatrix</title>
+  <meta name="description" content="Estimate preliminary PEB steel weight, roof and wall cladding areas, and material costs. Explore building components, design inputs, worked examples and estimating limitations.">
+  <meta name="keywords" content="PEB material calculator, pre-engineered building estimator, PEB steel weight estimate, warehouse steel quantity, roof sheeting area, wall cladding estimate, industrial steel building">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="ColdMatrix PEB Material Calculator — Steel &amp; Cladding Estimator">
@@ -606,7 +606,13 @@
       .result-item.highlight .val { font-size: 1.35rem; }
       .whatsapp-float { width: 48px; height: 48px; bottom: 18px; right: 18px; font-size: 1.25rem; }
     }
-  </style>
+  
+    .edu-section table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:.88rem; }
+    .edu-section th { background:#142a46; color:#fff; text-align:left; padding:10px; }
+    .edu-section td { border:1px solid #cbd2da; padding:9px; vertical-align:top; }
+    .edu-section tr:nth-child(even) td { background:#f7f9fb; }
+    .edu-section a { overflow-wrap:anywhere; }
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -620,33 +626,14 @@
   </script>
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Are ColdMatrix tools free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, all ColdMatrix tools are 100% free, ad-free, and require no registration."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How accurate is the PEB Material Calculator?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The calculator uses industry-standard PEB design factors for wind, crane, and collateral loads. For final structural design, always consult a licensed engineer."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does ColdMatrix store my data?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. All calculations are performed locally in your browser. Your data never leaves your device."
-        }
-      }
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"What does the PEB Material Calculator estimate?","acceptedAnswer":{"@type":"Answer","text":"It estimates building footprint, indicative steel weight using a simplified factor model, roof sheeting area, approximate rectangular wall area and optional material cost from user-entered rates."}},
+      {"@type":"Question","name":"Does bay spacing affect the steel weight result?","acceptedAnswer":{"@type":"Answer","text":"No. Bay spacing is recorded as a planning reference only and is not included in the current steel-weight formula. A structural engineer must account for actual frame spacing in the structural design and bill of quantities."}},
+      {"@type":"Question","name":"Can this estimate be used to order structural steel?","acceptedAnswer":{"@type":"Answer","text":"No. It is an early budgeting aid, not structural analysis, member sizing, a procurement bill of quantities or a certified design. Verify all loads, geometry, sections, connections and quantities with a qualified structural engineer."}},
+      {"@type":"Question","name":"Does the wall area include gable triangles and openings?","acceptedAnswer":{"@type":"Answer","text":"No. The current wall-area estimate uses rectangular perimeter multiplied by eave height and an 8 percent allowance. It does not separately model gable triangles, doors, windows or other openings."}},
+      {"@type":"Question","name":"How are costs calculated?","acceptedAnswer":{"@type":"Answer","text":"The calculator multiplies estimated steel weight by the entered steel rate and estimated combined roof and wall sheeting area by the entered sheeting rate. Rates must use the units shown beside each input."}}
     ]
   }
   </script>
@@ -736,35 +723,35 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label id="lblHt">Eave Height (m)</label><input type="number" id="pHt" placeholder="e.g. 6" min="0.01" step="any"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label id="lblBay">Bay Spacing (m)</label><input type="number" id="pBay" placeholder="e.g. 6" min="0.01" step="any"></div>
+        <div class="field"><label id="lblBay">Bay Spacing (m) — optional</label><input type="number" id="pBay" placeholder="e.g. 6 (optional)" min="0.01" step="any"></div>
         <div class="field">
-          <label>Crane / Heavy Load?</label>
+          <label>Crane Selection (adds a broad estimating allowance only)</label>
           <select id="pCrane">
             <option value="0">No overhead crane</option>
-            <option value="1">Light crane (up to 5T)</option>
-            <option value="2">Medium crane (5–15T)</option>
+            <option value="1">Light crane (up to 5T) — +6 kg/m² heuristic</option>
+            <option value="2">Medium crane (5–15T) — +14 kg/m² heuristic</option>
           </select>
         </div>
       </div>
       <div class="field">
-        <label>Wind Zone</label>
+        <label>Wind Exposure Selection (fixed estimate multiplier only)</label>
         <select id="pWind">
-          <option value="0">Low wind (<90 km/h)</option>
-          <option value="1" selected>Inland (110 km/h)</option>
-          <option value="2">Coastal / Cyclonic (130+ km/h)</option>
+          <option value="0">Low selection — ×1.00</option>
+          <option value="1" selected>Inland selection — ×1.05</option>
+          <option value="2">Coastal / cyclonic selection — ×1.12</option>
         </select>
       </div>
       <div class="field">
-        <label>Collateral Load (roof)</label>
+        <label>Collateral Load Selection (factor allowance only)</label>
         <select id="pCollateral">
           <option value="0">None (bare roof)</option>
-          <option value="1" selected>Light (sprinklers, conduit) ~5 kg/m²</option>
-          <option value="2">Medium (HVAC, ceiling) ~10 kg/m²</option>
-          <option value="3">Heavy (solar panels) ~20 kg/m²</option>
+          <option value="1" selected>Light (services) — +1.5 kg/m² factor</option>
+          <option value="2">Medium (HVAC / ceiling) — +3 kg/m² factor</option>
+          <option value="3">Heavy (additional equipment) — +6 kg/m² factor</option>
         </select>
       </div>
       <div class="field">
-        <label>Steel Grade</label>
+        <label>Steel Grade (reference only; no tonnage adjustment)</label>
         <select id="pSteelGrade">
           <option value="a36" selected>A36 (250 MPa) — Standard</option>
           <option value="a572">A572 Gr.50 (345 MPa) — High Strength</option>
@@ -773,12 +760,12 @@ h3 { margin-bottom: 16px !important; }
       </div>
       <div class="field" style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
         <input type="checkbox" id="pMezz" style="width:auto; accent-color:var(--gold);">
-        <label for="pMezz" style="margin:0; cursor:pointer; color:#EAEDF0; font-size:0.88rem;">Include internal mezzanine (adds ~20% steel)</label>
+        <label for="pMezz" style="margin:0; cursor:pointer; color:#EAEDF0; font-size:0.88rem;">Include internal mezzanine (+20% preliminary factor allowance; not a design calculation)</label>
       </div>
 
       <div class="checkbox-row">
         <input type="checkbox" id="pInsulated">
-        <label for="pInsulated">Insulated (sandwich panel) roof &amp; walls — for cold storage &amp; temperature-controlled buildings</label>
+        <label for="pInsulated">Insulated (sandwich panel) roof &amp; walls — recorded for the report; no automatic steel-weight adjustment</label>
       </div>
 
       <div class="building-visual">
@@ -799,7 +786,7 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label id="lblSheetRate">Sheeting Rate (per sqm)</label><input type="number" id="pSheetRate" value="0" step="any"></div>
       </div>
       <div class="field" style="max-width:220px; margin-top:14px;">
-        <label>Currency</label>
+        <label>Currency (display label only; rates are not converted)</label>
         <select id="pCurrency">
           <option value="PKR" selected>🇵🇰 PKR</option>
           <option value="USD">🇺🇸 USD</option>
@@ -842,7 +829,7 @@ h3 { margin-bottom: 16px !important; }
 
       <div style="margin-top: 20px; text-align: center;">
         <button class="btn-calc" style="padding:14px; font-size:1rem;" onclick="openLeadModal()">
-          📥 Download Certified Technical Estimate &amp; Material Specification PDF
+          📥 Request Detailed PEB Estimate Report (PDF)
         </button>
       </div>
 
@@ -853,30 +840,139 @@ h3 { margin-bottom: 16px !important; }
       </div>
     </div>
 
-    <!-- STRUCTURAL ENGINEERING — SILVER -->
+    <!-- COMPREHENSIVE PEB EDUCATIONAL CONTENT -->
     <div class="edu-section">
-      <h2>🏗️ Structural Engineering Behind PEB Steel Design</h2>
-
-      <p>Pre-Engineered Buildings (PEB) are designed according to the <strong>MBMA (Metal Building Manufacturers Association)</strong> design philosophy and validated against the local building code — typically <strong>ASCE 7</strong> (US), <strong>Eurocode 3</strong> (Europe), or <strong>UBC 97</strong> (Pakistan and Middle East). These codes define how a steel structure must respond to four primary load types: <strong>Dead Load</strong> (permanent weight of steel, roof, insulation), <strong>Live Load</strong> (temporary loads like workers, maintenance equipment, and collateral loads such as sprinklers or solar panels), <strong>Wind Load</strong> (lateral force from wind on the building envelope), and <strong>Seismic Load</strong> (ground acceleration in earthquake zones).</p>
-
-      <p><strong>Why Wind Load Dominates in Coastal Pakistan:</strong> In areas like Karachi, Port Qasim, and coastal Balochistan, wind speeds can reach 130–150 km/h during cyclonic events. Wind load on a PEB is calculated as <strong>P = 0.00256 × V² × Cd</strong> (in imperial units), where V is the basic wind speed and Cd is the drag coefficient based on building shape and height. A coastal warehouse with a 130 km/h wind zone can require 12–20% more steel than the same building in a 90 km/h inland zone — because the columns, rafters, and bracing must resist the additional lateral force.</p>
-
-      <p><strong>Bay Spacing and Steel Optimization:</strong> The distance between frames directly impacts steel weight. At 6m bay spacing, a typical warehouse uses 10–12 kg/m² of steel. At 8m spacing, the same building needs 9–10 kg/m² — less steel per square meter because fewer frames are needed. However, each frame becomes heavier to handle the increased span. The optimal bay spacing (6–8m for most warehouses) balances fewer frames against heavier members to achieve the lowest total cost.</p>
-
-      <p><strong>Why Higher-Grade Steel Saves Money:</strong> Using A572 Gr.50 (345 MPa yield strength) instead of A36 (250 MPa) allows the structural engineer to use thinner steel sections for the same load capacity — reducing overall steel weight by 12–15%. Although the steel costs slightly more per ton, the total project cost is often lower because fewer tons are needed.</p>
-
-      <div class="gold-line">✅ This calculator applies MBMA-style design factors for wind, crane, and collateral loads — giving you a defensible preliminary estimate for budgeting and structural planning.</div>
+      <h2>🏗️ PEB Structural Systems: How an Industrial Steel Building Works</h2>
+      <p>A pre-engineered metal building is a coordinated structural and enclosure system. Its efficiency comes from designing the primary frames, secondary members, bracing, roof and wall cladding, connections and accessories as an integrated package—not simply from using steel instead of concrete. The building geometry, occupancy, site exposure, clearances, equipment and future expansion requirements all influence the final arrangement.</p>
+      <h3>Common structural configurations</h3>
+      <ul>
+        <li><strong>Clear-span rigid frame:</strong> A portal-type frame spans between exterior columns without intermediate columns. It provides unobstructed floor space for storage, production and vehicle movement. Increasing span generally changes rafter depth, haunch geometry, stability demands and steel tonnage.</li>
+        <li><strong>Multi-span / interior-column frame:</strong> One or more internal column lines divide the roof into shorter spans. This may reduce the demand on individual rafters, but columns can obstruct circulation, racking, machinery or future layouts. Foundation locations and operational clearances must be coordinated.</li>
+        <li><strong>Single-slope frame:</strong> The roof falls in one direction. It can suit site drainage constraints, lean-to additions and certain industrial layouts, but drainage, eave heights and wind response need project-specific design.</li>
+        <li><strong>Multi-gable or modular frame:</strong> Multiple roof ridges or repeated structural modules serve wider facilities. Internal gutters, valleys, drainage capacity, expansion joints and differential movement require careful detailing.</li>
+        <li><strong>Truss-supported building:</strong> A truss can be considered for selected long-span or special geometry applications. It is not automatically lighter or cheaper; fabrication complexity, depth, bracing, transport and erection all matter.</li>
+      </ul>
+      <h3>Primary, secondary and stability systems</h3>
+      <p><strong>Primary framing</strong> commonly includes rigid-frame columns and rafters, end-wall frames, interior columns where required, crane-supporting columns and major transfer members. These members carry the principal gravity and lateral actions to the foundations.</p>
+      <p><strong>Secondary framing</strong> commonly includes roof purlins, wall girts, eave struts, flange braces and framing around openings. Purlins support roof cladding and transfer roof actions to the rafters; girts support wall cladding and transfer wall actions to columns or end-wall framing. Their spacing depends on cladding capacity, wind pressure/suction, member span, restraint and serviceability.</p>
+      <p><strong>Bracing and diaphragm systems</strong> provide stability along and across the building. Roof-plane bracing, wall X-bracing, portalised bays, flange restraints and designed diaphragm action may be used in different combinations. Cladding should not be assumed to act as a structural diaphragm unless the system, fasteners, edge details and design method explicitly justify it.</p>
+      <div class="gold-line">A PEB is not just a row of portal frames. The load path must be continuous from roof and wall surfaces through secondary members, primary frames, bracing, base plates, anchor rods and foundations into the supporting soil.</div>
     </div>
 
-    <!-- PAKISTANI / GLOBAL BLOCK — SILVER -->
     <div class="edu-section">
-      <h2>🏗️ Pre-Engineered Steel Buildings (PEB) &amp; Industrial Civil Contracting in Pakistan</h2>
-      <p>Planning an industrial production facility, multi-story factory layout, or logistical hub in Pakistan? Our PEB Material Calculator provides structural steel weight baselines using international AISC configurations, fine-tuned for local construction realities. <strong>ColdMatrix</strong> offers complete turnkey solutions from concrete foundation casting to final structural steel erection.</p>
-      <p>Our portfolio covers a wide range of industrial structures — from clear-span warehouses and cold storage PEB halls to factory sheds, textile units, packaging plants, and aircraft hangars. Whether your project is in Karachi, Lahore, Islamabad, Faisalabad, or the industrial corridors of Balochistan, we deliver PEB structures engineered to international standards and fabricated locally for cost efficiency.</p>
-      <p>We work with premium-grade structural steel (ASTM A36, A572, and equivalent), hot-dip galvanized purlins and girts for corrosion resistance in coastal climates, and precision bolted connections tested for wind and seismic loads. Our in-house fabrication ensures dimensional accuracy, on-time delivery, and strict quality control at every stage — from shop drawings to final bolt torque verification on site.</p>
-      <p>Every project begins with a <strong>free preliminary consultation</strong>. Our engineers match your building dimensions, crane requirements, and site conditions against real steel pricing — giving you an honest, transparent estimate before you commit to a single rupee.</p>
-      <p>Contact our <strong>Karachi engineering desk</strong> for site evaluations, soil test matching, formal commercial bidding documentation, and factory-stamped technical drawings ready for submission to your project consultant.</p>
-      <p style="margin-top:14px; font-weight:800; color:#A07828;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
+      <h2>📐 Building Geometry, Bay Spacing & Roof Configuration</h2>
+      <h3>Understand the dimensions before estimating</h3>
+      <ul>
+        <li><strong>Building length:</strong> Usually measured along the ridge/eave direction and affects the number and spacing of transverse frames, end-wall geometry and longitudinal bracing layout.</li>
+        <li><strong>Clear span / width:</strong> The transverse distance between the frame support lines. Confirm whether the entered width is the outside building width, column centreline span or clear internal width.</li>
+        <li><strong>Eave height:</strong> The vertical dimension to the eave reference point. Confirm whether the project requires clear internal height below haunches, crane hook height or finished-floor-to-eave height.</li>
+        <li><strong>Roof slope:</strong> Expressed as a ratio, percentage or degrees. It changes roof surface area, ridge height, drainage behaviour and the geometry of rafters and end walls.</li>
+        <li><strong>Bay spacing:</strong> The longitudinal distance between primary frame lines. It influences the number of frames and the spans and demands on purlins/girts. It is a design variable—not a universal kg/m² multiplier.</li>
+      </ul>
+      <h3>Illustrative bay-count example</h3>
+      <p>For a 42 m long building with a nominal 6 m frame spacing, a simple regular layout has seven bays and eight frame lines (42 ÷ 6 = 7; plus one end frame line). This is a geometric planning count only. Actual end-wall framing, expansion joints, irregular end bays, canopies and internal supports can change the arrangement. The current calculator records bay spacing and reports an approximate line count, but does not use bay spacing to calculate steel tonnage.</p>
+      <h3>Roof surface area: why a fixed allowance is only approximate</h3>
+      <p>For a symmetrical duo-pitch roof, a simplified geometric check can be made by finding the sloping rafter length from half-span and roof rise, then multiplying the slope length by building length and the number of roof planes. For one plane, slope length = √[(half-span)² + (roof rise)²]. This excludes overhangs, gutters, laps and special roof geometry. The calculator instead applies a 6% allowance to footprint area as a quick placeholder; it is not a substitute for roof geometry or a cladding take-off.</p>
+      <h3>Roof drainage and weather detailing</h3>
+      <p>Roof slope, rainfall intensity, gutter size, downpipe spacing, valley concentration, overflow routes and maintenance access should be coordinated. Ponding, blocked outlets, wind-driven rain and inadequate flashing can cause problems even when the primary steel frame is adequate.</p>
+    </div>
+
+    <div class="edu-section">
+      <h2>⚖️ PEB Design Loads & Engineering Checks</h2>
+      <p>Loads are not interchangeable with the calculator's three selectable estimating factors. A structural engineer establishes site-specific actions and combinations using the governing building regulations and material standards. The design basis should be documented before a manufacturer or fabricator prepares final member sizes and connection details.</p>
+      <ul>
+        <li><strong>Dead load:</strong> Self-weight of frames, purlins, girts, bracing, roof/wall sheets, insulation, ceilings, permanent services and fixed equipment.</li>
+        <li><strong>Roof live / maintenance load:</strong> Temporary maintenance and access actions required by the governing code. Do not confuse this with a general collateral allowance.</li>
+        <li><strong>Wind actions:</strong> Depend on basic wind speed, exposure/terrain, topography, building height and dimensions, internal pressure, openings, roof zones and external pressure coefficients. Both pressure and suction/uplift must be checked.</li>
+        <li><strong>Seismic actions:</strong> Depend on site seismic hazard, soil/site class, structural system, importance, response characteristics, ductility and detailing. A generic “coastal” selection is not a seismic design input.</li>
+        <li><strong>Rain, ponding and snow:</strong> Applicable environmental actions depend on location, roof geometry and local code. Drainage blockage and ponding stability may need specific checks.</li>
+        <li><strong>Collateral and auxiliary loads:</strong> Sprinklers, cable trays, lighting, ducts, ceilings, solar panels, suspended services and future equipment should be quantified and located. A simple menu category cannot replace their actual weights and support points.</li>
+        <li><strong>Crane loads:</strong> Include crane bridge and trolley effects, lifted load, wheel loads, impact/dynamic effects, transverse surge, longitudinal traction, fatigue where relevant, runway beam and column checks, clearances and serviceability. The calculator's “light” and “medium” selections are only broad estimating flags.</li>
+        <li><strong>Special actions:</strong> Temperature movement, accidental impact, equipment vibration, blast, flood, corrosion exposure and fire requirements may apply to particular facilities.</li>
+      </ul>
+      <h3>Structural checks beyond strength</h3>
+      <p>Design is not complete after checking member strength. Stability, second-order effects, local buckling, lateral-torsional buckling, connection resistance, base plate and anchor rod behaviour, frame drift, roof deflection, cladding serviceability, ponding, fatigue and erection-stage stability can all govern. The engineer must also coordinate load paths and temporary bracing during erection.</p>
+      <div class="gold-line">The wind, crane, collateral and mezzanine selections in this calculator are rough estimating modifiers only. They do not represent code-prescribed loads, load combinations or verified percentage increases in steel tonnage.</div>
+    </div>
+
+    <div class="edu-section">
+      <h2>🧱 Roof & Wall Cladding, Insulation and Corrosion Protection</h2>
+      <h3>Common enclosure choices</h3>
+      <ul>
+        <li><strong>Single-skin profiled steel:</strong> A common economical enclosure for non-conditioned warehouses and workshops. Select coating, base-metal thickness, profile, fastener pattern and support spacing for the exposure and design pressure.</li>
+        <li><strong>Insulated sandwich panels:</strong> Factory-made metal facings bonded to an insulating core. Panel core type, thickness, joint design, fire performance, facing material, coating, thermal bridges and vapour-control details must suit the building use and applicable requirements.</li>
+        <li><strong>Standing-seam roof:</strong> Concealed-fix systems can accommodate thermal movement and provide a weather-resistant roof when designed and installed as a tested compatible assembly. Clip spacing, seam details, end laps and penetrations matter.</li>
+        <li><strong>Ventilated or liner-sheet assemblies:</strong> May be used where condensation control, acoustic treatment or internal finish requirements call for additional layers. The complete build-up should be assessed for moisture and fire performance.</li>
+      </ul>
+      <h3>Cold stores and temperature-controlled buildings</h3>
+      <p>Cold-store envelopes need more than a thicker panel. The design should address continuous vapour control on the warm side, sealed joints, thermal bridges at columns and base details, floor insulation and vapour barrier, door interfaces, penetrations, hygienic finishes and condensation risk. Refrigeration loads and internal operating temperatures should be coordinated with the enclosure supplier and refrigeration designer.</p>
+      <h3>Coastal and industrial corrosion exposure</h3>
+      <p>Corrosion protection depends on atmospheric category, distance from salt spray, industrial pollutants, condensation, wash-down chemicals, cut edges, fasteners and maintenance access. Specify the coating system and metallic coating by documented performance and project exposure—not simply by colour or a generic “coastal” label. Dissimilar metals should be isolated where galvanic corrosion is possible.</p>
+      <h3>Quantity take-off reminders</h3>
+      <p>A procurement take-off should separately measure roof planes, wall elevations, gable triangles, parapets, canopies, soffits, openings, flashings, gutters, downpipes, ridge/eave trims, corners, closures, fasteners and sealants. Deducting openings is not always a one-for-one saving because framing, trims and reinforcement may be needed around them. The calculator's wall result is only a rough rectangular envelope allowance.</p>
+    </div>
+
+    <div class="edu-section">
+      <h2>🏭 PEB Applications & Practical Project Scenarios</h2>
+      <h3>Warehouse and logistics shed</h3>
+      <p>Priorities often include clear internal floor area, racking clearances, loading dock canopies, large roller-shutter openings, forklift routes, ventilation and future extension. Large openings can affect wind pressure and bracing locations. Confirm door dimensions, dock positions and rack heights before fixing column grids.</p>
+      <h3>Manufacturing plant or workshop</h3>
+      <p>Machine foundations, overhead services, crane runways, vibration, maintenance access, exhaust systems, fire compartments and process-specific loads need early coordination. A building that appears similar externally to a warehouse can require a very different structural and services arrangement.</p>
+      <h3>Cold storage / food processing</h3>
+      <p>Insulated wall and roof panels, hygienic internal surfaces, vapour control, floor insulation, thermal breaks, freezer doors, refrigeration plant loads and condensation management become key. The PEB frame estimate alone does not size refrigeration equipment or establish the thermal envelope.</p>
+      <h3>Workshop with overhead crane</h3>
+      <p>Record crane capacity, bridge/trolley self-weight, wheel loads, wheel spacing, crane class/duty, rail level, hook height, runway length and operating arrangement. Crane loads are concentrated and dynamic; a generic kg/m² uplift cannot size runway beams or supporting columns.</p>
+      <h3>Solar-ready industrial roof</h3>
+      <p>Obtain panel and rail weights, support locations, wind uplift reactions, maintenance access and electrical/fire requirements. A broad “heavy collateral” menu option does not check local point loads, load paths or the additional wind area presented by tilted arrays.</p>
+      <h3>Future expansion</h3>
+      <p>Plan the extension direction, end-wall treatment, future column/rafter continuity, bracing relocation, drainage, fire separation, movement joints and construction sequence. “Easy to extend” is only true when future interfaces are designed and documented in advance.</p>
+    </div>
+
+    <div class="edu-section">
+      <h2>🧮 How This PEB Calculator Works: Formula, Example & Boundaries</h2>
+      <h3>Current calculation sequence</h3>
+      <ol>
+        <li>Convert entered length, span and eave height to metres for internal area calculations.</li>
+        <li>Calculate footprint = building length × building span.</li>
+        <li>Calculate a base heuristic factor = 10 + 0.35 × (span in m − 15) + 0.6 × (eave height in m − 5), with a minimum factor of 9 kg/m².</li>
+        <li>Apply the selected crane addition (+6 or +14 kg/m²), wind selection multiplier (×1.05 or ×1.12), collateral addition (+1.5, +3 or +6 kg/m²) and mezzanine multiplier (×1.20), in the order shown by the tool.</li>
+        <li>Estimated steel mass = footprint × adjusted factor. Steel grade and insulation are recorded but do not create automatic percentage changes in the current formula.</li>
+        <li>Roof area = footprint × 1.06. Approximate wall area = 2 × (length + span) × eave height × 1.08.</li>
+        <li>Cost = steel billable weight × entered steel rate + combined estimated sheeting area × entered sheeting rate. The billable units follow the selected weight and length units.</li>
+      </ol>
+      <h3>Worked example — illustrative calculator output</h3>
+      <p>Assume a rectangular building 40 m long × 20 m span × 6 m eave height, inland wind selection, light collateral selection, no crane, no mezzanine and A36 grade selected. Footprint = 40 × 20 = 800 m². Base factor = 10 + [0.35 × (20 − 15)] + [0.6 × (6 − 5)] = 12.35 kg/m². The inland multiplier gives 12.9675 kg/m²; adding the light collateral allowance gives 14.4675 kg/m². Indicative steel estimate = 800 × 14.4675 = 11,574 kg (11.574 metric tonnes). Roof placeholder area = 848 m². Approximate wall area = 2 × (40 + 20) × 6 × 1.08 = 777.6 m². These are outputs of this heuristic and geometric allowances—not verified quantities for a real project.</p>
+      <h3>Important interpretation</h3>
+      <p>The factor formula is a simplified internal estimating heuristic. It is not published as an MBMA, AISC, ASCE or Pakistan Building Code equation. It does not calculate member sections or analyse a frame. The wind choices are fixed multipliers, not wind-speed calculations. The crane options are flat additions, not crane load analysis. Bay spacing is not used to derive steel tonnage. The roof and wall area allowances do not model the complete building envelope.</p>
+      <h3>Unit and cost examples</h3>
+      <p>If the weight display is set to pounds, the steel quantity is converted from kilograms to pounds before multiplying by the displayed per-pound steel rate. If length is set to feet, the sheeting area is converted from square metres to square feet before applying the per-square-foot sheeting rate. Currency selection changes the displayed currency label only; it does not perform foreign-exchange conversion of the rates you enter.</p>
+    </div>
+
+    <div class="edu-section">
+      <h2>📋 From Preliminary Estimate to a Reliable PEB Bill of Quantities</h2>
+      <p>Before issuing a supplier enquiry or purchase order, assemble a project design brief and request a coordinated, engineer-reviewed material schedule. A useful checklist includes:</p>
+      <ul>
+        <li>Site address, survey, orientation, terrain, exposure, geotechnical/soil report and applicable authority requirements.</li>
+        <li>Building length, support-line span, eave/ridge heights, roof slope, overhangs, clearances, expansion joints and future extension plan.</li>
+        <li>Occupancy, use, design life, fire strategy, importance category, temperature/humidity conditions and operational constraints.</li>
+        <li>Documented dead, live, wind, seismic, rain/snow, collateral, solar, crane, equipment and other applicable design actions.</li>
+        <li>Primary frame member schedule, secondary member sizes/thicknesses, bracing, connection details, base plates, anchor rods and foundation reactions.</li>
+        <li>Cladding profile, effective cover width, base-metal thickness, coating, insulation core/thickness, joint details, fasteners and accessory schedule.</li>
+        <li>Opening schedule, doors, windows, louvers, vents, canopies, gutters, downpipes, ridge/eave/corner trims, closures and sealants.</li>
+        <li>Fabrication drawings, erection drawings, inspection/testing plan, coating repairs, packing, transport, lifting plan and site installation scope.</li>
+      </ul>
+      <h3>Standards and technical references</h3>
+      <p>There is no single universal code set for every PEB project. The engineer of record must establish the locally adopted building code and referenced editions. For reference, MBMA publishes metal-building system design resources and its 2024 Metal Building Systems Manual is aligned with the 2024 IBC and ASCE 7-22 framework; AISC 360-22 covers structural steel building design; ASCE/SEI 7-22 addresses minimum design loads in jurisdictions adopting it. Pakistan projects must follow the applicable Pakistan Building Code and authority requirements in force for the project location. Do not assume that an American, European or older UBC edition automatically governs a project in Pakistan.</p>
+      <p><strong>Technical references:</strong> <a href="https://mbma.com/design-resources" target="_blank" rel="noopener">MBMA Design Resources</a> · <a href="https://www.aisc.org/aisc/publications/current-standards/aisc-360" target="_blank" rel="noopener">AISC 360</a> · <a href="https://www.asce.org/publications-and-news/codes-and-standards/asce-sei-7-22" target="_blank" rel="noopener">ASCE/SEI 7-22</a> · <a href="https://www.mohw.gov.pk/SiteImage/Misc/files/Pakistan%20Building%20Code%202007%281%29.pdf" target="_blank" rel="noopener">Pakistan Building Code SP-2007 (official published document; confirm current local adoption and amendments)</a>.</p>
+      <h3>Frequently asked questions</h3>
+      <p><strong>Can this calculator determine the exact steel tonnage?</strong><br>No. It produces a preliminary heuristic estimate. Final tonnage depends on actual structural analysis, member selection, connections, bracing, openings, loads and project details.</p>
+      <p><strong>Does bay spacing change the calculated steel weight?</strong><br>Not in the current model. It is an optional planning input and an approximate frame-line count can be shown in the report. It is not included in the tonnage formula.</p>
+      <p><strong>Does the wall area include gable ends and doors?</strong><br>No. It is a rectangular perimeter-height estimate with an 8% allowance. Gable triangles and openings are not separately modelled.</p>
+      <p><strong>Does the calculator design crane-supporting frames?</strong><br>No. Crane selections only apply broad heuristic additions. Crane runway beams, columns, wheel loads, dynamic effects, fatigue and serviceability require dedicated engineering.</p>
+      <p><strong>Does selecting A572 or S355 reduce the calculated tonnage?</strong><br>No. Steel grade is retained as a project reference, but no automatic reduction is applied because section optimization depends on stability, slenderness, connections, serviceability and the complete design.</p>
+      <p><strong>Does the insulated option add steel weight?</strong><br>It records the enclosure selection but does not apply a universal steel uplift. Actual panel dead load, support spacing, wind actions and thermal details must be considered in the structural design.</p>
+      <p><strong>Can I use the cost result as a quotation?</strong><br>It is only the sum of the entered steel and sheeting rates against estimated quantities. It excludes any unentered items such as foundations, fabrication, erection, fasteners, accessories, freight, taxes, equipment, doors and services.</p>
+      <div class="gold-line">Use this calculator to start a conversation and establish an early budget range. Use project-specific engineering documents and a verified take-off for tendering, procurement and construction.</div>
     </div>
 
     <!-- GALLERY -->
@@ -921,101 +1017,6 @@ h3 { margin-bottom: 16px !important; }
         <span>💬 WhatsApp: <a href="https://wa.me/923333228470" target="_blank">+92 333 3228470</a></span>
         <span>📍 Factory/H.Q: Karachi, Pakistan</span>
       </div>
-    </div>
-
-    <!-- COMPLETE GUIDE — SILVER -->
-    <div class="edu-section">
-      <h2>📘 Pre-Engineered Buildings (PEB): The Complete Material &amp; Design Guide</h2>
-
-      <p>Pre-Engineered Buildings (PEB) are revolutionizing industrial and commercial construction. Unlike conventional buildings built piece by piece on site, PEBs are designed, fabricated, and assembled using standardized sections and components. This results in faster construction, lower cost, and higher strength — making PEB the preferred choice for warehouses, factories, cold storage, showrooms, and aircraft hangars worldwide.</p>
-
-      <h3>What Is a PEB Structure?</h3>
-      <p>A Pre-Engineered Building (PEB) is a steel structure designed, fabricated, and assembled using standardized sections and components. The primary components include rigid frames, columns, rafters, purlins, girts, bracing, and sheeting. Because the components are pre-engineered, they can be optimized for specific loads and spans — reducing material waste and cost.</p>
-
-      <h3>Advantages of PEB Over Conventional Construction</h3>
-      <ul>
-        <li><strong>Faster Construction:</strong> PEBs can be erected in weeks, not months. A typical warehouse can be completed in 6–8 weeks, compared to 6–8 months with conventional methods.</li>
-        <li><strong>Lower Cost:</strong> Optimized design means less steel weight and lower fabrication cost.</li>
-        <li><strong>High Strength &amp; Durability:</strong> Steel's ductility and bolted connections make PEBs safe in seismic zones.</li>
-        <li><strong>Clear Span Flexibility:</strong> Single-span PEBs can achieve 60–70 meters without internal columns.</li>
-        <li><strong>Easy Expansion:</strong> PEBs are designed for future expansion — simply add more bays.</li>
-        <li><strong>Low Maintenance:</strong> Steel requires minimal upkeep compared to wood or concrete.</li>
-      </ul>
-
-      <h3>Key Components of a PEB</h3>
-      <ul>
-        <li><strong>Primary Framing:</strong> Columns, rafters, and beams that form the main structural skeleton.</li>
-        <li><strong>Secondary Framing:</strong> Purlins (roof), girts (walls), eave struts, and bracing that support the sheeting.</li>
-        <li><strong>Roof &amp; Wall Sheeting:</strong> Steel panels (single skin or sandwich panels) that provide enclosure and insulation.</li>
-        <li><strong>Bracing Systems:</strong> Diagonal rods or cables that resist wind and seismic forces.</li>
-        <li><strong>Accessories:</strong> Doors, windows, ventilators, gutters, downspouts, and skylights.</li>
-      </ul>
-
-      <h3>How the PEB Material Calculator Works</h3>
-      <p>This calculator estimates the major material quantities for a PEB based on building dimensions, bay spacing, crane load, and insulation type. It uses typical industry factors to approximate steel weight and sheeting area. While it gives a reliable preliminary estimate for budgeting and planning, final structural design must be done by a licensed engineer using actual load calculations, soil conditions, and local building codes.</p>
-
-      <h3>Key Inputs Explained</h3>
-      <ul>
-        <li><strong>Length &amp; Width:</strong> Determine the building footprint and roof area. Together they define the total floor space.</li>
-        <li><strong>Eave Height:</strong> Affects wall area and steel column weight. Higher eaves need stronger columns.</li>
-        <li><strong>Bay Spacing:</strong> Smaller spacing means more frames but lighter members; larger spacing means fewer frames but heavier sections. Optimal spacing is usually 6–8 meters.</li>
-        <li><strong>Crane Load:</strong> Adds significant steel for crane girders and stronger columns. Always specify cranes upfront.</li>
-        <li><strong>Insulated Panels:</strong> Increases sheeting weight and cost but required for cold storage and temperature-controlled buildings.</li>
-      </ul>
-
-      <h3>Steel Weight Estimation: The Heart of PEB Cost</h3>
-      <p>Steel weight is the primary cost driver in any PEB. It depends on building dimensions, bay spacing, crane load, insulation type, and local wind/seismic factors. Our calculator uses industry-standard factors to estimate steel tonnage:</p>
-      <ul>
-        <li><strong>Standard warehouse without crane:</strong> 10–12 kg/m²</li>
-        <li><strong>With light crane (up to 5T):</strong> 16–20 kg/m²</li>
-        <li><strong>With medium crane (5–15T):</strong> 22–30 kg/m²</li>
-        <li><strong>Cold storage PEB:</strong> 15–20 kg/m² due to thicker panels and additional structural support</li>
-      </ul>
-      <p>Always include a safety factor of 10–15% for connections, plates, and field adjustments.</p>
-
-      <h3>Roof &amp; Wall Sheeting Options</h3>
-      <ul>
-        <li><strong>Single Skin Steel Sheets:</strong> Economical for warehouses where insulation is not critical. Available in corrugated or trapezoidal profiles.</li>
-        <li><strong>Insulated Sandwich Panels:</strong> For temperature-controlled buildings like cold storage. Provide both insulation and structural support.</li>
-        <li><strong>Standing Seam Roofs:</strong> Premium, weather-tight roofing with concealed fasteners.</li>
-      </ul>
-
-      <h3>Foundation Considerations</h3>
-      <p>PEB structures require properly designed foundations to transfer loads to the ground. Common foundation types include isolated footings, strip footings, and raft foundations. Soil testing is essential before design. For poor soils, pile foundations may be required.</p>
-
-      <h3>Real-World Example: 40 m × 20 m × 6 m Warehouse in Karachi</h3>
-      <p>Let's estimate a standard warehouse without crane, using our calculator:</p>
-      <ul>
-        <li><strong>Footprint area:</strong> 800 m² (40 × 20)</li>
-        <li><strong>Eave height:</strong> 6 m</li>
-        <li><strong>Bay spacing:</strong> 6 m</li>
-        <li><strong>Estimated steel weight:</strong> ~9.6 tons (12 kg/m²)</li>
-        <li><strong>Roof sheeting area:</strong> ~848 m² (including slope)</li>
-        <li><strong>Wall sheeting area:</strong> ~777 m² (perimeter × height)</li>
-      </ul>
-      <p>Adding a 5T crane would increase steel weight by approximately 25–30% — adding 2.5–3 tons to the total. Insulated panels would add about 15% to sheeting cost.</p>
-
-      <h3>Common Mistakes to Avoid</h3>
-      <ul>
-        <li><strong>Forgetting crane load:</strong> This can increase steel weight by 30% or more. Always specify cranes upfront.</li>
-        <li><strong>Using only footprint area for walls:</strong> Wall area requires perimeter × height, not just footprint.</li>
-        <li><strong>Not accounting for insulated panels:</strong> Cold storage PEBs need insulated panels — never skip this check.</li>
-        <li><strong>Mixing feet and meters:</strong> Keep units consistent throughout the calculation.</li>
-        <li><strong>Ignoring bay spacing optimization:</strong> Wrong spacing increases steel cost unnecessarily.</li>
-        <li><strong>Not planning for future expansion:</strong> PEBs are easy to expand if designed correctly upfront.</li>
-      </ul>
-
-      <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: Is this calculator accurate enough for ordering steel?</strong><br>A: No, it's for preliminary estimates only. Final ordering requires detailed structural design by a licensed engineer.</p>
-      <p><strong>Q: Can I use it for cold storage PEB?</strong><br>A: Yes. Check the insulated panel option and combine with our Cold Storage Calculator for a complete estimation.</p>
-      <p><strong>Q: Does it include foundation?</strong><br>A: No. It estimates steel and sheeting only. Foundation design is separate and depends on soil conditions.</p>
-      <p><strong>Q: What's the typical steel weight per square meter?</strong><br>A: Standard warehouse without crane: 10–12 kg/m². With crane: 20–35 kg/m². Cold storage: 15–20 kg/m².</p>
-      <p><strong>Q: How much does a PEB warehouse cost?</strong><br>A: Typically $25–45 per m² for a standard warehouse (excluding foundation). This varies by location, steel prices, and specifications.</p>
-      <p><strong>Q: What's the maximum clear span for PEB?</strong><br>A: Single-span PEBs achieve 60–70 meters. Beyond that, multi-span or truss systems are more economical.</p>
-      <p><strong>Q: Are PEBs safe in earthquakes?</strong><br>A: Yes. Steel's ductility and bolted connections make PEBs among the safest structures in seismic zones. Proper bracing design is essential.</p>
-      <p><strong>Q: How long does PEB construction take?</strong><br>A: Typically 4–8 weeks from foundation completion — compared to 4–8 months for conventional construction.</p>
-
-      <div class="gold-line">✅ This guide, combined with our free calculator, gives you a solid foundation for PEB planning — from concept to construction.</div>
     </div>
 
     <!-- RELATED TOOLS — SILVER -->
@@ -1089,8 +1090,8 @@ h3 { margin-bottom: 16px !important; }
   <div id="leadModal" class="lead-modal-overlay">
     <div class="lead-modal">
       <button class="lead-modal-close" onclick="closeLeadModal()">×</button>
-      <h3>💎 Download Your Certified Technical Estimate</h3>
-      <p>Get a professional PDF report you can share with your team or investors. We'll also send you a copy by email.</p>
+      <h3>💎 Request Your PEB Estimate Report</h3>
+      <p>Enter your contact details to request a branded A4 preliminary estimate report. Your report includes the selected inputs, quantities, cost assumptions and engineering limitations.</p>
 
       <div class="lead-form">
         <input type="text" id="leadName" placeholder="Full Name *" required>
@@ -1110,17 +1111,7 @@ h3 { margin-bottom: 16px !important; }
   <!-- MAIN CALCULATOR SCRIPT                       -->
   <!-- ============================================ -->
   <script>
-    // ============ LIVE CURRENCY RATES (silent, harmless) ============
-    const FALLBACK_RATES = { USD:1, EUR:0.92, GBP:0.79, PKR:278.5, AED:3.6725, SAR:3.75, INR:83.2, CNY:7.24, AUD:1.52 };
-    let liveRates = { ...FALLBACK_RATES };
-    async function initLiveRates() {
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        const data = await res.json();
-        if (data && data.rates) liveRates = data.rates;
-      } catch(e) { /* use fallback silently */ }
-    }
-    initLiveRates();
+    // Currency is a display label for the user-entered rates; no FX conversion is performed.
 
     // ============ LABEL UPDATES ============
     function updateLabels() {
@@ -1132,7 +1123,7 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('lblLen').textContent = 'Length (' + (isMetricLen ? 'm' : 'ft') + ')';
       document.getElementById('lblWid').textContent = 'Width / Span (' + (isMetricLen ? 'm' : 'ft') + ')';
       document.getElementById('lblHt').textContent = 'Eave Height (' + (isMetricLen ? 'm' : 'ft') + ')';
-      document.getElementById('lblBay').textContent = 'Bay Spacing (' + (isMetricLen ? 'm' : 'ft') + ')';
+      document.getElementById('lblBay').textContent = 'Bay Spacing (' + (isMetricLen ? 'm' : 'ft') + ') — optional';
       document.getElementById('lblSteelRate').textContent = 'Steel Rate (per ' + (isMetricWt ? 'kg' : 'lb') + ')';
       document.getElementById('lblSheetRate').textContent = 'Sheeting Rate (per ' + (isMetricLen ? 'sqm' : 'sqft') + ')';
       document.getElementById('lblFootprint').textContent = 'Footprint Area (' + (isMetricLen ? 'sqm' : 'sqft') + ')';
@@ -1147,6 +1138,8 @@ h3 { margin-bottom: 16px !important; }
     function fromKg(kg) { return document.getElementById('weightDisplay').value === 'kgton' ? kg : kg * 2.20462; }
     function fromTons(kg) { return document.getElementById('weightDisplay').value === 'kgton' ? kg / 1000 : kg / 907.185; }
     function fromSqMeter(sqm) { return document.getElementById('lengthUnit').value === 'meter' ? sqm : sqm / 0.092903; }
+    function toSqFeet(sqm) { return sqm / 0.092903; }
+    function toPounds(kg) { return kg * 2.2046226218; }
 
     // ============ BUILDING VISUAL UPDATE ============
     function updateBuildingVisual() {
@@ -1167,63 +1160,59 @@ h3 { margin-bottom: 16px !important; }
 
     // ============ MAIN CALCULATION ============
     window.calcPEB = function() {
-      let L = parseFloat(document.getElementById('pLen').value) || 0;
-      let W = parseFloat(document.getElementById('pWid').value) || 0;
-      let H = parseFloat(document.getElementById('pHt').value) || 0;
-      const baySpacing = parseFloat(document.getElementById('pBay').value) || 0;
-      if (![L, W, H, baySpacing].every(value => Number.isFinite(value) && value > 0)) {
-        alert('Please enter valid values greater than zero for Length, Width / Span, Eave Height, and Bay Spacing.');
+      let L = parseFloat(document.getElementById('pLen').value);
+      let W = parseFloat(document.getElementById('pWid').value);
+      let H = parseFloat(document.getElementById('pHt').value);
+      const bayRaw = document.getElementById('pBay').value.trim();
+      const bayInput = bayRaw === '' ? null : Number(bayRaw);
+      if (bayInput !== null && (!Number.isFinite(bayInput) || bayInput <= 0)) { alert('Bay spacing must be greater than zero, or leave it blank.'); return; }
+      const baySpacing = bayInput;
+      if (![L, W, H].every(value => Number.isFinite(value) && value > 0)) {
+        alert('Please enter valid values greater than zero for Length, Width / Span, and Eave Height.');
         return;
       }
-      const crane = parseInt(document.getElementById('pCrane').value);
-      const wind = parseInt(document.getElementById('pWind')?.value || 0);
-      const collateral = parseInt(document.getElementById('pCollateral')?.value || 0);
+      const crane = parseInt(document.getElementById('pCrane').value, 10) || 0;
+      const wind = parseInt(document.getElementById('pWind')?.value || 0, 10);
+      const collateral = parseInt(document.getElementById('pCollateral')?.value || 0, 10);
       const steelGrade = document.getElementById('pSteelGrade')?.value || 'a36';
       const mezz = document.getElementById('pMezz')?.checked || false;
       const insulated = document.getElementById('pInsulated').checked;
-      const steelRate = parseFloat(document.getElementById('pSteelRate').value) || 0;
-      const sheetRate = parseFloat(document.getElementById('pSheetRate').value) || 0;
+      const steelRate = Math.max(0, parseFloat(document.getElementById('pSteelRate').value) || 0);
+      const sheetRate = Math.max(0, parseFloat(document.getElementById('pSheetRate').value) || 0);
       const sym = document.getElementById('pCurrency').value;
 
       L = toMeter(L); W = toMeter(W); H = toMeter(H);
+      const baySpacingM = baySpacing === null ? null : toMeter(baySpacing);
       const footprint = L * W;
 
-      // Base steel factor per m² (MBMA-style)
+      // Transparent preliminary heuristic only; it is not an MBMA/AISC structural design equation.
       let factor = 10 + (W - 15) * 0.35 + (H - 5) * 0.6;
-      if (factor < 9) factor = 9;
-
-      // Crane load addition
+      factor = Math.max(9, factor);
       if (crane === 1) factor += 6;
       if (crane === 2) factor += 14;
-
-      // Wind zone multiplier
       if (wind === 1) factor *= 1.05;
       else if (wind === 2) factor *= 1.12;
-
-      // Collateral load
       if (collateral === 1) factor += 1.5;
       else if (collateral === 2) factor += 3;
       else if (collateral === 3) factor += 6;
-
-      // Mezzanine
       if (mezz) factor *= 1.20;
-
-      // Steel grade (higher grade = lighter sections)
-      if (steelGrade === 'a572') factor *= 0.88;
-      else if (steelGrade === 's355') factor *= 0.85;
-
-      // Insulated panel adds weight
-      if (insulated) factor *= 1.05;
+      // Steel grade and insulated cladding are recorded as inputs only. Their effect is design-specific;
+      // no universal percentage is applied to steel tonnage.
 
       const steelKg = footprint * factor;
-      const roofArea = footprint * 1.06;
+      const roofArea = footprint * 1.06; // preliminary 6% plan-area allowance; replace with roof geometry for BOQ
       const perimeter = 2 * (L + W);
-      const wallArea = perimeter * H * 1.08;
+      const wallArea = perimeter * H * 1.08; // rectangular wall approximation + 8%; gables/openings not modelled
       const totalSheetArea = roofArea + wallArea;
-
-      const steelCost = steelKg * steelRate;
-      const sheetCost = totalSheetArea * sheetRate;
+      const isMetricWt = document.getElementById('weightDisplay').value === 'kgton';
+      const isMetricLen = document.getElementById('lengthUnit').value === 'meter';
+      const steelBillableWeight = isMetricWt ? steelKg : toPounds(steelKg);
+      const sheetBillableArea = isMetricLen ? totalSheetArea : toSqFeet(totalSheetArea);
+      const steelCost = steelBillableWeight * steelRate;
+      const sheetCost = sheetBillableArea * sheetRate;
       const totalCost = steelCost + sheetCost;
+      const approxFrameLines = baySpacingM ? Math.ceil(L / baySpacingM) + 1 : null;
+      window.currentPEBResult = {L,W,H,baySpacing,baySpacingM,approxFrameLines,footprint,roofArea,wallArea,totalSheetArea,steelKg,steelFactor:factor,steelBillableWeight,sheetBillableArea,steelRate,sheetRate,steelCost,sheetCost,totalCost,currency:sym,crane,wind,collateral,steelGrade,mezz,insulated,lengthUnit:document.getElementById('lengthUnit').value,weightUnit:isMetricWt?'kg':'lb'};
 
       const footprintDisp = fromSqMeter(footprint);
       const roofDisp = fromSqMeter(roofArea);
@@ -1231,7 +1220,6 @@ h3 { margin-bottom: 16px !important; }
       const steelDisp = fromKg(steelKg);
       const steelTonsDisp = fromTons(steelKg);
       const costDisp = (steelRate || sheetRate) ? (sym + ' ' + Math.round(totalCost).toLocaleString()) : '—';
-
       document.getElementById('rFootprint').textContent = footprintDisp.toFixed(1);
       document.getElementById('rSteel').textContent = steelDisp.toFixed(1);
       document.getElementById('rSteelTons').textContent = steelTonsDisp.toFixed(3);
@@ -1261,51 +1249,89 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('lengthUnit').value = 'meter';
       document.getElementById('weightDisplay').value = 'kgton';
       document.getElementById('pebResultCard').style.display = 'none';
+      window.currentPEBResult = null;
       updateLabels();
       updateBuildingVisual();
       window.scrollTo({top: 0, behavior: 'smooth'});
     };
 
-    // ============ CAPTURE / DOWNLOAD / SHARE ============
-    async function captureCanvas() {
-      const el = document.getElementById('pebResultCard');
-      return await html2canvas(el, { backgroundColor: '#0B0F14', scale: 2 });
+    // ============ COMPLETE REPORT / DOWNLOAD / SHARE ============
+    function pebReportHTML(leadData) {
+      const d = window.currentPEBResult;
+      if (!d) throw new Error('Please calculate an estimate first.');
+      const lenUnit = d.lengthUnit === 'meter' ? 'm' : 'ft';
+      const areaUnit = d.lengthUnit === 'meter' ? 'm²' : 'ft²';
+      const weightUnit = d.weightUnit;
+      const areaValue = v => d.lengthUnit === 'meter' ? v : toSqFeet(v);
+      const steelValue = d.weightUnit === 'kg' ? d.steelKg : toPounds(d.steelKg);
+      const money = v => d.currency + ' ' + Math.round(v).toLocaleString();
+      const costTotal = (d.steelRate || d.sheetRate) ? money(d.totalCost) : 'Not calculated — enter rates';
+      const date = new Date().toLocaleDateString();
+      const ref = 'CM-PEB-' + Date.now().toString().slice(-8);
+      const client = leadData || {};
+      const rows = [
+        ['Building footprint', areaValue(d.footprint).toFixed(2)+' '+areaUnit, 'Length × width'],
+        ['Indicative structural steel', steelValue.toFixed(1)+' '+weightUnit, (d.steelKg/1000).toFixed(3)+' metric tonnes equivalent'],
+        ['Applied estimating factor', d.steelFactor.toFixed(2)+' kg/m²', 'Simplified heuristic; not a code design calculation'],
+        ['Roof sheeting area', areaValue(d.roofArea).toFixed(2)+' '+areaUnit, 'Plan area + 6% allowance; actual slope geometry not modelled'],
+        ['Approx. wall sheeting area', areaValue(d.wallArea).toFixed(2)+' '+areaUnit, 'Perimeter × eave height + 8%; gables/openings excluded'],
+        ['Combined estimated sheeting', areaValue(d.totalSheetArea).toFixed(2)+' '+areaUnit, 'Roof + estimated rectangular wall area']
+      ];
+      return `<article id="pebA4Report" class="peb-a4-report"><div class="peb-a4-band"></div>
+      <header><div><b>COLDMATRIX ADVANCED SOLUTIONS</b><small>PEB MATERIAL ESTIMATION • PRELIMINARY PLANNING REPORT</small></div><div class="peb-a4-ref"><b>ESTIMATE REPORT</b><br>${date}<br>${ref}</div></header><hr>
+      <h2>1. Client & Project Details</h2><div class="peb-a4-grid">
+      <div><small>Client</small><b>${escapeReport(client.name||'Not provided')}</b></div><div><small>Contact email</small><b>${escapeReport(client.email||'Not provided')}</b></div>
+      <div><small>WhatsApp</small><b>${escapeReport(client.whatsapp||'Not provided')}</b></div><div><small>Location</small><b>${escapeReport([client.city,client.country].filter(Boolean).join(', ')||'Not provided')}</b></div></div>
+      <h2>2. Building Dimensions & Design Selections</h2><div class="peb-a4-grid">
+      <div><small>Length × span × eave height</small><b>${d.L} × ${d.W} × ${d.H} ${lenUnit}</b></div>
+      <div><small>Bay spacing</small><b>${d.baySpacing ? d.baySpacing+' '+lenUnit+' (reference only)' : 'Not supplied'}</b></div>
+      <div><small>Approximate frame lines</small><b>${d.approxFrameLines===null?'Not estimated':d.approxFrameLines+' (rough geometric count only)'}</b></div>
+      <div><small>Crane selection</small><b>${['None','Light crane (up to 5T)','Medium crane (5–15T)'][d.crane]}</b></div>
+      <div><small>Wind selection</small><b>${['Low selection (×1.00)','Inland selection (×1.05)','Coastal/cyclonic selection (×1.12)'][d.wind]}</b></div>
+      <div><small>Collateral load selection</small><b>${['None','Light','Medium','Heavy'][d.collateral]}</b></div>
+      <div><small>Steel grade reference</small><b>${d.steelGrade.toUpperCase()} (no tonnage discount applied)</b></div>
+      <div><small>Mezzanine selection</small><b>${d.mezz?'Selected (+20% heuristic allowance)':'Not selected'}</b></div>
+      <div><small>Insulated enclosure</small><b>${d.insulated?'Selected; no automatic steel uplift':'Not selected'}</b></div></div>
+      <h2>3. Estimated Material Quantities</h2><table><thead><tr><th>Parameter</th><th>Estimated quantity</th><th>Calculation basis / limitation</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+      <h2>4. Optional Material Cost Estimate</h2><table><thead><tr><th>Cost item</th><th>Rate entered</th><th>Estimated amount</th></tr></thead><tbody>
+      <tr><td>Structural steel</td><td>${d.steelRate?money(d.steelRate)+' / '+weightUnit:'Not entered'}</td><td>${d.steelRate?money(d.steelCost):'—'}</td></tr>
+      <tr><td>Roof & wall sheeting</td><td>${d.sheetRate?money(d.sheetRate)+' / '+areaUnit:'Not entered'}</td><td>${d.sheetRate?money(d.sheetCost):'—'}</td></tr>
+      <tr class="total"><td colspan="2">Estimated total of entered items</td><td>${costTotal}</td></tr></tbody></table>
+      <h2>5. Method, Assumptions & Exclusions</h2><p class="report-copy">The steel quantity is generated from a simplified kg/m² factor using building span and eave height, plus selected crane, wind-zone, collateral-load and mezzanine allowances. It is an indicative planning heuristic only. The calculator does not perform structural analysis or optimize member sizes.</p>
+      <p class="report-copy">Roof area uses a 6% allowance over plan area. Wall area uses rectangular perimeter × eave height with an 8% allowance. Actual roof pitch, gable triangles, openings, canopies, internal partitions, trims, laps, wastage and accessory quantities are not individually modelled.</p>
+      <div class="warning"><b>IMPORTANT ENGINEERING LIMITATION</b><br>This document is an automated preliminary estimate—not a structural design, certified engineering report, procurement BOQ or construction drawing. It does not verify site-specific wind/seismic actions, load combinations, snow/rain/flood hazards, frame stability, member capacities, connections, foundations, crane runway forces, deflection or serviceability. Confirm the governing local code, site data, loads, geometry, material grades and quantities with the engineer of record before procurement or construction.</div>
+      <footer><b>ColdMatrix Advanced Solutions</b> • Karachi, Pakistan • +92 333 3228470 • contact@coldmatrixtools.com<br><small>Generated ${new Date().toLocaleString()} • Preliminary planning use only • ${ref}</small></footer></article>`;
     }
-    window.downloadResult = async function(type) {
-      const canvas = await captureCanvas();
-      if (type === 'pdf') {
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({
-          orientation: canvas.width > canvas.height ? 'l' : 'p',
-          unit: 'px',
-          format: [canvas.width, canvas.height]
-        });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-PEB-Estimate.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-PEB-Estimate.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
-      }
-    };
-    window.shareWhatsApp = async function() {
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'ColdMatrix-PEB-Estimate.png', { type: 'image/png' });
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: 'PEB Estimate', text: 'PEB material estimate from ColdMatrix Tools' }); } catch(e) {}
-        } else {
-          const link = document.createElement('a');
-          link.download = 'ColdMatrix-PEB-Estimate.png';
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent('Thank you for using ColdMatrix Tools.\n📧 contact@coldmatrixtools.com | 📞 +92 333 3228470'), '_blank');
-        }
-      });
-    };
+    function escapeReport(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function pebReportCSS() { return `<style>
+      .peb-a4-report{width:794px;box-sizing:border-box;padding:42px 48px 34px;background:#fff;color:#253142;font:12px/1.48 Arial,sans-serif;position:relative}
+      .peb-a4-band{height:10px;background:linear-gradient(90deg,#142a46,#d4af37);position:absolute;top:0;left:0;right:0}
+      .peb-a4-report header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.peb-a4-report header b{font-size:19px;color:#142a46}.peb-a4-report header small{display:block;color:#667085;margin-top:5px;font-size:10px}
+      .peb-a4-ref{text-align:right;font-size:10px;line-height:1.7;color:#667085}.peb-a4-ref b{color:#a07828}.peb-a4-report hr{border:0;border-top:2px solid #d4af37;margin:18px 0}
+      .peb-a4-report h2{font-size:14px;color:#142a46;margin:20px 0 9px;border-bottom:1px solid #e3e8ef;padding-bottom:5px}.peb-a4-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .peb-a4-grid div{background:#f5f7fa;border:1px solid #e4e8ee;border-radius:5px;padding:8px;min-height:42px}.peb-a4-grid small{display:block;color:#687386;font-size:9px}.peb-a4-grid b{font-size:10px;overflow-wrap:anywhere}
+      .peb-a4-report table{width:100%;border-collapse:collapse;font-size:10px}.peb-a4-report th{background:#142a46;color:#fff;text-align:left;padding:8px}.peb-a4-report td{border:1px solid #e0e5eb;padding:7px;vertical-align:top}.peb-a4-report tr:nth-child(even) td{background:#f7f9fb}.peb-a4-report tr.total td{background:#fff4d8;font-weight:bold}
+      .peb-a4-report .report-copy{font-size:10px;margin:7px 0;color:#364152}.peb-a4-report .warning{margin-top:15px;padding:11px 13px;background:#fff8e8;border:1px solid #e4c46d;border-left:4px solid #d4af37;font-size:9px}
+      .peb-a4-report footer{text-align:center;border-top:1px solid #dfe4ea;margin-top:20px;padding-top:9px;font-size:9px}.peb-a4-report footer small{color:#7b8492;font-size:8px}
+    </style>`; }
+    async function pebReportCanvas(leadData) {
+      if (!window.html2canvas) throw new Error('Image export library unavailable.');
+      const host=document.createElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:794px;z-index:-1;background:#fff';
+      host.innerHTML=pebReportCSS()+pebReportHTML(leadData);document.body.appendChild(host);
+      try { return await html2canvas(host.querySelector('#pebA4Report'),{backgroundColor:'#fff',scale:2,useCORS:true,logging:false}); }
+      finally { host.remove(); }
+    }
+    async function canvasBlob(canvas,mime,quality){return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create report image.')),mime,quality));}
+    async function savePEBImage(type,leadData){const canvas=await pebReportCanvas(leadData);const mime=type==='jpg'?'image/jpeg':'image/png';const blob=await canvasBlob(canvas,mime,.94);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ColdMatrix_PEB_Full_Report.'+type;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+    async function savePEBPDF(leadData){
+      if(!window.jspdf?.jsPDF)throw new Error('PDF library unavailable.');
+      const canvas=await pebReportCanvas(leadData);const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+      const pagePixelHeight=Math.floor(canvas.width*(297/210));let page=0;
+      for(let y=0;y<canvas.height;y+=pagePixelHeight){if(page>0)doc.addPage('a4','p');const h=Math.min(pagePixelHeight,canvas.height-y);const slice=document.createElement('canvas');slice.width=canvas.width;slice.height=pagePixelHeight;const ctx=slice.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,slice.width,slice.height);ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);const data=slice.toDataURL('image/jpeg',.92);doc.addImage(data,'JPEG',0,0,210,297,'','FAST');page++;}
+      doc.save('ColdMatrix_PEB_Full_Report_A4.pdf');
+    }
+    window.downloadResult=async function(type,leadData){try{if(!window.currentPEBResult)throw new Error('Please calculate first.');if(type==='pdf')await savePEBPDF(leadData);else if(type==='jpg'||type==='png')await savePEBImage(type,leadData);else throw new Error('Unsupported report format.');}catch(e){console.error(e);alert('Report could not be generated: '+e.message);}};
+    window.shareWhatsApp=async function(){try{if(!window.currentPEBResult)throw new Error('Please calculate first.');const canvas=await pebReportCanvas();const blob=await canvasBlob(canvas,'image/png');const file=new File([blob],'ColdMatrix_PEB_Full_Report.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'ColdMatrix PEB Estimate',text:'Preliminary PEB material estimate from ColdMatrix Tools'});}else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);window.open('https://wa.me/?text='+encodeURIComponent('I am sharing my ColdMatrix PEB preliminary estimate. The full report image has been downloaded and can be attached in WhatsApp.'),'_blank');}}catch(e){if(e.name!=='AbortError'){console.error(e);alert('WhatsApp report could not be prepared: '+e.message);}}};
 
     // ============ PWA INSTALL ============
 window.deferredPrompt = null;
@@ -1359,196 +1385,22 @@ if ('serviceWorker' in navigator) {
     };
 
     window.submitLeadAndDownload = async function() {
-      const leadData = {
-        name: document.getElementById('leadName').value.trim(),
-        email: document.getElementById('leadEmail').value.trim(),
-        whatsapp: document.getElementById('leadWhatsApp').value.trim(),
-        city: document.getElementById('leadCity').value.trim(),
-        country: document.getElementById('leadCountry').value.trim()
-      };
-
-      if (!leadData.name || !leadData.email) {
-        alert('Please enter your name and business email.');
-        return;
-      }
-
-      const calcData = {
-        currency: document.getElementById('pCurrency').value,
-        footprint: document.getElementById('rFootprint').textContent,
-        steelWeight: document.getElementById('rSteel').textContent,
-        steelTons: document.getElementById('rSteelTons').textContent,
-        roofArea: document.getElementById('rRoof').textContent,
-        wallArea: document.getElementById('rWall').textContent,
-        totalCost: document.getElementById('rTotalCost').textContent
-      };
-
-      // Send lead to FormSubmit.co
+      const leadData = {name:document.getElementById('leadName').value.trim(),email:document.getElementById('leadEmail').value.trim(),whatsapp:document.getElementById('leadWhatsApp').value.trim(),city:document.getElementById('leadCity').value.trim(),country:document.getElementById('leadCountry').value.trim()};
+      if(!leadData.name||!leadData.email){alert('Please enter your name and business email.');return;}
+      if(!window.currentPEBResult){alert('Please calculate the estimate before requesting the report.');return;}
+      const d=window.currentPEBResult;
+      const calcData={currency:d.currency,footprint:document.getElementById('rFootprint').textContent,steelWeight:document.getElementById('rSteel').textContent,steelTons:document.getElementById('rSteelTons').textContent,roofArea:document.getElementById('rRoof').textContent,wallArea:document.getElementById('rWall').textContent,totalCost:document.getElementById('rTotalCost').textContent};
+      let leadSent=false;
       try {
-        await fetch("https://formsubmit.co/ajax/contact@coldmatrixtools.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            _subject: "New PEB Calculator Lead - Certified PDF Request",
-            name: leadData.name,
-            email: leadData.email,
-            whatsapp: leadData.whatsapp,
-            city: leadData.city,
-            country: leadData.country,
-            currency: calcData.currency,
-            footprint: calcData.footprint,
-            steelWeight: calcData.steelWeight,
-            steelTons: calcData.steelTons,
-            roofArea: calcData.roofArea,
-            wallArea: calcData.wallArea,
-            totalCost: calcData.totalCost,
-            _template: "table",
-            _captcha: "false"
-          })
-        });
-        console.log("Lead submitted successfully");
-      } catch (error) {
-        console.warn("Lead submission failed, but PDF will still be generated", error);
-      }
-
-      generatePEBPDF(leadData, calcData);
+        const response=await fetch('https://formsubmit.co/ajax/contact@coldmatrixtools.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New PEB Calculator Report Request',name:leadData.name,email:leadData.email,whatsapp:leadData.whatsapp,city:leadData.city,country:leadData.country,...calcData,_template:'table',_captcha:'false'})});
+        leadSent=response.ok;
+        if(!response.ok)console.warn('Lead endpoint returned HTTP',response.status);
+      } catch(error){console.warn('Lead submission failed; generating local report anyway.',error);}
       closeLeadModal();
+      await window.downloadResult('pdf',leadData);
+      if(!leadSent)alert('Your PDF report was prepared, but the lead notification could not be confirmed. Please contact ColdMatrix directly if you requested a follow-up.');
     };
-
-    function generatePEBPDF(leadData, calcData) {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-
-      const PRIMARY = [26, 54, 93];
-      const SECONDARY = [224, 86, 36];
-      const TEXT_DARK = [45, 55, 72];
-      const WHITE = [255, 255, 255];
-      const LIGHT_BG = [247, 250, 252];
-
-      doc.setFillColor(...PRIMARY);
-      doc.rect(0, 0, 210, 8, 'F');
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(22);
-      doc.setTextColor(...PRIMARY);
-      doc.text("COLDMATRIX ADVANCED SOLUTIONS", 14, 25);
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9);
-      doc.setTextColor(128, 128, 128);
-      doc.text("Pre-Engineered Building (PEB) Material Estimation", 14, 30);
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.setTextColor(...TEXT_DARK);
-      doc.text("PEB ESTIMATE REPORT", 200, 25, { align: "right" });
-      doc.setFont("helvetica", "normal");
-      doc.text(`Date: ${new Date().toLocaleDateString()}`, 200, 30, { align: "right" });
-      doc.text(`Ref ID: CM-${Math.floor(100000 + Math.random() * 900000)}`, 200, 35, { align: "right" });
-
-      doc.setDrawColor(226, 232, 240);
-      doc.setLineWidth(0.5);
-      doc.line(14, 40, 196, 40);
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(12);
-      doc.setTextColor(...PRIMARY);
-      doc.text("1. Project & Client Information", 14, 50);
-
-      const clientMeta = [
-        ["Client Name:", leadData.name, "Country:", leadData.country || '—'],
-        ["Business Email:", leadData.email, "City:", leadData.city || '—'],
-        ["WhatsApp:", leadData.whatsapp || '—', "Currency:", calcData.currency]
-      ];
-
-      doc.autoTable({
-        startY: 54,
-        body: clientMeta,
-        theme: 'plain',
-        styles: { fontSize: 10, cellPadding: 2, textColor: TEXT_DARK },
-        columnStyles: {
-          0: { fontStyle: 'bold', cellWidth: 40 },
-          2: { fontStyle: 'bold', cellWidth: 35 }
-        },
-        margin: { left: 14 }
-      });
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(12);
-      doc.setTextColor(...PRIMARY);
-      doc.text("2. PEB Material Metrics", 14, doc.lastAutoTable.finalY + 12);
-
-      const engineeringMetrics = [
-        ["Parameter", "Value", "Notes"],
-        ["Footprint Area", calcData.footprint, "Building base area"],
-        ["Est. Steel Weight", calcData.steelWeight, "Primary structural steel"],
-        ["Steel Weight (tons)", calcData.steelTons, "Metric/short tons"],
-        ["Roof Sheeting Area", calcData.roofArea, "Including roof slope"],
-        ["Wall Sheeting Area", calcData.wallArea, "Including gable ends"],
-        ["Estimated Total Cost", calcData.totalCost, "Steel + sheeting"]
-      ];
-
-      doc.autoTable({
-        startY: doc.lastAutoTable.finalY + 16,
-        head: [engineeringMetrics[0]],
-        body: engineeringMetrics.slice(1),
-        theme: 'striped',
-        headStyles: { fillColor: PRIMARY, textColor: WHITE, fontStyle: 'bold' },
-        styles: { fontSize: 10, cellPadding: 4, textColor: TEXT_DARK },
-        columnStyles: {
-          0: { fontStyle: 'bold', cellWidth: 45 },
-          1: { cellWidth: 55 },
-          2: { cellWidth: 60 }
-        },
-        margin: { left: 14, right: 14 }
-      });
-
-      let finalY = doc.lastAutoTable.finalY + 15;
-      doc.setFillColor(...LIGHT_BG);
-      doc.rect(14, finalY, 182, 28, 'F');
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(...SECONDARY);
-      doc.text("⚠️ ENGINEERING NOTICE:", 18, finalY + 6);
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...TEXT_DARK);
-      const splitDisclaimer = doc.splitTextToSize(
-        "This PEB material estimate is generated by the ColdMatrix PEB Calculator. It is intended for preliminary planning only and should not replace detailed structural design, site-specific load calculations, or professional engineering verification.",
-        174
-      );
-      doc.text(splitDisclaimer, 18, finalY + 12);
-
-      finalY += 38;
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(11);
-      doc.setTextColor(...PRIMARY);
-      doc.text("Ready to Build Your PEB Project?", 14, finalY);
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9.5);
-      doc.setTextColor(...TEXT_DARK);
-      doc.text(
-        "Contact our engineering desk for a detailed PEB design, structural drawings, and competitive quotation.",
-        14, finalY + 6, { maxWidth: 182 }
-      );
-
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(...SECONDARY);
-      doc.text("📧 Global Desk: engineering@coldmatrixtools.com", 14, finalY + 20);
-      doc.text("🌍 Office: Karachi, Pakistan", 14, finalY + 25);
-
-      doc.setFillColor(...PRIMARY);
-      doc.rect(0, 287, 210, 10, 'F');
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...WHITE);
-      doc.text("ColdMatrix Advanced Solutions © 2026 | Automated Global Engineering Tools Infrastructure", 105, 293, { align: "center" });
-
-      doc.save(`ColdMatrix_PEB_Estimate_${leadData.name.replace(/\s+/g, '_')}.pdf`);
-    }
-  </script>
+</script>
 <!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
 <style>
   /* 1. Premium Cookie Banner */
