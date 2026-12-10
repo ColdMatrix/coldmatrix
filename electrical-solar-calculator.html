@@ -202,20 +202,56 @@
     }
     .btn-add:hover { background:var(--silver-bg-hover); border-color:var(--gold-bright); transform:translateY(-2px); }
 
-    .result-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin-top:16px; }
-    .result-item {
-      background:var(--silver-bg); border:1px solid var(--gold-bright); border-radius:12px;
-      padding:16px; text-align:center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    /* Premium silver results interface */
+    #resultCard {
+      margin-top:24px;
+      background:linear-gradient(145deg,#F2F4F7 0%,#DCE1E8 100%);
+      color:#172332; border:2px solid #D4AF37;
+      box-shadow:0 12px 30px rgba(0,0,0,0.34),inset 0 1px 0 rgba(255,255,255,0.9);
     }
-    .result-item .val { font-family:'Oswald',sans-serif; font-size:1.4rem; font-weight:800; color:#0A0F14; }
-    .result-item .lbl { font-size:0.75rem; color:#111; font-weight:700; text-transform:uppercase; }
-    .result-item.highlight { background:#ffe0b2; border-color:var(--solar); }
-    .result-item.highlight .val { font-size:1.5rem; }
+    #resultCard h2 { color:#8B6500; }
+    .result-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin-top:16px; }
+    #resultCard .result-item {
+      background:linear-gradient(145deg,#FFFFFF 0%,#F4F6F9 100%);
+      border:1px solid #C6A43A; border-radius:12px;
+      padding:16px; text-align:center;
+      box-shadow:0 4px 12px rgba(25,38,52,0.12),inset 0 1px 0 #FFFFFF;
+    }
+    #resultCard .result-item .val { font-family:'Oswald',sans-serif; font-size:1.4rem; font-weight:800; color:#087FA8; overflow-wrap:anywhere; }
+    #resultCard .result-item .lbl { font-size:0.75rem; color:#263445; font-weight:800; text-transform:uppercase; letter-spacing:0.35px; }
+    #resultCard .result-item.highlight { background:linear-gradient(145deg,#FFF2C7 0%,#F6E2A0 100%); border-color:#B58A18; }
+    #resultCard .result-item.highlight .val { color:#855D00; font-size:1.5rem; }
+    #resultCard .field-hint { color:#39495A; }
 
-    .chart-wrap { max-width:500px; margin:20px auto; background:var(--surface); padding:20px; border-radius:14px; border:1px solid var(--gold); }
+    .chart-wrap { max-width:500px; margin:20px auto; background:#17212D; padding:20px; border-radius:14px; border:1px solid #C6A43A; }
+    .report-label {
+      display:block; margin-top:20px; padding:12px 14px; text-align:center;
+      color:#17212D; font-weight:800; text-transform:uppercase; letter-spacing:0.45px;
+      background:linear-gradient(135deg,#FFE58A 0%,#D4AF37 58%,#B88916 100%);
+      border:1px solid #E6C75A; border-radius:10px;
+      box-shadow:0 4px 12px rgba(30,38,48,0.16),inset 0 1px 0 rgba(255,255,255,0.55);
+    }
 
-    .report-label { font-weight:700; margin-top:20px; color:#fff; }
+    /* Dedicated, readable styling for the generated PDF/JPG/PNG report */
+    .report-sheet {
+      position:fixed; left:-10000px; top:0; z-index:-1;
+      width:794px; max-width:none; box-sizing:border-box; padding:42px;
+      background:linear-gradient(145deg,#F5F7FA 0%,#E4E9F0 100%);
+      color:#1B2735; font-family:Arial,sans-serif; font-size:12px; line-height:1.55;
+      border-top:8px solid #D4AF37;
+    }
+    .report-sheet .report-brand { padding-bottom:18px; margin-bottom:20px; border-bottom:2px solid #D4AF37; }
+    .report-sheet .report-brand h1 { margin:8px 0 5px; color:#172332; font-size:25px !important; line-height:1.2; }
+    .report-sheet .report-brand p { margin:0; color:#586779; font-size:11px; }
+    .report-sheet h2 { margin:22px 0 10px !important; padding-bottom:6px; color:#8B6500; font-size:16px !important; line-height:1.3; border-bottom:1px solid #D4AF37; }
+    .report-sheet p { margin:9px 0; color:#293849; }
+    .report-sheet table { width:100%; border-collapse:collapse; margin:10px 0 14px; color:#263445; font-size:10px; }
+    .report-sheet th { padding:8px 7px; background:#243448; color:#FFFFFF; text-align:left; font-weight:700; border:1px solid #D4AF37; }
+    .report-sheet td { padding:7px; background:#FFFFFF; color:#263445; border:1px solid #CBD3DC; vertical-align:top; overflow-wrap:anywhere; }
+    .report-sheet tr:nth-child(even) td { background:#EEF2F6; }
+    .report-sheet ul { margin:8px 0 12px; padding-left:20px; color:#293849; }
+    .report-sheet li { margin:0 0 6px; color:#293849; }
+    .report-sheet b { color:#172332; }
     .action-buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
     .action-btn {
       padding:10px 12px; border:none; border-radius:10px; cursor:pointer; font-weight:700; font-size:0.85rem;
@@ -229,7 +265,24 @@
     .jpg-action { background:#6C5CE7 !important; border:none !important; color:#fff !important; }
     .png-action { background:#F59E0B !important; border:none !important; color:#fff !important; }
 
-    .contact-note { margin-top:20px; padding:14px 12px; background:rgba(33,150,243,0.1); border:1px dashed var(--gold); border-radius:12px; text-align:center; color:#fff; font-size:0.85rem; word-break:break-word; }
+    .contact-note {
+      margin-top:20px; padding:16px 14px;
+      background:linear-gradient(145deg,#EAF1F8 0%,#D5E1ED 100%);
+      border:1px solid #C6A43A; border-radius:12px; text-align:center;
+      color:#243447; font-size:0.88rem; line-height:1.65;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.9);
+      word-break:break-word;
+    }
+    .contact-note strong { color:#172332; }
+    .contact-note span { color:#087FA8; font-weight:600; }
+    .report-sheet .report-thanks {
+      margin-top:24px; padding:16px 18px;
+      background:linear-gradient(145deg,#EAF1F8 0%,#D5E1ED 100%);
+      border:1px solid #C6A43A; border-radius:10px;
+      color:#243447; text-align:center; line-height:1.6;
+    }
+    .report-sheet .report-thanks strong { color:#172332; }
+    .report-sheet .report-thanks a { color:#087FA8; font-weight:700; text-decoration:none; }
 
     /* ============================================ */
     /* SILVER EDUCATIONAL CONTENT — Premium */
@@ -790,7 +843,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>4. Inverter estimate</h2><table><tr><th>Maximum simultaneous AC load</th><td>${fmt(r.maxLoad)} W</td></tr><tr><th>Power factor</th><td>${fmt(r.pf,2)}</td></tr><tr><th>Surge allowance / safety margin</th><td>${fmt(r.surge*100,1)}% / ${fmt(r.safety*100,1)}%</td></tr><tr><th>Indicative inverter rating</th><td>${fmt(r.inverterKW)} kW real power / ${fmt(r.inverterKVA)} kVA apparent power</td></tr></table>
       <h2>5. Cable voltage-drop estimate</h2><table><tr><th>Supply configuration</th><td>${r.phase==='three'?'Three-phase (line-to-line voltage entered)':'Single-phase'}</td></tr><tr><th>Conductor / route length</th><td>${r.conductor} / ${fmt(r.runLength,1)} m one-way</td></tr><tr><th>Current / voltage / permitted drop</th><td>${fmt(r.current,1)} A / ${fmt(r.voltage,1)} V / ${fmt(r.dropPct*100,1)}%</td></tr><tr><th>Calculated minimum cross-section</th><td>${fmt(r.requiredArea,2)} mm²</td></tr><tr><th>Next listed standard size</th><td>${r.recommendedCable?fmt(r.recommendedCable,1)+' mm²':'Above 300 mm²; specialist design required'}</td></tr><tr><th>Estimated drop at selected size</th><td>${r.recommendedCable?fmt(r.actualDropPct,2)+'%':'Not available'}</td></tr></table>
       <h2>6. Assumptions, limitations and engineering checks</h2><ul><li>Appliance daily energy is averaged over a 30-day month using the entered operating days per month.</li><li>PV sizing uses a simplified peak-sun-hours method and one overall performance factor. Seasonal solar resource, orientation, shading, temperature, soiling, degradation, clipping and system architecture require site-specific review.</li><li>Battery sizing is based on the entered essential backup load, DoD, battery efficiency and an assumed 92% inverter efficiency. Battery manufacturer's discharge curves, temperature, ageing, BMS limits and autonomy requirements must be checked.</li><li>Battery string arithmetic assumes compatible identical units and a bank voltage that is an integer multiple of individual battery voltage. Confirm the battery/inverter manufacturer's permitted series/parallel configurations.</li><li>Inverter sizing is an estimate using entered real load, power factor, surge allowance and safety margin. Motor starting current, overload duration, kVA limits and DC input current must be checked against datasheets.</li><li>Cable area is estimated from conductor resistivity and voltage drop only. It does not verify ampacity, short-circuit withstand, protective-device coordination, installation method, ambient temperature, grouping, insulation rating, earthing or local electrical regulations.</li><li>Final design, protection, isolators, fuses, breakers, earthing, PV string voltage/current, MPPT window, charge-controller limits and grid-interconnection requirements must be verified by a qualified electrical/solar professional.</li></ul>
-      <div style="border-top:2px solid #D4AF37;margin-top:22px;padding-top:12px"><b>ColdMatrix Tools</b><p>coldmatrixtools.com · contact@coldmatrixtools.com · +92 333 3228470</p></div>`;
+      <div class="report-thanks"><strong>❄️ Thank you for using ColdMatrix – Your 24/7 Business Companion.</strong><br>For queries: <strong>+92 333 3228470</strong><br><a href="mailto:contact@coldmatrixtools.com">contact@coldmatrixtools.com</a><br>coldmatrixtools.com</div>`;
     }
     async function createReportCanvas(){
       if(!lastSolarResult)throw new Error('Calculate the system before creating a report.');
