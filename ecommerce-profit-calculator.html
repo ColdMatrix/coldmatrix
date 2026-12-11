@@ -185,36 +185,27 @@
     .btn-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 
     .btn-calc {
-      width:100%;
-      background: var(--silver-bg); color:#0A0F14;
-      border:2px solid var(--gold);
-      min-height: 64px;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-family:'Oswald',sans-serif; font-weight: 900;
-      font-size: 1.15rem; cursor:pointer;
-      letter-spacing: 1px; text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35), 0 0 15px var(--gold-glow);
-      transition:all 0.25s ease;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width:100%; min-height:70px; padding:18px 22px;
+      background:linear-gradient(135deg,#FFE36A 0%,#FFD700 28%,#D4AF37 68%,#B8860B 100%);
+      color:#10151C; border:2px solid #FFE58A; border-radius:13px;
+      font-family:'Oswald',sans-serif; font-weight:900; font-size:1.2rem;
+      cursor:pointer; letter-spacing:1px; text-transform:uppercase;
+      box-shadow:0 7px 18px rgba(0,0,0,.38),0 0 22px rgba(212,175,55,.42),inset 0 2px 0 rgba(255,255,255,.55);
+      transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+      display:flex; align-items:center; justify-content:center; gap:9px;
     }
-    .btn-calc:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); box-shadow:0 0 22px var(--gold-glow); transform:translateY(-2px); }
-
+    .btn-calc:hover { filter:brightness(1.06); transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.4),0 0 28px rgba(212,175,55,.55); }
+    .btn-calc:active { transform:translateY(1px); }
     .btn-reset {
-      width:100%;
-      background: var(--silver-bg); color:#0A0F14;
-      border: 2px solid var(--gold);
-      min-height: 46px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-family:'Oswald',sans-serif; font-weight: 800;
-      font-size: 0.95rem; cursor:pointer;
-      letter-spacing: 1px; text-transform: uppercase;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-      transition:all 0.25s ease;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width:100%; min-height:50px; padding:12px 20px;
+      background:linear-gradient(145deg,#26313D,#111820); color:#F5D76E;
+      border:1.5px solid #D4AF37; border-radius:11px;
+      font-family:'Oswald',sans-serif; font-weight:800; font-size:.98rem;
+      cursor:pointer; letter-spacing:.8px; text-transform:uppercase;
+      box-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+      transition:all .2s ease; display:flex; align-items:center; justify-content:center; gap:7px;
     }
-    .btn-reset:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); transform:translateY(-2px); }
+    .btn-reset:hover { background:linear-gradient(145deg,#344252,#18222D); border-color:#FFE36A; color:#FFE36A; transform:translateY(-1px); }
 
     /* RESULTS */
     #resultCard {
@@ -418,7 +409,7 @@
 
   <div class="container">
     <a href="index.html#tools" class="back-link">← Back to Tools</a>
-<div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
+<div class="install-bar" id="cmInstallBar"><span>📱 Add ColdMatrix to Home Screen</span><button onclick="cmInstallApp()">Install</button></div>
 
     <h1>🛒 <span>ColdMatrix</span> E-Commerce Profit Calculator</h1>
 <!-- ========================================== -->
@@ -505,8 +496,8 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>2. 🏪 Marketplace Costs</h2>
       <div class="row2">
-        <div class="field"><label>Commission (%)</label><input type="number" id="commission" value="15" step="any"></div>
-        <div class="field"><label>Payment Processing Fee (%)</label><input type="number" id="paymentFee" value="3" step="any"></div>
+        <div class="field"><label>Commission (%)</label><input type="number" id="commission" value="15" min="0" max="100" step="any"></div>
+        <div class="field"><label>Payment Processing Fee (%)</label><input type="number" id="paymentFee" value="3" min="0" max="100" step="any"></div>
       </div>
       <div class="row2">
         <div class="field"><label>Fixed Transaction Fee</label><input type="number" id="fixedFee" value="2" step="any"></div>
@@ -534,7 +525,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>4. 📣 Marketing</h2>
       <div class="row2">
         <div class="field"><label>Advertising Cost per Sale</label><input type="number" id="adCost" value="8" step="any"></div>
-        <div class="field"><label>Advertising Percentage (%)</label><input type="number" id="adPct" value="0" step="any"></div>
+        <div class="field"><label>Advertising Percentage (%)</label><input type="number" id="adPct" value="0" min="0" max="100" step="any"></div>
       </div>
       <div class="field"><label>Other Marketing Expense</label><input type="number" id="otherMarketing" value="0" step="any"></div>
     </div>
@@ -543,7 +534,7 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>5. 🔄 Returns / Refunds</h2>
       <div class="row2">
-        <div class="field"><label>Expected Return Rate (%)</label><input type="number" id="returnRate" value="5" step="any"></div>
+        <div class="field"><label>Expected Return Rate (%)</label><input type="number" id="returnRate" value="5" min="0" max="100" step="any"></div>
         <div class="field"><label>Refund / Return Handling Cost</label><input type="number" id="returnHandling" value="3" step="any"></div>
       </div>
       <div class="field"><label>Lost Shipping Cost</label><input type="number" id="lostShip" value="5" step="any"></div>
@@ -568,8 +559,10 @@ h3 { margin-bottom: 16px !important; }
         <div class="result-item"><div class="val" id="rTotalCost">—</div><div class="lbl">Total Cost</div></div>
         <div class="result-item" id="profitBox"><div class="val" id="rProfit">—</div><div class="lbl">Net Profit</div></div>
         <div class="result-item" id="marginBox"><div class="val" id="rMargin">—</div><div class="lbl">Profit Margin</div></div>
-        <div class="result-item"><div class="val" id="rBreakEven">—</div><div class="lbl">Break-Even Price</div></div>
-        <div class="result-item"><div class="val" id="rSales">—</div><div class="lbl">Required Sales / Month</div></div>
+        <div class="result-item"><div class="val" id="rBreakEven">—</div><div class="lbl">Break-Even Selling Price</div></div>
+        <div class="result-item"><div class="val" id="rContribution">—</div><div class="lbl">Contribution / Order</div></div>
+        <div class="result-item"><div class="val" id="rMonthlyNet">—</div><div class="lbl">Estimated Monthly Net Profit</div></div>
+        <div class="result-item"><div class="val" id="rSales">—</div><div class="lbl">Orders Needed / Month</div></div>
       </div>
 
       <div class="chart-wrap">
@@ -597,49 +590,94 @@ h3 { margin-bottom: 16px !important; }
     <!-- EDUCATIONAL CONTENT — SILVER -->
     <!-- ============================================ -->
     <div class="detail-section">
-      <h2>📚 The Complete E-Commerce Seller Guide</h2>
+      <h2>📚 Complete E-Commerce Profitability &amp; Seller Operations Guide</h2>
+      <p>Successful online selling is not measured by revenue alone. A product can sell quickly and still lose money after product acquisition, marketplace commissions, payment processing, fulfilment, advertising, returns and recurring overhead are counted. This guide explains the assumptions behind the ColdMatrix calculator and how to use the results for pricing, product selection and monthly planning.</p>
 
-      <p>Running a successful e-commerce business is about more than just listing products online. The difference between profitable sellers and struggling ones often comes down to understanding the true cost of each sale. Marketplace fees, shipping, returns, marketing — these hidden expenses can quietly eat away at your margins. This guide will help you master the numbers behind your online store.</p>
+      <h3>1. Revenue, gross profit and net contribution are different</h3>
+      <p><strong>Gross sales</strong> are the value of customer orders before deductions. <strong>Product gross profit</strong> subtracts the product's purchase or manufacturing cost. <strong>Contribution per order</strong> subtracts the variable costs associated with fulfilling an order, including expected return impact and allocated overhead where shown. <strong>Monthly net operating estimate</strong> multiplies contribution by expected monthly orders and deducts monthly fixed overhead. These figures should never be treated as interchangeable.</p>
 
-      <h3>Understanding Marketplace Fees</h3>
-      <p>Every marketplace charges a combination of fees. Commission (usually 5-15%) is a percentage of the sale price. Payment processing fees (2-3%) cover credit card transactions. Fixed transaction fees add up quickly. Some platforms also charge listing fees, subscription fees, and premium category rates.</p>
-      <p><strong>Pro Tip:</strong> Always calculate your total fee percentage before setting prices. A $100 product with 15% commission, 3% payment fee, and $2 fixed fee means $20 in fees — 20% of revenue gone before product costs.</p>
+      <h3>2. Product and landed cost</h3>
+      <p>Enter the purchase or manufacturing cost for one sellable unit. Add packaging and other direct product costs such as labels, inserts, inspection, assembly, customs clearance or inbound freight if they are not already included in the product cost. Avoid counting the same expense twice. If you buy in a foreign currency, convert it using your actual landed exchange rate and include bank or conversion charges in the relevant cost field.</p>
 
-      <h3>Shipping &amp; Fulfillment Costs</h3>
-      <p>Shipping isn't free, even if you offer it to customers. Fulfillment fees, packaging, handling, and actual carrier costs add up. If you use FBA or similar services, factor in pick-and-pack fees, weight handling, and storage fees. COD orders often have extra charges in South Asian and Middle Eastern markets.</p>
-      <p><strong>Pro Tip:</strong> If you offer free shipping, build the shipping cost into your product price.</p>
+      <h3>3. Marketplace and payment charges</h3>
+      <p>Commission and payment processing are entered as percentages of the selling price. Fixed transaction fees, listing fees and other platform charges are entered as currency amounts per order. Platforms may calculate fees on item price, shipping, tax or a category-specific base. Some fees are refunded after a cancellation or return while others are not. Use the actual fee basis and refund policy for your channel rather than relying on a generic marketplace percentage.</p>
+      <p><strong>Practical check:</strong> review the latest seller statement and calculate the effective fee percentage from actual settled orders. Include subscription or monthly seller-plan charges in monthly fixed overhead if they are not charged per order.</p>
 
-      <h3>Marketing &amp; Customer Acquisition</h3>
-      <p>Advertising is essential for growth but is one of the biggest cost centers. Common models include cost-per-click ads, cost-per-acquisition targets, and fixed monthly budgets. Always include marketing cost per sale when calculating profit.</p>
-      <p><strong>Pro Tip:</strong> Aim for a customer acquisition cost (CAC) that's less than one-third of your customer lifetime value (CLV).</p>
+      <h3>4. Shipping, fulfilment and cash-on-delivery</h3>
+      <p>Shipping cost represents the outbound delivery expense for an order, including any amount you subsidize when advertising free shipping. Return shipping is a separate expected cost. Fulfilment can include pick-and-pack, warehouse handling, storage charged per order and third-party logistics fees. Packaging and handling should cover costs not already included in product packaging. COD fees apply where a courier or payment provider charges for collecting cash. Separate customer-paid shipping from the amount your business actually bears.</p>
 
-      <h3>Returns &amp; Refunds: The Silent Margin Killer</h3>
-      <p>Returns are inevitable in e-commerce. Clothing, electronics, and footwear often have return rates of 15-30%. Each return costs you original shipping, return shipping, handling, and often the product itself if it can't be resold. Factoring in return rate and associated costs gives a realistic profit picture.</p>
+      <h3>5. Marketing and customer acquisition</h3>
+      <p>Advertising cost per sale is a currency amount attributed to one order. Advertising percentage is an additional share of selling price. Use one method or both only when they represent separate costs; entering the same advertising spend in both fields will double-count it. Other marketing can include affiliate commissions, influencer payments, coupons funded by the seller and campaign costs allocated per order. For a monthly advertising budget, divide the budget by expected monthly orders to estimate advertising cost per sale.</p>
+      <p>Track customer acquisition cost (CAC), conversion rate and return on ad spend (ROAS) together. ROAS is advertising-attributed revenue divided by advertising spend; it is not profit. A campaign can show attractive ROAS and still lose money if product and fulfilment costs are high.</p>
 
-      <h3>Break-Even Price &amp; Profit Margins</h3>
-      <p>Your break-even price is the minimum you can charge without losing money — it's your total cost per unit. Profit margin is your net profit divided by selling price, expressed as a percentage. Healthy e-commerce businesses typically maintain margins of 15-30%.</p>
+      <h3>6. Returns, refunds and inventory recovery</h3>
+      <p>Enter the expected percentage of orders that are returned or refunded. The model treats returned inventory recovery as the share of product cost expected to be recovered through resale or restocking. For example, 100% means the returned product is assumed to be fully recoverable; 0% means its product cost is treated as unrecovered. This is an estimate, not a guarantee. Return handling, return shipping and lost outbound shipping are applied as expected costs in proportion to the return rate.</p>
+      <p>The model does not automatically determine whether a marketplace reverses commission, processing fees, taxes or shipping charges after a refund. Check the platform's policy and adjust the relevant fee assumptions. If returned goods are damaged, seasonal, opened or otherwise unsellable, lower the recovery percentage to reflect the actual loss.</p>
 
-      <h3>Industry Benchmarks</h3>
-      <table>
-        <tr><th>Category</th><th>Typical Margin</th><th>Return Rate</th></tr>
-        <tr><td>Electronics</td><td>10-20%</td><td>5-10%</td></tr>
-        <tr><td>Fashion &amp; Apparel</td><td>20-40%</td><td>20-30%</td></tr>
-        <tr><td>Home &amp; Kitchen</td><td>15-30%</td><td>8-12%</td></tr>
-        <tr><td>Beauty &amp; Personal Care</td><td>25-45%</td><td>5-8%</td></tr>
-        <tr><td>Books &amp; Media</td><td>10-20%</td><td>3-5%</td></tr>
-      </table>
+      <h3>7. Monthly fixed overhead and order volume</h3>
+      <p>Monthly fixed overhead is for costs that continue even when no order is shipped: rent, salaries, software, accounting, internet, utilities, insurance, warehouse base charges and seller subscriptions. Expected monthly orders are the volume over which the calculator allocates those overheads. The monthly net estimate is a planning model based on that volume; it is not a cash-flow forecast and does not include inventory purchasing schedules, receivables timing or financing unless you enter those costs separately.</p>
 
-      <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: What is the average e-commerce profit margin?</strong><br>A: Most successful sellers aim for 15-30% net profit margin. High-volume sellers can operate at 10-15%, while niche brands may achieve 30-50%.</p>
-      <p><strong>Q: Should I sell on multiple marketplaces?</strong><br>A: Yes, but understand the fee structure of each. Amazon, eBay, Daraz, Noon, and Shopify all have different cost models.</p>
-      <p><strong>Q: How do I reduce shipping costs?</strong><br>A: Negotiate rates with carriers, use fulfillment services, optimize packaging size and weight.</p>
-      <p><strong>Q: What is a good return rate?</strong><br>A: Under 10% is generally considered good. Rates above 20% indicate issues with product quality or listing accuracy.</p>
-      <p><strong>Q: Can I use this calculator for international selling?</strong><br>A: Yes — multi-currency support lets you plan for any market.</p>
-      <p><strong>Q: Is my data saved?</strong><br>A: No. All calculations happen locally in your browser.</p>
+      <h3>8. Understanding the key results</h3>
+      <ul>
+        <li><strong>Total expected cost per order:</strong> estimated product, platform, shipping, marketing, returns and allocated overhead costs.</li>
+        <li><strong>Net profit per order:</strong> expected retained revenue after the modelled per-order costs and allocated overhead.</li>
+        <li><strong>Profit margin:</strong> net profit divided by gross selling price, expressed as a percentage. A negative margin means the current assumptions produce a loss.</li>
+        <li><strong>Contribution per order:</strong> amount available from an order after variable costs, before monthly fixed overhead.</li>
+        <li><strong>Break-even selling price:</strong> estimated price required to cover modelled costs at the entered monthly order volume and fee assumptions.</li>
+        <li><strong>Estimated monthly net profit:</strong> contribution per order multiplied by expected monthly orders, less monthly fixed overhead.</li>
+        <li><strong>Orders needed per month:</strong> estimated whole orders required to reach the desired monthly net profit, including the entered monthly overhead.</li>
+      </ul>
 
-      <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you complete control over your e-commerce profitability.</p>
+      <h3>9. Pricing and break-even logic</h3>
+      <p>Percentage-based charges change when the selling price changes. Therefore, break-even price cannot be calculated reliably by simply displaying the current total cost as the minimum price. The calculator solves for a price that covers fixed per-order costs after accounting for percentage-based deductions and the expected retained-revenue share after returns. If the combined percentage deductions leave no positive contribution from each additional unit, the tool flags the assumptions rather than presenting a misleading break-even figure.</p>
+      <p>Use break-even as a floor for analysis, not as a recommended selling price. Add a target margin, competitive positioning, seasonal discounts, taxes and a safety buffer before setting the final list price.</p>
+
+      <h3>10. Worked example: why small costs matter</h3>
+      <p>Assume a product sells for 100 currency units. Product and packaging cost 55, marketplace and payment charges total 18, shipping and fulfilment cost 15, and advertising costs 8. Before returns and overhead, only 4 units of currency remain as contribution. A small increase in courier fees or advertising can erase that amount. The example is illustrative only; use your own platform statements and supplier quotations.</p>
+
+      <h3>11. Multi-currency planning</h3>
+      <p>The currency selector changes the display symbol; it does not convert values or fetch live exchange rates. Enter every amount in the selected currency before calculating. If product costs are in one currency and sales settle in another, convert them consistently first and include exchange-rate spreads, remittance charges and foreign transaction fees. Do not mix currencies in a single calculation.</p>
+
+      <h3>12. Taxes, duties and compliance</h3>
+      <p>Tax treatment differs by country, product and seller registration. Sales tax, VAT, GST, withholding tax, import duties and income tax may be calculated on different bases and may be recoverable or non-recoverable. This calculator is not a tax engine. Include non-recoverable per-order tax or duties in the relevant cost inputs and consult a qualified local tax professional for filing and compliance treatment.</p>
+
+      <h3>13. Inventory, cash flow and working capital</h3>
+      <p>Profit is not the same as cash in the bank. You may pay suppliers before inventory sells, wait for marketplace settlements, fund advertising in advance and hold cash for refunds. Forecast inventory lead time, reorder point, safety stock, supplier payment terms, marketplace payout delays and refund reserves separately. A profitable unit can still create a cash shortage when growth is too fast.</p>
+
+      <h3>14. Product and channel comparison</h3>
+      <p>Run separate calculations for each product, marketplace, fulfilment method and country. Do not compare a marketplace-fulfilled product with a self-fulfilled product unless all relevant cost assumptions are included. A product with a lower margin may still produce a higher monthly contribution if it sells faster, but only if fulfilment capacity and working capital can support that volume.</p>
+
+      <h3>15. Improve the model with real operating data</h3>
+      <ol>
+        <li>Collect recent marketplace settlement statements and courier invoices.</li>
+        <li>Calculate actual average fees and shipping costs per completed order.</li>
+        <li>Measure return rate and the proportion of returned stock that can be resold.</li>
+        <li>Attribute advertising and promotional costs to orders using a consistent method.</li>
+        <li>Separate monthly fixed overhead from per-order variable expenses.</li>
+        <li>Recalculate after supplier, courier, platform or exchange-rate changes.</li>
+      </ol>
+
+      <h3>16. Common modelling mistakes</h3>
+      <ul>
+        <li>Counting free shipping as free to the seller.</li>
+        <li>Entering the same advertising expense as both a per-sale cost and a percentage.</li>
+        <li>Omitting packaging, inbound freight, storage or payment fees.</li>
+        <li>Assuming every returned product is fully recoverable when some are damaged or unsellable.</li>
+        <li>Mixing monthly costs with per-order costs without allocating them.</li>
+        <li>Confusing revenue, gross profit, contribution, net profit and cash flow.</li>
+        <li>Using a currency symbol as if the tool performs live currency conversion.</li>
+      </ul>
+
+      <h3>17. Frequently asked questions</h3>
+      <p><strong>Does the currency selector convert exchange rates?</strong><br>No. It changes the currency label and symbol only. Convert all inputs into the selected currency before calculating.</p>
+      <p><strong>Does the calculator include monthly rent and salaries?</strong><br>Yes, enter these in Monthly Fixed Overheads. They are allocated across the expected monthly order volume.</p>
+      <p><strong>How are returned products treated?</strong><br>The return rate estimates the share of returned orders. Returned inventory recovery controls how much of the product cost is assumed recoverable. Return shipping, handling and lost outbound shipping are treated as expected return costs.</p>
+      <p><strong>Does break-even include percentage fees?</strong><br>Yes. The break-even price is solved with percentage-based deductions and the entered return assumptions, rather than treating the current total cost as a fixed amount.</p>
+      <p><strong>Does this calculate tax or VAT?</strong><br>No. Enter non-recoverable tax costs in the relevant cost fields and obtain local tax guidance for compliance.</p>
+      <p><strong>Are results saved or sent to ColdMatrix?</strong><br>Normal calculations run in the browser. If you choose the optional certified-report lead form, the details you submit are sent to the configured form service.</p>
+
+      <p style="margin-top:18px;font-weight:800;color:#0A0F14;">✅ Use the calculator as a structured decision aid, validate assumptions against actual records, and review product profitability regularly.</p>
     </div>
-
 
     <!-- PAKISTANI / GLOBAL BLOCK -->
     <div class="pakistani-block">
@@ -671,20 +709,39 @@ h3 { margin-bottom: 16px !important; }
 
   </div>
 
-  <!-- HIDDEN CAPTURE FOR EXPORTS -->
-  <div id="shareCapture" style="display:none !important; position:absolute !important; left:-9999px !important;">
-    <div style="background:#fff;color:#111;border-radius:12px;padding:28px;font-family:'Inter',sans-serif;width:400px;">
-      <div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:12px;">🛒 <span style="color:#D4AF37;">ColdMatrix</span> Profit Report</div>
-      <div style="font-size:0.9rem;color:#555;margin-bottom:14px;" id="pvProductLine"></div>
-      <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Selling Price</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvSellingPrice"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Cost</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvTotalCost"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Net Profit</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#0a7a3a;" id="pvProfit"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Profit Margin</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvMargin"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Break-Even Price</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvBreakEven"></td></tr>
-        <tr><td style="padding:8px 0;">Required Sales/Month</td><td style="padding:8px 0;text-align:right;font-weight:800;color:#D4AF37;" id="pvSales"></td></tr>
+  <!-- HIDDEN, HIGH-RESOLUTION REPORT CANVAS SOURCE -->
+  <div id="shareCapture" aria-hidden="true" style="position:fixed;left:-10000px;top:0;width:760px;display:block;opacity:1;pointer-events:none;z-index:-1;">
+    <div id="visualReport" style="width:760px;background:#fff;color:#17212B;padding:42px 46px;font-family:Inter,Arial,sans-serif;box-sizing:border-box;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:5px solid #D4AF37;padding-bottom:22px;">
+        <div><div style="font-size:17px;font-weight:800;color:#A98218;letter-spacing:2px;">❄ COLDMATRIX</div><div style="font-size:28px;font-weight:800;margin-top:8px;color:#101820;">E-Commerce Profit Report</div><div id="pvProductLine" style="font-size:15px;color:#5C6670;margin-top:7px;"></div></div>
+        <div style="text-align:right;font-size:12px;color:#68727C;"><strong>SELLER ANALYSIS</strong><br><span id="pvReportDate"></span><br><span id="pvReportCurrency"></span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0;">
+        <div style="background:#F4F6F8;border-left:4px solid #D4AF37;padding:15px;"><div style="font-size:11px;color:#69737D;text-transform:uppercase;">Net profit / order</div><div id="pvProfit" style="font-size:23px;font-weight:800;color:#13804A;margin-top:5px;"></div></div>
+        <div style="background:#F4F6F8;border-left:4px solid #D4AF37;padding:15px;"><div style="font-size:11px;color:#69737D;text-transform:uppercase;">Profit margin</div><div id="pvMargin" style="font-size:23px;font-weight:800;color:#17212B;margin-top:5px;"></div></div>
+        <div style="background:#F4F6F8;border-left:4px solid #D4AF37;padding:15px;"><div style="font-size:11px;color:#69737D;text-transform:uppercase;">Monthly net profit</div><div id="pvMonthlyNet" style="font-size:23px;font-weight:800;color:#17212B;margin-top:5px;"></div></div>
+      </div>
+      <h3 style="font-size:16px;color:#A98218;margin:24px 0 10px;">PER-ORDER PERFORMANCE</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr><td style="padding:10px;border-bottom:1px solid #E4E8EC;">Selling price</td><td id="pvSellingPrice" style="padding:10px;text-align:right;border-bottom:1px solid #E4E8EC;font-weight:700;"></td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid #E4E8EC;">Total expected cost / order</td><td id="pvTotalCost" style="padding:10px;text-align:right;border-bottom:1px solid #E4E8EC;font-weight:700;"></td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid #E4E8EC;">Break-even selling price</td><td id="pvBreakEven" style="padding:10px;text-align:right;border-bottom:1px solid #E4E8EC;font-weight:700;"></td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid #E4E8EC;">Contribution after variable costs</td><td id="pvContribution" style="padding:10px;text-align:right;border-bottom:1px solid #E4E8EC;font-weight:700;"></td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid #E4E8EC;">Expected monthly orders</td><td id="pvMonthlyUnits" style="padding:10px;text-align:right;border-bottom:1px solid #E4E8EC;font-weight:700;"></td></tr>
+        <tr><td style="padding:10px;border-bottom:1px solid #E4E8EC;">Monthly fixed overhead</td><td id="pvOverhead" style="padding:10px;text-align:right;border-bottom:1px solid #E4E8EC;font-weight:700;"></td></tr>
+        <tr><td style="padding:10px;">Orders needed for target</td><td id="pvSales" style="padding:10px;text-align:right;font-weight:800;color:#A98218;"></td></tr>
       </table>
-      <div style="font-size:0.7rem;color:#888;margin-top:14px;border-top:1px solid #eee;padding-top:10px;">🙏 Thank you for using ColdMatrix Tools<br>📧 contact@coldmatrixtools.com &nbsp;|&nbsp; 💬 +92 333 3228470</div>
+      <h3 style="font-size:16px;color:#A98218;margin:24px 0 10px;">COST BREAKDOWN / ORDER</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:12px;" id="pvCostBreakdown">
+        <tr><td style="padding:8px;border-bottom:1px solid #E4E8EC;">Product and packaging</td><td id="pvProductCost" style="padding:8px;text-align:right;border-bottom:1px solid #E4E8EC;"></td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid #E4E8EC;">Marketplace and payment</td><td id="pvMarketplace" style="padding:8px;text-align:right;border-bottom:1px solid #E4E8EC;"></td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid #E4E8EC;">Shipping and fulfillment</td><td id="pvShipping" style="padding:8px;text-align:right;border-bottom:1px solid #E4E8EC;"></td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid #E4E8EC;">Marketing</td><td id="pvMarketing" style="padding:8px;text-align:right;border-bottom:1px solid #E4E8EC;"></td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid #E4E8EC;">Expected returns impact</td><td id="pvReturns" style="padding:8px;text-align:right;border-bottom:1px solid #E4E8EC;"></td></tr>
+        <tr><td style="padding:8px;">Allocated fixed overhead</td><td id="pvAllocatedOverhead" style="padding:8px;text-align:right;"></td></tr>
+      </table>
+      <div style="margin-top:24px;padding:16px;background:#F7F8FA;border:1px solid #E2E6EA;border-radius:8px;font-size:11px;line-height:1.6;color:#59636D;">Planning estimate only. Results depend on the entered assumptions. Confirm marketplace fee treatment, taxes, refunds, shipping contracts, return recovery and other local obligations before making pricing or investment decisions.</div>
+      <div style="border-top:2px solid #D4AF37;margin-top:26px;padding-top:12px;display:flex;justify-content:space-between;font-size:11px;color:#69737D;"><span>ColdMatrix Tools · coldmatrixtools.com</span><span>contact@coldmatrixtools.com · +92 333 3228470</span></div>
     </div>
   </div>
 
@@ -749,206 +806,234 @@ h3 { margin-bottom: 16px !important; }
 
 <script>
   // ============================================
-  // CURRENCY CONFIG
+  // CURRENCY + E-COMMERCE PROFIT MODEL
   // ============================================
   const currencySymbols = {
-    USD: '$', EUR: '€', GBP: '£', PKR: '₨', AED: 'د.إ', SAR: '﷼', INR: '₹', CNY: '¥', AUD: 'A$', CAD: 'C$'
+    USD:'$', EUR:'€', GBP:'£', PKR:'₨', AED:'د.إ', SAR:'﷼',
+    INR:'₹', CNY:'¥', AUD:'A$', CAD:'C$'
   };
-
   let lastCalculatedValues = null;
+  let chartInstance = null;
 
   function onCurrencyChange() {
-    if (lastCalculatedValues) calculateEcommerce();
+    if (lastCalculatedValues) calculateEcommerce({scroll:false});
   }
 
-  // ============================================
-  // MAIN CALCULATION
-  // ============================================
-  function calculateEcommerce() {
-    const currency = document.getElementById('currency').value;
-    const symbol = currencySymbols[currency] || currency + ' ';
-
-    const sellPrice = parseFloat(document.getElementById('sellPrice').value) || 0;
-    const prodCost = parseFloat(document.getElementById('prodCost').value) || 0;
-    const packCost = parseFloat(document.getElementById('packCost').value) || 0;
-    const otherCost = parseFloat(document.getElementById('otherCost').value) || 0;
-    const commission = (parseFloat(document.getElementById('commission').value) || 0) / 100;
-    const paymentFee = (parseFloat(document.getElementById('paymentFee').value) || 0) / 100;
-    const fixedFee = parseFloat(document.getElementById('fixedFee').value) || 0;
-    const listingFee = parseFloat(document.getElementById('listingFee').value) || 0;
-    const otherPlatform = parseFloat(document.getElementById('otherPlatform').value) || 0;
-    const shipCost = parseFloat(document.getElementById('shipCost').value) || 0;
-    const returnShip = parseFloat(document.getElementById('returnShip').value) || 0;
-    const fulfillFee = parseFloat(document.getElementById('fulfillFee').value) || 0;
-    const handlingFee = parseFloat(document.getElementById('handlingFee').value) || 0;
-    const codFee = parseFloat(document.getElementById('codFee').value) || 0;
-    const adCost = parseFloat(document.getElementById('adCost').value) || 0;
-    const adPct = (parseFloat(document.getElementById('adPct').value) || 0) / 100;
-    const otherMarketing = parseFloat(document.getElementById('otherMarketing').value) || 0;
-    const returnRate = (parseFloat(document.getElementById('returnRate').value) || 0) / 100;
-    const returnHandling = parseFloat(document.getElementById('returnHandling').value) || 0;
-    const lostShip = parseFloat(document.getElementById('lostShip').value) || 0;
-    const desiredProfit = parseFloat(document.getElementById('desiredProfit').value) || 0;
-
-    if (sellPrice <= 0) {
-      alert('Please enter a valid selling price.');
-      return;
+  function readNumber(id, label, min=0, max=Infinity) {
+    const el = document.getElementById(id);
+    const raw = el.value.trim();
+    if (raw === '') return 0;
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < min || value > max) {
+      throw new Error(label + ' must be a valid number' +
+        (Number.isFinite(max) ? ' between ' + min + ' and ' + max + '.' : ' of ' + min + ' or more.'));
     }
-
-    const marketplaceCost = sellPrice * commission + sellPrice * paymentFee + fixedFee + listingFee + otherPlatform;
-    const totalProductCost = prodCost + packCost + otherCost;
-    const totalMarketing = adCost + (sellPrice * adPct) + otherMarketing;
-    const returnAdjustment = returnRate * (returnHandling + lostShip + returnShip);
-    const totalCost = totalProductCost + marketplaceCost + shipCost + fulfillFee + handlingFee + codFee + totalMarketing + returnAdjustment;
-    const profit = sellPrice - totalCost;
-    const margin = sellPrice > 0 ? (profit / sellPrice) * 100 : 0;
-    const breakEven = totalCost;
-    const requiredSales = profit > 0 ? Math.ceil(desiredProfit / profit) : 0;
-
-    lastCalculatedValues = { sellPrice, totalCost, profit, margin, breakEven, requiredSales };
-
-    const fmt = (n) => symbol + ' ' + n.toFixed(2);
-
-    document.getElementById('rSellingPrice').textContent = fmt(sellPrice);
-    document.getElementById('rTotalCost').textContent = fmt(totalCost);
-    document.getElementById('rProfit').textContent = fmt(profit);
-    document.getElementById('rMargin').textContent = margin.toFixed(1) + '%';
-    document.getElementById('rBreakEven').textContent = fmt(breakEven);
-    document.getElementById('rSales').textContent = requiredSales ? requiredSales : '—';
-
-    // Dynamic color feedback on profit
-    const profitBox = document.getElementById('profitBox');
-    profitBox.className = 'result-item ' + (profit > 0 ? 'success' : 'danger');
-    const marginBox = document.getElementById('marginBox');
-    marginBox.className = 'result-item ' + (margin > 0 ? 'highlight' : 'danger');
-
-    document.getElementById('resultCard').style.display = 'block';
-    document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
-
-    drawChart(totalProductCost, marketplaceCost, shipCost + fulfillFee + handlingFee + codFee, totalMarketing, returnAdjustment, Math.max(0, profit));
+    return value;
   }
 
-  // ============================================
-  // CHART
-  // ============================================
-  let chartInstance = null;
-  function drawChart(product, marketplace, shipping, marketing, returns, profit) {
-    const ctx = document.getElementById('costChart').getContext('2d');
+  function calculateEcommerce(options={}) {
+    try {
+      const currency = document.getElementById('currency').value;
+      const symbol = currencySymbols[currency] || currency + ' ';
+      const v = {
+        sellPrice:readNumber('sellPrice','Selling price',0.000001),
+        prodCost:readNumber('prodCost','Product cost'),
+        packCost:readNumber('packCost','Packaging cost'),
+        otherCost:readNumber('otherCost','Other product costs'),
+        commission:readNumber('commission','Commission rate',0,100)/100,
+        paymentFee:readNumber('paymentFee','Payment fee rate',0,100)/100,
+        fixedFee:readNumber('fixedFee','Fixed transaction fee'),
+        listingFee:readNumber('listingFee','Listing fee'),
+        otherPlatform:readNumber('otherPlatform','Other platform charges'),
+        shipCost:readNumber('shipCost','Shipping cost'),
+        returnShip:readNumber('returnShip','Return shipping cost'),
+        fulfillFee:readNumber('fulfillFee','Fulfilment fee'),
+        handlingFee:readNumber('handlingFee','Packaging and handling'),
+        codFee:readNumber('codFee','COD fee'),
+        adCost:readNumber('adCost','Advertising cost per sale'),
+        adPct:readNumber('adPct','Advertising percentage',0,100)/100,
+        otherMarketing:readNumber('otherMarketing','Other marketing cost'),
+        returnRate:readNumber('returnRate','Return rate',0,100)/100,
+        returnHandling:readNumber('returnHandling','Return handling cost'),
+        lostShip:readNumber('lostShip','Lost shipping cost'),
+        returnRecovery:readNumber('returnRecovery','Returned inventory recovery',0,100)/100,
+        monthlyUnits:readNumber('monthlyUnits','Expected monthly orders',1),
+        monthlyOverhead:readNumber('monthlyOverhead','Monthly fixed overhead'),
+        desiredProfit:readNumber('desiredProfit','Desired monthly net profit')
+      };
+      if (!Number.isInteger(v.monthlyUnits)) throw new Error('Expected monthly orders must be a whole number.');
+      const fixedDirect = v.prodCost + v.packCost + v.otherCost;
+      const recoveredProductCost = fixedDirect * (1 - v.returnRate * v.returnRecovery);
+      const marketplaceCost = v.sellPrice * (v.commission + v.paymentFee) + v.fixedFee + v.listingFee + v.otherPlatform;
+      const shippingCost = v.shipCost + v.fulfillFee + v.handlingFee + v.codFee;
+      const marketingCost = v.adCost + v.sellPrice * v.adPct + v.otherMarketing;
+      const returnCost = v.returnRate * (v.returnHandling + v.lostShip + v.returnShip);
+      const allocatedOverhead = v.monthlyOverhead / v.monthlyUnits;
+      const retainedRevenue = v.sellPrice * (1 - v.returnRate);
+      const percentageDeductions = v.commission + v.paymentFee + v.adPct;
+      const variableCost = recoveredProductCost + v.fixedFee + v.listingFee + v.otherPlatform +
+        shippingCost + v.adCost + v.otherMarketing + returnCost;
+      const contribution = retainedRevenue - (marketplaceCost + shippingCost + marketingCost + returnCost + recoveredProductCost);
+      const netProfit = contribution - allocatedOverhead;
+      const totalCost = v.sellPrice - netProfit;
+      const margin = v.sellPrice > 0 ? (netProfit / v.sellPrice) * 100 : 0;
+      const monthlyNet = contribution * v.monthlyUnits - v.monthlyOverhead;
+      const denominator = (1 - v.returnRate) - percentageDeductions;
+      const breakEven = denominator > 0 ? (variableCost + allocatedOverhead) / denominator : null;
+      const ordersNeeded = contribution > 0 ? Math.max(0, Math.ceil((v.desiredProfit + v.monthlyOverhead) / contribution)) : null;
+
+      const values = {
+        ...v, currency, symbol, fixedDirect, recoveredProductCost, marketplaceCost, shippingCost,
+        marketingCost, returnCost, allocatedOverhead, retainedRevenue, percentageDeductions,
+        contribution, netProfit, totalCost, margin, monthlyNet, breakEven, ordersNeeded,
+        requiredSales:ordersNeeded, sellPrice:v.sellPrice
+      };
+      lastCalculatedValues = values;
+      const fmt = n => symbol + ' ' + Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+      document.getElementById('rSellingPrice').textContent = fmt(v.sellPrice);
+      document.getElementById('rTotalCost').textContent = fmt(totalCost);
+      document.getElementById('rProfit').textContent = fmt(netProfit);
+      document.getElementById('rMargin').textContent = margin.toFixed(1) + '%';
+      document.getElementById('rBreakEven').textContent = breakEven === null ? 'Not achievable' : fmt(breakEven);
+      document.getElementById('rContribution').textContent = fmt(contribution);
+      document.getElementById('rMonthlyNet').textContent = fmt(monthlyNet);
+      document.getElementById('rSales').textContent = ordersNeeded === null ? 'Not achievable' : ordersNeeded.toLocaleString() + ' orders';
+
+      const profitBox=document.getElementById('profitBox');
+      profitBox.className='result-item '+(netProfit>0?'success':'danger');
+      const marginBox=document.getElementById('marginBox');
+      marginBox.className='result-item '+(margin>0?'highlight':'danger');
+      document.getElementById('resultCard').style.display='block';
+      drawChart(recoveredProductCost,marketplaceCost,shippingCost,marketingCost,returnCost,Math.max(0,netProfit));
+      if (options.scroll !== false) document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
+    } catch (error) {
+      alert(error.message || 'Please review the entered values.');
+    }
+  }
+
+  function drawChart(product,marketplace,shipping,marketing,returns,profit) {
+    if (!window.Chart) return;
+    const ctx=document.getElementById('costChart').getContext('2d');
     if(chartInstance) chartInstance.destroy();
-    chartInstance = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: ['Product Cost', 'Marketplace', 'Shipping', 'Marketing', 'Returns', 'Profit'],
-        datasets: [{
-          data: [product, marketplace, shipping, marketing, returns, profit],
-          backgroundColor: ['#4FC3F7', '#FFD700', '#FFA726', '#AB47BC', '#FF6B6B', '#34D399'],
-          borderColor: '#FFFFFF',
-          borderWidth: 2
-        }]
-      },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: { position: 'bottom', labels: { color: '#0A0F14', font: { weight: '700' } } }
-        }
-      }
+    const parts=[product,marketplace,shipping,marketing,returns,profit].map(n=>Math.max(0,n));
+    chartInstance=new Chart(ctx,{
+      type:'doughnut',
+      data:{labels:['Product & Packaging','Marketplace','Shipping & Fulfilment','Marketing','Returns','Allocated Overhead','Net Profit'],datasets:[{
+        data:parts,backgroundColor:['#4FC3F7','#D4AF37','#FFA726','#AB47BC','#FF6B6B','#64748B','#34D399'],
+        borderColor:'#FFFFFF',borderWidth:2
+      }]},
+      options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#0A0F14',font:{weight:'700'}}},
+        tooltip:{callbacks:{label:context=>context.label+': '+(currencySymbols[document.getElementById('currency').value]||'')+' '+Number(context.raw).toFixed(2)}}}}
     });
   }
 
-  // ============================================
-  // RESET
-  // ============================================
   function resetEcommerce() {
-    if (!confirm('Reset all fields to defaults?')) return;
-    const defaults = {
-      productName: '', prodCost: 50, packCost: 5, otherCost: 0, sellPrice: 100,
-      commission: 15, paymentFee: 3, fixedFee: 2, listingFee: 0, otherPlatform: 0,
-      shipCost: 10, returnShip: 5, fulfillFee: 3, handlingFee: 2, codFee: 0,
-      adCost: 8, adPct: 0, otherMarketing: 0,
-      returnRate: 5, returnHandling: 3, lostShip: 5,
-      desiredProfit: 5000
+    if(!confirm('Reset all fields to their original defaults?')) return;
+    const defaults={
+      productName:'',prodCost:50,packCost:5,otherCost:0,sellPrice:100,currency:'USD',
+      commission:15,paymentFee:3,fixedFee:2,listingFee:0,otherPlatform:0,
+      shipCost:10,returnShip:5,fulfillFee:3,handlingFee:2,codFee:0,
+      adCost:8,adPct:0,otherMarketing:0,returnRate:5,returnHandling:3,lostShip:5,
+      returnRecovery:100,monthlyUnits:100,monthlyOverhead:0,desiredProfit:5000
     };
-    Object.keys(defaults).forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = defaults[id];
-    });
-    document.getElementById('currency').value = 'USD';
-    document.getElementById('resultCard').style.display = 'none';
-    lastCalculatedValues = null;
-    window.scrollTo({top: 0, behavior:'smooth'});
+    Object.entries(defaults).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});
+    document.getElementById('resultCard').style.display='none';
+    lastCalculatedValues=null;
+    if(chartInstance){chartInstance.destroy();chartInstance=null;}
+    window.scrollTo({top:0,behavior:'smooth'});
   }
 
   // ============================================
-  // EXPORT — REAL WORKING
+  // VISUAL REPORT — IMAGE, JPG, PNG AND A4 PDF
   // ============================================
+  function money(value, v) {
+    return (v.symbol || '')+' '+Number(value||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+
+  function populateVisualReport() {
+    if(!lastCalculatedValues) throw new Error('Please calculate first.');
+    const v=lastCalculatedValues;
+    const productName=document.getElementById('productName').value.trim()||'Unnamed product';
+    const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    set('pvProductLine',productName+' · '+v.currency);
+    set('pvReportDate',new Date().toLocaleDateString());
+    set('pvReportCurrency','Currency: '+v.currency);
+    set('pvSellingPrice',money(v.sellPrice,v));
+    set('pvTotalCost',money(v.totalCost,v));
+    set('pvProfit',money(v.netProfit,v));
+    set('pvMargin',v.margin.toFixed(1)+'%');
+    set('pvBreakEven',v.breakEven===null?'Not achievable':money(v.breakEven,v));
+    set('pvContribution',money(v.contribution,v));
+    set('pvMonthlyNet',money(v.monthlyNet,v));
+    set('pvMonthlyUnits',v.monthlyUnits.toLocaleString()+' orders');
+    set('pvOverhead',money(v.monthlyOverhead,v));
+    set('pvSales',v.ordersNeeded===null?'Not achievable':v.ordersNeeded.toLocaleString()+' orders');
+    set('pvProductCost',money(v.recoveredProductCost,v));
+    set('pvMarketplace',money(v.marketplaceCost,v));
+    set('pvShipping',money(v.shippingCost,v));
+    set('pvMarketing',money(v.marketingCost,v));
+    set('pvReturns',money(v.returnCost,v));
+    set('pvAllocatedOverhead',money(v.allocatedOverhead,v));
+  }
+
   async function captureCanvas() {
-    const currency = document.getElementById('currency').value;
-    const symbol = currencySymbols[currency] || currency + ' ';
-    const productName = document.getElementById('productName').value || 'Product';
-    const vals = lastCalculatedValues || {};
-
-    document.getElementById('pvProductLine').textContent = productName + ' — ' + currency;
-    document.getElementById('pvSellingPrice').textContent = vals.sellPrice ? symbol + ' ' + vals.sellPrice.toFixed(2) : '—';
-    document.getElementById('pvTotalCost').textContent = vals.totalCost ? symbol + ' ' + vals.totalCost.toFixed(2) : '—';
-    document.getElementById('pvProfit').textContent = vals.profit !== undefined ? symbol + ' ' + vals.profit.toFixed(2) : '—';
-    document.getElementById('pvMargin').textContent = vals.margin !== undefined ? vals.margin.toFixed(1) + '%' : '—';
-    document.getElementById('pvBreakEven').textContent = vals.breakEven ? symbol + ' ' + vals.breakEven.toFixed(2) : '—';
-    document.getElementById('pvSales').textContent = vals.requiredSales ? vals.requiredSales + ' units' : '—';
-
-    const el = document.getElementById('shareCapture');
-    el.style.display = 'block';
-    const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2 });
-    el.style.display = 'none';
+    populateVisualReport();
+    if(!window.html2canvas) throw new Error('Report image library is unavailable. Please check your connection and retry.');
+    const el=document.getElementById('visualReport');
+    const canvas=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
     return canvas;
   }
 
   async function downloadEcommerce(type) {
-    if (!lastCalculatedValues) {
-      alert('Please calculate first.');
-      return;
-    }
-    const canvas = await captureCanvas();
-    if (type === 'pdf') {
-      const { jsPDF } = window.jspdf;
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      const pdf = new jsPDF({
-        orientation: canvas.width > canvas.height ? 'l' : 'p',
-        unit: 'px',
-        format: [canvas.width, canvas.height]
-      });
-      pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-      pdf.save('ColdMatrix-Ecommerce-Profit.pdf');
-    } else {
-      const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-      const link = document.createElement('a');
-      link.download = 'ColdMatrix-Ecommerce-Profit.' + type;
-      link.href = canvas.toDataURL(mime, 0.95);
-      link.click();
-    }
+    try {
+      const canvas=await captureCanvas();
+      if(type==='pdf'){
+        if(!window.jspdf) throw new Error('PDF library is unavailable. Please check your connection and retry.');
+        const {jsPDF}=window.jspdf;
+        const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+        const margin=10, pageW=210, pageH=297;
+        const imgData=canvas.toDataURL('image/jpeg',0.94);
+        const imgW=pageW-margin*2, imgH=canvas.height*imgW/canvas.width;
+        const usableH=pageH-margin*2;
+        if(imgH<=usableH){pdf.addImage(imgData,'JPEG',margin,margin,imgW,imgH);}
+        else {
+          const scale=imgW/canvas.width;
+          const slicePx=usableH/scale;
+          let y=0, page=0;
+          while(y<canvas.height){
+            if(page>0)pdf.addPage();
+            const slice=document.createElement('canvas');
+            slice.width=canvas.width;slice.height=Math.min(slicePx,canvas.height-y);
+            slice.getContext('2d').drawImage(canvas,0,y,canvas.width,slice.height,0,0,canvas.width,slice.height);
+            pdf.addImage(slice.toDataURL('image/jpeg',0.94),'JPEG',margin,margin,imgW,slice.height*scale);
+            y+=slice.height;page++;
+          }
+        }
+        pdf.save('ColdMatrix-Ecommerce-Profit-A4.pdf');
+      } else {
+        const mime=type==='jpg'?'image/jpeg':'image/png';
+        const link=document.createElement('a');
+        link.download='ColdMatrix-Ecommerce-Profit.'+type;
+        link.href=canvas.toDataURL(mime,0.95);link.click();
+      }
+    } catch(error){alert(error.message||'Unable to create the report. Please retry.');}
   }
 
   async function shareEcommerce() {
-    if (!lastCalculatedValues) {
-      alert('Please calculate first.');
-      return;
-    }
-    const canvas = await captureCanvas();
-    canvas.toBlob(async (blob) => {
-      const file = new File([blob], 'ColdMatrix-Ecommerce.png', { type: 'image/png' });
-      const currency = document.getElementById('currency').value;
-      const symbol = currencySymbols[currency] || currency;
-      const vals = lastCalculatedValues;
-      const caption = `🛒 E-Commerce Profit Report\n\nSelling Price: ${symbol} ${vals.sellPrice.toFixed(2)}\nTotal Cost: ${symbol} ${vals.totalCost.toFixed(2)}\nNet Profit: ${symbol} ${vals.profit.toFixed(2)}\nMargin: ${vals.margin.toFixed(1)}%\n\n🔗 coldmatrixtools.com/ecommerce-profit-calculator.html`;
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: 'E-Commerce Profit', text: caption }); } catch (e) {}
+    try {
+      const canvas=await captureCanvas();
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob) throw new Error('Could not prepare the report image.');
+      const file=new File([blob],'ColdMatrix-Ecommerce-Profit.png',{type:'image/png'});
+      const v=lastCalculatedValues;
+      const caption=`🛒 E-Commerce Profit Report\\nProduct: ${document.getElementById('productName').value||'Product'}\\nNet profit/order: ${money(v.netProfit,v)}\\nMargin: ${v.margin.toFixed(1)}%\\nMonthly net estimate: ${money(v.monthlyNet,v)}\\n\\nhttps://coldmatrixtools.com/ecommerce-profit-calculator.html`;
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'E-Commerce Profit Report',text:caption});
       } else {
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Ecommerce.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
+        const link=document.createElement('a');link.download=file.name;link.href=canvas.toDataURL('image/png');link.click();
+        window.open('https://wa.me/?text='+encodeURIComponent(caption),'_blank');
       }
-    });
+    } catch(error){if(error.name!=='AbortError')alert(error.message||'Unable to share the report.');}
   }
 
   // ============================================
@@ -998,162 +1083,117 @@ window.cmInstallApp = function(){
     };
 
     try {
-      await fetch('https://formsubmit.co/ajax/contact@coldmatrixtools.com', {
+      const response = await fetch('https://formsubmit.co/ajax/contact@coldmatrixtools.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           _subject: 'New Lead from E-Commerce Profit Calculator',
-          name: leadData.name,
-          email: leadData.email,
-          whatsapp: leadData.whatsapp,
-          city: leadData.city,
-          country: leadData.country,
-          currency: calcData.currency,
+          name: leadData.name, email: leadData.email, whatsapp: leadData.whatsapp,
+          city: leadData.city, country: leadData.country, currency: calcData.currency,
           message: JSON.stringify(calcData)
         })
       });
-    } catch (e) {}
-
+      if (!response.ok) throw new Error('Lead endpoint unavailable');
+    } catch (e) {
+      // Report generation remains available even if the optional lead endpoint is offline.
+    }
     generateEcommercePDF(leadData, calcData);
     closeLeadModal();
   }
 
   function generateEcommercePDF(leadData, calcData) {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-
-    const PRIMARY = [26, 54, 93];
-    const SECONDARY = [224, 86, 36];
-    const TEXT_DARK = [45, 55, 72];
-    const WHITE = [255, 255, 255];
-    const LIGHT_BG = [247, 250, 252];
-
-    doc.setFillColor(...PRIMARY);
-    doc.rect(0, 0, 210, 8, 'F');
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(22);
-    doc.setTextColor(...PRIMARY);
-    doc.text("COLDMATRIX ADVANCED SOLUTIONS", 14, 25);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.setTextColor(128, 128, 128);
-    doc.text("E-Commerce Profit & Seller Analysis", 14, 30);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(10);
-    doc.setTextColor(...TEXT_DARK);
-    doc.text("PROFIT ESTIMATE REPORT", 200, 25, { align: "right" });
-    doc.setFont("helvetica", "normal");
-    doc.text(`Date: ${new Date().toLocaleDateString()}`, 200, 30, { align: "right" });
-    doc.text(`Ref ID: CM-${Math.floor(100000 + Math.random() * 900000)}`, 200, 35, { align: "right" });
-
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.5);
-    doc.line(14, 40, 196, 40);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(...PRIMARY);
-    doc.text("1. Product & Client Information", 14, 50);
-
-    const clientMeta = [
-      ["Client Name:", leadData.name, "Product Name:", calcData.productName || '—'],
-      ["Business Email:", leadData.email, "Currency:", calcData.currency],
-      ["WhatsApp:", leadData.whatsapp, "Country:", leadData.country],
-      ["City:", leadData.city, " ", " "]
+    if(!lastCalculatedValues) throw new Error('Please calculate before generating the report.');
+    const v=lastCalculatedValues;
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+    const gold=[212,175,55], navy=[10,15,20], ink=[35,45,56], muted=[100,110,120], pale=[246,248,250];
+    const fmt=n=>money(n,v);
+    const pageW=210, left=14, right=196;
+    const addHeader=(continued=false)=>{
+      doc.setFillColor(...navy);doc.rect(0,0,pageW,10,'F');
+      doc.setFillColor(...gold);doc.rect(0,10,pageW,1.5,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(...navy);
+      doc.text('COLDMATRIX ADVANCED SOLUTIONS',left,23);
+      doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...muted);
+      doc.text('E-Commerce Profitability Analysis',left,29);
+      doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...ink);
+      doc.text(continued?'DETAILED REPORT · CONTINUED':'PROFIT ESTIMATE REPORT',right,22,{align:'right'});
+      doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...muted);
+      doc.text('Prepared: '+new Date().toLocaleDateString(),right,28,{align:'right'});
+      doc.setDrawColor(...gold);doc.setLineWidth(.4);doc.line(left,34,right,34);
+    };
+    const addFooter=()=>{
+      const pages=doc.internal.getNumberOfPages();
+      for(let i=1;i<=pages;i++){
+        doc.setPage(i);doc.setFillColor(...navy);doc.rect(0,287,pageW,10,'F');
+        doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(255,255,255);
+        doc.text('ColdMatrix Tools · coldmatrixtools.com · contact@coldmatrixtools.com',left,293);
+        doc.text('Page '+i+' of '+pages,right,293,{align:'right'});
+      }
+    };
+    addHeader();
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...navy);
+    doc.text('1. PRODUCT & CLIENT DETAILS',left,43);
+    doc.autoTable({startY:47,theme:'grid',head:[['Field','Details','Field','Details']],body:[
+      ['Client',leadData.name,'Product',calcData.productName||'—'],
+      ['Email',leadData.email,'Currency',v.currency],
+      ['WhatsApp',leadData.whatsapp||'—','Country',leadData.country||'—'],
+      ['City',leadData.city||'—','Expected orders/month',String(v.monthlyUnits)]
+    ],styles:{fontSize:8,cellPadding:2.5,textColor:ink,lineColor:[220,225,230]},headStyles:{fillColor:navy,textColor:gold,fontStyle:'bold'},
+      columnStyles:{0:{fontStyle:'bold',cellWidth:30},1:{cellWidth:62},2:{fontStyle:'bold',cellWidth:32},3:{cellWidth:62}},margin:{left,right:14}});
+    let y=doc.lastAutoTable.finalY+9;
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...navy);
+    doc.text('2. PROFITABILITY SUMMARY',left,y);
+    doc.autoTable({startY:y+4,theme:'striped',head:[['Metric','Calculated value','Interpretation']],body:[
+      ['Selling price',fmt(v.sellPrice),'Gross order selling price'],
+      ['Expected retained revenue',fmt(v.retainedRevenue),'After expected returns'],
+      ['Total expected cost / order',fmt(v.totalCost),'Includes allocated overhead'],
+      ['Net profit / order',fmt(v.netProfit),'After allocated overhead'],
+      ['Profit margin',v.margin.toFixed(2)+'%','Net profit divided by gross selling price'],
+      ['Contribution / order',fmt(v.contribution),'Before monthly fixed overhead'],
+      ['Break-even selling price',v.breakEven===null?'Not achievable':fmt(v.breakEven),'At the entered monthly order volume'],
+      ['Estimated monthly net profit',fmt(v.monthlyNet),'At '+v.monthlyUnits+' expected orders'],
+      ['Orders needed for target',v.ordersNeeded===null?'Not achievable':String(v.ordersNeeded),'Target: '+fmt(v.desiredProfit)+' monthly net profit']
+    ],styles:{fontSize:8,cellPadding:2.5,textColor:ink,lineColor:[225,229,233]},headStyles:{fillColor:navy,textColor:gold,fontStyle:'bold'},
+      columnStyles:{0:{fontStyle:'bold',cellWidth:53},1:{cellWidth:48},2:{cellWidth:85}},margin:{left,right:14}});
+    y=doc.lastAutoTable.finalY+9;
+    if(y>255){doc.addPage();addHeader(true);y=43;}
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...navy);
+    doc.text('3. ITEMIZED EXPECTED COSTS PER ORDER',left,y);
+    doc.autoTable({startY:y+4,theme:'striped',head:[['Cost category','Amount','Calculation basis']],body:[
+      ['Product, packaging & other product cost',fmt(v.recoveredProductCost),'Adjusted by return recovery assumption'],
+      ['Marketplace, payment & platform fees',fmt(v.marketplaceCost),'Percentage and fixed fees'],
+      ['Shipping & fulfilment',fmt(v.shippingCost),'Outbound, fulfilment, handling and COD'],
+      ['Marketing',fmt(v.marketingCost),'Per-order, percentage and other marketing'],
+      ['Expected return costs',fmt(v.returnCost),'Return rate × return-related costs'],
+      ['Allocated monthly overhead',fmt(v.allocatedOverhead),'Monthly overhead ÷ monthly orders']
+    ],styles:{fontSize:8,cellPadding:2.5,textColor:ink,lineColor:[225,229,233]},headStyles:{fillColor:navy,textColor:gold,fontStyle:'bold'},
+      columnStyles:{0:{fontStyle:'bold',cellWidth:65},1:{cellWidth:38},2:{cellWidth:83}},margin:{left,right:14}});
+    y=doc.lastAutoTable.finalY+9;
+    if(y>250){doc.addPage();addHeader(true);y=43;}
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...navy);
+    doc.text('4. MODEL ASSUMPTIONS & LIMITATIONS',left,y);
+    const assumptions=[
+      'Return rate: '+(v.returnRate*100).toFixed(1)+'%; returned inventory recovery: '+(v.returnRecovery*100).toFixed(1)+'%.',
+      'Monthly fixed overhead: '+fmt(v.monthlyOverhead)+'; expected monthly orders: '+v.monthlyUnits+'.',
+      'Currency selection changes display only; it does not convert exchange rates.',
+      'Marketplace refund treatment, tax/VAT, duties, inventory financing and settlement timing are not automatically calculated.',
+      'Returned inventory recovery is an estimate. Actual recoverable value depends on product condition, resaleability and platform policy.'
     ];
-
-    doc.autoTable({
-      startY: 54,
-      body: clientMeta,
-      theme: 'plain',
-      styles: { fontSize: 10, cellPadding: 2, textColor: TEXT_DARK },
-      columnStyles: {
-        0: { fontStyle: 'bold', cellWidth: 40 },
-        2: { fontStyle: 'bold', cellWidth: 35 }
-      },
-      margin: { left: 14 }
-    });
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(...PRIMARY);
-    doc.text("2. Profit Analysis Metrics", 14, doc.lastAutoTable.finalY + 12);
-
-    const profitMetrics = [
-      ["Parameter", "Calculated Value", "Notes"],
-      ["Selling Price", calcData.sellingPrice, "Revenue per unit"],
-      ["Total Cost", calcData.totalCost, "All expenses per unit"],
-      ["Net Profit", calcData.profit, "Profit per unit"],
-      ["Profit Margin", calcData.margin, "Profit as % of revenue"],
-      ["Break-Even Price", calcData.breakEven, "Minimum viable price"],
-      ["Required Sales/Month", calcData.requiredSales, "To reach target profit"]
-    ];
-
-    doc.autoTable({
-      startY: doc.lastAutoTable.finalY + 16,
-      head: [profitMetrics[0]],
-      body: profitMetrics.slice(1),
-      theme: 'striped',
-      headStyles: { fillColor: PRIMARY, textColor: WHITE, fontStyle: 'bold' },
-      styles: { fontSize: 10, cellPadding: 4, textColor: TEXT_DARK },
-      columnStyles: {
-        0: { fontStyle: 'bold', cellWidth: 55 },
-        1: { cellWidth: 55 },
-        2: { cellWidth: 55 }
-      },
-      margin: { left: 14, right: 14 }
-    });
-
-    let finalY = doc.lastAutoTable.finalY + 15;
-    doc.setFillColor(...LIGHT_BG);
-    doc.rect(14, finalY, 182, 28, 'F');
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.setTextColor(...SECONDARY);
-    doc.text("⚠️ E-COMMERCE PLANNING NOTICE:", 18, finalY + 6);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(...TEXT_DARK);
-    const splitDisclaimer = doc.splitTextToSize(
-      "This profit estimate is generated by the ColdMatrix E-Commerce Calculator. It is intended for preliminary planning only and should not replace advice from a licensed financial advisor or accountant. Actual fees, shipping costs, and return rates may vary by marketplace and region.",
-      174
-    );
-    doc.text(splitDisclaimer, 18, finalY + 12);
-
-    finalY += 38;
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.setTextColor(...PRIMARY);
-    doc.text("Need Help Scaling Your E-Commerce Business?", 14, finalY);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9.5);
-    doc.setTextColor(...TEXT_DARK);
-    doc.text(
-      "Our team provides e-commerce consulting and financial modeling support. Contact us for a professional consultation on marketplace optimization, pricing strategies, and profitability improvement.",
-      14, finalY + 6, { maxWidth: 182 }
-    );
-
-    doc.setFont("helvetica", "bold");
-    doc.setTextColor(...SECONDARY);
-    doc.text("📧 Global Desk: contact@coldmatrixtools.com", 14, finalY + 20);
-    doc.text("🌐 Office: Karachi, Pakistan", 14, finalY + 25);
-
-    doc.setFillColor(...PRIMARY);
-    doc.rect(0, 287, 210, 10, 'F');
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(...WHITE);
-    doc.text("ColdMatrix Advanced Solutions © 2026 | Global Engineering Tools", 105, 293, { align: "center" });
-
-    doc.save(`ColdMatrix_Ecommerce_Estimate_${leadData.name.replace(/\s+/g, '_')}.pdf`);
-  }
-</script>
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...ink);
+    const lines=doc.splitTextToSize(assumptions.map(x=>'• '+x).join('\n'),180);
+    doc.text(lines,left,y+6);
+    y+=8+lines.length*4.5;
+    if(y>267){doc.addPage();addHeader(true);y=45;}
+    doc.setFillColor(...pale);doc.roundedRect(left,y,182,Math.min(24,287-y-12),2,2,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(160,115,20);
+    doc.text('IMPORTANT PLANNING NOTICE',left+4,y+6);
+    doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...ink);
+    doc.text(doc.splitTextToSize('This report is an estimate based on user-entered assumptions. It is not an audit, tax calculation, cash-flow forecast or guarantee of future results. Verify current marketplace terms, supplier and courier charges, tax treatment and actual return outcomes before making commercial decisions.',174),left+4,y+11);
+    addFooter();
+    const safeName=(leadData.name||'Seller').replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'');
+    doc.save('ColdMatrix_Ecommerce_Profit_Report_'+(safeName||'Seller')+'.pdf');
+  }</script>
 
 <script type="application/ld+json">
 {
@@ -1193,7 +1233,7 @@ window.cmInstallApp = function(){
       "name": "Is my data saved?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. All calculations happen locally in your browser. Your financial data never leaves your device."
+        "text": "Calculations run in your browser. If you submit the optional certified-report lead form, the details you provide are sent to the configured form service."
       }
     }
   ]
@@ -1225,15 +1265,34 @@ window.cmInstallApp = function(){
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
+  /* Slim, wide install bar — match the approved compact ColdMatrix pattern */
   .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    align-items: center !important; justify-content: space-between !important; gap: 8px !important;
+    width: 88% !important; max-width: 900px !important; min-height: 0 !important;
+    margin: 14px auto !important; padding: 7px 14px 7px 16px !important;
+    background: linear-gradient(110deg, #F4D45A 0%, #E5B900 48%, #FFD700 100%) !important;
+    color: #0A0F14 !important; text-align: center !important;
+    border: 2px solid #FFD700 !important; border-radius: 999px !important;
+    font-weight: 800 !important; font-size: 0.84rem !important; line-height: 1.2 !important;
+    box-shadow: 0 4px 12px rgba(212,175,55,0.25) !important; box-sizing: border-box !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .install-bar span, #cmInstallBar span {
+    display: block !important; flex: 1 1 auto !important; min-width: 0 !important;
+    text-align: center !important; text-transform: none !important;
+    letter-spacing: 0 !important; white-space: nowrap !important; overflow-wrap: normal !important;
+  }
+  .install-bar button, #cmInstallBar button {
+    flex: 0 0 auto !important; white-space: nowrap !important;
+    background: #0A0F14 !important; color: #FFD700 !important; border: 2px solid #FFD700 !important;
+    padding: 5px 14px !important; border-radius: 8px !important; margin: 0 !important;
+    font-weight: 800 !important; cursor: pointer !important; font-size: 0.82rem !important;
+    line-height: 1.2 !important; min-height: 30px !important;
+  }
+  @media (max-width: 420px) {
+    .install-bar, #cmInstallBar { width: 88% !important; min-height: 0 !important; padding: 6px 10px 6px 12px !important; gap: 6px !important; font-size: 0.76rem !important; }
+    .install-bar button, #cmInstallBar button { padding: 5px 11px !important; font-size: 0.78rem !important; min-height: 29px !important; }
+  }
 </style>
 
 <div id="cookie-notice">

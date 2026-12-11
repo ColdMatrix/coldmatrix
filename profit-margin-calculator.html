@@ -188,50 +188,24 @@
     /* ============================================ */
     .btn-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
     .btn-calc {
-      width:100%;
-      background: var(--silver-bg);
-      color:#0A0F14;
-      border:2px solid var(--gold);
-      min-height: 64px;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-family:'Oswald',sans-serif;
-      font-weight: 900;
-      font-size: 1.15rem;
-      cursor:pointer;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35), 0 0 15px var(--gold-glow);
-      transition:all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      width:100%; background:#D4AF37; color:#0A0F14; border:2px solid #FFD700;
+      min-height:68px; padding:16px 20px; border-radius:12px;
+      font-family:'Oswald',sans-serif; font-weight:900; font-size:1.2rem;
+      cursor:pointer; letter-spacing:1px; text-transform:uppercase;
+      box-shadow:0 5px 16px rgba(212,175,55,.38),0 0 18px rgba(255,215,0,.22);
+      transition:all .22s ease; display:flex; align-items:center; justify-content:center; gap:8px;
     }
-    .btn-calc:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); box-shadow:0 0 22px var(--gold-glow); transform:translateY(-2px); }
-
+    .btn-calc:hover { background:#E0B83F; border-color:#FFF0A6; box-shadow:0 0 24px rgba(255,215,0,.42); transform:translateY(-2px); }
+    .btn-calc:active { transform:translateY(0); }
     .btn-reset {
-      width:100%;
-      background: var(--silver-bg);
-      color:#0A0F14;
-      border:2px solid var(--gold);
-      min-height: 46px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-family:'Oswald',sans-serif;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor:pointer;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-      transition:all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      width:100%; background:#18212B; color:#FFD700; border:2px solid #D4AF37;
+      min-height:48px; padding:11px 20px; border-radius:12px;
+      font-family:'Oswald',sans-serif; font-weight:800; font-size:1rem;
+      cursor:pointer; letter-spacing:1px; text-transform:uppercase;
+      box-shadow:0 3px 10px rgba(0,0,0,.28); transition:all .22s ease;
+      display:flex; align-items:center; justify-content:center; gap:6px;
     }
-    .btn-reset:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); transform:translateY(-2px); }
+    .btn-reset:hover { background:#263442; border-color:#FFD700; box-shadow:0 0 18px rgba(212,175,55,.25); transform:translateY(-2px); }
 
     /* Result card — dark for contrast, golden border */
     #resultCard {
@@ -404,7 +378,26 @@
       .edu-content h2 { font-size: 1.15rem; }
     }
   
-    /* NAV MOBILE FIX */
+
+
+    /* Premium A4 report sheet (separate from the on-screen calculator theme) */
+    #shareCapture { position:fixed; left:-12000px; top:0; display:block; width:794px; z-index:-1; }
+    .report-sheet { width:794px; min-height:1123px; padding:48px 54px; background:#fff; color:#17212b; font-family:Arial,sans-serif; box-sizing:border-box; }
+    .report-header { border-bottom:4px solid #D4AF37; padding-bottom:20px; margin-bottom:26px; }
+    .report-brand { color:#B58A16; font-size:30px; font-weight:800; }
+    .report-kicker { margin-top:8px; font-size:18px; font-weight:800; letter-spacing:1.5px; color:#243447; }
+    .report-date { margin-top:6px; color:#65717d; font-size:12px; }
+    .report-sheet h2 { color:#17212b; font-size:22px; margin:0 0 10px; }
+    .report-method { background:#f1f3f5; border-left:4px solid #D4AF37; padding:12px 14px; margin:0 0 18px; font-weight:700; }
+    .report-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .report-table th,.report-table td { padding:10px 12px; border-bottom:1px solid #dce1e6; text-align:left; }
+    .report-table th { width:58%; color:#42505d; font-weight:600; }
+    .report-table td { text-align:right; color:#17212b; font-weight:700; }
+    .report-table .report-total th,.report-table .report-total td { background:#fff7dc; color:#805f08; font-size:16px; border-top:2px solid #D4AF37; }
+    .report-caveat { margin-top:24px; padding:14px; background:#f4f6f8; color:#4b5966; font-size:12px; line-height:1.6; }
+    .report-footer { margin-top:28px; padding-top:12px; border-top:1px solid #dce1e6; color:#66727e; font-size:11px; text-align:center; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #A07828; outline-offset:2px; }
+\n    /* NAV MOBILE FIX */
     @media (max-width: 600px) {
       .nav-inner { padding-left:14px; padding-right:14px; }
       .nav-links { gap:10px; }
@@ -544,7 +537,7 @@ h3 { margin-bottom: 16px !important; }
       <div class="row2" id="methodFields"></div>
 
       <div class="row3">
-        <div class="field"><label>Quantity</label><input type="number" id="quantity" value="3000" step="any"></div>
+        <div class="field"><label>Quantity</label><input type="number" id="quantity" value="3000" step="any" min="0.000001" inputmode="decimal"></div>
         <div class="field">
           <label>Unit Type</label>
           <select id="unitType">
@@ -580,8 +573,8 @@ h3 { margin-bottom: 16px !important; }
       </div>
 
       <div class="row2">
-        <div class="field"><label>Fixed Costs (optional)</label><input type="number" id="fixedCosts" value="0" step="any"></div>
-        <div class="field"><label>Tax / VAT % (optional)</label><input type="number" id="taxRate" value="0" step="any"></div>
+        <div class="field"><label>Fixed Costs for This Period (optional)</label><input type="number" id="fixedCosts" value="0" step="any" min="0" inputmode="decimal"></div>
+        <div class="field"><label>Profit Tax % (optional)</label><input type="number" id="taxRate" value="0" step="any" min="0" max="100" aria-describedby="taxHelp"><small id="taxHelp" style="display:block;color:#26313d;font-size:.72rem;margin-top:4px;">Illustrative tax on positive operating profit; this is not sales VAT/GST.</small></div>
       </div>
 
       <div class="btn-stack">
@@ -590,35 +583,41 @@ h3 { margin-bottom: 16px !important; }
       </div>
     </div>
 
-    <div class="card" id="resultCard" style="display:none;">
+    <div class="card" id="resultCard" style="display:none;" aria-live="polite">
       <h2>📊 Results</h2>
       <div class="result-grid">
         <div class="result-item"><div class="val" id="resTotalCost">—</div><div class="lbl">Total Cost</div></div>
         <div class="result-item"><div class="val" id="resTotalRevenue">—</div><div class="lbl">Total Revenue</div></div>
         <div class="result-item"><div class="val" id="resTotalProfit">—</div><div class="lbl">Gross Profit</div></div>
+        <div class="result-item"><div class="val" id="resFixedCosts">—</div><div class="lbl">Fixed Costs</div></div>
+        <div class="result-item"><div class="val" id="resOperatingProfit">—</div><div class="lbl">Operating Profit</div></div>
         <div class="result-item"><div class="val" id="resMargin">—</div><div class="lbl">Profit Margin %</div></div>
         <div class="result-item"><div class="val" id="resMarkup">—</div><div class="lbl">Markup %</div></div>
-        <div class="result-item"><div class="val" id="resPerUnitProfit">—</div><div class="lbl">Profit per Unit</div></div>
+        <div class="result-item"><div class="val" id="resPerUnitProfit">—</div><div class="lbl">Gross Profit per Unit</div></div>
+        <div class="result-item highlight"><div class="val" id="resNetProfit">—</div><div class="lbl">Estimated Net Profit</div></div>
         <div class="result-item" id="taxRow" style="display:none;"><div class="val" id="resTaxAmount">—</div><div class="lbl">Tax Amount</div></div>
-        <div class="result-item" id="netProfitRow" style="display:none;"><div class="val" id="resNetProfit">—</div><div class="lbl">Net Profit After Tax</div></div>
         <div class="result-item"><div class="val" id="resBreakEvenRevenue">—</div><div class="lbl">Break-Even Revenue</div></div>
         <div class="result-item"><div class="val" id="resBreakEvenUnits">—</div><div class="lbl">Break-Even Units</div></div>
-        <div class="result-item highlight"><div class="val" id="resSummary">—</div><div class="lbl">Summary</div></div>
+        <div class="result-item highlight"><div class="val" id="resSummary">—</div><div class="lbl">Decision Summary</div></div>
       </div>
-      <div class="note">⚠️ Margin = (Profit ÷ Revenue) × 100 | Markup = (Profit ÷ Cost) × 100 | Break-Even Revenue = Fixed Costs ÷ Margin %</div>
+      <div class="note">⚠️ Gross margin = Gross profit ÷ Revenue | Markup = Gross profit ÷ Direct cost | Break-even uses contribution per unit</div>
+      <div class="report-heading">TAKE YOUR PROFIT MARGIN REPORT</div>
     </div>
 
-    <div id="shareCapture">
-      <div style="background:#fff;color:#111;border-radius:10px;padding:24px;font-family:'Inter',sans-serif;width:320px;">
-        <div style="font-size:1.2rem;font-weight:800;color:#0A0F14;margin-bottom:12px;">🧮 <span style="color:#D4AF37;">ColdMatrix</span> Profit Margin</div>
-        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-          <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Cost</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvCost"></td></tr>
-          <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Revenue</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvRevenue"></td></tr>
-          <tr><td style="padding:8px 0;">Total Profit</td><td style="padding:8px 0;text-align:right;font-weight:800;color:#D4AF37;" id="pvProfit"></td></tr>
-        </table>
-        <div style="font-size:0.68rem;color:#666;margin-top:14px;border-top:1px solid #eee;padding-top:10px;">❄️ Thank you for using ColdMatrix Tools — your 24/7 business companion.<br>📧 contact@coldmatrixtools.com &nbsp;📞 +92 333 3228470</div>
-      </div>
-    </div>
+    <div id="shareCapture" aria-hidden="true"><div class="report-sheet">
+      <header class="report-header"><div class="report-brand">❄️ ColdMatrix</div><div class="report-kicker">PROFIT MARGIN & PRICING REPORT</div><div class="report-date" id="reportDate"></div></header>
+      <h2>Calculation Summary</h2><p class="report-method" id="reportMethod">—</p>
+      <table class="report-table"><tbody>
+      <tr><th>Quantity</th><td id="pvQuantity">—</td></tr><tr><th>Unit</th><td id="pvUnit">—</td></tr><tr><th>Currency</th><td id="pvCurrency">—</td></tr>
+      <tr><th>Unit cost</th><td id="pvUnitCost">—</td></tr><tr><th>Unit selling price</th><td id="pvUnitPrice">—</td></tr>
+      <tr><th>Total direct cost</th><td id="pvCost">—</td></tr><tr><th>Total revenue</th><td id="pvRevenue">—</td></tr><tr><th>Gross profit</th><td id="pvProfit">—</td></tr>
+      <tr><th>Fixed costs</th><td id="pvFixed">—</td></tr><tr><th>Operating profit</th><td id="pvOperating">—</td></tr><tr><th>Estimated profit tax</th><td id="pvTax">—</td></tr>
+      <tr class="report-total"><th>Net profit estimate</th><td id="pvNet">—</td></tr><tr><th>Gross margin</th><td id="pvMargin">—</td></tr><tr><th>Markup</th><td id="pvMarkup">—</td></tr>
+      <tr><th>Break-even revenue</th><td id="pvBreakEvenRevenue">—</td></tr><tr><th>Break-even quantity</th><td id="pvBreakEvenUnits">—</td></tr>
+      </tbody></table>
+      <p class="report-caveat">Estimates depend on entered assumptions. Check direct and indirect costs, delivery, commissions, returns, finance costs and reporting period. Profit tax is an illustrative estimate, not sales VAT/GST or tax advice.</p>
+      <footer class="report-footer">ColdMatrix Tools · coldmatrixtools.com · contact@coldmatrixtools.com · +92 333 3228470</footer>
+    </div></div>
 
     <div class="share-bar" id="shareBarWrap" style="display:none;">
       <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
@@ -633,62 +632,59 @@ h3 { margin-bottom: 16px !important; }
     <!-- EDUCATIONAL CONTENT — MERGED, SILVER, NO DUPLICATION -->
     <!-- ============================================ -->
     <div class="edu-content">
-      <h2>🧮 Profit Margin Guide: Everything You Need to Know</h2>
+<h2>🧮 Complete Guide to Profit Margin, Markup & Business Pricing</h2>
+<p>This guide explains each calculation and its limits. Keep currency, unit basis and reporting period consistent. A per-unit cost and selling price must describe the same product or service scope.</p>
+<h3>1. Revenue, direct cost and gross profit</h3>
+<p>Revenue is sales before costs. Direct cost is the cost assigned to the units sold. Gross profit is revenue less direct cost.</p>
+<div class="formula-box"><strong>Revenue</strong> = Selling price per unit × Quantity<br><strong>Direct cost</strong> = Cost per unit × Quantity<br><strong>Gross profit</strong> = Revenue − Direct cost</div>
+<p>Gross profit is not necessarily final business profit: operating overheads may still need to be deducted.</p>
+<h3>2. Margin versus markup</h3>
+<div class="formula-box"><strong>Gross margin %</strong> = Gross profit ÷ Revenue × 100<br><strong>Markup %</strong> = Gross profit ÷ Direct cost × 100</div>
+<p>Example: cost PKR 700, price PKR 1,000, profit PKR 300. Margin is 30%; markup is 42.86%. A 30% markup is not a 30% margin.</p>
+<h3>3. The seven calculation methods</h3>
+<ul>
+<li><strong>Cost + Selling Price:</strong> measures actual gross profit, margin and markup.</li>
+<li><strong>Cost + Desired Margin:</strong> solves for price needed to achieve a target gross margin (below 100%).</li>
+<li><strong>Cost + Desired Markup:</strong> adds a percentage of cost to determine price.</li>
+<li><strong>Selling Price + Desired Margin:</strong> finds the maximum direct cost compatible with a target margin.</li>
+<li><strong>Profit Target + Cost:</strong> adds target profit per unit to unit cost.</li>
+<li><strong>Selling Price + Discount:</strong> discounts the original price and compares it with the actual unit cost you enter. No cost is assumed.</li>
+<li><strong>Break-Even Analysis:</strong> calculates sales quantity and revenue needed to cover fixed costs.</li>
+</ul>
+<h3>4. Discount impact</h3>
+<p>A discount reduces revenue, not the cost of producing or buying the item. Example: unit cost PKR 600, original price PKR 1,000 and discount 10%. Discounted price is PKR 900, gross profit PKR 300 and margin 33.33%.</p>
+<div class="formula-box"><strong>Discounted price</strong> = Original price × (1 − Discount % ÷ 100)<br><strong>Profit after discount</strong> = Discounted price − Unit cost</div>
+<h3>5. Fixed costs and operating profit</h3>
+<p>Fixed costs are expenses that do not vary directly with each unit over the selected period, such as rent, fixed salaries, insurance or subscriptions. Enter total fixed costs for the same period as the quantity and revenue.</p>
+<div class="formula-box"><strong>Operating profit estimate</strong> = Gross profit − Fixed costs</div>
+<p>Do not enter the same expense in both unit cost and fixed costs. This simplified estimate does not automatically include every overhead, depreciation or financing cost.</p>
+<h3>6. Break-even analysis</h3>
+<p>Contribution per unit is selling price less variable cost per unit. It is the amount available from each sale to cover fixed costs.</p>
+<div class="formula-box"><strong>Contribution per unit</strong> = Selling price − Variable cost<br><strong>Break-even units</strong> = Fixed costs ÷ Contribution per unit<br><strong>Break-even revenue</strong> = Break-even units × Selling price</div>
+<p>If contribution is zero or negative, no finite sales quantity can recover fixed costs under the entered assumptions. For real-world ordering, round a fractional break-even quantity up to the next whole unit.</p>
+<h3>7. Profit tax is not VAT or sales tax</h3>
+<p>The optional tax field estimates tax as a percentage of positive operating profit. It is not a VAT, GST or sales-tax calculator. Sales tax collected from customers may be a liability rather than an expense. Actual tax treatment depends on local law, allowable deductions and business structure. Leave the field at zero unless you have a suitable estimated profit-tax rate.</p>
+<h3>8. Quantity, unit and currency</h3>
+<ul><li>Use one currency throughout. The selector changes the displayed currency code; it does not convert exchange rates.</li><li>Match the unit basis (for example, PKR per sq ft × sq ft).</li><li>Use a clear custom unit such as carton, roll, bundle, job or service hour.</li><li>Use a consistent reporting period for quantity, fixed costs and revenue.</li><li>Keep tax-inclusive and tax-exclusive figures consistent.</li></ul>
+<h3>9. Recommended pricing workflow</h3>
+<ol><li>List material, purchase, production and delivery costs per unit.</li><li>Select the method matching the figures you know.</li><li>Enter quantity, unit and currency.</li><li>Add fixed costs for the same period, without double-counting.</li><li>Review margin, markup, operating profit and break-even.</li><li>Test discount scenarios before approving promotions.</li><li>Export the report and retain assumptions with the pricing record.</li></ol>
+<h3>10. Worked pricing example</h3>
+<p>Direct cost PKR 700 and desired gross margin 30%: selling price = 700 ÷ (1 − 0.30) = PKR 1,000. Gross profit is PKR 300 and markup is 42.86%.</p>
+<h3>11. Worked break-even example</h3>
+<p>Selling price PKR 1,000, variable cost PKR 700 and fixed costs PKR 90,000: contribution is PKR 300 per unit. Break-even is 300 units and PKR 300,000 revenue.</p>
+<h3>12. Negative results</h3>
+<p>If selling price is below direct cost, gross profit and margin are negative. If operating profit is negative, sales contribution does not cover fixed costs. A zero or negative contribution means there is no finite break-even quantity using the entered values.</p>
+<h3>13. Common pricing mistakes</h3>
+<ul><li>Confusing markup with margin.</li><li>Forgetting packaging, freight, commissions, payment fees, wastage, returns or installation.</li><li>Subtracting sales tax from profit as though it were always a business expense.</li><li>Mixing monthly fixed costs with annual quantity.</li><li>Discounting without checking actual unit cost.</li><li>Counting one expense twice.</li><li>Confusing accounting profit with cash flow and collection timing.</li></ul>
+<h3>14. Frequently asked questions</h3>
+<p><strong>What is a good margin?</strong><br>There is no universal target. It varies by industry, competition, risk, turnover and capital requirements.</p>
+<p><strong>Can margin be negative?</strong><br>Yes. It is negative when revenue is below direct cost.</p>
+<p><strong>Does this calculate final net profit?</strong><br>It estimates operating profit after entered fixed costs and an optional illustrative profit-tax amount. It does not model every accounting or statutory adjustment.</p>
+<p><strong>Does the currency selector convert money?</strong><br>No. It changes the label only. Convert inputs consistently before calculating.</p>
+<p><strong>Can I use it for services and projects?</strong><br>Yes. Treat a job, project milestone or billable hour as the unit and include costs consistently.</p>
+<p style="margin-top:18px;font-weight:800;color:#0A0F14;">✅ Use this tool as a structured pricing aid. Validate assumptions and obtain qualified accounting or tax advice for formal reporting.</p>
+</div>
 
-      <p>Understanding profit margin, markup, and break-even is essential for running a successful business. This guide explains all the concepts used in this calculator — from basic formulas to real-world pricing decisions.</p>
-
-      <h3>1. What is Profit Margin?</h3>
-      <p>Profit margin is the percentage of revenue that remains as profit after all costs are deducted. It tells you how efficiently you convert sales into profit.</p>
-      <div class="formula-box"><strong>Formula:</strong> Profit Margin = (Revenue - Cost) ÷ Revenue × 100</div>
-      <p><strong>Example:</strong> If you sell a product for $100 and it costs $70 to make, your profit is $30 and your margin is 30%.</p>
-
-      <h3>2. Margin vs. Markup — What's the Difference?</h3>
-      <p>Both measure profit, but they compare it to different bases:</p>
-      <div class="formula-box"><strong>Margin</strong> = Profit ÷ Revenue × 100<br><strong>Markup</strong> = Profit ÷ Cost × 100</div>
-      <p><strong>Example:</strong> Cost $50, Price $75 — Profit $25. Margin = 25/75 = 33.3%, Markup = 25/50 = 50%. Use margin to see overall profitability; use markup to set selling prices from cost.</p>
-
-      <h3>3. The Seven Calculation Methods Explained</h3>
-      <ul>
-        <li><strong>Cost + Selling Price</strong> — enter both and see profit/margin.</li>
-        <li><strong>Cost + Desired Margin %</strong> — calculator determines the selling price needed.</li>
-        <li><strong>Cost + Desired Markup %</strong> — similar to margin but based on cost.</li>
-        <li><strong>Selling Price + Desired Margin %</strong> — find the maximum cost you can afford.</li>
-        <li><strong>Profit Target + Cost</strong> — specify the exact profit per unit.</li>
-        <li><strong>Selling Price + Discount %</strong> — calculate profit after applying a discount.</li>
-        <li><strong>Break-Even Analysis</strong> — find the exact units needed to cover all costs.</li>
-      </ul>
-
-      <h3>4. Break-Even Analysis</h3>
-      <p>Break-even is the point where total revenue equals total costs — no profit, no loss.</p>
-      <div class="formula-box"><strong>Break-even Revenue</strong> = Fixed Costs ÷ Margin %<br><strong>Break-even Units</strong> = Fixed Costs ÷ Profit per Unit</div>
-      <p>If you have fixed costs of $1,000 and a 40% margin, you need $2,500 in revenue to break even.</p>
-
-      <h3>5. How to Use This Calculator Effectively</h3>
-      <ol>
-        <li>Select the calculation method that fits your data.</li>
-        <li>Enter the required values (cost, price, margin, etc.).</li>
-        <li>Set quantity, unit type, and currency.</li>
-        <li>Optional: add fixed costs and tax rate for net profit.</li>
-        <li>Click "Calculate" to see instant results.</li>
-      </ol>
-
-      <h3>6. Real-World Examples</h3>
-      <p><strong>Example 1: Pricing a new product</strong><br>Cost = $20, desired margin = 40%. Selling price = $20 ÷ (1 - 0.40) = $33.33. Profit = $13.33 per unit.</p>
-      <p><strong>Example 2: Break-even with fixed costs</strong><br>Cost = $10, price = $15, profit per unit = $5. Fixed costs = $5,000. Break-even units = 5,000 ÷ 5 = 1,000 units.</p>
-
-      <h3>7. Why This Tool Is Free</h3>
-      <p>ColdMatrix builds free professional tools because small businesses deserve access to the same financial decision-making power once reserved for large corporations. Our calculator runs entirely in your browser — no sign-up, no tracking, no data storage.</p>
-
-      <h3>8. Frequently Asked Questions</h3>
-      <p><strong>Q: What is a good profit margin?</strong><br>A: It varies by industry. Retail averages 5–10%, restaurants 3–5%, software 80%+, manufacturing 10–20%.</p>
-      <p><strong>Q: Can I use this for multiple products?</strong><br>A: Yes — calculate each product individually, then sum total profit for your catalog.</p>
-      <p><strong>Q: Does this include operating expenses?</strong><br>A: Enter fixed costs (rent, salaries, utilities) in the Fixed Costs field for a complete break-even analysis.</p>
-      <p><strong>Q: How do I convert markup to margin?</strong><br>A: Margin = Markup ÷ (1 + Markup). Example: 50% markup = 33.3% margin.</p>
-
-      <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you a complete understanding of profit margin — from basic formulas to real-world pricing strategy.</p>
-    </div>
-
-    <!-- ============================================ -->
     <!-- PAKISTANI SERVICES BLOCK — SILVER -->
     <!-- ============================================ -->
     <div class="pakistani-block">
@@ -777,223 +773,172 @@ h3 { margin-bottom: 16px !important; }
 </footer>
 
   <script>
-    function getSymbol() {
-      return document.getElementById('currency').value;
-    }
-
+    function getSymbol() { return document.getElementById('currency').value; }
     function getUnitName() {
-      const sel = document.getElementById('unitType');
-      if (sel.value === 'custom') {
-        return document.getElementById('customUnit').value || 'unit';
-      }
-      return sel.options[sel.selectedIndex].text.split(' ')[0].toLowerCase();
+      const sel=document.getElementById('unitType');
+      return sel.value==='custom' ? (document.getElementById('customUnit').value.trim() || 'unit') : sel.options[sel.selectedIndex].text.split('(')[0].trim();
     }
-
     function updateMethodFields() {
-      const method = document.getElementById('calcMethod').value;
-      const container = document.getElementById('methodFields');
-      container.innerHTML = '';
-
-      function addField(label, id, value = '') {
-        const div = document.createElement('div');
-        div.className = 'field';
-        div.innerHTML = `<label>${label}</label><input type="number" id="${id}" value="${value}" step="any">`;
-        container.appendChild(div);
+      const method=document.getElementById('calcMethod').value, box=document.getElementById('methodFields');
+      box.innerHTML='';
+      function addField(label,id,value,min='0',max='') {
+        const wrap=document.createElement('div'); wrap.className='field';
+        const lab=document.createElement('label'); lab.htmlFor=id; lab.textContent=label;
+        const input=document.createElement('input'); input.type='number'; input.id=id; input.value=value; input.step='any'; input.min=min;
+        if(max!=='') input.max=max;
+        input.required=true;
+        wrap.append(lab,input); box.appendChild(wrap);
       }
-
-      switch (method) {
-        case 'cost-sell':
-          addField('Cost per Unit', 'costPerUnit', 700);
-          addField('Selling Price per Unit', 'sellPerUnit', 740);
-          break;
-        case 'cost-margin':
-          addField('Cost per Unit', 'costPerUnit', 700);
-          addField('Desired Margin %', 'desiredMargin', 20);
-          break;
-        case 'cost-markup':
-          addField('Cost per Unit', 'costPerUnit', 700);
-          addField('Desired Markup %', 'desiredMarkup', 25);
-          break;
-        case 'sell-margin':
-          addField('Selling Price per Unit', 'sellPerUnit', 1000);
-          addField('Desired Margin %', 'desiredMargin', 30);
-          break;
-        case 'profit-target':
-          addField('Cost per Unit', 'costPerUnit', 700);
-          addField('Target Profit per Unit', 'targetProfitPerUnit', 140);
-          break;
-        case 'discount':
-          addField('Original Selling Price', 'sellPerUnit', 1000);
-          addField('Discount %', 'discountPercent', 10);
-          break;
-        case 'break-even-method':
-          addField('Cost per Unit', 'costPerUnit', 700);
-          addField('Selling Price per Unit', 'sellPerUnit', 1000);
-          break;
+      switch(method) {
+        case 'cost-sell': addField('Cost per Unit','costPerUnit',700); addField('Selling Price per Unit','sellPerUnit',740); break;
+        case 'cost-margin': addField('Cost per Unit','costPerUnit',700); addField('Desired Margin %','desiredMargin',20,'0','99.99'); break;
+        case 'cost-markup': addField('Cost per Unit','costPerUnit',700); addField('Desired Markup %','desiredMarkup',25); break;
+        case 'sell-margin': addField('Selling Price per Unit','sellPerUnit',1000); addField('Desired Margin %','desiredMargin',30,'0','99.99'); break;
+        case 'profit-target': addField('Cost per Unit','costPerUnit',700); addField('Target Profit per Unit','targetProfitPerUnit',140); break;
+        case 'discount': addField('Cost per Unit','costPerUnit',600); addField('Original Selling Price','sellPerUnit',1000); addField('Discount %','discountPercent',10,'0','100'); break;
+        case 'break-even-method': addField('Variable Cost per Unit','costPerUnit',700); addField('Selling Price per Unit','sellPerUnit',1000); break;
       }
     }
-
-    document.getElementById('calcMethod').addEventListener('change', updateMethodFields);
-    document.getElementById('unitType').addEventListener('change', function() {
-      document.getElementById('customUnitField').style.display = this.value === 'custom' ? 'block' : 'none';
+    document.getElementById('calcMethod').addEventListener('change',updateMethodFields);
+    document.getElementById('unitType').addEventListener('change',function(){
+      document.getElementById('customUnitField').style.display=this.value==='custom'?'block':'none';
     });
 
     function calculateProfit() {
-      const method = document.getElementById('calcMethod').value;
-      const qty = parseFloat(document.getElementById('quantity').value) || 0;
-      const sym = document.getElementById('currency').value;
-      const fixedCosts = parseFloat(document.getElementById('fixedCosts').value) || 0;
-      const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
-      let costPerUnit = 0, sellPerUnit = 0;
-
-      if (qty <= 0) {
-        alert('Please enter a valid quantity.');
-        return;
-      }
-
-      switch (method) {
+      const method=document.getElementById('calcMethod').value;
+      const qty=Number(document.getElementById('quantity').value);
+      const fixedCosts=Number(document.getElementById('fixedCosts').value);
+      const taxRate=Number(document.getElementById('taxRate').value);
+      const currency=getSymbol(), unit=getUnitName();
+      const read=id=>Number(document.getElementById(id)?.value);
+      const fail=msg=>{alert(msg);return false;};
+      if(!Number.isFinite(qty)||qty<=0) return fail('Enter a quantity greater than zero.');
+      if(!Number.isFinite(fixedCosts)||fixedCosts<0) return fail('Fixed costs must be zero or greater.');
+      if(!Number.isFinite(taxRate)||taxRate<0||taxRate>100) return fail('Profit tax must be between 0% and 100%.');
+      let costPerUnit=0,sellPerUnit=0,originalPrice=null,discountPct=null;
+      switch(method) {
         case 'cost-sell':
-          costPerUnit = parseFloat(document.getElementById('costPerUnit').value) || 0;
-          sellPerUnit = parseFloat(document.getElementById('sellPerUnit').value) || 0;
-          break;
-        case 'cost-margin':
-          costPerUnit = parseFloat(document.getElementById('costPerUnit').value) || 0;
-          const dm = parseFloat(document.getElementById('desiredMargin').value) || 0;
-          if (dm >= 100) { alert('Margin % must be less than 100.'); return; }
-          sellPerUnit = costPerUnit / (1 - dm / 100);
-          break;
-        case 'cost-markup':
-          costPerUnit = parseFloat(document.getElementById('costPerUnit').value) || 0;
-          const dmk = parseFloat(document.getElementById('desiredMarkup').value) || 0;
-          sellPerUnit = costPerUnit * (1 + dmk / 100);
-          break;
-        case 'sell-margin':
-          sellPerUnit = parseFloat(document.getElementById('sellPerUnit').value) || 0;
-          const dm2 = parseFloat(document.getElementById('desiredMargin').value) || 0;
-          if (dm2 >= 100) { alert('Margin % must be less than 100.'); return; }
-          costPerUnit = sellPerUnit * (1 - dm2 / 100);
-          break;
-        case 'profit-target':
-          costPerUnit = parseFloat(document.getElementById('costPerUnit').value) || 0;
-          const tp = parseFloat(document.getElementById('targetProfitPerUnit').value) || 0;
-          sellPerUnit = costPerUnit + tp;
-          break;
-        case 'discount':
-          const originalPrice = parseFloat(document.getElementById('sellPerUnit').value) || 0;
-          const discount = parseFloat(document.getElementById('discountPercent').value) || 0;
-          sellPerUnit = originalPrice * (1 - discount / 100);
-          costPerUnit = parseFloat(document.getElementById('fixedCosts').value) || 0;
-          if (costPerUnit === 0) {
-            costPerUnit = originalPrice * 0.5;
-          }
-          break;
         case 'break-even-method':
-          costPerUnit = parseFloat(document.getElementById('costPerUnit').value) || 0;
-          sellPerUnit = parseFloat(document.getElementById('sellPerUnit').value) || 0;
-          break;
-      }
-
-      if (costPerUnit <= 0 || sellPerUnit <= 0) {
-        alert('Please enter valid positive numbers.');
-        return;
-      }
-
-      const totalCost = costPerUnit * qty;
-      const totalRevenue = sellPerUnit * qty;
-      const totalProfit = totalRevenue - totalCost;
-      const margin = totalRevenue > 0 ? (totalProfit / totalRevenue) * 100 : 0;
-      const markup = totalCost > 0 ? (totalProfit / totalCost) * 100 : 0;
-      const perUnitProfit = sellPerUnit - costPerUnit;
-      const taxAmount = totalRevenue * taxRate / 100;
-      const netProfitAfterTax = totalProfit - taxAmount;
-
-      const breakEvenRevenue = fixedCosts > 0 && margin > 0 ? fixedCosts / (margin / 100) : 0;
-      const breakEvenUnits = fixedCosts > 0 && perUnitProfit > 0 ? fixedCosts / perUnitProfit : 0;
-
-      const unit = getUnitName();
-
-      function fmtMoney(n) { return sym + ' ' + n.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
-
-      document.getElementById('resTotalCost').textContent = fmtMoney(totalCost);
-      document.getElementById('resTotalRevenue').textContent = fmtMoney(totalRevenue);
-      document.getElementById('resTotalProfit').textContent = fmtMoney(totalProfit);
-      document.getElementById('resMargin').textContent = margin.toFixed(2) + '%';
-      document.getElementById('resMarkup').textContent = markup.toFixed(2) + '%';
-      document.getElementById('resPerUnitProfit').textContent = fmtMoney(perUnitProfit);
-      document.getElementById('resBreakEvenRevenue').textContent = breakEvenRevenue > 0 ? fmtMoney(breakEvenRevenue) : '—';
-      document.getElementById('resBreakEvenUnits').textContent = breakEvenUnits > 0 ? breakEvenUnits.toFixed(2) : '—';
-
-      if (taxRate > 0) {
-        document.getElementById('taxRow').style.display = 'block';
-        document.getElementById('netProfitRow').style.display = 'block';
-        document.getElementById('resTaxAmount').textContent = fmtMoney(taxAmount);
-        document.getElementById('resNetProfit').textContent = fmtMoney(netProfitAfterTax);
-      } else {
-        document.getElementById('taxRow').style.display = 'none';
-        document.getElementById('netProfitRow').style.display = 'none';
-      }
-
-      document.getElementById('resSummary').textContent = `${qty} ${unit} — ${fmtMoney(sellPerUnit)} = ${fmtMoney(totalRevenue)} revenue | Gross Profit: ${fmtMoney(totalProfit)} (${margin.toFixed(1)}% margin)${taxRate > 0 ? ' | Net: ' + fmtMoney(netProfitAfterTax) : ''}`;
-      document.getElementById('resultCard').style.display = 'block';
-      document.getElementById('shareBarWrap').style.display = 'flex';
-      document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
-
-      document.getElementById('pvCost').textContent = fmtMoney(totalCost);
-      document.getElementById('pvRevenue').textContent = fmtMoney(totalRevenue);
-      document.getElementById('pvProfit').textContent = fmtMoney(totalProfit) + ' (' + margin.toFixed(1) + '% margin)';
-    }
-
-    function resetCalculator() {
-      document.getElementById('calcMethod').value = 'cost-sell';
-      document.getElementById('quantity').value = 3000;
-      document.getElementById('unitType').selectedIndex = 0;
-      document.getElementById('currency').value = 'PKR';
-      document.getElementById('customUnitField').style.display = 'none';
-      document.getElementById('fixedCosts').value = 0;
-      document.getElementById('taxRate').value = 0;
-      updateMethodFields();
-      document.getElementById('resultCard').style.display = 'none';
-      document.getElementById('shareBarWrap').style.display = 'none';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function captureCanvas(){
-      const el = document.getElementById('shareCapture');
-      el.style.display = 'block';
-      const canvas = await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
-      el.style.display = 'none';
-      return canvas;
-    }
-    async function downloadResult(type){
-      const canvas = await captureCanvas();
-      if(type === 'pdf'){
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l':'p', unit:'px', format:[canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-Profit-Margin.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Profit-Margin.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
-      }
-    }
-    async function shareWhatsApp(){
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob)=>{
-        const file = new File([blob], 'ColdMatrix-Profit-Margin.png', {type:'image/png'});
-        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-          try{ await navigator.share({ files:[file], title:'Profit Margin', text:'Profit margin calculation from ColdMatrix Tools' }); }catch(e){}
-        } else {
-          const link = document.createElement('a'); link.download='ColdMatrix-Profit-Margin.png'; link.href = canvas.toDataURL('image/png'); link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent('Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  📞 +92 333 3228470'), '_blank');
+          costPerUnit=read('costPerUnit'); sellPerUnit=read('sellPerUnit'); break;
+        case 'cost-margin': {
+          costPerUnit=read('costPerUnit'); const m=read('desiredMargin');
+          if(!Number.isFinite(m)||m<0||m>=100) return fail('Desired margin must be at least 0% and below 100%.');
+          sellPerUnit=costPerUnit/(1-m/100); break;
         }
-      });
+        case 'cost-markup': {
+          costPerUnit=read('costPerUnit'); const m=read('desiredMarkup');
+          if(!Number.isFinite(m)||m<0) return fail('Desired markup must be zero or greater.');
+          sellPerUnit=costPerUnit*(1+m/100); break;
+        }
+        case 'sell-margin': {
+          sellPerUnit=read('sellPerUnit'); const m=read('desiredMargin');
+          if(!Number.isFinite(m)||m<0||m>=100) return fail('Desired margin must be at least 0% and below 100%.');
+          costPerUnit=sellPerUnit*(1-m/100); break;
+        }
+        case 'profit-target': {
+          costPerUnit=read('costPerUnit'); const p=read('targetProfitPerUnit');
+          if(!Number.isFinite(p)||p<0) return fail('Target profit must be zero or greater.');
+          sellPerUnit=costPerUnit+p; break;
+        }
+        case 'discount': {
+          costPerUnit=read('costPerUnit'); originalPrice=read('sellPerUnit'); discountPct=read('discountPercent');
+          if(!Number.isFinite(discountPct)||discountPct<0||discountPct>100) return fail('Discount must be between 0% and 100%.');
+          sellPerUnit=originalPrice*(1-discountPct/100); break;
+        }
+        default: return fail('Select a valid calculation method.');
+      }
+      if(!Number.isFinite(costPerUnit)||costPerUnit<=0||!Number.isFinite(sellPerUnit)||sellPerUnit<=0)
+        return fail('Enter valid positive cost and selling-price values. A 100% discount cannot produce a positive selling price.');
+      const totalCost=costPerUnit*qty, totalRevenue=sellPerUnit*qty;
+      const grossProfit=totalRevenue-totalCost, grossMargin=totalRevenue>0?grossProfit/totalRevenue*100:0;
+      const markup=totalCost>0?grossProfit/totalCost*100:0, contribution=sellPerUnit-costPerUnit;
+      const operatingProfit=grossProfit-fixedCosts;
+      const taxAmount=operatingProfit>0?operatingProfit*taxRate/100:0;
+      const netProfit=operatingProfit-taxAmount;
+      const breakEvenUnits=fixedCosts===0?0:(contribution>0?fixedCosts/contribution:NaN);
+      const breakEvenRevenue=Number.isFinite(breakEvenUnits)&&breakEvenUnits>0?breakEvenUnits*sellPerUnit:0;
+      const money=n=>currency+' '+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      set('resTotalCost',money(totalCost)); set('resTotalRevenue',money(totalRevenue));
+      set('resTotalProfit',money(grossProfit)); set('resMargin',grossMargin.toFixed(2)+'%');
+      set('resMarkup',markup.toFixed(2)+'%'); set('resPerUnitProfit',money(contribution));
+      set('resFixedCosts',money(fixedCosts)); set('resOperatingProfit',money(operatingProfit));
+      set('resNetProfit',money(netProfit));
+      set('resBreakEvenRevenue',breakEvenRevenue>0?money(breakEvenRevenue):(fixedCosts===0?'No fixed costs':'Not achievable'));
+      set('resBreakEvenUnits',fixedCosts===0?'—':(Number.isFinite(breakEvenUnits)?breakEvenUnits.toFixed(2):'Not achievable'));
+      document.getElementById('taxRow').style.display=taxRate>0?'block':'none';
+      set('resTaxAmount',money(taxAmount));
+      const summary=operatingProfit>=0?'Operating profit is positive.':'Operating loss: review price, costs and volume.';
+      set('resSummary',`${summary} ${qty.toLocaleString()} ${unit}; gross margin ${grossMargin.toFixed(2)}%.`);
+      document.getElementById('resultCard').style.display='block';
+      document.getElementById('shareBarWrap').style.display='flex';
+      const methodLabel=document.getElementById('calcMethod').selectedOptions[0].text;
+      set('reportMethod',methodLabel+(discountPct!==null?` · ${discountPct}% discount applied`:''));
+      set('reportDate',new Date().toLocaleString());
+      set('pvQuantity',qty.toLocaleString()); set('pvUnit',unit); set('pvCurrency',currency);
+      set('pvUnitCost',money(costPerUnit)); set('pvUnitPrice',money(sellPerUnit));
+      set('pvCost',money(totalCost)); set('pvRevenue',money(totalRevenue)); set('pvProfit',money(grossProfit));
+      set('pvFixed',money(fixedCosts)); set('pvOperating',money(operatingProfit)); set('pvTax',money(taxAmount));
+      set('pvNet',money(netProfit)); set('pvMargin',grossMargin.toFixed(2)+'%'); set('pvMarkup',markup.toFixed(2)+'%');
+      set('pvBreakEvenRevenue',breakEvenRevenue>0?money(breakEvenRevenue):(fixedCosts===0?'No fixed costs':'Not achievable'));
+      set('pvBreakEvenUnits',fixedCosts===0?'—':(Number.isFinite(breakEvenUnits)?breakEvenUnits.toFixed(2):'Not achievable'));
+      document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function resetCalculator() {
+      document.getElementById('calcMethod').value='cost-sell';
+      document.getElementById('quantity').value=3000; document.getElementById('unitType').selectedIndex=0;
+      document.getElementById('currency').value='PKR'; document.getElementById('customUnitField').style.display='none';
+      document.getElementById('customUnit').value=''; document.getElementById('fixedCosts').value=0; document.getElementById('taxRate').value=0;
+      updateMethodFields(); document.getElementById('resultCard').style.display='none';
+      document.getElementById('shareBarWrap').style.display='none'; window.scrollTo({top:0,behavior:'smooth'});
+    }
+    async function captureCanvas() {
+      if(!window.html2canvas) throw new Error('Report renderer did not load. Check your internet connection and try again.');
+      const el=document.querySelector('#shareCapture .report-sheet');
+      return await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
+    }
+    async function downloadResult(type) {
+      try {
+        const canvas=await captureCanvas();
+        if(type==='pdf') {
+          if(!window.jspdf?.jsPDF) throw new Error('PDF library did not load. Please retry when online.');
+          const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+          const margin=10, pageW=210-2*margin, pageH=297-2*margin;
+          const ratio=Math.min(pageW/canvas.width,pageH/canvas.height);
+          const w=canvas.width*ratio,h=canvas.height*ratio;
+          pdf.addImage(canvas.toDataURL('image/jpeg',0.96),'JPEG',(210-w)/2,margin,w,h);
+          pdf.save('ColdMatrix-Profit-Margin-A4.pdf');
+        } else {
+          const mime=type==='jpg'?'image/jpeg':'image/png',a=document.createElement('a');
+          a.download='ColdMatrix-Profit-Margin.'+type; a.href=canvas.toDataURL(mime,0.96); a.click();
+        }
+      } catch(err) { alert(err.message||'Unable to create the report. Please try again.'); }
+    }
+    async function shareWhatsApp() {
+      try {
+        const canvas=await captureCanvas();
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob) throw new Error('Could not prepare the report image.');
+        const file=new File([blob],'ColdMatrix-Profit-Margin.png',{type:'image/png'});
+        if(navigator.canShare?.({files:[file]})&&navigator.share) {
+          await navigator.share({files:[file],title:'ColdMatrix Profit Margin Report',text:'Profit margin calculation from ColdMatrix Tools'});
+        } else {
+          const a=document.createElement('a'); a.download=file.name; a.href=URL.createObjectURL(blob); a.click();
+          setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+          window.open('https://wa.me/?text='+encodeURIComponent('I have downloaded my ColdMatrix Profit Margin report. Please find the attached report image.'),'_blank');
+        }
+      } catch(err) { if(err.name!=='AbortError') alert(err.message||'Unable to prepare WhatsApp report.'); }
+    }
+    function shareToolWhatsApp() {
+      const url=location.href;
+      window.open('https://wa.me/?text='+encodeURIComponent('ColdMatrix Profit Margin Calculator — '+url),'_blank','noopener');
+    }
+    async function copyToolLink() {
+      try { await navigator.clipboard.writeText(location.href); alert('Calculator link copied.'); }
+      catch(e) { prompt('Copy this calculator link:',location.href); }
     }
 
-window.deferredPrompt = null;
+    window.deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e) {
   e.preventDefault();
   window.deferredPrompt = e;
@@ -1041,15 +986,52 @@ if ('serviceWorker' in navigator) {
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
+  /* Install bar: compact height, wide proportions, capsule ends, inset from screen */
   .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+    width: 100% !important; max-width: none !important; min-height: 44px !important; height: 44px !important;
+    margin: 14px auto !important; padding: 5px 10px !important; border-radius: 999px !important;
+    display: flex !important; flex-direction: row !important; justify-content: space-between !important;
+    align-items: center !important; gap: 8px !important; box-sizing: border-box !important;
+    white-space: nowrap !important; overflow: hidden !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .install-bar { font-size: 0.76rem !important; font-weight: 700 !important; }
+  .install-bar button, #cmInstallBar button {
+    flex: 0 0 auto !important; padding: 5px 13px !important; font-size: 0.78rem !important;
+    border-radius: 6px !important; white-space: nowrap !important; width: auto !important;
+    height: 30px !important; min-height: 30px !important; margin: 0 !important;
+  }
+
+  /* Calculator panel keeps its established inset; educational panel is viewport-inset */
+  .card {
+    width: 100% !important; max-width: 100% !important; margin-left: auto !important;
+    margin-right: auto !important; box-sizing: border-box !important;
+  }
+  .edu-content {
+    width: calc(100vw - 30px) !important; max-width: 670px !important;
+    position: relative !important; left: 50% !important; transform: translateX(-50%) !important;
+    margin: 30px 0 !important; box-sizing: border-box !important;
+  }
+  /* Report heading and a balanced two-by-two export layout */
+  .report-heading {
+    margin-top: 20px; padding: 13px 8px 8px; border-top: 2px solid #D4AF37;
+    color: #FFD700; text-align: center; font-family: 'Oswald', sans-serif;
+    font-size: 1rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .share-bar {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important; width: 100% !important; max-width: 520px !important;
+    margin: 16px auto 24px !important; box-sizing: border-box !important;
+  }
+  .share-bar .share-btn {
+    width: 100% !important; min-width: 0 !important; min-height: 52px !important;
+    justify-content: center !important; box-sizing: border-box !important;
+  }
+  @media (max-width: 600px) {
+    .container { padding-left: 22px !important; padding-right: 22px !important; }
+    .card { width: 100% !important; max-width: 100% !important; }
+    .edu-content { width: calc(100vw - 30px) !important; }
+    .share-bar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
 </style>
 
 <div id="cookie-notice">
@@ -1084,7 +1066,198 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
 <!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
+<style>#cookie-notice[style*="display: none"] { display: none !important; }
+
+  /* Final readability and spacing refinements — scoped to report and content panels */
+  .note {
+    color: #DCE4EC !important;
+    font-size: 0.82rem !important;
+    line-height: 1.65 !important;
+    max-width: 620px !important;
+    margin: 14px auto 0 !important;
+    padding: 12px 14px 0 !important;
+    text-align: center !important;
+  }
+  .report-heading {
+    color: #FFD700 !important;
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+    margin: 20px auto 0 !important;
+    padding: 14px 8px 8px !important;
+    max-width: 620px !important;
+  }
+  .share-bar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: calc(100% - 30px) !important;
+    max-width: 460px !important;
+    margin: 14px auto 24px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .share-bar .share-btn {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.35px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+  }
+  .edu-content {
+    background: #EEF1F5 !important;
+    background-image: none !important;
+    color: #101820 !important;
+    width: calc(100vw - 30px) !important;
+    max-width: 670px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+  .pakistani-block {
+    background: #EEF1F5 !important;
+    background-image: none !important;
+    color: #101820 !important;
+    width: calc(100% - 30px) !important;
+    max-width: 670px !important;
+    margin: 30px auto !important;
+    padding: 24px 20px !important;
+    box-sizing: border-box !important;
+  }
+  .pakistani-block h2,
+  .pakistani-block p,
+  .pakistani-block strong {
+    color: #101820 !important;
+  }
+  @media (max-width: 600px) {
+    .share-bar { width: calc(100% - 30px) !important; max-width: 460px !important; }
+    .edu-content { width: calc(100vw - 30px) !important; }
+    .pakistani-block { width: calc(100% - 30px) !important; }
+  }
+
+  /* Final mobile alignment and compact premium report controls */
+  .edu-content {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: calc(100% - 30px) !important;
+    max-width: 670px !important;
+    margin: 30px auto !important;
+    box-sizing: border-box !important;
+  }
+  .share-bar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: calc(100% - 30px) !important;
+    max-width: 460px !important;
+    margin: 14px auto 24px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    justify-items: stretch !important;
+  }
+  .share-bar .share-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    border-radius: 9px !important;
+    font-size: 0.76rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.4px !important;
+    font-weight: 800 !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+  }
+  .share-bar .share-whatsapp {
+    background: linear-gradient(135deg, #08C96A, #00A957) !important;
+    border: 1px solid #00E676 !important;
+    color: #FFFFFF !important;
+  }
+  .share-bar .share-pdf {
+    background: linear-gradient(135deg, #F52235, #C91025) !important;
+    border: 1px solid #FF6471 !important;
+    color: #FFFFFF !important;
+  }
+  .share-bar .share-jpg,
+  .share-bar .share-png {
+    background: linear-gradient(135deg, #F1F3F6, #D9DEE5) !important;
+    border: 2px solid #D4AF37 !important;
+    color: #101820 !important;
+  }
+  @media (max-width: 600px) {
+    .edu-content {
+      width: calc(100% - 30px) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .share-bar {
+      width: calc(100% - 30px) !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+  }
+
+    /* Final results-panel correction: one consistent silver surface, with distinct boxed metrics. */
+    #resultCard {
+      background: #DDE4ED !important;
+      color: #101820 !important;
+      border: 2px solid var(--gold) !important;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.18);
+    }
+    #resultCard h2 {
+      color: #101820 !important;
+      border-bottom-color: var(--gold) !important;
+    }
+    #resultCard .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background: #DDE4ED;
+      align-items: stretch;
+    }
+    #resultCard .result-item,
+    #resultCard .result-item.highlight {
+      box-sizing: border-box;
+      min-width: 0;
+      background: #DDE4ED !important;
+      border: 2px solid var(--gold-bright) !important;
+      border-radius: 11px;
+      padding: 13px 10px;
+      box-shadow: none !important;
+      color: #101820 !important;
+      grid-column: auto;
+    }
+    #resultCard .result-item.highlight {
+      grid-column: 1 / -1;
+      border-color: var(--gold) !important;
+    }
+    #resultCard .result-item .val,
+    #resultCard .result-item.highlight .val,
+    #resultCard .result-item .lbl {
+      color: #101820 !important;
+    }
+    #resultCard .note {
+      color: #263746 !important;
+    }
+
+/* Single-scope readability fix: report heading colour only */
+.report-heading {
+  color: #8A5A00 !important;
+}
+</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
 </body>

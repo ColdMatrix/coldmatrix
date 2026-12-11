@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Build vs Buy & Rent vs Construct Calculator — ColdMatrix</title>
-    <meta name="description" content="Compare the estimated costs of building a property and buying an existing one. Explore the financial difference with this free calculator.">
+    <meta name="description" content="Dual-mode decision calculator: Build vs Buy comparison and Rent vs Construct analysis. Multi-currency, total cost comparison, break-even point, and professional reports.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Build vs Buy & Rent vs Construct Calculator | ColdMatrix">
+    <meta property="og:description" content="Compare total costs over 3, 5, and 10 years with a practical Build vs Buy and Rent vs Construct calculator.">
     <link rel="canonical" href="https://coldmatrixtools.com/build-vs-buy-calculator.html">
     <meta name="theme-color" content="#0A0F14">
     <link rel="manifest" href="manifest.json">
@@ -172,7 +175,6 @@
     opacity: 1;
     color: #0A0F14;
 }
-}
 
         /* Calculator body — silver premium */
         .laptop-body {
@@ -309,6 +311,16 @@
         .result-row:last-child { border-bottom: none; }
         .result-row .val { font-weight:700; color:var(--frost); }
         .val.gold { color: var(--gold-bright); font-size: 1.05rem; font-weight: 800; }
+        .field-hint { color:#334155; font-size:0.82rem; font-weight:600; margin:0 0 14px; line-height:1.55; }
+        .result-summary { border:1px solid rgba(212,175,55,.55); border-radius:10px; padding:14px; margin:14px 0; background:rgba(212,175,55,.08); }
+        .result-summary strong { color:var(--gold-bright); }
+        .result-note { color:#C8CDD4; font-size:.82rem; line-height:1.55; margin-top:12px; }
+        .report-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:18px; }
+        .report-btn { border:1px solid var(--gold); border-radius:9px; padding:11px 10px; background:#17212B; color:#F0F4F8; font-weight:800; font-size:.84rem; cursor:pointer; transition:all .2s ease; }
+        .report-btn.primary { background:linear-gradient(135deg,#FFD95A,#D4AF37); color:#10151C; border-color:#FFE27A; }
+        .report-btn:hover { transform:translateY(-1px); box-shadow:0 5px 14px rgba(212,175,55,.22); }
+        .report-btn:focus-visible, .field input:focus-visible, .field select:focus-visible { outline:3px solid #FFD700; outline-offset:2px; }
+        @media(max-width:480px){ .report-actions{grid-template-columns:1fr 1fr;} .report-btn{font-size:.76rem;padding:10px 6px;} }
 
         footer { text-align:center; color:#8B98A5; font-size:0.8rem; padding:30px 0 20px; border-top:2px solid var(--gold); margin-top:50px; }
         footer a { color:var(--gold-bright); text-decoration:none; font-weight: 600; }
@@ -503,6 +515,7 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
 
+        <p class="field-hint">Enter one-time costs separately from monthly operating costs. Use the selected currency for every amount.</p>
         <div class="section-heading">🔨 Build Costs</div>
         <div class="grid-2">
             <div class="field"><label>Initial Development</label><input type="number" id="bInit" value="50000"></div>
@@ -514,7 +527,7 @@ h3 { margin-bottom: 16px !important; }
         </div>
         <div class="grid-2">
             <div class="field"><label>Monthly Maintenance</label><input type="number" id="bMaint" value="500"></div>
-            <div class="field"><label>Life (years)</label><input type="number" id="bLife" value="5"></div>
+            <div class="field"><label>Expected Useful Life (years)</label><input type="number" id="bLife" value="5" min="1" step="1"></div>
         </div>
 
         <div class="section-heading">🛒 Buy Costs</div>
@@ -526,13 +539,16 @@ h3 { margin-bottom: 16px !important; }
             <div class="field"><label>Monthly Subscription</label><input type="number" id="buyMonthly" value="2000"></div>
             <div class="field"><label>Annual Maintenance</label><input type="number" id="buyAnnual" value="3000"></div>
         </div>
-        <div class="field"><label>Vendor Support / Year</label><input type="number" id="buySupport" value="2000"></div>
+        <div class="grid-2">
+            <div class="field"><label>Vendor Support / Year</label><input type="number" id="buySupport" value="2000" min="0" step="any"></div>
+            <div class="field"><label>Expected Useful Life (years)</label><input type="number" id="buyLife" value="5" min="1" step="1"></div>
+        </div>
 
         <div class="btn-stack">
             <button class="btn-gold" onclick="calcBuild()">📊 Compare Build vs Buy</button>
             <button class="btn-reset-mode" onclick="resetBuild()">↺ Reset Build vs Buy</button>
         </div>
-        <div class="display-screen" id="buildResult"></div>
+        <div class="display-screen" id="buildResult" role="status" aria-live="polite"></div>
     </div>
 
     <!-- RENT VS CONSTRUCT MODE -->
@@ -554,6 +570,7 @@ h3 { margin-bottom: 16px !important; }
           </select>
         </div>
 
+        <p class="field-hint">Compare equivalent space and services. Enter rental utilities and owner utilities separately when they differ.</p>
         <div class="section-heading">🏠 Rent Costs</div>
         <div class="field"><label>Monthly Rent</label><input type="number" id="rMonthly" value="2000"></div>
         <div class="field"><label>Utilities (Monthly)</label><input type="number" id="rUtils" value="300"></div>
@@ -562,93 +579,119 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label>Construction Cost</label><input type="number" id="cConstruct" value="200000"></div>
         <div class="grid-2">
             <div class="field"><label>Annual Maintenance</label><input type="number" id="cMaint" value="5000"></div>
-            <div class="field"><label>Life (years)</label><input type="number" id="cLife" value="20"></div>
+            <div class="field"><label>Expected Useful Life (years)</label><input type="number" id="cLife" value="20" min="1" step="1"></div>
+        </div>
+        <div class="grid-2">
+            <div class="field"><label>Owner Utilities (Monthly)</label><input type="number" id="cUtils" value="300" min="0" step="any"></div>
+            <div class="field"><label>Other Ownership Costs / Year</label><input type="number" id="cOtherAnnual" value="0" min="0" step="any"></div>
         </div>
 
         <div class="btn-stack">
             <button class="btn-gold" onclick="calcRent()">📊 Compare Rent vs Construct</button>
             <button class="btn-reset-mode" onclick="resetRent()">↺ Reset Rent vs Construct</button>
         </div>
-        <div class="display-screen" id="rentResult"></div>
+        <div class="display-screen" id="rentResult" role="status" aria-live="polite"></div>
     </div>
 
     <!-- ============================================ -->
     <!-- EDUCATIONAL CONTENT — SILVER PREMIUM -->
     <!-- ============================================ -->
     <div class="edu-content">
-        <h2>📚 Complete Guide: Build vs Buy & Rent vs Construct</h2>
+        <h2>📚 Complete Decision Guide: Build vs Buy & Rent vs Construct</h2>
+        <p>Choosing whether to build, buy, rent, or construct is a total-cost decision—not simply a comparison of the first price you see. This guide explains what to enter, how the calculator compares costs, what the results mean, and which important factors still need a separate assessment.</p>
 
-        <p>The decision between building something yourself versus buying it — or renting versus constructing — is one of the most important financial choices a business can make. This calculator helps you compare total costs over 3, 5, and 10 years so you can make a data-driven decision.</p>
+        <h3>1. What the Two Modes Compare</h3>
+        <p><strong>Build vs Buy</strong> compares the cost of developing or assembling a solution in-house with purchasing an existing solution from a supplier. It can be used as a planning aid for equipment, software, machinery, production systems, and business infrastructure.</p>
+        <p><strong>Rent vs Construct</strong> compares recurring rental and utility costs with the upfront cost and ongoing ownership costs of constructing an asset. It is suitable for an initial comparison of facilities, warehouses, workshops, offices, and other long-term spaces.</p>
 
-        <h3>Build vs Buy — The Core Trade-Off</h3>
-        <p>Every "build vs buy" decision comes down to a simple question: <strong>do the long-term savings of building outweigh the short-term cost and complexity?</strong> Building gives you customization and full control, but requires capital, time, and technical expertise. Buying gives you speed and lower initial cost, but sacrifices customization and creates vendor dependency.</p>
-
-        <h3>When Building Makes Financial Sense</h3>
+        <h3>2. Total Cost of Ownership (TCO)</h3>
+        <p>Total Cost of Ownership is the full cost of acquiring and using an asset over a stated period. A low purchase price does not always mean a low total cost. Include installation, training, labour, subscriptions, maintenance, support, utilities, insurance, taxes, and other recurring expenses wherever they apply.</p>
         <ul>
-            <li><strong>Unique Requirements:</strong> No off-the-shelf solution fits your needs.</li>
-            <li><strong>In-House Capability:</strong> You already have the technical talent.</li>
-            <li><strong>Long-Term Savings:</strong> Total cost over 5+ years is lower than buying.</li>
-            <li><strong>Competitive Advantage:</strong> The solution becomes part of your core business value.</li>
-            <li><strong>Volume:</strong> High usage justifies the upfront investment.</li>
+            <li><strong>Initial costs:</strong> development, purchase, construction, equipment, installation, and training.</li>
+            <li><strong>Recurring costs:</strong> labour, subscriptions, rent, utilities, maintenance, and support.</li>
+            <li><strong>End-of-period effects:</strong> resale value, disposal costs, replacement needs, and remaining useful life.</li>
         </ul>
 
-        <h3>When Buying Makes Financial Sense</h3>
+        <h3>3. How to Enter Build vs Buy Costs</h3>
+        <p>Enter all build-side figures in the selected currency. Initial Development, Equipment, and Training are treated as one-time costs. Monthly Labor and Monthly Maintenance are treated as monthly costs. Enter the expected useful life to help identify when the comparison period may extend beyond the asset's life.</p>
+        <p>On the buy side, Purchase Price and Installation are one-time costs. Monthly Subscription is monthly. Annual Maintenance and Vendor Support / Year are annual amounts and are converted to monthly equivalents by the calculator.</p>
+
+        <h3>4. How to Enter Rent vs Construct Costs</h3>
+        <p>Enter Monthly Rent and the tenant's monthly utilities on the rental side. On the construction side, enter the one-time Construction Cost, Annual Maintenance, monthly utilities expected after construction, and any additional annual ownership costs such as property tax, insurance, service charges, or recurring compliance costs. Enter the expected useful life of the constructed asset.</p>
+        <p>For a fair comparison, use the same service level, usable floor area, location, capacity, and analysis period on both sides. If utilities or services differ materially, enter the appropriate amount for each option rather than assuming they are identical.</p>
+
+        <h3>5. How the Calculator Calculates Build vs Buy</h3>
+        <p><strong>Build base cost</strong> = Initial Development + Equipment + Training.</p>
+        <p><strong>Build monthly cost</strong> = Monthly Labor + Monthly Maintenance.</p>
+        <p><strong>Buy base cost</strong> = Purchase Price + Installation.</p>
+        <p><strong>Buy monthly equivalent</strong> = Monthly Subscription + [(Annual Maintenance + Annual Vendor Support) ÷ 12].</p>
+        <p>For each displayed period (3, 5, and 10 years), the calculator adds the one-time base cost to the recurring monthly cost multiplied by the number of months. It then identifies the lower estimated cash cost over five years.</p>
+
+        <h3>6. How the Calculator Calculates Rent vs Construct</h3>
+        <p><strong>Annual rental cost</strong> = (Monthly Rent + Monthly Rental Utilities) × 12.</p>
+        <p><strong>Annual ownership running cost</strong> = (Monthly Owner Utilities × 12) + Annual Maintenance + Other Annual Ownership Costs.</p>
+        <p><strong>Construct cost over a period</strong> = Construction Cost + (Annual Ownership Running Cost × Number of Years).</p>
+        <p>The rental total is annual rental cost multiplied by the number of years. The calculator compares both totals at 3, 5, and 10 years and identifies the lower estimated cash cost over five years.</p>
+
+        <h3>7. Understanding Break-Even and Payback</h3>
+        <p>Simple payback estimates how long recurring savings take to recover an additional upfront investment. In Build vs Buy, payback is shown only when building costs more initially but saves money each month. In Rent vs Construct, it is estimated when annual rental costs exceed annual ownership running costs.</p>
+        <p>Payback is not the same as profit, return on investment, or net present value. It does not account for financing, inflation, tax effects, resale value, or the timing of every cash flow. If the alternative has lower initial and recurring costs, there may be no payback period to calculate.</p>
+
+        <h3>8. What the 3-, 5-, and 10-Year Results Mean</h3>
+        <p>The three periods are comparison snapshots, not forecasts. They assume the entered recurring costs remain constant throughout each period. The five-year recommendation is a simple cash-cost comparison at that horizon. Review all three periods: an option that is cheaper over three years may become more expensive over ten years.</p>
+
+        <h3>9. Useful Life and Replacement Planning</h3>
+        <p>Compare each asset's expected useful life with the selected comparison period. If a 10-year comparison extends beyond the useful life entered, the calculator does not automatically add a replacement asset or replacement cost. Treat that result as incomplete until replacement timing, replacement price, downtime, and disposal value have been considered.</p>
+
+        <h3>10. Important Costs Often Overlooked</h3>
         <ul>
-            <li><strong>Proven Solution Exists:</strong> A mature product solves 80%+ of your need.</li>
-            <li><strong>Time to Market:</strong> Speed matters more than perfection.</li>
-            <li><strong>Vendor Maintains It:</strong> Reduced internal burden.</li>
-            <li><strong>Lower Initial Cost:</strong> Cash flow friendly for smaller businesses.</li>
-            <li><strong>No Technical Team:</strong> Building would require hiring.</li>
+            <li>Financing interest, loan fees, and the cost of capital.</li>
+            <li>Land purchase or lease, site preparation, approvals, design, and professional fees.</li>
+            <li>Insurance, taxes, permits, compliance, security, and service charges.</li>
+            <li>Downtime, commissioning, staff training, integration, and productivity disruption.</li>
+            <li>Inflation, rent escalation, maintenance escalation, and energy-price changes.</li>
+            <li>Residual or resale value, disposal costs, and replacement during the analysis period.</li>
+            <li>Differences in quality, capacity, location, flexibility, warranty, and service availability.</li>
         </ul>
 
-        <h3>The Hidden Costs People Forget</h3>
+        <h3>11. Make the Comparison Like-for-Like</h3>
+        <p>Do not compare a basic rented facility with a fully equipped constructed facility, or a supplier's standard product with a custom-built system that offers more capacity. Define the required specification first. Use the same capacity, operating hours, performance, location, and service level for both alternatives.</p>
+
+        <h3>12. Currency Selection</h3>
+        <p>The currency selector changes the currency label and number presentation only. It does <strong>not</strong> convert values, retrieve exchange rates, or adjust for purchasing-power differences. Enter every cost in the same selected currency. Never mix PKR, USD, EUR, or other currencies in one calculation unless you convert them yourself using a consistent exchange-rate date.</p>
+
+        <h3>13. Worked Example — Build vs Buy</h3>
+        <p>Assume building requires 75,000 in one-time costs and 3,500 per month. Buying requires 90,000 initially and 2,500 per month. Over five years, the estimated build cost is 75,000 + (3,500 × 60) = 285,000. The estimated buy cost is 90,000 + (2,500 × 60) = 240,000. Buying is lower by 45,000 over five years, before any costs not entered in the calculator.</p>
+
+        <h3>14. Worked Example — Rent vs Construct</h3>
+        <p>Assume rent is 2,000 per month and rental utilities are 300 per month. Construction costs 200,000, annual maintenance is 5,000, and owner utilities are 300 per month, with no additional annual ownership costs. Five-year rent is 138,000. Five-year construction and running cost is 243,000. Renting is lower over five years. The simple payback estimate is approximately 10.5 years, so the 10-year comparison still does not show construction recovering its upfront cost under these assumptions.</p>
+
+        <h3>15. Sensitivity Testing and Decision Checklist</h3>
+        <p>Run the calculator more than once using realistic low, expected, and high cost assumptions. Test higher energy bills, maintenance, labour, rent, and installation costs. Before deciding, confirm that quotations are current, the scope is identical, the analysis period matches your actual plan, and the expected useful life is adequate.</p>
         <ul>
-            <li><strong>Opportunity Cost:</strong> Time spent building is time away from revenue-generating activities. At $100/hour, 500 hours of build time = $50,000 of foregone revenue.</li>
-            <li><strong>Downtime Cost:</strong> Every delay in launch has a dollar value — usually 10–20% of annual revenue for a launch-critical tool.</li>
-            <li><strong>Training Cost:</strong> Staff need time to learn the new system — often 5–10% of build cost.</li>
-            <li><strong>Integration Cost:</strong> Connecting with existing systems can add 15–30% to build costs.</li>
-            <li><strong>Upgrade & Maintenance:</strong> Year 2+ costs are often 20–30% of initial build per year.</li>
-            <li><strong>Exit Cost:</strong> Switching vendors or replacing built systems later costs 30–50% of original.</li>
+            <li>Have all one-time and recurring costs been included?</li>
+            <li>Are monthly and annual amounts entered in the correct fields?</li>
+            <li>Are both options being compared at the same capacity and service level?</li>
+            <li>Will either option need replacement before the end of the comparison period?</li>
+            <li>Have financing, tax, inflation, resale value, and risk been assessed separately?</li>
         </ul>
 
-        <h3>Rent vs Construct — Real Estate & Equipment Decision</h3>
-        <p>Rent vs Construct compares ongoing rent payments against the cost of building your own asset. Renting offers flexibility with low upfront capital. Constructing requires significant investment but builds equity and eliminates ongoing rent.</p>
-        <ul>
-            <li><strong>Rent when:</strong> flexibility needed, uncertain long-term plans, lower capital available, or the market rent is below the cost of ownership.</li>
-            <li><strong>Construct when:</strong> long-term stability required, asset appreciation expected, customization is critical, or rental yields are high relative to construction cost.</li>
-        </ul>
+        <h3>16. Frequently Asked Questions</h3>
+        <p><strong>Is the five-year recommendation a guaranteed answer?</strong><br>No. It identifies the lower entered cash cost over five years. It is only as complete as the inputs and does not replace a full feasibility study.</p>
+        <p><strong>Does the calculator include interest or inflation?</strong><br>No. Recurring costs are held constant and financing is not modelled. Add those factors in a separate financial model for a major decision.</p>
+        <p><strong>Does the currency selector convert currencies?</strong><br>No. It changes the displayed currency label only. Enter all values in one currency.</p>
+        <p><strong>Why does useful life matter?</strong><br>If an asset may need replacement before the end of the comparison period, the replacement cost and timing can change which option is more economical.</p>
+        <p><strong>Can I use this for a warehouse, cold store, or PEB facility?</strong><br>Yes, as an initial cost-comparison aid. A project estimate should also consider land, foundations, structure, insulated panels, doors, refrigeration or services, approvals, taxes, financing, operating costs, and residual value where applicable.</p>
+        <p><strong>What should I do if the results are close?</strong><br>Do not rely on a small difference alone. Review scope, quality, useful life, flexibility, delivery risk, service support, financing, and the costs not represented in the calculator.</p>
 
-        <h3>Financial Metrics That Matter</h3>
-        <ul>
-            <li><strong>Payback Period:</strong> How many years until construction cost equals the rent you would have paid?</li>
-            <li><strong>Net Present Value (NPV):</strong> Future costs discounted to today — a rupee today is worth more than a rupee in 5 years.</li>
-            <li><strong>Break-Even Point:</strong> The year when cumulative ownership cost equals cumulative rental cost.</li>
-            <li><strong>Total Cost of Ownership (TCO):</strong> All costs including maintenance, upgrades, insurance, and taxes.</li>
-        </ul>
-
-        <h3>Frequently Asked Questions</h3>
-        <p><strong>Q: Which is usually cheaper long-term?</strong><br>A: Building/constructing often becomes cheaper after 3–5 years. But this depends on interest rates, opportunity cost, and how long you'll actually need the asset.</p>
-        <p><strong>Q: Should I count my own time in the build cost?</strong><br>A: Yes. Your time has value. If you would have billed clients during build hours, that foregone revenue is a real cost.</p>
-        <p><strong>Q: Is this calculator accurate enough for major decisions?</strong><br>A: It provides reliable estimates based on your inputs. For investments above $50,000, always verify with a financial advisor or accountant.</p>
-        <p><strong>Q: Does this work for any asset?</strong><br>A: Yes — buildings, software platforms, industrial equipment, machinery, vehicles, cold storage facilities, and PEB structures.</p>
-        <p><strong>Q: What if the numbers are close?</strong><br>A: If the difference is under 10%, choose based on strategic fit — flexibility, core competency, and long-term vision matter as much as the math.</p>
-
-        <h3>Real-World Example: Logistics Warehouse</h3>
-        <p>A logistics company needs warehouse space for 10 years. Renting at $15,000/month = $1.8M over 10 years. Constructing a PEB warehouse for $500,000 + $10,000/year maintenance = $600,000 over 10 years. Constructing saves $1.2M over the period — a 300% return on the initial construction cost. The break-even point is around year 3.</p>
-
-        <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you a solid foundation for one of the biggest financial decisions you'll make.</p>
+        <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ Use the result as a structured first comparison. For a major purchase or construction commitment, verify the inputs and prepare a complete project cash-flow assessment before making the final decision.</p>
     </div>
 
-    <!-- ============================================ -->
-    <!-- PAKISTANI SERVICES BLOCK — SILVER -->
-    <!-- ============================================ -->
     <div class="pakistani-block">
-        <h2>🏗️ ColdMatrix Advanced Solutions — Build, Rent, or Construct with Confidence in Pakistan</h2>
-        <p>Whether you are weighing a <strong>build vs buy decision</strong> for industrial equipment or a <strong>rent vs construct decision</strong> for your next facility, ColdMatrix Advanced Solutions provides the real-world engineering and construction capacity to back it up. We deliver <strong>PEB warehouses, cold storage facilities, prefab structures, and turnkey industrial construction</strong> across Karachi, Lahore, Islamabad, and Balochistan.</p>
-        <p>Our in-house team handles everything from <strong>site evaluation and soil testing</strong> to <strong>structural design, steel fabrication, concrete casting, and final commissioning</strong>. We work with ASTM-graded steel, PSQCA-certified cement, and internationally approved sandwich panel systems — giving you construction quality that matches international benchmarks at local costs.</p>
-        <p>If your calculator shows that building or constructing is the better long-term decision, we are ready to provide a <strong>free preliminary consultation</strong> with a verified cost estimate. If renting makes more sense for now, we can advise on equipment and facility rental strategies that fit your capital profile.</p>
-        <p>Contact our <strong>Karachi engineering desk</strong> for site evaluations, soil test matching, formal commercial bidding documentation, and factory-stamped technical drawings ready for submission to your consultant or bank.</p>
-        <p style="margin-top:14px; font-weight:800;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
+        <h2>🏗️ ColdMatrix — Practical Planning for Facilities & Industrial Projects</h2>
+        <p>Build-versus-buy and rent-versus-construct decisions often arise when planning warehouses, workshops, offices, cold storage facilities, prefab buildings, and industrial infrastructure. ColdMatrix Tools provides free calculators to help users organize assumptions and make an initial cost comparison.</p>
+        <p>For construction-related decisions, ensure that the estimate covers the complete project scope: site conditions, foundations, structural works, insulated panels or roofing, doors, utilities, refrigeration or other building services, installation, approvals, transportation, and commissioning where applicable. The lowest headline rate may not represent the lowest completed-project cost.</p>
+        <p>Use this calculator to structure an early comparison, then validate quantities, specifications, supplier quotations, operating costs, and project-specific requirements with qualified professionals. The calculator does not replace engineering design, a formal BOQ, legal review, or a detailed financial feasibility study.</p>
     </div>
 
     <!-- ============================================ -->
@@ -714,163 +757,343 @@ h3 { margin-bottom: 16px !important; }
 
 <script>
 const SYMBOLS = {'USD':'$','PKR':'₨','INR':'₹','EUR':'€','GBP':'£','CAD':'C$','CNY':'¥','AED':'د.إ','SAR':'﷼','AUD':'A$'};
+let latestReport = null;
 
+function money(value, currency) {
+    const symbol = SYMBOLS[currency] || currency + ' ';
+    return symbol + new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(Math.round(value));
+}
+function readAmount(id, label, options = {}) {
+    const input = document.getElementById(id);
+    const raw = input.value.trim();
+    const value = raw === '' ? NaN : Number(raw);
+    const min = options.min ?? 0;
+    const integer = options.integer ?? false;
+    if (!Number.isFinite(value) || value < min || (integer && !Number.isInteger(value))) {
+        input.setCustomValidity(integer
+            ? `${label} must be a whole number of at least ${min}.`
+            : `${label} must be a valid number of ${min} or more.`);
+        input.reportValidity();
+        input.focus();
+        input.setCustomValidity('');
+        return null;
+    }
+    input.setCustomValidity('');
+    return value;
+}
 function openMode(mode) {
     document.getElementById('modeSelection').style.display = 'none';
     document.getElementById('buildMode').classList.remove('active');
     document.getElementById('rentMode').classList.remove('active');
-    if (mode === 'build') document.getElementById('buildMode').classList.add('active');
-    else document.getElementById('rentMode').classList.add('active');
+    document.getElementById(mode === 'build' ? 'buildMode' : 'rentMode').classList.add('active');
     window.scrollTo({top:0, behavior:'smooth'});
 }
-
 function goBack() {
     document.getElementById('buildMode').classList.remove('active');
     document.getElementById('rentMode').classList.remove('active');
     document.getElementById('modeSelection').style.display = 'grid';
     document.getElementById('buildResult').style.display = 'none';
     document.getElementById('rentResult').style.display = 'none';
+    latestReport = null;
     window.scrollTo({top:0, behavior:'smooth'});
 }
-
-function formatMoney(v, c){
-    return SYMBOLS[c] + Math.round(v).toLocaleString();
-}
-
 function resetBuild() {
-    document.getElementById('currency1').value = 'USD';
-    document.getElementById('bInit').value = 50000;
-    document.getElementById('bEquip').value = 20000;
-    document.getElementById('bLabor').value = 3000;
-    document.getElementById('bTrain').value = 5000;
-    document.getElementById('bMaint').value = 500;
-    document.getElementById('bLife').value = 5;
-    document.getElementById('buyInit').value = 80000;
-    document.getElementById('buyInstall').value = 10000;
-    document.getElementById('buyMonthly').value = 2000;
-    document.getElementById('buyAnnual').value = 3000;
-    document.getElementById('buySupport').value = 2000;
+    const defaults = {currency1:'USD',bInit:50000,bEquip:20000,bLabor:3000,bTrain:5000,bMaint:500,bLife:5,buyInit:80000,buyInstall:10000,buyMonthly:2000,buyAnnual:3000,buySupport:2000,buyLife:5};
+    Object.entries(defaults).forEach(([id,value]) => document.getElementById(id).value = value);
     document.getElementById('buildResult').style.display = 'none';
+    latestReport = null;
 }
-
 function resetRent() {
-    document.getElementById('currency2').value = 'USD';
-    document.getElementById('rMonthly').value = 2000;
-    document.getElementById('rUtils').value = 300;
-    document.getElementById('cConstruct').value = 200000;
-    document.getElementById('cMaint').value = 5000;
-    document.getElementById('cLife').value = 20;
+    const defaults = {currency2:'USD',rMonthly:2000,rUtils:300,cConstruct:200000,cMaint:5000,cLife:20,cUtils:300,cOtherAnnual:0};
+    Object.entries(defaults).forEach(([id,value]) => document.getElementById(id).value = value);
     document.getElementById('rentResult').style.display = 'none';
+    latestReport = null;
 }
-
+function reportActions() {
+    return `<div class="report-actions" aria-label="Download or share calculation report">
+        <button class="report-btn primary" type="button" onclick="shareResultImage()">🟢 WhatsApp Image</button>
+        <button class="report-btn" type="button" onclick="printResultPDF()">📄 A4 PDF</button>
+        <button class="report-btn" type="button" onclick="downloadResultImage('png')">🖼️ PNG</button>
+        <button class="report-btn" type="button" onclick="downloadResultImage('jpg')">📷 JPG</button>
+    </div>`;
+}
+function renderRows(rows) {
+    return rows.map(row => `<div class="result-row"><span>${row.label}</span><span class="val">${row.value}</span></div>`).join('');
+}
+function makeReportData(mode, currency, decision, rows, assumptions, notes, method) {
+    return {
+        title: mode === 'build' ? 'Build vs Buy Cost Comparison' : 'Rent vs Construct Cost Comparison',
+        mode, currency, decision, rows, assumptions, notes, method,
+        generatedAt: new Date().toLocaleString()
+    };
+}
 function calcBuild() {
+    const ids = [
+        ['bInit','Initial Development'],['bEquip','Equipment'],['bLabor','Monthly Labor'],
+        ['bTrain','Training'],['bMaint','Monthly Maintenance'],['bLife','Build useful life',{min:1,integer:true}],
+        ['buyInit','Purchase Price'],['buyInstall','Installation'],['buyMonthly','Monthly Subscription'],
+        ['buyAnnual','Annual Maintenance'],['buySupport','Vendor Support per year'],
+        ['buyLife','Buy useful life',{min:1,integer:true}]
+    ];
+    const values = {};
+    for (const [id,label,options={}] of ids) {
+        values[id] = readAmount(id,label,options);
+        if (values[id] === null) return;
+    }
     const c = document.getElementById('currency1').value;
-    const bInit = parseFloat(document.getElementById('bInit').value) || 0;
-    const bEquip = parseFloat(document.getElementById('bEquip').value) || 0;
-    const bLabor = parseFloat(document.getElementById('bLabor').value) || 0;
-    const bTrain = parseFloat(document.getElementById('bTrain').value) || 0;
-    const bMaint = parseFloat(document.getElementById('bMaint').value) || 0;
-    const buyInit = parseFloat(document.getElementById('buyInit').value) || 0;
-    const buyInstall = parseFloat(document.getElementById('buyInstall').value) || 0;
-    const buyMonthly = parseFloat(document.getElementById('buyMonthly').value) || 0;
-    const buyAnnual = parseFloat(document.getElementById('buyAnnual').value) || 0;
-    const buySupport = parseFloat(document.getElementById('buySupport').value) || 0;
-
-    const buildBase = bInit + bEquip + bTrain;
-    const buildMonthly = bLabor + bMaint;
-    const build3 = buildBase + (buildMonthly * 36);
-    const build5 = buildBase + (buildMonthly * 60);
-    const build10 = buildBase + (buildMonthly * 120);
-
-    const buyBase = buyInit + buyInstall;
-    const buyMonthlyCost = buyMonthly + ((buyAnnual + buySupport) / 12);
-    const buy3 = buyBase + (buyMonthlyCost * 36);
-    const buy5 = buyBase + (buyMonthlyCost * 60);
-    const buy10 = buyBase + (buyMonthlyCost * 120);
-
-    const cheaper = build5 < buy5 ? 'BUILD' : 'BUY';
-    const diff = Math.abs(build5 - buy5);
-    const paybackYears = buyMonthlyCost > buildMonthly
-        ? ((buyBase - buildBase) / (buyMonthlyCost - buildMonthly)) / 12
-        : 0;
-
-    document.getElementById('buildResult').innerHTML = `
-        <div class="result-row"><span>📅 3-Year — Build</span><span class="val">${formatMoney(build3, c)}</span></div>
-        <div class="result-row"><span>📅 3-Year — Buy</span><span class="val">${formatMoney(buy3, c)}</span></div>
-        <div class="result-row"><span>📅 5-Year — Build</span><span class="val">${formatMoney(build5, c)}</span></div>
-        <div class="result-row"><span>📅 5-Year — Buy</span><span class="val">${formatMoney(buy5, c)}</span></div>
-        <div class="result-row"><span>📅 10-Year — Build</span><span class="val">${formatMoney(build10, c)}</span></div>
-        <div class="result-row"><span>📅 10-Year — Buy</span><span class="val">${formatMoney(buy10, c)}</span></div>
-        <div class="result-row"><span>✅ Recommendation</span><span class="val gold">${cheaper} is cheaper by ${formatMoney(diff, c)} over 5 years</span></div>
-        ${paybackYears > 0 ? `<div class="result-row"><span>💡 Break-even</span><span class="val gold">Building pays back in ~${paybackYears.toFixed(1)} years</span></div>` : ''}
-    `;
-    document.getElementById('buildResult').style.display = 'block';
-    document.getElementById('buildResult').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    const buildBase = values.bInit + values.bEquip + values.bTrain;
+    const buildMonthly = values.bLabor + values.bMaint;
+    const buyBase = values.buyInit + values.buyInstall;
+    const buyMonthly = values.buyMonthly + (values.buyAnnual + values.buySupport) / 12;
+    const periods = [3,5,10];
+    const rows = [];
+    periods.forEach(years => {
+        const buildTotal = buildBase + buildMonthly * years * 12;
+        const buyTotal = buyBase + buyMonthly * years * 12;
+        rows.push({label:`${years}-Year — Build`,value:money(buildTotal,c),period:years,option:'Build',amount:buildTotal});
+        rows.push({label:`${years}-Year — Buy`,value:money(buyTotal,c),period:years,option:'Buy',amount:buyTotal});
+    });
+    const build5 = buildBase + buildMonthly * 60;
+    const buy5 = buyBase + buyMonthly * 60;
+    const difference = Math.abs(build5 - buy5);
+    const winner = build5 < buy5 ? 'BUILD' : build5 > buy5 ? 'BUY' : 'EQUAL COST';
+    const extraUpfront = buildBase - buyBase;
+    const monthlySavings = buyMonthly - buildMonthly;
+    let paybackText = 'No positive build payback is indicated by these inputs.';
+    if (extraUpfront > 0 && monthlySavings > 0) {
+        paybackText = `Estimated simple payback: ${(extraUpfront / monthlySavings / 12).toFixed(1)} years.`;
+    } else if (extraUpfront <= 0 && monthlySavings >= 0) {
+        paybackText = 'Build has no higher initial cost and no higher monthly cost; it is already lower-cost on the entered figures.';
+    } else if (extraUpfront > 0 && monthlySavings <= 0) {
+        paybackText = 'Build costs more initially and does not save money each month, so simple payback is not reached.';
+    }
+    const lifeNotes = [];
+    if (values.bLife < 10) lifeNotes.push(`Build useful life is ${values.bLife} years, shorter than the 10-year comparison. Replacement is not included.`);
+    if (values.buyLife < 10) lifeNotes.push(`Buy-side useful life is ${values.buyLife} years, shorter than the 10-year comparison. Replacement is not included.`);
+    const notes = [
+        'Five-year recommendation compares undiscounted entered cash costs only.',
+        paybackText,
+        ...lifeNotes,
+        'Financing, tax, inflation, resale value, downtime, and replacement costs are not included unless entered in a cost field.'
+    ];
+    const resultRows = [
+        ...rows.map(r => ({label:r.label,value:r.value})),
+        {label:'Five-Year Recommendation',value:`${winner} — ${money(difference,c)} difference`},
+        {label:'Simple Payback',value:paybackText}
+    ];
+    const assumptions = [
+        `Build one-time costs: ${money(buildBase,c)} (development, equipment, training).`,
+        `Build monthly costs: ${money(buildMonthly,c)} (labour and maintenance).`,
+        `Buy one-time costs: ${money(buyBase,c)} (purchase and installation).`,
+        `Buy monthly equivalent: ${money(buyMonthly,c)} (subscription plus annual costs divided by 12).`,
+        `Useful life entered: Build ${values.bLife} years; Buy ${values.buyLife} years.`
+    ];
+    latestReport = makeReportData('build',c,`${winner} — ${money(difference,c)} difference over five years`,resultRows,assumptions,notes,
+        'Period total = one-time cost + (monthly recurring cost × number of months).');
+    const result = document.getElementById('buildResult');
+    result.innerHTML = `<h3 style="color:#FFD700;margin-bottom:12px;">📊 Build vs Buy Results</h3>
+        ${renderRows(resultRows.slice(0,6))}
+        <div class="result-summary"><strong>Five-year result: ${winner}</strong><br>${money(difference,c)} difference over five years.</div>
+        <div class="result-row"><span>💡 Simple payback</span><span class="val gold">${paybackText}</span></div>
+        ${lifeNotes.length ? `<p class="result-note">⚠️ ${lifeNotes.join(' ')}</p>` : ''}
+        <p class="result-note">These are undiscounted cost estimates based on the figures entered. Review the assumptions and exclusions before making a decision.</p>
+        ${reportActions()}`;
+    result.style.display = 'block';
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-
 function calcRent() {
+    const ids = [
+        ['rMonthly','Monthly Rent'],['rUtils','Rental Utilities per month'],
+        ['cConstruct','Construction Cost'],['cMaint','Annual Maintenance'],
+        ['cLife','Constructed asset useful life',{min:1,integer:true}],
+        ['cUtils','Owner utilities per month'],['cOtherAnnual','Other annual ownership costs']
+    ];
+    const values = {};
+    for (const [id,label,options={}] of ids) {
+        values[id] = readAmount(id,label,options);
+        if (values[id] === null) return;
+    }
     const c = document.getElementById('currency2').value;
-    const rMonthly = parseFloat(document.getElementById('rMonthly').value) || 0;
-    const rUtils = parseFloat(document.getElementById('rUtils').value) || 0;
-    const cConstruct = parseFloat(document.getElementById('cConstruct').value) || 0;
-    const cMaint = parseFloat(document.getElementById('cMaint').value) || 0;
-
-    const rentAnnual = (rMonthly + rUtils) * 12;
-    const rent3 = rentAnnual * 3;
+    const rentAnnual = (values.rMonthly + values.rUtils) * 12;
+    const ownerAnnual = (values.cUtils * 12) + values.cMaint + values.cOtherAnnual;
+    const periods = [3,5,10];
+    const rows = [];
+    periods.forEach(years => {
+        const rentTotal = rentAnnual * years;
+        const constructTotal = values.cConstruct + ownerAnnual * years;
+        rows.push({label:`${years}-Year — Rent`,value:money(rentTotal,c),period:years,option:'Rent',amount:rentTotal});
+        rows.push({label:`${years}-Year — Construct`,value:money(constructTotal,c),period:years,option:'Construct',amount:constructTotal});
+    });
     const rent5 = rentAnnual * 5;
-    const rent10 = rentAnnual * 10;
-
-    const construct3 = cConstruct + (cMaint * 3);
-    const construct5 = cConstruct + (cMaint * 5);
-    const construct10 = cConstruct + (cMaint * 10);
-
-    const cheaper = construct5 < rent5 ? 'CONSTRUCT' : 'RENT';
-    const diff = Math.abs(construct5 - rent5);
-    const paybackYears = rentAnnual > cMaint
-        ? cConstruct / (rentAnnual - cMaint)
-        : 0;
-
-    document.getElementById('rentResult').innerHTML = `
-        <div class="result-row"><span>📅 3-Year — Rent</span><span class="val">${formatMoney(rent3, c)}</span></div>
-        <div class="result-row"><span>📅 3-Year — Construct</span><span class="val">${formatMoney(construct3, c)}</span></div>
-        <div class="result-row"><span>📅 5-Year — Rent</span><span class="val">${formatMoney(rent5, c)}</span></div>
-        <div class="result-row"><span>📅 5-Year — Construct</span><span class="val">${formatMoney(construct5, c)}</span></div>
-        <div class="result-row"><span>📅 10-Year — Rent</span><span class="val">${formatMoney(rent10, c)}</span></div>
-        <div class="result-row"><span>📅 10-Year — Construct</span><span class="val">${formatMoney(construct10, c)}</span></div>
-        <div class="result-row"><span>✅ Recommendation</span><span class="val gold">${cheaper} is cheaper by ${formatMoney(diff, c)} over 5 years</span></div>
-        ${paybackYears > 0 ? `<div class="result-row"><span>💡 Break-even</span><span class="val gold">Constructing pays back in ~${paybackYears.toFixed(1)} years</span></div>` : ''}
-    `;
-    document.getElementById('rentResult').style.display = 'block';
-    document.getElementById('rentResult').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    const construct5 = values.cConstruct + ownerAnnual * 5;
+    const difference = Math.abs(rent5 - construct5);
+    const winner = construct5 < rent5 ? 'CONSTRUCT' : construct5 > rent5 ? 'RENT' : 'EQUAL COST';
+    const annualSavings = rentAnnual - ownerAnnual;
+    const paybackText = annualSavings > 0 && values.cConstruct > 0
+        ? `Estimated simple payback: ${(values.cConstruct / annualSavings).toFixed(1)} years.`
+        : annualSavings > 0 ? 'Construction has no upfront cost entered; payback is not meaningful.' :
+        'No positive construction payback is indicated because annual ownership running costs are not below annual rent and utilities.';
+    const lifeNotes = values.cLife < 10
+        ? [`Constructed asset useful life is ${values.cLife} years, shorter than the 10-year comparison. Replacement is not included.`]
+        : [];
+    const notes = [
+        'Five-year recommendation compares undiscounted entered cash costs only.',
+        paybackText,
+        ...lifeNotes,
+        'Land, financing, taxes, inflation, resale value, rent escalation, and replacement costs are not included unless entered.'
+    ];
+    const resultRows = [
+        ...rows.map(r => ({label:r.label,value:r.value})),
+        {label:'Five-Year Recommendation',value:`${winner} — ${money(difference,c)} difference`},
+        {label:'Simple Payback',value:paybackText}
+    ];
+    const assumptions = [
+        `Annual rental cost: ${money(rentAnnual,c)} (monthly rent plus rental utilities × 12).`,
+        `Annual ownership running cost: ${money(ownerAnnual,c)} (owner utilities, maintenance, and other annual costs).`,
+        `Construction cost: ${money(values.cConstruct,c)} one-time.`,
+        `Expected useful life entered: ${values.cLife} years.`
+    ];
+    latestReport = makeReportData('rent',c,`${winner} — ${money(difference,c)} difference over five years`,resultRows,assumptions,notes,
+        'Rent total = annual rent and utilities × years. Construct total = construction cost + (annual ownership running cost × years).');
+    const result = document.getElementById('rentResult');
+    result.innerHTML = `<h3 style="color:#FFD700;margin-bottom:12px;">📊 Rent vs Construct Results</h3>
+        ${renderRows(resultRows.slice(0,6))}
+        <div class="result-summary"><strong>Five-year result: ${winner}</strong><br>${money(difference,c)} difference over five years.</div>
+        <div class="result-row"><span>💡 Simple payback</span><span class="val gold">${paybackText}</span></div>
+        ${lifeNotes.length ? `<p class="result-note">⚠️ ${lifeNotes.join(' ')}</p>` : ''}
+        <p class="result-note">Owner utilities and annual ownership costs are included to make the comparison more balanced. Verify that both options provide equivalent space and services.</p>
+        <p class="result-note">These are undiscounted cost estimates based on the figures entered. Review the assumptions and exclusions before making a decision.</p>
+        ${reportActions()}`;
+    result.style.display = 'block';
+    result.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function reportDocument(data) {
+    const rows = data.rows.map(row => `<tr><td>${escapeHTML(row.label)}</td><td>${escapeHTML(row.value)}</td></tr>`).join('');
+    const assumptions = data.assumptions.map(item => `<li>${escapeHTML(item)}</li>`).join('');
+    const notes = data.notes.map(item => `<li>${escapeHTML(item)}</li>`).join('');
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(data.title)} — ColdMatrix</title>
+    <style>
+    *{box-sizing:border-box}body{margin:0;background:#eef1f5;color:#17212b;font:14px/1.55 Arial,sans-serif}
+    .report{width:794px;min-height:1123px;margin:24px auto;padding:48px 50px;background:#fff;border:2px solid #d4af37}
+    .brand{font-size:13px;font-weight:800;letter-spacing:2px;color:#9b761c;border-bottom:3px solid #d4af37;padding-bottom:14px}
+    h1{font-size:26px;line-height:1.2;margin:28px 0 8px;color:#142333}
+    .meta{color:#64748b;font-size:12px;margin-bottom:24px}
+    .decision{background:#f4f6f8;border-left:5px solid #d4af37;padding:16px 18px;margin:20px 0;font-size:17px;font-weight:700}
+    h2{font-size:16px;margin:26px 0 10px;color:#142333}
+    table{width:100%;border-collapse:collapse;margin:10px 0 20px}
+    th{background:#142333;color:#fff;text-align:left;padding:11px}
+    td{padding:10px;border-bottom:1px solid #dce2e8}
+    td:last-child{text-align:right;font-weight:700}
+    li{margin:0 0 8px} .method{background:#f7f8fa;padding:14px;border-radius:6px}
+    .disclaimer{margin-top:30px;padding-top:14px;border-top:1px solid #dce2e8;color:#64748b;font-size:11px}
+    @page{size:A4;margin:12mm}
+    @media print{body{background:#fff}.report{width:auto;min-height:0;margin:0;border:0;padding:0;box-shadow:none}}
+    </style></head><body><main class="report">
+    <div class="brand">❄ COLDMATRIX TOOLS · BUSINESS & ENGINEERING</div>
+    <h1>${escapeHTML(data.title)}</h1><div class="meta">Currency: ${escapeHTML(data.currency)} · Prepared: ${escapeHTML(data.generatedAt)}</div>
+    <div class="decision">Five-year comparison: ${escapeHTML(data.decision)}</div>
+    <h2>Cost comparison</h2><table><thead><tr><th>Period / Result</th><th>Estimated amount</th></tr></thead><tbody>${rows}</tbody></table>
+    <h2>Inputs and assumptions</h2><ul>${assumptions}</ul>
+    <h2>Calculation method</h2><p class="method">${escapeHTML(data.method)}</p>
+    <h2>Important limitations</h2><ul>${notes.map(item=>`<li>${escapeHTML(item)}</li>`).join('')}</ul>
+    <div class="disclaimer">This report is an estimate based only on the information entered by the user. It is not a quotation, engineering design, tax opinion, or investment recommendation. Verify all figures and project assumptions independently. Generated by ColdMatrix Tools — coldmatrixtools.com.</div>
+    </main></body></html>`;
+}
+function printResultPDF() {
+    if (!latestReport) { alert('Please calculate a result first.'); return; }
+    const win = window.open('', '_blank');
+    if (!win) { alert('Please allow pop-ups to create your A4 PDF report.'); return; }
+    win.document.open();
+    win.document.write(reportDocument(latestReport));
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 500);
+}
+function loadHtml2Canvas() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (window._cmHtml2CanvasPromise) return window._cmHtml2CanvasPromise;
+    window._cmHtml2CanvasPromise = new Promise((resolve,reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        script.onload = () => window.html2canvas ? resolve(window.html2canvas) : reject(new Error('Image renderer did not load.'));
+        script.onerror = () => reject(new Error('Could not load the image renderer. Check your internet connection.'));
+        document.head.appendChild(script);
+    });
+    return window._cmHtml2CanvasPromise;
+}
+async function createReportImage(format='png') {
+    if (!latestReport) throw new Error('Please calculate a result first.');
+    const renderer = await loadHtml2Canvas();
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;z-index:-1;';
+    holder.innerHTML = reportDocument(latestReport);
+    const report = holder.querySelector('.report');
+    document.body.appendChild(holder);
+    try {
+        const canvas = await renderer(report,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+        const mime = format === 'jpg' ? 'image/jpeg' : 'image/png';
+        const blob = await new Promise(resolve => canvas.toBlob(resolve,mime,0.94));
+        if (!blob) throw new Error('The report image could not be created.');
+        return blob;
+    } finally {
+        holder.remove();
+    }
+}
+function saveBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1500);
+}
+async function downloadResultImage(format) {
+    try {
+        const blob = await createReportImage(format);
+        saveBlob(blob,`coldmatrix-${latestReport.mode}-report.${format}`);
+    } catch (error) { alert(error.message || 'Unable to create the report image.'); }
+}
+async function shareResultImage() {
+    try {
+        const blob = await createReportImage('jpg');
+        const file = new File([blob],`coldmatrix-${latestReport.mode}-report.jpg`,{type:'image/jpeg'});
+        const caption = `${latestReport.title}\n${latestReport.decision}\nColdMatrix Tools`;
+        if (navigator.canShare && navigator.canShare({files:[file]}) && navigator.share) {
+            await navigator.share({files:[file],title:latestReport.title,text:caption});
+        } else {
+            saveBlob(blob,`coldmatrix-${latestReport.mode}-report.jpg`);
+            window.open('https://wa.me/?text='+encodeURIComponent(caption),'_blank');
+            alert('Your JPG report has been saved. Attach that image in the WhatsApp chat that opens.');
+        }
+    } catch (error) {
+        if (error.name !== 'AbortError') alert(error.message || 'Unable to share the report image.');
+    }
+}
 function shareWhatsApp(){
-    window.open('https://wa.me/?text=' + encodeURIComponent('🏗️ Build vs Buy & Rent vs Construct Calculator\n👉 https://coldmatrixtools.com/build-vs-buy-calculator.html'));
+    window.open('https://wa.me/?text=' + encodeURIComponent('🏗️ Build vs Buy & Rent vs Construct Calculator\n👉 https://coldmatrixtools.com/build-vs-buy-calculator.html'),'_blank');
 }
-
 function copyLink(){
-    navigator.clipboard.writeText('https://coldmatrixtools.com/build-vs-buy-calculator.html')
-      .then(() => alert('Link copied!'))
-      .catch(() => alert('https://coldmatrixtools.com/build-vs-buy-calculator.html'));
+    const url='https://coldmatrixtools.com/build-vs-buy-calculator.html';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => alert('Link copied!')).catch(() => prompt('Copy this link:',url));
+    } else prompt('Copy this link:',url);
 }
-
 window.deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e) {
-  e.preventDefault();
-  window.deferredPrompt = e;
+    e.preventDefault();
+    window.deferredPrompt = e;
 });
 window.cmInstallApp = function() {
-  if (window.deferredPrompt) {
-    window.deferredPrompt.prompt();
-    window.deferredPrompt.userChoice.then(function() {
-      window.deferredPrompt = null;
-    });
-  } else {
-    alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
-  }
+    if (window.deferredPrompt) {
+        window.deferredPrompt.prompt();
+        window.deferredPrompt.userChoice.then(function() { window.deferredPrompt = null; });
+    } else {
+        alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
+    }
 };
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js').catch(function() {});
+    navigator.serviceWorker.register('/service-worker.js').catch(function() {});
 }
 </script>
 
@@ -893,18 +1116,28 @@ if ('serviceWorker' in navigator) {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Which is usually cheaper long-term — build or buy?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Building often becomes cheaper after 3–5 years, depending on interest rates, opportunity cost, and how long you actually need the asset." }
+      "name": "Is the five-year recommendation a guaranteed answer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It identifies the lower entered cash cost over five years. It is only as complete as the inputs and does not replace a full feasibility study." }
     },
     {
       "@type": "Question",
-      "name": "Should I count my own time in the build cost?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your time has real value. Foregone revenue during build hours is a genuine cost that most people overlook." }
+      "name": "Does the calculator include interest or inflation?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Recurring costs are held constant and financing is not modelled. Add those factors in a separate financial model for a major decision." }
     },
     {
       "@type": "Question",
-      "name": "Does this calculator work for any asset type?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes — buildings, software platforms, industrial equipment, machinery, vehicles, cold storage facilities, and PEB structures." }
+      "name": "Does the currency selector convert currencies?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It changes the displayed currency label only. Enter all values in one currency." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does useful life matter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If an asset may need replacement before the end of the comparison period, the replacement cost and timing can change which option is more economical." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for a warehouse, cold store, or PEB facility?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, as an initial cost-comparison aid. A project estimate should also consider site, structure, building services, approvals, transportation, operating costs, financing, and residual value where applicable." }
     }
   ]
 }
@@ -945,6 +1178,87 @@ if ('serviceWorker' in navigator) {
   }
   .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
   .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+
+  /* BUILD VS BUY — premium mode selection cards */
+  .mode-card {
+    min-height: 250px !important;
+    padding: 42px 26px 48px !important;
+    background: #E7EBF0 !important;
+    background-image: none !important;
+    border: 2px solid #D4AF37 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.9) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .mode-card h3 { color: #172A3A !important; font-size: 1.55rem !important; margin: 0 0 12px !important; }
+  .mode-card p { color: #263746 !important; font-size: 1rem !important; line-height: 1.6 !important; max-width: 340px; }
+  .mode-card::after { color: #8A6816 !important; font-size: .74rem !important; bottom: 15px !important; }
+  .mode-card:hover { background: #F0F3F6 !important; transform: translateY(-5px) !important; }
+
+  /* One consistent, unshaded silver surface for each calculator */
+  .laptop-body {
+    background: #C8CDD4 !important;
+    background-image: none !important;
+    color: #172A3A !important;
+  }
+
+  /* Premium gold comparison action and coordinated reset action */
+  .btn-gold {
+    min-height: 76px !important;
+    background: linear-gradient(135deg, #FFE36B 0%, #F4C400 48%, #D99A00 100%) !important;
+    color: #101820 !important;
+    border: 2px solid #FFE36B !important;
+    border-radius: 14px !important;
+    font-size: 1.12rem !important;
+    font-weight: 900 !important;
+    box-shadow: 0 7px 18px rgba(0,0,0,.24), 0 0 16px rgba(212,175,55,.28) !important;
+  }
+  .btn-gold:hover { background: linear-gradient(135deg, #FFF0A3, #FFD21A 52%, #E8A900) !important; transform: translateY(-2px) !important; }
+  .btn-reset-mode {
+    min-height: 58px !important;
+    background: #263746 !important;
+    color: #FFE07A !important;
+    border: 2px solid #D4AF37 !important;
+    border-radius: 12px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 5px 12px rgba(0,0,0,.2) !important;
+  }
+  .btn-reset-mode:hover { background: #34495B !important; color: #FFF0A3 !important; }
+
+  /* Clear, light-silver results panel with readable dark typography */
+  .display-screen {
+    background: #EEF1F5 !important;
+    background-image: none !important;
+    color: #172A3A !important;
+    border: 2px solid #D4AF37 !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.2), inset 0 1px 0 #FFFFFF !important;
+  }
+  .display-screen h3, .display-screen h2 { color: #172A3A !important; }
+  .result-row { color: #243746 !important; border-bottom: 1px solid rgba(23,42,58,.16) !important; }
+  .result-row .val { color: #087CA8 !important; font-weight: 800 !important; }
+  .result-row .val.gold { color: #775600 !important; }
+  .result-note { color: #334155 !important; font-size: .86rem !important; font-weight: 500 !important; line-height: 1.65 !important; }
+  .result-summary { background: #FFF8E6 !important; border-color: #C49A27 !important; color: #263746 !important; }
+  .result-summary strong { color: #765300 !important; }
+  .field select {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    color: #1A2733 !important;
+    background-color: #FFFFFF !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8860B' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 15px center !important;
+    background-size: 19px 19px !important;
+    padding-right: 46px !important;
+  }
+  @media (max-width: 768px) {
+    .mode-card { min-height: 225px !important; padding: 34px 20px 46px !important; }
+    .mode-card h3 { font-size: 1.4rem !important; }
+    .btn-gold { min-height: 72px !important; font-size: 1.02rem !important; }
+  }
 </style>
 
 <div id="cookie-notice">

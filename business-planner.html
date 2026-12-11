@@ -20,8 +20,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ColdMatrix Business Planner — Executive Digital Diary & Goal Tracker</title>
-    <meta name="description" content="Plan goals, meetings, tasks, trips, expenses, contacts and notes in one private online business planner for everyday work.">
-    <meta name="keywords" content="business planner, executive planner, CEO planner, entrepreneur planner, digital diary, goal tracker, meeting planner, task manager, expense tracker">
+    <meta name="description" content="A practical browser-based business planner for goals, meetings, tasks, business trips, marketing plans, expense tracking, contacts and notes, with A4 PDF and image reports and JSON backup.">
+    <meta name="keywords" content="business planner, small business planner, executive planner, business goals, meeting planner, task manager, marketing planner, expense tracker, business contacts, weekly business report">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ColdMatrix Tools">
     <meta property="og:title" content="ColdMatrix Business Planner — Executive Digital Diary">
@@ -198,9 +198,15 @@
         .page-subtitle { font-family:'Caveat',cursive; font-size:1.15rem; color:var(--muted); margin-bottom:20px; }
 
         .summary-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-bottom:20px; }
-        .summary-card { background:var(--paper-cream); border:2px solid var(--gold-bright); border-radius:12px; padding:16px; text-align:center; }
-        .summary-card .count { font-family:'Playfair Display',serif; font-size:2rem; font-weight:800; color:var(--gold); }
-        .summary-card .label { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-weight:700; }
+        #section-summary .page-title { color:#8A6500; font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:800; line-height:1.3; }
+        #section-summary .page-subtitle { color:#39495A; font-family:'Inter',sans-serif; font-size:1rem; font-weight:600; line-height:1.6; margin:8px 0 22px; font-style:normal; }
+        #section-summary .summary-card {
+            background:linear-gradient(145deg,#FFFFFF 0%,#F5F2E9 100%);
+            border:1.5px solid #D4AF37; border-radius:14px; padding:18px 14px;
+            text-align:center; box-shadow:0 5px 14px rgba(80,60,20,0.10),inset 0 1px 0 #FFFFFF;
+        }
+        #section-summary .summary-card .count { font-family:'Playfair Display',serif; font-size:2.15rem; line-height:1.2; font-weight:800; color:#A87912; }
+        #section-summary .summary-card .label { font-size:0.76rem; color:#344255; text-transform:uppercase; letter-spacing:1px; font-weight:800; margin-top:6px; }
 
         .entry-card { background:var(--paper-cream); border:1.5px solid var(--line); border-left:4px solid var(--gold-bright); border-radius:10px; padding:16px; margin-bottom:12px; position:relative; }
         .entry-card h4 { font-size:0.95rem; color:var(--ink); margin-bottom:4px; padding-right:30px; }
@@ -210,13 +216,15 @@
         .entry-card.done h4 { text-decoration: line-through; }
 
         .add-btn {
-            display:inline-flex; align-items:center; gap:6px;
-            background:var(--gold-bright); color:#fff; border:2px solid var(--gold-deep);
-            padding:11px 22px; border-radius:50px; font-weight:800; cursor:pointer; font-size:0.85rem;
-            margin-top:10px; letter-spacing:0.3px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display:flex; align-items:center; justify-content:center; gap:8px;
+            width:100%; min-height:58px; background:linear-gradient(145deg,#F7D978 0%,#D4AF37 42%,#A87920 100%);
+            color:#111827; border:2px solid #9A6D19; padding:15px 24px; border-radius:12px;
+            font-weight:900; cursor:pointer; font-size:0.98rem; margin-top:12px; letter-spacing:0.45px;
+            box-shadow:0 7px 18px rgba(160,120,40,0.25),inset 0 1px 0 rgba(255,255,255,0.65);
+            transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
         }
-        .add-btn:hover { background: var(--gold); transform: translateY(-1px); }
+        .add-btn:hover { filter:brightness(1.04); transform:translateY(-2px); box-shadow:0 10px 22px rgba(160,120,40,0.32); }
+        .add-btn:focus-visible,.form-save:focus-visible,.snapshot-btn:focus-visible,.section-tab:focus-visible { outline:3px solid #1D4ED8; outline-offset:3px; }
 
         .form-card { background:var(--paper-cream); border:2px solid var(--gold-bright); border-radius:12px; padding:20px; margin:14px 0; display:none; }
         .form-card.active { display:block; }
@@ -227,8 +235,8 @@
         }
         .form-card input:focus, .form-card textarea:focus, .form-card select:focus { outline:none; border-color: var(--gold-bright); box-shadow: 0 0 10px var(--gold-glow); }
         .form-actions { display:flex; gap:8px; }
-        .form-save { background:var(--gold-bright); color:#fff; border:2px solid var(--gold-deep); padding:10px 22px; border-radius:8px; font-weight:700; cursor:pointer; }
-        .form-save:hover { background: var(--gold); }
+        .form-save { flex:1; min-height:50px; background:linear-gradient(145deg,#F7D978 0%,#D4AF37 45%,#A87920 100%); color:#111827; border:2px solid #9A6D19; padding:12px 22px; border-radius:9px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(160,120,40,.22); }
+        .form-save:hover { filter:brightness(1.05); transform:translateY(-1px); }
         .form-cancel { background:#e5e0d5; color:var(--ink); border:2px solid #d4cec0; padding:10px 22px; border-radius:8px; font-weight:700; cursor:pointer; }
 
         .empty-state { text-align:center; padding:30px; color:var(--muted); font-style:italic; }
@@ -244,8 +252,8 @@
         /* SNAPSHOT BUTTON ROW (Summary page) */
         .snapshot-row { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
         .snapshot-btn {
-            background:var(--paper-cream); color:var(--gold-deep); border:2px solid var(--gold-bright);
-            padding:11px 18px; border-radius:50px; font-weight:800; cursor:pointer; font-size:0.82rem;
+            background:linear-gradient(145deg,#F7D978 0%,#D4AF37 45%,#A87920 100%); color:#111827; border:2px solid #9A6D19;
+            padding:13px 18px; min-height:50px; border-radius:10px; font-weight:900; cursor:pointer; font-size:0.84rem;
             display:inline-flex; align-items:center; gap:6px;
             box-shadow: 0 3px 8px rgba(0,0,0,0.06);
             font-family:'Oswald',sans-serif;
@@ -253,7 +261,8 @@
             text-transform: uppercase;
             transition: all 0.25s ease;
         }
-        .snapshot-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(200,153,58,0.3); }
+        .snapshot-btn:hover { filter:brightness(1.05); transform:translateY(-2px); box-shadow:0 7px 18px rgba(200,153,58,0.3); }
+        .snapshot-btn.wa-report { background:linear-gradient(145deg,#DDF8E7,#B8EBCB); color:#075B31; border-color:#16834B; }
         .snapshot-btn.import { background: linear-gradient(145deg,#FFFFFF,#F0F4FA); color: #0D47A1; border-color: #0D47A1; }
         .snapshot-btn.import:hover { background: linear-gradient(145deg,#F0F4FA,#E3EAF5); }
         .snapshot-btn.export { background: linear-gradient(145deg,#FFFFFF,#F0FAF3); color: #1B5E20; border-color: #1B5E20; }
@@ -262,8 +271,7 @@
         /* EDUCATIONAL SECTION — SILVER */
         .edu-section {
             margin:30px auto; padding:30px 24px;
-            background: #C8CDD4;
-            background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
+            background:linear-gradient(145deg,#FFFCF7,#F7F2E8);
             border: 2px solid var(--gold-bright);
             border-radius: 16px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.7);
@@ -278,9 +286,8 @@
 
         /* PAKISTANI BLOCK */
         .pakistani-block {
-            margin: 30px auto; padding: 24px 20px;
-            background: #C8CDD4;
-            background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
+            margin:30px auto; padding:24px 20px;
+            background:linear-gradient(145deg,#FFFCF7,#F7F2E8);
             border: 2px solid var(--gold-bright);
             border-radius: 16px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.7);
@@ -302,8 +309,7 @@
 
         /* LEAD CAPTURE */
         .lead-capture {
-            background: #C8CDD4;
-            background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
+            background:linear-gradient(145deg,#FFFCF7,#F7F2E8);
             border: 2px solid var(--gold-bright);
             border-radius: 16px;
             padding: 28px 24px;
@@ -329,9 +335,8 @@
 
         /* DISCLAIMER */
         .disclaimer-box {
-            margin: 20px auto; padding: 16px 18px;
-            background: #C8CDD4;
-            background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
+            margin:20px auto; padding:16px 18px;
+            background:linear-gradient(145deg,#FFFCF7,#F7F2E8);
             border: 2px solid var(--gold-bright);
             border-radius: 12px;
             font-size: 0.85rem; color: #0A0F14; line-height: 1.7; font-weight: 500;
@@ -364,7 +369,8 @@
             .edu-section h2 { font-size: 1.15rem; }
             .nav-inner { padding-left:14px; padding-right:14px; }
             .snapshot-row { flex-direction: column; }
-            .snapshot-btn { width: 100%; justify-content: center; }
+            .snapshot-btn { width:100%; justify-content:center; }
+            .form-actions { flex-direction:column; }
         }
     
     /* NAV MOBILE FIX */
@@ -393,22 +399,22 @@
         {
           "@type": "Question",
           "name": "Is my data safe in the ColdMatrix Business Planner?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, 100% safe. All data is stored locally in your browser using localStorage. Nothing is ever uploaded to a server." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Planner entries are stored in local storage in the current browser profile and are not automatically synchronized to a server. Local storage is not an encrypted vault; export backups and avoid storing sensitive credentials." }
         },
         {
           "@type": "Question",
           "name": "Can I use this planner offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the first load, the planner works completely offline." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Offline availability depends on the page and its required assets having been cached successfully by the browser." }
         },
         {
           "@type": "Question",
           "name": "Will my data be lost if I close the browser?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Your data persists automatically using local browser storage. Just reopen the planner and everything is there." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Entries usually remain in the same browser profile unless site data is cleared, private browsing is used or the device is lost. Keep a separate backup." }
         },
         {
           "@type": "Question",
           "name": "How do I back up and restore my planner data?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use the Export Backup button on the Summary page to download all your data as a .json file. Use the Import Backup button to restore it on any device — existing entries are never overwritten, imported items are safely merged in." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Export a JSON backup from Summary. Import appends compatible entries to the current lists; importing the same backup more than once can create duplicates." }
         },
         {
           "@type": "Question",
@@ -516,8 +522,10 @@ h3 { margin-bottom: 16px !important; }
             <h3 style="margin:20px 0 10px; color:var(--gold-bright); font-family:'Playfair Display',serif;">Upcoming This Week</h3>
             <div id="summaryUpcoming"></div>
             <div class="snapshot-row">
-                <button class="snapshot-btn" onclick="downloadSnapshot('pdf')"><i class="fa-solid fa-file-pdf"></i> Export as PDF</button>
-                <button class="snapshot-btn" onclick="downloadSnapshot('jpg')"><i class="fa-solid fa-image"></i> Export as JPG</button>
+                <button class="snapshot-btn" onclick="downloadSnapshot('pdf')"><i class="fa-solid fa-file-pdf"></i> A4 PDF Report</button>
+                <button class="snapshot-btn" onclick="downloadSnapshot('jpg')"><i class="fa-solid fa-image"></i> A4 JPG Report</button>
+                <button class="snapshot-btn" onclick="downloadSnapshot('png')"><i class="fa-solid fa-file-image"></i> A4 PNG Report</button>
+                <button class="snapshot-btn wa-report" onclick="downloadSnapshot('whatsapp')"><i class="fa-brands fa-whatsapp"></i> WhatsApp Image Report</button>
                 <button class="snapshot-btn export" onclick="exportBackup()"><i class="fa-solid fa-download"></i> Export Backup (.json)</button>
                 <button class="snapshot-btn import" onclick="triggerImport()"><i class="fa-solid fa-upload"></i> Import Backup</button>
                 <input type="file" id="importPlannerFile" accept=".json,application/json" style="display:none;" onchange="handleImportPlanner(event)">
@@ -716,7 +724,8 @@ h3 { margin-bottom: 16px !important; }
         <!-- EDUCATIONAL -->
         <div class="edu-section">
             <h2>📖 The Complete Executive Business Planner Guide</h2>
-            <p>The <strong>ColdMatrix Business Planner</strong> is a premium executive digital diary — proudly invented and created by the <strong>ColdMatrix Business Team</strong> for business owners, entrepreneurs, CEOs, managers, and professionals worldwide. It brings together all essential business planning tools in one beautiful, paper-style interface that works on phone, tablet, and desktop.</p>
+            <p>The <strong>ColdMatrix Business Planner</strong> is a private, browser-based workspace for organizing the recurring work of running a business. It combines a weekly overview with dedicated registers for goals, meetings, tasks, travel, marketing, expenses, contacts and working notes. Use it as a lightweight personal operating system—not as a replacement for accounting software, a shared team database, a calendar service or a legally compliant record-retention system.</p>
+            <p>Start with a small routine: review the Summary at the beginning of each workday, capture new commitments in the relevant section, and close the week by reviewing overdue tasks, upcoming meetings, spending and progress against goals. Consistent updates are more useful than entering a large amount of information once and leaving it untouched.</p>
 
             <h3>🎯 Complete Section Guide</h3>
 
@@ -730,32 +739,55 @@ h3 { margin-bottom: 16px !important; }
 
             <p><strong>✈️ Business Trips:</strong> Plan all your business travel in advance. Record destination, departure date, return date, and trip purpose. Whether it's a client visit, trade show, or regional meeting — your travel plans are organized in one place.</p>
 
-            <p><strong>📈 Marketing Plans:</strong> Track your marketing campaigns with budget allocation, start dates, and detailed notes. Monitor which campaigns are active, planned, or completed. Essential for small business owners managing their own marketing.</p>
+            <p><strong>📈 Marketing Plans:</strong> Track your marketing campaigns with budget allocation, start dates, and detailed notes. Use the notes field to record campaign status, key actions and observations. Review the planned budget against actual campaign spending in your accounting records.</p>
 
-            <p><strong>💰 Business Expenses:</strong> Record every business expense with amount, category (Office, Travel, Marketing, Utilities, Salaries, Other), and date. Maintain financial control and understand where your money goes. Perfect for budgeting and tax preparation.</p>
+            <p><strong>💰 Business Expenses:</strong> Record every business expense with amount, category (Office, Travel, Marketing, Utilities, Salaries, Other), and date. Maintain a useful spending overview and understand where money is going. Keep original receipts and use dedicated accounting records for bookkeeping and tax reporting.</p>
 
             <p><strong>👥 Business Contacts:</strong> Build your private business contact directory. Store names, companies, phone numbers, email addresses, and notes. Your own personal CRM — no external service needed.</p>
 
             <p><strong>📝 Business Notes:</strong> A free-form writing area for ideas, meeting notes, supplier information, or any important business information. Your digital notebook within the planner.</p>
 
+            <h3>🧭 A Practical Weekly Business-Planning Routine</h3>
+            <ol>
+                <li><strong>Set direction:</strong> Write a small number of measurable goals. State the result, target date and the evidence that will show whether the goal has been achieved.</li>
+                <li><strong>Break goals into actions:</strong> Convert each goal into specific tasks. Give important tasks a realistic due date and use High priority only for work that genuinely needs attention first.</li>
+                <li><strong>Prepare meetings:</strong> Add the meeting date and time, the people involved and a short agenda. After the meeting, capture decisions and follow-up actions in Notes or Tasks.</li>
+                <li><strong>Plan travel:</strong> Record the destination, departure and return dates, and business purpose. Keep tickets, identity documents and detailed itineraries in their appropriate secure storage—not only in a note.</li>
+                <li><strong>Control marketing spend:</strong> Record each campaign's planned budget and start date. Compare the budget with actual spending in your accounting records before deciding whether to continue or change the campaign.</li>
+                <li><strong>Review expenses:</strong> Enter expenses promptly and consistently. Keep invoices and receipts separately; this planner is a tracking aid, not a tax ledger or proof of payment.</li>
+                <li><strong>Maintain relationships:</strong> Keep contact details accurate and add concise context that helps with a legitimate business follow-up. Avoid storing passwords, payment credentials or unnecessary sensitive personal information.</li>
+                <li><strong>Close the week:</strong> Review unfinished tasks, missed dates, next week's commitments and the quality of your goal progress. Export a backup before making major changes or moving to another device.</li>
+            </ol>
+
+            <h3>📌 Writing Better Goals, Tasks and Meeting Agendas</h3>
+            <p><strong>Use measurable goals:</strong> Instead of “improve sales”, write “increase monthly qualified enquiries from 40 to 55 by 30 June”. A useful goal states a baseline, a target and a deadline. For goals that depend on other people or market conditions, record the key assumption in the Notes field.</p>
+            <p><strong>Make tasks actionable:</strong> Begin with a verb and describe one visible next step—for example, “Send revised quotation to client” rather than “Client”. Break work that takes several days into smaller tasks. Review due dates regularly; a date is useful only when it is realistic and maintained.</p>
+            <p><strong>Keep meetings decision-focused:</strong> A practical agenda lists the purpose, topics to decide, information required and expected next steps. Add follow-up tasks after the meeting so that decisions do not remain buried in notes.</p>
+            <p><strong>Separate plans from actual results:</strong> A campaign budget is a plan, not an expense total. Record actual transactions in your accounting system and use this planner for a convenient overview and reminders.</p>
+
+            <h3>🔐 Privacy, Device Storage and Data Continuity</h3>
+            <p>Planner entries are stored in this browser's local storage on the device and browser profile where they were entered. They are not automatically synchronized between your phone and computer, and clearing site data, changing browsers, using private browsing or losing the device can make the entries unavailable. Browser storage is not an encrypted vault. Do not enter passwords, bank-card details, confidential client credentials or sensitive personal records.</p>
+            <p>For important information, export the JSON backup regularly and keep a copy in a secure location you control. Before importing a backup, confirm that it belongs to this planner and that you have a recent backup of the current data. Importing appends entries and may create duplicates if the same backup is imported more than once.</p>
+
             <h3>💾 Backup, Export &amp; Import — Your Safety Net</h3>
             <p>Because all data lives only in your browser, we've added two crucial safety features on the <strong>Summary</strong> page:</p>
             <ul>
                 <li><strong>Export Backup (.json):</strong> Downloads every entry across all 8 sections — goals, meetings, tasks, trips, marketing, expenses, contacts, notes — as a single file. Save it to your phone, email, or cloud drive.</li>
-                <li><strong>Import Backup:</strong> Restores your data from any backup file. Works perfectly on a new phone, after a browser reset, or if you simply want to move your planner. Imported entries are <strong>merged safely</strong> with your existing data — nothing is overwritten.</li>
-                <li><strong>Export as PDF / JPG:</strong> For visual snapshots of your weekly summary — perfect for printing or sharing with your team.</li>
+                <li><strong>Import Backup:</strong> Adds entries from a compatible planner backup to the entries already on this browser. Importing does not synchronize devices and importing the same file again can create duplicates.</li>
+                <li><strong>A4 PDF / JPG / PNG:</strong> Creates a printable A4 weekly-summary report. Use the PDF for printing and the image formats for saving or sharing.</li>
+                <li><strong>WhatsApp Image Report:</strong> Uses your device's supported share sheet when image-file sharing is available. If direct file sharing is unavailable, the report image is downloaded so you can attach it manually in WhatsApp.</li>
             </ul>
             <p>We recommend exporting a backup every week if your planner holds important business information.</p>
 
             <h3>💎 Why Use the ColdMatrix Business Planner?</h3>
             <ul>
                 <li><strong>100% Free:</strong> No registration, no subscription, no hidden fees.</li>
-                <li><strong>Complete Privacy:</strong> All data is stored locally on your device — nothing is uploaded to any server.</li>
-                <li><strong>Works Offline:</strong> After first load, access your planner anytime without internet.</li>
+                <li><strong>Local Storage:</strong> Planner entries are kept in the browser profile on the device you use. They are not automatically uploaded or synchronized.</li>
+                <li><strong>Offline Availability:</strong> Offline use depends on the page and its required assets having been cached successfully by the browser/service worker.</li>
                 <li><strong>Beautiful Design:</strong> Premium paper-style interface that feels like a real executive diary.</li>
                 <li><strong>Mobile Responsive:</strong> Use it on phone, tablet, or desktop — seamless experience everywhere.</li>
                 <li><strong>Export Options:</strong> Export your summary as PDF or JPG, and backup/restore all your data anytime.</li>
-                <li><strong>Auto-Save:</strong> Everything is saved automatically as you type. No save button needed.</li>
+                <li><strong>Save on Entry:</strong> New records are saved when you press the relevant Save button. Review the entry list after saving and export backups regularly.</li>
             </ul>
 
             <h3>🌟 Who Is It For?</h3>
@@ -769,13 +801,13 @@ h3 { margin-bottom: 16px !important; }
             </ul>
 
             <h3>❓ Frequently Asked Questions</h3>
-            <p><strong>Q: Is my data safe?</strong><br>A: Yes, 100% safe. All data is stored locally in your browser using localStorage. Nothing is ever uploaded to a server.</p>
-            <p><strong>Q: Can I use this offline?</strong><br>A: Yes! After first load, the planner works completely offline.</p>
-            <p><strong>Q: Will my data be lost if I close the browser?</strong><br>A: No. Your data persists automatically. Just open the planner again and everything is there.</p>
+            <p><strong>Q: Where is my planner data stored?</strong><br>A: In local storage in the browser profile on the device you are using. It is not automatically synchronized to another device. Local storage is not an encrypted vault, so do not store passwords or highly sensitive information here.</p>
+            <p><strong>Q: Can I use this offline?</strong><br>A: Offline use may be available after the page and its required files have been cached. Some external resources or first-time visits still require an internet connection.</p>
+            <p><strong>Q: Will my data remain if I close the browser?</strong><br>A: Usually, yes, while the same browser profile and site data remain intact. Clearing site data, private browsing or device loss can remove access to entries. Keep a JSON backup.</p>
             <p><strong>Q: How do I back up my planner data?</strong><br>A: Go to the Summary tab and click <strong>Export Backup (.json)</strong>. A single file with all your data downloads.</p>
             <p><strong>Q: Can I restore my data on a new phone?</strong><br>A: Yes. Open the planner on your new device, go to Summary, click <strong>Import Backup</strong>, and select your .json file. Everything is restored safely.</p>
-            <p><strong>Q: Will importing overwrite my existing entries?</strong><br>A: Never. Imported items are merged with what you already have — nothing is deleted or overwritten.</p>
-            <p><strong>Q: Can I export my planner as PDF or image?</strong><br>A: Yes — the Summary page has Export as PDF and Export as JPG buttons for your weekly overview.</p>
+            <p><strong>Q: Will importing overwrite my existing entries?</strong><br>A: The import process appends compatible entries to the current lists. It does not automatically identify duplicates, so importing the same backup more than once can create repeated entries. Export a fresh backup before importing.</p>
+            <p><strong>Q: Can I export my planner as a printable report?</strong><br>A: Yes. The Summary page provides A4 PDF, JPG and PNG exports, plus a WhatsApp image-sharing option where your device supports file sharing.</p>
             <p><strong>Q: Is this really free forever?</strong><br>A: Yes, it's 100% free. Made by ColdMatrix for business users worldwide.</p>
 
             <p style="margin-top:20px;font-style:italic;"><em>This tool is a proud creation of the ColdMatrix Business Team — designed for our own business use and shared with entrepreneurs everywhere. We hope it brings organization and success to your journey.</em></p>
@@ -785,7 +817,7 @@ h3 { margin-bottom: 16px !important; }
         <!-- PAKISTANI / GLOBAL BLOCK -->
         <div class="pakistani-block">
             <h2>🌐 ColdMatrix Business Tools — For Every Business, Everywhere</h2>
-            <p>Our Business Planner is used daily by entrepreneurs, executives, managers, shopkeepers, and business owners across the <strong>United States, Canada, United Kingdom, Europe, Middle East, South Asia, and Australia</strong>. Whether you run a corner shop in Karachi or a corporation in New York, this tool is built for you.</p>
+            <p>The planner is designed for entrepreneurs, executives, managers, shopkeepers and business owners in different markets. Its simple records and weekly overview can support a small shop, a freelance practice or a growing business, provided users maintain their own backups and financial records.</p>
             <p>Beyond digital tools, <strong>ColdMatrix Advanced Solutions</strong> delivers engineering and construction projects from its base in Karachi, Pakistan — serving clients worldwide with <strong>PEB warehouses, cold storage facilities, sandwich panel buildings, and turnkey industrial construction</strong>.</p>
             <p>Need a custom business tool, dashboard, or project quote? Our team responds within 24 hours.</p>
             <p style="margin-top:14px;font-weight:800;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
@@ -819,13 +851,13 @@ h3 { margin-bottom: 16px !important; }
 
         <!-- DISCLAIMER -->
         <div class="disclaimer-box">
-            <strong>⚠️ Disclaimer:</strong> This planner stores all data locally in your browser. Clearing your browser data or using private/incognito mode will remove your entries. Use the <strong>Export Backup</strong> button on the Summary page regularly to save a copy of your data — and <strong>Import Backup</strong> to restore it on any device.
+            <strong>⚠️ Disclaimer:</strong> This planner stores entries in local browser storage on this device and browser profile. Clearing site data, using private/incognito mode, changing browser profiles or losing the device can make entries unavailable. Use the <strong>Export Backup</strong> button on the Summary page regularly to save a copy of your data — and <strong>Import Backup</strong> to restore it on any device.
         </div>
     </div>
 
     <!-- Hidden capture for export -->
     <div id="snapshotCapture" style="display:none !important;position:absolute !important;left:-9999px !important;">
-        <div id="snapshotInner" style="width:800px;padding:40px;background:#FFFCF7;font-family:'Inter',sans-serif;color:#1a1a1a;border:3px solid #D4AF37;border-radius:16px;">
+        <div id="snapshotInner" style="width:794px;min-height:1123px;padding:42px 46px;background:#FFFCF7;font-family:'Inter',sans-serif;color:#1a1a1a;border:3px solid #D4AF37;box-sizing:border-box;">
             <div style="text-align:center;margin-bottom:24px;">
                 <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:#1a1a1a;">❄️ ColdMatrix <span style="color:#D4AF37;">Business Planner</span></div>
                 <div style="font-family:'Caveat',cursive;font-size:1.2rem;color:#6B7280;margin-top:4px;">Weekly Summary Report</div>
@@ -839,7 +871,7 @@ h3 { margin-bottom: 16px !important; }
     </div>
 
     <!-- WhatsApp Float -->
-    <a href="https://wa.me/923333228470?text=Hi%2C%20I%27m%20interested%20in%20your%20products%20and%20services." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://wa.me/923333228470?text=Hi%2C%20I%27m%20interested%20in%20your%20products%20and%20services." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
   
 
     <!-- FOOTER -->
@@ -859,7 +891,7 @@ h3 { margin-bottom: 16px !important; }
             <p style="color:#C3CBD4; font-size:0.85rem; margin-bottom:0;">
                 📞 <strong>Call / WhatsApp:</strong>
                 <a href="tel:+923333228470" style="color:#FFD700; text-decoration:none; font-weight:600;">+92 333 3228470</a>
-                <a href="https://wa.me/923333228470" target="_blank" style="margin-left:8px; color:#25D366; text-decoration:none; font-size:1.1rem;" title="Chat on WhatsApp">
+                <a href="https://wa.me/923333228470" target="_blank" rel="noopener noreferrer" style="margin-left:8px; color:#25D366; text-decoration:none; font-size:1.1rem;" title="Chat on WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
             </p>
@@ -882,8 +914,32 @@ h3 { margin-bottom: 16px !important; }
         // ============================================
         // DATA
         // ============================================
-        let plannerData = JSON.parse(localStorage.getItem('coldmatrix_planner_v2') || '{"goals":[],"meetings":[],"tasks":[],"trips":[],"marketing":[],"expenses":[],"contacts":[],"notes":[]}');
-        function saveData() { localStorage.setItem('coldmatrix_planner_v2', JSON.stringify(plannerData)); }
+        const PLANNER_STORAGE_KEY = 'coldmatrix_planner_v2';
+        const PLANNER_SECTIONS = ['goals','meetings','tasks','trips','marketing','expenses','contacts','notes'];
+        function loadPlannerData() {
+            const empty = {goals:[],meetings:[],tasks:[],trips:[],marketing:[],expenses:[],contacts:[],notes:[]};
+            try {
+                const raw = localStorage.getItem(PLANNER_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return empty;
+                PLANNER_SECTIONS.forEach(section => { empty[section] = Array.isArray(parsed[section]) ? parsed[section] : []; });
+                return empty;
+            } catch (error) {
+                console.error('ColdMatrix Planner: saved data could not be parsed.', error);
+                return empty;
+            }
+        }
+        let plannerData = loadPlannerData();
+        function saveData() {
+            try {
+                localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerData));
+                return true;
+            } catch (error) {
+                console.error('ColdMatrix Planner: unable to save data.', error);
+                alert('Your browser could not save this entry. Storage may be full or unavailable. Export a backup if your existing entries are still visible, then free browser storage and try again.');
+                return false;
+            }
+        }
 
         // ============================================
         // FORM TOGGLE
@@ -910,6 +966,13 @@ h3 { margin-bottom: 16px !important; }
         // ============================================
         // SUMMARY
         // ============================================
+        function parsePlannerDate(value) {
+            if (!value) return null;
+            const parts = String(value).split('-').map(Number);
+            if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return null;
+            const date = new Date(parts[0], parts[1] - 1, parts[2]);
+            return Number.isNaN(date.getTime()) ? null : date;
+        }
         function renderSummary() {
             document.getElementById('summaryGrid').innerHTML = `
                 <div class="summary-card"><div class="count">${plannerData.goals.length}</div><div class="label">Goals</div></div>
@@ -932,14 +995,14 @@ h3 { margin-bottom: 16px !important; }
             });
             plannerData.tasks.forEach(t => {
                 if (t.due && !t.done) {
-                    const d = new Date(t.due);
-                    if (d >= today && d <= weekEnd) upcomingItems.push(`✅ ${escapeHtml(t.desc)} — Due: ${t.due}`);
+                    const d = parsePlannerDate(t.due);
+                    if (d && d >= today && d <= weekEnd) upcomingItems.push(`✅ ${escapeHtml(t.desc)} — Due: ${t.due}`);
                 }
             });
             plannerData.trips.forEach(t => {
                 if (t.start) {
-                    const d = new Date(t.start);
-                    if (d >= today && d <= weekEnd) upcomingItems.push(`✈️ ${escapeHtml(t.dest)} — Departure: ${t.start}`);
+                    const d = parsePlannerDate(t.start);
+                    if (d && d >= today && d <= weekEnd) upcomingItems.push(`✈️ ${escapeHtml(t.dest)} — Departure: ${t.start}`);
                 }
             });
             document.getElementById('summaryUpcoming').innerHTML = upcomingItems.length === 0
@@ -1039,7 +1102,7 @@ h3 { margin-bottom: 16px !important; }
                     <div class="entry-card ${t.done ? 'done' : ''}">
                         <button class="delete-btn" onclick="deleteEntry('tasks',${i})">✕</button>
                         <h4>
-                            <span class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTaskDone(${i})">${t.done ? '✓' : ''}</span>
+                            <button type="button" class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTaskDone(${i})" aria-label="${t.done ? 'Mark task incomplete' : 'Mark task complete'}" aria-pressed="${!!t.done}">${t.done ? '✓' : ''}</button>
                             ${escapeHtml(t.desc)}
                         </h4>
                         <p><strong>Priority:</strong> ${escapeHtml(t.priority)} | <strong>Due:</strong> ${t.due || 'No deadline'}</p>
@@ -1052,10 +1115,13 @@ h3 { margin-bottom: 16px !important; }
         function saveTrip() {
             const dest = document.getElementById('tripDest').value.trim();
             if (!dest) { alert('Enter a destination.'); return; }
+            const start = document.getElementById('tripStart').value;
+            const end = document.getElementById('tripEnd').value;
+            if (start && end && end < start) { alert('Return date cannot be earlier than departure date.'); return; }
             plannerData.trips.push({
                 dest,
-                start: document.getElementById('tripStart').value,
-                end: document.getElementById('tripEnd').value,
+                start,
+                end,
                 purpose: document.getElementById('tripPurpose').value.trim(),
                 created: new Date().toLocaleDateString()
             });
@@ -1116,9 +1182,10 @@ h3 { margin-bottom: 16px !important; }
         function saveExpense() {
             const desc = document.getElementById('expDesc').value.trim();
             const amount = document.getElementById('expAmount').value;
-            if (!desc || !amount) { alert('Enter description and amount.'); return; }
+            if (!desc || amount === '') { alert('Enter description and amount.'); return; }
+            if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) { alert('Enter a valid amount greater than zero.'); return; }
             plannerData.expenses.push({
-                desc, amount,
+                desc, amount: Number(amount),
                 category: document.getElementById('expCategory').value,
                 date: document.getElementById('expDate').value,
                 created: new Date().toLocaleDateString()
@@ -1214,67 +1281,71 @@ h3 { margin-bottom: 16px !important; }
         // SNAPSHOT EXPORT (PDF / JPG)
         // ============================================
         async function downloadSnapshot(type) {
-            document.getElementById('snapshotDate').textContent = new Date().toLocaleString();
-            document.getElementById('snapshotGrid').innerHTML = `
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.goals.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Goals</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.meetings.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Meetings</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.tasks.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Tasks</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.trips.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Trips</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.marketing.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Marketing</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.expenses.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Expenses</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.contacts.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Contacts</div>
-                </div>
-                <div style="background:#FFF;border:2px solid #D4AF37;border-radius:10px;padding:14px;text-align:center;">
-                    <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:#C8993A;">${plannerData.notes.length}</div>
-                    <div style="font-size:0.7rem;color:#6B7280;text-transform:uppercase;font-weight:700;">Notes</div>
-                </div>
-            `;
-            const today = new Date(); today.setHours(0,0,0,0);
-            const weekEnd = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
-            let upcoming = [];
-            plannerData.meetings.forEach(m => { if (m.datetime) { const d = new Date(m.datetime); if (d >= today && d <= weekEnd) upcoming.push(`📅 ${m.title} — ${d.toLocaleString()}`); } });
-            plannerData.tasks.forEach(t => { if (t.due && !t.done) { const d = new Date(t.due); if (d >= today && d <= weekEnd) upcoming.push(`✅ ${t.desc} — Due: ${t.due}`); } });
-            plannerData.trips.forEach(t => { if (t.start) { const d = new Date(t.start); if (d >= today && d <= weekEnd) upcoming.push(`✈️ ${t.dest} — Departure: ${t.start}`); } });
-            document.getElementById('snapshotUpcoming').innerHTML = upcoming.length === 0
-                ? '<div style="font-style:italic;color:#6B7280;">No upcoming items this week.</div>'
-                : upcoming.map(item => `<div style="padding:8px 0;border-bottom:1px solid #E5E0D5;">${escapeHtml(item)}</div>`).join('');
-
-            const el = document.getElementById('snapshotCapture');
-            el.style.display = 'block';
-            const canvas = await html2canvas(document.getElementById('snapshotInner'), { backgroundColor: '#FFFCF7', scale: 2 });
-            el.style.display = 'none';
-
-            if (type === 'pdf') {
-                const { jsPDF } = window.jspdf;
-                const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                const pdf = new jsPDF({ orientation: 'p', unit: 'px', format: [canvas.width, canvas.height] });
-                pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-                pdf.save('ColdMatrix-Planner-Summary.pdf');
-            } else {
-                const link = document.createElement('a');
-                link.download = 'ColdMatrix-Planner-Summary.jpg';
-                link.href = canvas.toDataURL('image/jpeg', 0.95);
-                link.click();
+            const capture = document.getElementById('snapshotCapture');
+            const inner = document.getElementById('snapshotInner');
+            const previousDisplay = capture.style.display;
+            const shareButton = document.querySelector('.snapshot-btn.wa-report');
+            if (shareButton) { shareButton.disabled = true; shareButton.setAttribute('aria-busy','true'); }
+            try {
+                document.getElementById('snapshotDate').textContent = new Date().toLocaleString();
+                const statItems = [
+                    ['Goals', plannerData.goals.length], ['Meetings', plannerData.meetings.length],
+                    ['Tasks', plannerData.tasks.length], ['Trips', plannerData.trips.length],
+                    ['Marketing Plans', plannerData.marketing.length], ['Expenses', plannerData.expenses.length],
+                    ['Contacts', plannerData.contacts.length], ['Notes', plannerData.notes.length]
+                ];
+                document.getElementById('snapshotGrid').innerHTML = statItems.map(([label,value]) => `
+                    <div style="background:#FFFFFF;border:1.5px solid #D4AF37;border-radius:9px;padding:12px;text-align:center;">
+                        <div style="font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:800;color:#A07828;">${value}</div>
+                        <div style="font-size:0.68rem;color:#596273;text-transform:uppercase;font-weight:800;letter-spacing:.4px;">${label}</div>
+                    </div>`).join('');
+                const today = new Date(); today.setHours(0,0,0,0);
+                const weekEnd = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+                const upcoming = [];
+                plannerData.meetings.forEach(m => { if (m.datetime) { const d = new Date(m.datetime); if (!Number.isNaN(d.getTime()) && d >= today && d <= weekEnd) upcoming.push(`📅 ${escapeHtml(m.title)} — ${d.toLocaleString()}`); } });
+                plannerData.tasks.forEach(t => { if (t.due && !t.done) { const d = parsePlannerDate(t.due); if (d && d >= today && d <= weekEnd) upcoming.push(`✅ ${escapeHtml(t.desc)} — Due: ${t.due}`); } });
+                plannerData.trips.forEach(t => { if (t.start) { const d = parsePlannerDate(t.start); if (d && d >= today && d <= weekEnd) upcoming.push(`✈️ ${escapeHtml(t.dest)} — Departure: ${t.start}`); } });
+                const visibleUpcoming = upcoming.slice(0,8);
+                document.getElementById('snapshotUpcoming').innerHTML = visibleUpcoming.length === 0
+                    ? '<div style="font-style:italic;color:#6B7280;">No upcoming items in the next 7 days.</div>'
+                    : visibleUpcoming.map(item => `<div style="padding:7px 0;border-bottom:1px solid #E5E0D5;font-size:12px;overflow-wrap:anywhere;">${item}</div>`).join('') + (upcoming.length > 8 ? `<div style="padding-top:8px;font-size:11px;color:#6B7280;font-style:italic;">Plus ${upcoming.length - 8} more upcoming item(s) in the planner.</div>` : '');
+                capture.style.display = 'block';
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                const canvas = await html2canvas(inner, { backgroundColor:'#FFFCF7', scale:2, width:794, height:1123, windowWidth:794, useCORS:true });
+                capture.style.display = previousDisplay || 'none';
+                const imageBlob = await new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not create report image.')), type === 'png' ? 'image/png' : 'image/jpeg', 0.94));
+                const fileType = type === 'png' ? 'image/png' : 'image/jpeg';
+                const extension = type === 'png' ? 'png' : 'jpg';
+                const fileName = `ColdMatrix-Business-Planner-A4-${new Date().toISOString().slice(0,10)}.${extension}`;
+                if (type === 'pdf') {
+                    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF library did not load. Please check your internet connection and try again.');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true });
+                    const imgData = canvas.toDataURL('image/jpeg',0.94);
+                    pdf.addImage(imgData,'JPEG',0,0,210,297,undefined,'FAST');
+                    pdf.save(`ColdMatrix-Business-Planner-A4-${new Date().toISOString().slice(0,10)}.pdf`);
+                } else if (type === 'whatsapp') {
+                    const file = new File([imageBlob], fileName, {type:fileType});
+                    if (navigator.canShare && navigator.canShare({files:[file]}) && navigator.share) {
+                        await navigator.share({ files:[file], title:'ColdMatrix Business Planner — Weekly Summary', text:'My A4 business planner summary.' });
+                    } else {
+                        const url = URL.createObjectURL(imageBlob);
+                        const link = document.createElement('a'); link.href=url; link.download=fileName; link.click();
+                        setTimeout(() => URL.revokeObjectURL(url), 60000);
+                        window.open('https://wa.me/?text=' + encodeURIComponent('I have prepared my ColdMatrix Business Planner summary image. Please find the downloaded A4 image attached.'), '_blank', 'noopener');
+                        alert('Your A4 report image has been downloaded. Attach the JPG image to your WhatsApp chat to send it.');
+                    }
+                } else {
+                    const url = URL.createObjectURL(imageBlob);
+                    const link = document.createElement('a'); link.href=url; link.download=fileName; link.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 60000);
+                }
+            } catch (error) {
+                capture.style.display = previousDisplay || 'none';
+                console.error('ColdMatrix Planner report export failed:', error);
+                alert(error && error.message ? error.message : 'The report could not be generated. Please try again.');
+            } finally {
+                if (shareButton) { shareButton.disabled = false; shareButton.removeAttribute('aria-busy'); }
             }
         }
 
@@ -1347,13 +1418,13 @@ h3 { margin-bottom: 16px !important; }
                     sections.forEach(sec => {
                         const incomingArr = Array.isArray(incoming[sec]) ? incoming[sec] : [];
                         if (!Array.isArray(plannerData[sec])) plannerData[sec] = [];
+                        let sectionAdded = 0;
                         incomingArr.forEach(item => {
-                            if (!item || typeof item !== 'object') return;
-                            // Copy item as-is — no ID collision risk here since these use index positions
+                            if (!item || typeof item !== 'object' || Array.isArray(item)) return;
                             plannerData[sec].push(item);
-                            totalAdded++;
+                            totalAdded++; sectionAdded++;
                         });
-                        added[sec] = incomingArr.length;
+                        added[sec] = sectionAdded;
                     });
 
                     if (totalAdded === 0) {
@@ -1373,7 +1444,7 @@ h3 { margin-bottom: 16px !important; }
                         '• Expenses: ' + added.expenses + '\n' +
                         '• Contacts: ' + added.contacts + '\n' +
                         '• Notes: ' + added.notes + '\n\n' +
-                        'Your existing data was preserved.');
+                        'Your existing entries were kept and imported entries were appended. Re-importing the same file may create duplicates.');
                 } catch (err) {
                     alert('❌ Could not read that file. Make sure it is a valid ColdMatrix Business Planner backup (.json).');
                 }
@@ -1452,21 +1523,28 @@ if ('serviceWorker' in navigator) {
 
   /* 2. Fix Educational Content Margins */
   .edu-section, .coldmatrix-note, .local-bridge {
-    background-color: #E8EBEF !important; color: #0A0F14 !important; padding: 24px !important;
+    background-color:#FFFCF7 !important; color: #0A0F14 !important; padding: 24px !important;
     border: 2px solid #D4AF37 !important; border-radius: 12px !important; margin: 0 auto 24px auto !important;
     width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
+  /* 3. Compact capsule install bar */
   .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+    display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+    align-items:center !important; justify-content:center !important; gap:8px !important;
+    width:fit-content !important; max-width:calc(100% - 32px) !important;
+    margin:14px auto !important; padding:8px 14px !important;
+    border-radius:999px !important; box-sizing:border-box !important;
+    height:auto !important; white-space:nowrap !important;
+    font-size:0.76rem !important; font-weight:800 !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .install-bar button, #cmInstallBar button {
+    padding:4px 12px !important; font-size:0.74rem !important;
+    border-radius:999px !important; white-space:nowrap !important;
+    width:auto !important; height:auto !important; min-height:28px !important;
+    margin-left:0 !important; flex:0 0 auto !important;
+  }
 </style>
 
 <div id="cookie-notice">

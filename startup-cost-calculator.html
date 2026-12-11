@@ -66,20 +66,34 @@
     .nav-links a:hover, .nav-links a.active { color:#FFD700; }
     .back-link { display:inline-block; margin:14px 0 4px; color:var(--gold); text-decoration:none; font-weight:600; font-size:0.85rem; }
 
-    /* Golden install bar */
+    /* Slim, wide install bar — compact height with the original full-width feel */
     .install-bar {
-      display: block;
-      background: linear-gradient(135deg, #D4AF37, #FFD700);
+      display: flex; flex-direction: row; flex-wrap: nowrap;
+      align-items: center; justify-content: space-between; gap: 8px;
+      width: 88%; max-width: 900px; min-height: 0;
+      margin: 14px auto; padding: 7px 14px 7px 16px;
+      background: linear-gradient(110deg, #F4D45A 0%, #E5B900 48%, #FFD700 100%);
       color: #0A0F14; text-align: center;
-      padding: 10px 16px; border-radius: 10px; margin: 14px 0;
-      font-weight: 700; font-size: 0.85rem;
-      border: 1px solid #FFD700;
-      box-shadow: 0 3px 10px rgba(212,175,55,0.35);
+      border: 2px solid #FFD700; border-radius: 999px;
+      font-weight: 800; font-size: 0.84rem; line-height: 1.2;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.25);
+      box-sizing: border-box;
+    }
+    .install-bar span {
+      display: block; flex: 1 1 auto; min-width: 0;
+      text-align: center; text-transform: none;
+      letter-spacing: 0; white-space: nowrap; overflow-wrap: normal;
     }
     .install-bar button {
+      flex: 0 0 auto; white-space: nowrap;
       background: #0A0F14; color: #FFD700; border: 2px solid #FFD700;
-      padding: 5px 16px; border-radius: 6px; margin-left: 10px;
-      font-weight: 800; cursor: pointer; font-size: 0.8rem;
+      padding: 5px 14px; border-radius: 8px; margin: 0;
+      font-weight: 800; cursor: pointer; font-size: 0.82rem;
+      line-height: 1.2; min-height: 30px;
+    }
+    @media (max-width: 420px) {
+      .install-bar { width: 88%; min-height: 0; padding: 6px 10px 6px 12px; gap: 6px; font-size: 0.76rem; }
+      .install-bar button { padding: 5px 11px; font-size: 0.78rem; min-height: 29px; }
     }
 
     h1 { font-size:1.7rem; font-weight:800; margin-bottom:8px; line-height:1.25; }
@@ -414,7 +428,7 @@
 
   <div class="container">
     <a href="index.html#tools" class="back-link">← Back to Tools</a>
- <div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
+ <div class="install-bar" id="cmInstallBar"><span>📱 Add ColdMatrix to Home Screen</span><button onclick="cmInstallApp()">Install</button></div>
 
     <h1>🚀 <span>ColdMatrix</span> Startup Cost Calculator</h1>
 <!-- ========================================== -->
@@ -471,7 +485,7 @@ h3 { margin-bottom: 16px !important; }
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
-<p class="subtitle">Every cost. Every month. Every rupee — planned before you launch.</p>
+<p class="subtitle">Estimate launch costs, working capital, funding gaps and early cash-flow needs before you start.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share Startup Calculator</div>
@@ -485,8 +499,8 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>1. 🏢 Business Profile</h2>
       <div class="row2">
-        <div class="field"><label>Business Name (optional)</label><input type="text" id="bizName" placeholder="Your business name"></div>
-        <div class="field"><label>Business Type</label><select id="bizType">
+        <div class="field"><label for="bizName">Business Name (optional)</label><input type="text" id="bizName" placeholder="Your business name"></div>
+        <div class="field"><label for="bizType">Business Type</label><select id="bizType">
           <option value="retail">Retail</option>
           <option value="wholesale">Wholesale</option>
           <option value="manufacturing">Manufacturing</option>
@@ -496,8 +510,8 @@ h3 { margin-bottom: 16px !important; }
         </select></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Country</label><input type="text" id="country" placeholder="e.g. Pakistan, India, USA"></div>
-        <div class="field"><label>💱 Currency</label><select id="currency" onchange="onCurrencyChange()">
+        <div class="field"><label for="country">Country</label><input type="text" id="country" placeholder="e.g. Pakistan, India, USA"></div>
+        <div class="field"><label for="currency">💱 Currency</label><select id="currency" onchange="onCurrencyChange()">
           <option value="PKR">🇵🇰 PKR</option>
           <option value="INR">🇮🇳 INR</option>
           <option value="AED">🇦🇪 AED</option>
@@ -516,43 +530,43 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>2. 💰 Available Capital</h2>
       <div class="row2">
-        <div class="field"><label>Personal Capital</label><input type="number" id="capPersonal" value="0"></div>
-        <div class="field"><label>Partner Investment</label><input type="number" id="capPartner" value="0"></div>
+        <div class="field"><label for="capPersonal">Personal Capital</label><input type="number" id="capPersonal" value="0" min="0"></div>
+        <div class="field"><label for="capPartner">Partner Investment</label><input type="number" id="capPartner" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Investor Funding</label><input type="number" id="capInvestor" value="0"></div>
-        <div class="field"><label>Bank / Loan Funding</label><input type="number" id="capBank" value="0"></div>
+        <div class="field"><label for="capInvestor">Investor Funding</label><input type="number" id="capInvestor" value="0" min="0"></div>
+        <div class="field"><label for="capBank">Bank / Loan Funding</label><input type="number" id="capBank" value="0" min="0"></div>
       </div>
-      <div class="field"><label>Other Funding</label><input type="number" id="capOther" value="0"></div>
+      <div class="field"><label for="capOther">Other Funding</label><input type="number" id="capOther" value="0" min="0"></div>
     </div>
 
     <!-- SECTION 3: LOCATION & SETUP -->
     <div class="card">
       <h2>3. 🏠 Location &amp; Setup</h2>
       <div class="row2">
-        <div class="field"><label>Property Purchase</label><input type="number" id="setupPurchase" value="0"></div>
-        <div class="field"><label>Security Deposit</label><input type="number" id="setupDeposit" value="0"></div>
+        <div class="field"><label for="setupPurchase">Property Purchase</label><input type="number" id="setupPurchase" value="0" min="0"></div>
+        <div class="field"><label for="setupDeposit">Security Deposit</label><input type="number" id="setupDeposit" value="0" min="0"></div>
       </div>
-      <div class="field"><label>Monthly Rent (if renting)</label><input type="number" id="setupRent" value="0"></div>
+      <div class="field"><label for="setupRent">Monthly Rent (fallback — use only if Rent below is blank)</label><input type="number" id="setupRent" value="0" min="0"></div>
       <div class="row2">
-        <div class="field"><label>Office Setup</label><input type="number" id="setupOffice" value="0"></div>
-        <div class="field"><label>Factory / Workshop Setup</label><input type="number" id="setupFactory" value="0"></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label>Renovation / Interior</label><input type="number" id="setupRenovation" value="0"></div>
-        <div class="field"><label>Furniture</label><input type="number" id="setupFurniture" value="0"></div>
+        <div class="field"><label for="setupOffice">Office Setup</label><input type="number" id="setupOffice" value="0" min="0"></div>
+        <div class="field"><label for="setupFactory">Factory / Workshop Setup</label><input type="number" id="setupFactory" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Electrical Installation</label><input type="number" id="setupElectrical" value="0"></div>
-        <div class="field"><label>Internet / Communication</label><input type="number" id="setupInternet" value="0"></div>
+        <div class="field"><label for="setupRenovation">Renovation / Interior</label><input type="number" id="setupRenovation" value="0" min="0"></div>
+        <div class="field"><label for="setupFurniture">Furniture</label><input type="number" id="setupFurniture" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Signage / Branding</label><input type="number" id="setupSignage" value="0"></div>
-        <div class="field"><label>Licenses / Registration</label><input type="number" id="setupLicense" value="0"></div>
+        <div class="field"><label for="setupElectrical">Electrical Installation</label><input type="number" id="setupElectrical" value="0" min="0"></div>
+        <div class="field"><label for="setupInternet">Internet / Communication</label><input type="number" id="setupInternet" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Legal / Professional Fees</label><input type="number" id="setupLegal" value="0"></div>
-        <div class="field"><label>Other Setup Costs</label><input type="number" id="setupOther" value="0"></div>
+        <div class="field"><label for="setupSignage">Signage / Branding</label><input type="number" id="setupSignage" value="0" min="0"></div>
+        <div class="field"><label for="setupLicense">Licenses / Registration</label><input type="number" id="setupLicense" value="0" min="0"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="setupLegal">Legal / Professional Fees</label><input type="number" id="setupLegal" value="0" min="0"></div>
+        <div class="field"><label for="setupOther">Other Setup Costs</label><input type="number" id="setupOther" value="0" min="0"></div>
       </div>
     </div>
 
@@ -574,66 +588,66 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>6. 📣 Pre-Launch Expenses</h2>
       <div class="row2">
-        <div class="field"><label>Marketing</label><input type="number" id="preMarketing" value="0"></div>
-        <div class="field"><label>Website</label><input type="number" id="preWebsite" value="0"></div>
+        <div class="field"><label for="preMarketing">Marketing</label><input type="number" id="preMarketing" value="0" min="0"></div>
+        <div class="field"><label for="preWebsite">Website</label><input type="number" id="preWebsite" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Software / Subscriptions</label><input type="number" id="preSoftware" value="0"></div>
-        <div class="field"><label>Branding</label><input type="number" id="preBranding" value="0"></div>
+        <div class="field"><label for="preSoftware">Software / Subscriptions</label><input type="number" id="preSoftware" value="0" min="0"></div>
+        <div class="field"><label for="preBranding">Branding</label><input type="number" id="preBranding" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Advertising</label><input type="number" id="preAdvertising" value="0"></div>
-        <div class="field"><label>Professional Services</label><input type="number" id="preProfessional" value="0"></div>
+        <div class="field"><label for="preAdvertising">Advertising</label><input type="number" id="preAdvertising" value="0" min="0"></div>
+        <div class="field"><label for="preProfessional">Professional Services</label><input type="number" id="preProfessional" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Training</label><input type="number" id="preTraining" value="0"></div>
-        <div class="field"><label>Recruitment</label><input type="number" id="preRecruitment" value="0"></div>
+        <div class="field"><label for="preTraining">Training</label><input type="number" id="preTraining" value="0" min="0"></div>
+        <div class="field"><label for="preRecruitment">Recruitment</label><input type="number" id="preRecruitment" value="0" min="0"></div>
       </div>
-      <div class="field"><label>Other Pre-Launch</label><input type="number" id="preOther" value="0"></div>
+      <div class="field"><label for="preOther">Other Pre-Launch</label><input type="number" id="preOther" value="0" min="0"></div>
     </div>
 
     <!-- SECTION 7: MONTHLY OPERATING EXPENSES -->
     <div class="card">
       <h2>7. 📅 Monthly Operating Expenses</h2>
       <div class="row2">
-        <div class="field"><label>Salaries</label><input type="number" id="opSalaries" value="0"></div>
-        <div class="field"><label>Rent</label><input type="number" id="opRent" value="0"></div>
+        <div class="field"><label for="opSalaries">Salaries</label><input type="number" id="opSalaries" value="0" min="0"></div>
+        <div class="field"><label for="opRent">Rent</label><input type="number" id="opRent" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Utilities</label><input type="number" id="opUtilities" value="0"></div>
-        <div class="field"><label>Internet</label><input type="number" id="opInternet" value="0"></div>
+        <div class="field"><label for="opUtilities">Utilities</label><input type="number" id="opUtilities" value="0" min="0"></div>
+        <div class="field"><label for="opInternet">Internet</label><input type="number" id="opInternet" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Transportation</label><input type="number" id="opTransport" value="0"></div>
-        <div class="field"><label>Marketing</label><input type="number" id="opMarketing" value="0"></div>
+        <div class="field"><label for="opTransport">Transportation</label><input type="number" id="opTransport" value="0" min="0"></div>
+        <div class="field"><label for="opMarketing">Marketing</label><input type="number" id="opMarketing" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Software</label><input type="number" id="opSoftware" value="0"></div>
-        <div class="field"><label>Insurance</label><input type="number" id="opInsurance" value="0"></div>
+        <div class="field"><label for="opSoftware">Software</label><input type="number" id="opSoftware" value="0" min="0"></div>
+        <div class="field"><label for="opInsurance">Insurance</label><input type="number" id="opInsurance" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Maintenance</label><input type="number" id="opMaintenance" value="0"></div>
-        <div class="field"><label>Loan Payments</label><input type="number" id="opLoan" value="0"></div>
+        <div class="field"><label for="opMaintenance">Maintenance</label><input type="number" id="opMaintenance" value="0" min="0"></div>
+        <div class="field"><label for="opLoan">Loan Payments</label><input type="number" id="opLoan" value="0" min="0"></div>
       </div>
-      <div class="field"><label>Miscellaneous</label><input type="number" id="opMisc" value="0"></div>
+      <div class="field"><label for="opMisc">Miscellaneous</label><input type="number" id="opMisc" value="0" min="0"></div>
     </div>
 
     <!-- SECTION 8: WORKING CAPITAL -->
     <div class="card">
       <h2>8. 💼 Working Capital</h2>
       <div class="row2">
-        <div class="field"><label>Months of Operating Expenses</label><select id="wcMonths">
+        <div class="field"><label for="wcMonths">Months of Operating Expenses</label><select id="wcMonths">
           <option value="1">1 Month</option>
           <option value="2">2 Months</option>
           <option value="3" selected>3 Months</option>
           <option value="6">6 Months</option>
           <option value="12">12 Months</option>
         </select></div>
-        <div class="field"><label>Emergency Reserve</label><input type="number" id="wcEmergency" value="0"></div>
+        <div class="field"><label for="wcEmergency">Emergency Reserve</label><input type="number" id="wcEmergency" value="0" min="0"></div>
       </div>
       <div class="row2">
-        <div class="field"><label>Accounts Receivable Buffer</label><input type="number" id="wcAR" value="0"></div>
-        <div class="field"><label>Inventory Replenishment Reserve</label><input type="number" id="wcInventory" value="0"></div>
+        <div class="field"><label for="wcAR">Accounts Receivable Buffer</label><input type="number" id="wcAR" value="0" min="0"></div>
+        <div class="field"><label for="wcInventory">Inventory Replenishment Reserve</label><input type="number" id="wcInventory" value="0" min="0"></div>
       </div>
     </div>
 
@@ -642,10 +656,10 @@ h3 { margin-bottom: 16px !important; }
       <h2>9. 📈 Revenue Projection (Optional)</h2>
       <p style="color:#0A0F14; font-size:0.85rem; font-weight:600; margin-bottom:14px;">Add your expected monthly sales to see profit &amp; break-even analysis.</p>
       <div class="row2">
-        <div class="field"><label>Expected Monthly Sales</label><input type="number" id="revSales" value="0" placeholder="Total monthly revenue"></div>
-        <div class="field"><label>Cost of Goods Sold (%)</label><input type="number" id="revCOGS" value="40" placeholder="e.g. 40"></div>
+        <div class="field"><label for="revSales">Expected Monthly Sales</label><input type="number" id="revSales" value="0" placeholder="Total monthly revenue" min="0"></div>
+        <div class="field"><label for="revCOGS">Cost of Goods Sold (%)</label><input type="number" id="revCOGS" value="40" min="0" max="100" step="0.1" placeholder="e.g. 40"></div>
       </div>
-      <div class="field"><label>Other Monthly Income (optional)</label><input type="number" id="revOther" value="0"></div>
+      <div class="field"><label for="revOther">Other Monthly Income (optional)</label><input type="number" id="revOther" value="0" min="0"></div>
     </div>
 
     <div class="btn-stack">
@@ -665,14 +679,18 @@ h3 { margin-bottom: 16px !important; }
         <div class="result-item"><div class="val" id="rAvailable">—</div><div class="lbl">Available Capital</div></div>
         <div class="result-item" id="rGapItem"><div class="val" id="rGap">—</div><div class="lbl">Funding Gap</div></div>
         <div class="result-item success" id="rSurplusItem" style="display:none;"><div class="val" id="rSurplus">—</div><div class="lbl">Surplus</div></div>
-        <div class="result-item" id="rMonthlyProfitItem" style="display:none;"><div class="val" id="rMonthlyProfit">—</div><div class="lbl">Monthly Net Profit</div></div>
-        <div class="result-item" id="rBreakEvenItem" style="display:none;"><div class="val" id="rBreakEven">—</div><div class="lbl">Break-Even (Months)</div></div>
-        <div class="result-item" id="rRunwayItem" style="display:none;"><div class="val" id="rRunway">—</div><div class="lbl">Cash Runway</div></div>
+        <div class="result-item" id="rGrossProfitItem" style="display:none;"><div class="val" id="rGrossProfit">—</div><div class="lbl">Monthly Gross Profit</div></div>
+        <div class="result-item" id="rMonthlyProfitItem" style="display:none;"><div class="val" id="rMonthlyProfit">—</div><div class="lbl">Monthly Net Profit / Loss</div></div>
+        <div class="result-item" id="rBreakEvenItem" style="display:none;"><div class="val" id="rBreakEven">—</div><div class="lbl">Monthly Break-Even Sales</div></div>
+        <div class="result-item" id="rPaybackItem" style="display:none;"><div class="val" id="rPayback">—</div><div class="lbl">Estimated Startup Payback</div></div>
+        <div class="result-item" id="rRunwayItem" style="display:none;"><div class="val" id="rRunway">—</div><div class="lbl">Cash Runway After Setup</div></div>
       </div>
 
       <div class="chart-wrap">
         <canvas id="costChart"></canvas>
+        <p id="chartNote" style="font-size:.78rem;color:#344256;font-weight:600;line-height:1.5;margin-top:12px;"></p>
       </div>
+      <p id="rentLogicNote" style="font-size:.78rem;color:#344256;font-weight:600;margin-top:10px;"></p>
 
       <div class="report-label">💎 Take Your Funding Report</div>
       <div class="action-buttons">
@@ -682,10 +700,8 @@ h3 { margin-bottom: 16px !important; }
         <button class="action-btn png-action" onclick="downloadStartup('png')"><i class="fa-solid fa-image"></i> PNG</button>
       </div>
 
-      <div style="margin-top: 20px; text-align: center;">
-        <button class="btn-primary" style="width:100%; padding:14px; font-size:1rem; background:var(--silver-bg); border:2px solid var(--gold); border-radius:10px; font-weight:800; color:#0A0F14; cursor:pointer; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.5px;" onclick="openLeadModal()">
-          📥 Download Certified Funding Report
-        </button>
+      <div style="margin-top: 14px; text-align: center; color:#0A0F14; font-size:.78rem; font-weight:600;">
+        Detailed estimates are generated locally from your entries. No personal details are required.
       </div>
 
       <div class="contact-note">❄️ <strong>Thank you for using ColdMatrix – Your 24/7 Business Companion.</strong><br>For queries: <strong>+92 333 3228470</strong><br><span style="word-break:break-all;">contact@coldmatrixtools.com</span></div>
@@ -696,85 +712,109 @@ h3 { margin-bottom: 16px !important; }
     <!-- EDUCATIONAL CONTENT — CONCISE, SILVER, WITH MARGINS -->
     <!-- ============================================ -->
     <div class="detail-section">
-      <h2>📖 Startup Cost &amp; Working Capital: Complete Guide</h2>
+      <h2>📘 Complete Startup Cost, Working Capital &amp; Funding Guide</h2>
+      <p>A sound startup budget answers three separate questions: how much money is needed to open, how much cash is needed to keep operating, and how much funding is already available. This calculator separates those questions so you can see the initial investment, operating reserve and funding position without mixing them together.</p>
 
-      <p>Starting a business is exciting — but many new ventures fail not because the idea is bad, but because they run out of money before becoming profitable. This guide, along with our free calculator, will help you understand exactly how much capital you need to launch and sustain your business.</p>
+      <h3>1. Startup Cost vs. Working Capital</h3>
+      <p><strong>Startup cost</strong> covers one-time spending required before opening or during launch: property purchase or deposit, fit-out, equipment, initial stock, registration, professional fees and pre-launch marketing.</p>
+      <p><strong>Working capital</strong> is the cash buffer for recurring operating costs while sales and collections develop. It is not another name for startup cost, and it should not be confused with accounting working capital (current assets less current liabilities).</p>
 
-      <h3>What Is Startup Cost?</h3>
-      <p>Startup cost is the total money required to get a business off the ground — one-time expenses like property deposit, renovation, machinery, equipment, initial inventory, licenses, legal fees, and pre-launch marketing.</p>
-
-      <h3>What Is Working Capital?</h3>
-      <p>Working capital is the money needed to cover day-to-day operations — rent, salaries, utilities, insurance, transportation, software — until the business generates enough revenue to support itself. Most experts recommend <strong>3–6 months</strong> of operating expenses. New businesses with no revenue history should aim for <strong>6 months</strong>.</p>
-
-      <h3>Why Most Startups Fail Financially</h3>
+      <h3>2. How the Calculator Builds the Funding Requirement</h3>
       <ul>
-        <li><strong>Running out of cash:</strong> The #1 reason startups fail.</li>
-        <li><strong>Underestimating setup costs:</strong> Often exceed estimates by 30–50%.</li>
-        <li><strong>No emergency reserve:</strong> Unexpected expenses drain finances quickly.</li>
-        <li><strong>Overestimating early revenue:</strong> Most businesses take 6–18 months to reach sustainable revenue.</li>
-        <li><strong>Confusing profit with cash flow:</strong> Slow-paying customers cause cash shortages.</li>
+        <li><strong>One-time startup cost</strong> = setup and location costs + equipment + initial inventory + pre-launch expenses.</li>
+        <li><strong>Monthly operating cost</strong> = salaries, rent, utilities, transport, marketing, software, insurance, maintenance, loan payments and miscellaneous costs entered.</li>
+        <li><strong>Working-capital buffer</strong> = monthly operating cost × selected number of months.</li>
+        <li><strong>Additional reserves</strong> = emergency reserve + receivables buffer + inventory replenishment reserve.</li>
+        <li><strong>Total funding required</strong> = one-time startup cost + working-capital buffer + additional reserves.</li>
+        <li><strong>Funding gap</strong> = total funding required − available capital, when the result is positive. If available capital is higher, the difference is shown as a surplus.</li>
+      </ul>
+      <p>The monthly operating figure is used to calculate the working-capital buffer. It is shown separately for planning, but is not added a second time to total funding required.</p>
+
+      <h3>3. What Belongs in Each Cost Category?</h3>
+      <ul>
+        <li><strong>Location &amp; setup:</strong> property purchase, refundable or non-refundable deposits, fit-out, renovation, furniture, electrical work, communications, signage, permits and professional fees.</li>
+        <li><strong>Machinery &amp; equipment:</strong> enter each asset with a quantity and unit cost. The calculator multiplies quantity by unit cost and adds the line totals.</li>
+        <li><strong>Initial inventory:</strong> opening stock, raw materials, packaging or consumables needed before normal replenishment begins.</li>
+        <li><strong>Pre-launch expenses:</strong> launch advertising, website, recruitment, training, branding, software setup and professional services.</li>
+        <li><strong>Monthly operating expenses:</strong> recurring costs expected during a normal operating month. Do not enter one-time purchases here.</li>
       </ul>
 
-      <h3>Key Components Explained</h3>
+      <h3>4. Rent and Avoiding Double Counting</h3>
+      <p>There are two rent fields because the form groups location setup and monthly operating costs separately. Enter rent in the <strong>Monthly Operating Expenses → Rent</strong> field whenever possible. The rent field under Location &amp; Setup is a fallback and is used only when the main Rent field is zero. The same rent payment is therefore counted once, not twice. A security deposit is a separate one-time cash requirement and can be entered under Location &amp; Setup.</p>
+
+      <h3>5. Choosing a Working-Capital Period</h3>
       <ul>
-        <li><strong>Location &amp; Setup:</strong> One-time costs for space, renovation, furniture, and utilities installation.</li>
-        <li><strong>Machinery &amp; Equipment:</strong> Tools, computers, vehicles, and production equipment.</li>
-        <li><strong>Initial Inventory:</strong> Products or materials needed before the first sale.</li>
-        <li><strong>Pre-Launch Expenses:</strong> Marketing, website, branding, legal, and training before opening.</li>
-        <li><strong>Monthly Operating:</strong> Recurring costs like salaries, rent, utilities, software.</li>
-        <li><strong>Working Capital:</strong> Buffer months of expenses you set aside.</li>
-        <li><strong>Emergency Reserve:</strong> Extra cushion for unexpected costs.</li>
-        <li><strong>Receivables Buffer:</strong> Cash to cover slow-paying customers.</li>
+        <li><strong>1–2 months:</strong> may suit a business with predictable collections, low fixed costs and confirmed demand, but leaves little protection.</li>
+        <li><strong>3 months:</strong> a basic planning case for a business with some visibility over sales and payment cycles.</li>
+        <li><strong>6 months:</strong> a more cautious starting assumption for many new businesses without a reliable trading history.</li>
+        <li><strong>12 months:</strong> useful for long commissioning periods, seasonal trading, slow customer collections or businesses that take longer to establish.</li>
+      </ul>
+      <p>These are planning scenarios, not universal rules. Choose the period based on supplier terms, payroll, customer credit, seasonality, ramp-up time and the reliability of forecast sales.</p>
+
+      <h3>6. Emergency, Receivables and Replenishment Reserves</h3>
+      <p>The emergency reserve is a contingency for unexpected costs. The receivables buffer covers the cash-flow gap when customers buy on credit and pay later. The inventory replenishment reserve helps fund replacement stock or raw materials before customer receipts arrive. Avoid entering the same expense in more than one reserve category.</p>
+
+      <h3>7. Available Capital and Funding Sources</h3>
+      <p>Available capital can include owner funds, partner contributions, investor commitments, bank facilities and other funding. Enter only funds that are genuinely available for this project. Distinguish confirmed cash from an application, verbal promise or conditional facility. Loan proceeds are a source of funding, while loan repayments are an operating cash commitment; include repayments only if they will be payable during the forecast period.</p>
+
+      <h3>8. Revenue Projection: Sales, COGS and Gross Profit</h3>
+      <p>Enter expected monthly sales and the estimated Cost of Goods Sold (COGS) percentage. COGS represents the direct cost of the goods or services sold. The calculator estimates:</p>
+      <ul>
+        <li><strong>COGS amount</strong> = expected monthly sales × COGS percentage.</li>
+        <li><strong>Gross profit</strong> = sales − COGS.</li>
+        <li><strong>Monthly net operating estimate</strong> = gross profit + other monthly income − monthly operating expenses.</li>
+      </ul>
+      <p>This is a simplified planning estimate. It does not automatically model tax, depreciation, interest classification, owner drawings, capital expenditure after launch, working-capital timing or every industry-specific cost. Enter only recurring other income that is reasonably expected.</p>
+
+      <h3>9. Monthly Break-Even Sales vs. Startup Payback</h3>
+      <p><strong>Monthly break-even sales</strong> estimates the sales level at which gross contribution covers the monthly operating expenses. It is calculated as monthly operating expenses ÷ (1 − COGS percentage). This assumes the COGS percentage is variable with sales and the other operating expenses remain fixed.</p>
+      <p><strong>Startup payback</strong> is different. It estimates how many months of the current projected positive monthly net profit would be needed to recover the one-time startup cost. It is a simple payback indicator, not discounted cash-flow analysis and not an accounting break-even date. If projected monthly net profit is zero or negative, payback is not reached under the current assumptions.</p>
+
+      <h3>10. Cash Runway After Startup</h3>
+      <p>Cash runway estimates how long available capital could cover a projected monthly cash loss after one-time startup spending. The calculator therefore deducts startup cost from available capital before estimating runway. If startup costs exceed available capital, no post-setup cash remains in this simplified model. If projected monthly net profit is zero or positive, the tool reports that there is no projected monthly cash burn; it does not imply that the business has unlimited cash.</p>
+
+      <h3>11. Understanding the Results and Chart</h3>
+      <p>The funding summary compares total required funding with entered capital. A positive funding gap indicates the amount still to arrange. A surplus means the entered funding exceeds the modeled requirement; it is not automatically free cash because some funds may be restricted, conditional or needed for other obligations.</p>
+      <p>The doughnut chart shows the three components that add to total funding required: one-time startup cost, working-capital buffer and additional reserves. Monthly operating expenses are the basis used to calculate the working-capital buffer and are not counted again as a fourth funding component.</p>
+
+      <h3>12. Currency and International Use</h3>
+      <p>The currency selector changes the currency label and symbol used in the display and reports. It does <strong>not</strong> convert entered values, fetch exchange rates or verify local purchasing power. Enter every monetary amount in the selected currency. For cross-border comparisons, convert all inputs consistently using a rate and date you have independently chosen before entering them.</p>
+
+      <h3>13. Practical Workflow for a Reliable Estimate</h3>
+      <ol>
+        <li>Choose the business type, country and currency, then name the business if desired.</li>
+        <li>List confirmed funding sources separately from funding still being negotiated.</li>
+        <li>Collect supplier quotations for premises, equipment, initial stock, fit-out and professional services.</li>
+        <li>Enter realistic monthly operating expenses and ensure rent is entered only once.</li>
+        <li>Select a working-capital period that reflects the business's ramp-up and collection cycle.</li>
+        <li>Add reserves for emergencies, late customer payments and inventory replenishment without duplicating costs.</li>
+        <li>Use conservative sales and COGS assumptions. Compare a cautious case with a base case before relying on the result.</li>
+        <li>Calculate, review the funding gap and export the report for discussion with your accountant, partner or lender.</li>
+      </ol>
+
+      <h3>14. Example: Illustrative Small Retail Launch</h3>
+      <p>Assume one-time setup, equipment, opening stock and launch expenses total 36,000 currency units. Monthly operating expenses are 6,000 and the selected working-capital period is three months, giving a working-capital buffer of 18,000. If additional reserves are 2,000, total funding required is 56,000 (36,000 + 18,000 + 2,000). If available capital is 50,000, the modeled funding gap is 6,000. This example excludes taxes, financing costs and later expansion spending.</p>
+
+      <h3>15. Common Budgeting Mistakes</h3>
+      <ul>
+        <li>Counting monthly rent or another recurring expense in two places.</li>
+        <li>Using a supplier's headline price without freight, installation, duties, taxes or commissioning.</li>
+        <li>Assuming all investor or bank funding is confirmed and immediately accessible.</li>
+        <li>Choosing too short a working-capital period for a slow sales or collection cycle.</li>
+        <li>Confusing revenue, gross profit, net profit and cash available in the bank.</li>
+        <li>Using optimistic sales assumptions without testing a slower launch or lower margin.</li>
+        <li>Forgetting owner compensation, maintenance, insurance renewals, taxes or seasonal costs.</li>
       </ul>
 
-      <h3>Industry Benchmarks for Working Capital</h3>
-      <ul>
-        <li><strong>Retail Store:</strong> 3–4 months | $20K–$100K startup</li>
-        <li><strong>Services:</strong> 2–3 months | $5K–$50K startup</li>
-        <li><strong>E-commerce:</strong> 4–6 months | $10K–$75K startup</li>
-        <li><strong>Wholesale:</strong> 6 months</li>
-        <li><strong>Manufacturing:</strong> 6 months | $100K–$1M+ startup</li>
-        <li><strong>Restaurant:</strong> 6–9 months | $50K–$500K startup</li>
-        <li><strong>Tech Startup:</strong> 12–18 months | $30K–$200K startup</li>
-      </ul>
+      <h3>16. Frequently Asked Questions</h3>
+      <p><strong>Does the calculator convert currencies?</strong><br>No. It labels the values in the selected currency. All amounts must be entered in that same currency.</p>
+      <p><strong>Is working capital added to startup cost?</strong><br>Yes, as a separate cash buffer. The monthly operating figure is used to calculate it and is not added again to the funding total.</p>
+      <p><strong>Why is monthly rent counted once?</strong><br>The main Rent field takes priority. The Location &amp; Setup rent field is used only when the main Rent field is blank or zero.</p>
+      <p><strong>Is monthly break-even the same as startup payback?</strong><br>No. Break-even sales is the monthly sales level needed to cover modeled operating costs. Payback estimates the time needed to recover the initial startup cost from projected monthly net profit.</p>
+      <p><strong>Does the report certify that a business is financeable?</strong><br>No. It is a planning estimate based on user-entered assumptions. It is not audited, certified, a loan approval or a guarantee.</p>
+      <p><strong>Can I use this for any country or industry?</strong><br>You can enter figures in any supported display currency and use the categories as a general framework. Tax, licensing, labour, accounting and sector-specific requirements must be checked locally.</p>
 
-      <h3>Real-World Example: Small Retail Store</h3>
-      <p>You're opening a retail outlet:</p>
-      <ul>
-        <li>Setup costs: $15,000 (renovation, furniture, licenses)</li>
-        <li>Equipment: $8,000 (shelves, POS system, computers)</li>
-        <li>Initial inventory: $10,000</li>
-        <li>Pre-launch marketing: $3,000</li>
-        <li>Monthly operating: $6,000 (rent, salaries, utilities)</li>
-        <li>Working capital: 3 months = $18,000</li>
-      </ul>
-      <p>Total startup cost = <strong>$36,000</strong><br>
-      Total funding required = <strong>$54,000</strong></p>
-
-      <h3>Funding Gap vs Surplus</h3>
-      <p><strong>Funding Gap:</strong> When total funding required exceeds available capital. You need to raise more or reduce costs.<br>
-      <strong>Surplus:</strong> When available capital exceeds total funding required. You can invest more in growth.</p>
-
-      <h3>Common Mistakes to Avoid</h3>
-      <ul>
-        <li><strong>Underestimating Monthly Expenses:</strong> Always add 10–20% buffer for hidden costs.</li>
-        <li><strong>Not Including Emergency Reserve:</strong> Unexpected expenses are guaranteed in business.</li>
-        <li><strong>Forgetting Pre-Launch Costs:</strong> Marketing, legal, and website costs add up.</li>
-        <li><strong>Too Little Working Capital:</strong> Many businesses need 6+ months before breaking even.</li>
-        <li><strong>Ignoring Receivables Buffer:</strong> If clients pay late, you need extra cash.</li>
-      </ul>
-
-      <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: How many months of working capital do I need?</strong><br>A: Most experts recommend 3–6 months. New businesses with no revenue should aim for 6 months.</p>
-      <p><strong>Q: Should I quit my job before starting?</strong><br>A: Ideally no. Keep your job until the business pays you a salary.</p>
-      <p><strong>Q: How do I reduce startup costs?</strong><br>A: Start small. Use shared space, buy used equipment, outsource instead of hiring.</p>
-      <p><strong>Q: When should I seek investors?</strong><br>A: After you have a clear plan, realistic projections, and some traction.</p>
-      <p><strong>Q: Is debt or equity better?</strong><br>A: Debt keeps ownership but adds pressure. Equity shares ownership but brings connections.</p>
-      <p><strong>Q: What if my gap is too large?</strong><br>A: Reduce scope, lower expenses, or seek more investors.</p>
-      <p><strong>Q: Should I include my own salary?</strong><br>A: Yes! If the business can't pay you after 6–12 months, it's not viable.</p>
-      <p><strong>Q: Can I use this for any country?</strong><br>A: Yes, it supports multiple currencies and is designed for global use.</p>
-
-      <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you everything needed for confident startup funding decisions.</p>
+      <p style="margin-top:18px;font-weight:800;color:#0A0F14;">Use the calculator as a structured first-pass budget. Replace assumptions with quotations, actual operating data and professional review before making a funding or launch commitment.</p>
     </div>
 
     <!-- ============================================ -->
@@ -851,466 +891,463 @@ h3 { margin-bottom: 16px !important; }
     <p style="color:#8B98A5; font-size:0.8rem;">Powered by <a href="index.html" style="color:#FFD700; text-decoration:none; font-weight:600;">ColdMatrix</a> — Free tools for everyone.</p>
 </footer>
 
-  <!-- LEAD CAPTURE MODAL -->
-  <div id="leadModal" class="lead-modal-overlay" style="display:none;">
-    <div class="lead-modal">
-      <button class="lead-modal-close" onclick="closeLeadModal()">×</button>
-      <h3>📥 Download Your Certified Funding Report</h3>
-      <p>Get a professional PDF report you can share with investors or lenders. We'll also send you a copy by email.</p>
-
-      <div class="lead-form">
-        <input type="text" id="leadName" placeholder="Full Name *" required>
-        <input type="email" id="leadEmail" placeholder="Business Email *" required>
-        <input type="text" id="leadWhatsApp" placeholder="WhatsApp (with country code)">
-        <div style="display:flex; gap:10px;">
-          <input type="text" id="leadCity" placeholder="City" style="flex:1;">
-          <input type="text" id="leadCountry" placeholder="Country" style="flex:1;">
-        </div>
-        <button class="btn-primary" onclick="submitLeadAndDownload()">📥 Download PDF Now</button>
-        <div class="privacy-note">🔒 Your data is only used to send your report and relevant business information.</div>
+  <!-- CAPTURE HIDDEN PREVIEW -->
+  <div id="shareCapture" aria-hidden="true" style="position:fixed;left:-12000px;top:0;width:820px;display:block;visibility:visible;pointer-events:none;z-index:10000;">
+    <div style="background:#F3F5F8;color:#172536;border:3px solid #D4AF37;border-radius:18px;padding:34px;font-family:Arial,sans-serif;width:820px;">
+      <div style="font-size:28px;font-weight:800;color:#172536;margin-bottom:6px;"><span style="color:#B58A20;">❄ ColdMatrix</span> Startup Funding Report</div>
+      <div style="font-size:13px;color:#526174;margin-bottom:20px;" id="pvBizLine"></div>
+      <div style="font-size:12px;color:#526174;margin-bottom:18px;" id="pvReportMeta"></div>
+      <div style="font-size:18px;font-weight:800;color:#172536;border-bottom:2px solid #D4AF37;padding-bottom:8px;margin-bottom:12px;">Funding Summary</div>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <tbody id="pvSummaryRows"></tbody>
+      </table>
+      <div style="font-size:18px;font-weight:800;color:#172536;border-bottom:2px solid #D4AF37;padding-bottom:8px;margin:24px 0 12px;">Funding Sources & Reserves</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;"><tbody id="pvFundingRows"></tbody></table>
+      <div style="font-size:18px;font-weight:800;color:#172536;border-bottom:2px solid #D4AF37;padding-bottom:8px;margin:24px 0 12px;">Revenue & Cash-Flow Snapshot</div>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;"><tbody id="pvRevenueRows"></tbody></table>
+      <div style="font-size:18px;font-weight:800;color:#172536;border-bottom:2px solid #D4AF37;padding-bottom:8px;margin:24px 0 12px;">Cost Breakdown</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;"><tbody id="pvCostRows"></tbody></table>
+      <div style="font-size:11px;color:#526174;line-height:1.6;margin-top:22px;border-top:1px solid #CCD3DC;padding-top:12px;">
+        Planning estimate only; not an audited statement, financing approval, valuation, tax opinion or guarantee. Verify quotations, taxes, financing terms, timing and local compliance before committing funds.<br>
+        ColdMatrix Tools · contact@coldmatrixtools.com · +92 333 3228470
       </div>
     </div>
   </div>
 
-  <!-- CAPTURE HIDDEN PREVIEW -->
-  <div id="shareCapture" style="display:none !important; position:absolute !important; left:-9999px !important;">
-    <div style="background:#fff;color:#111;border-radius:12px;padding:28px;font-family:'Inter',sans-serif;width:400px;">
-      <div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:12px;">🚀 <span style="color:#D4AF37;">ColdMatrix</span> Startup Report</div>
-      <div style="font-size:0.9rem;color:#555;margin-bottom:14px;" id="pvBizLine"></div>
-      <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Startup Cost</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvStartup"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Monthly Operating</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvMonthly"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Working Capital</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvWC"></td></tr>
-        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Required</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvTotal"></td></tr>
-        <tr><td style="padding:8px 0;">Funding Gap</td><td style="padding:8px 0;text-align:right;font-weight:800;color:#D4AF37;" id="pvGap"></td></tr>
-      </table>
-      <div style="font-size:0.7rem;color:#888;margin-top:14px;border-top:1px solid #eee;padding-top:10px;">🙏 Thank you for using ColdMatrix Tools<br>📧 contact@coldmatrixtools.com &nbsp;|&nbsp; 💬 +92 333 3228470</div>
-    </div>
-  </div>
-
   <script>
-    const FALLBACK_RATES = { USD:1, EUR:0.92, GBP:0.79, PKR:278.5, AED:3.6725, SAR:3.75, INR:83.2, CNY:7.24, AUD:1.52, CAD:1.36 };
-    let liveRates = { ...FALLBACK_RATES };
+
+    const currencySymbols = { USD:'$', EUR:'€', GBP:'£', PKR:'₨', AED:'د.إ', SAR:'﷼', INR:'₹', CNY:'¥', AUD:'A$', CAD:'C$' };
     let lastCalculatedValues = null;
-    const currencySymbols = { USD: '$', EUR: '€', GBP: '£', PKR: '₨', AED: 'د.إ', SAR: '﷼', INR: '₹', CNY: '¥', AUD: 'A$', CAD: 'C$' };
-
-    async function initLiveRates() {
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        const data = await res.json();
-        if(data && data.rates) { liveRates = data.rates; if(lastCalculatedValues) calculateStartup(); }
-      } catch(e) {}
-    }
-    initLiveRates();
-
-    function onCurrencyChange() { if(lastCalculatedValues) calculateStartup(); }
-
+    let lastModel = null;
+    let chartInstance = null;
     let eqCount = 0, invCount = 0;
+
+    function num(id) {
+      const el = document.getElementById(id);
+      if (!el) return 0;
+      const raw = String(el.value ?? '').trim();
+      if (raw === '') return 0;
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : NaN;
+    }
+    function fmt(value, currency) {
+      const symbol = currencySymbols[currency] || currency + ' ';
+      return symbol + ' ' + Number(value || 0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2});
+    }
+    function fmtNumber(value, digits=1) {
+      return Number(value).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:digits});
+    }
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function onCurrencyChange() {
+      if (lastModel && validateInputs()) {
+        lastModel = buildModel();
+        lastCalculatedValues = {startup:lastModel.startup,monthly:lastModel.monthly,workingCapital:lastModel.workingCapital,reserve:lastModel.reserve,totalRequired:lastModel.totalRequired,available:lastModel.available,gap:lastModel.fundingGap};
+        renderResults(lastModel);
+      }
+    }
+
+    function validateInputs() {
+      const numberFields = document.querySelectorAll('.card input[type="number"]');
+      for (const el of numberFields) {
+        const raw = String(el.value ?? '').trim();
+        if (raw !== '' && (!Number.isFinite(Number(raw)) || Number(raw) < 0)) {
+          el.focus();
+          alert('Please enter a valid non-negative number for: ' + (el.closest('.field')?.querySelector('label')?.textContent || el.placeholder || el.id));
+          return false;
+        }
+      }
+      const cogs = num('revCOGS');
+      if (cogs < 0 || cogs > 100) {
+        document.getElementById('revCOGS').focus();
+        alert('Cost of Goods Sold must be between 0% and 100%.');
+        return false;
+      }
+      for (const [prefix,label] of [['eq','equipment'],['inv','inventory']]) {
+        const qtyEls = document.querySelectorAll(`[id^="${prefix}Qty"]`);
+        for (const qtyEl of qtyEls) {
+          const suffix = qtyEl.id.replace(prefix+'Qty','');
+          const qty = Number(qtyEl.value || 0);
+          const costEl = document.getElementById(prefix+'Cost'+suffix);
+          const cost = Number(costEl?.value || 0);
+          if ((qty > 0 && cost < 0) || !Number.isFinite(qty) || !Number.isFinite(cost)) {
+            qtyEl.focus();
+            alert('Please check the quantity and unit cost entered for an ' + label + ' row.');
+            return false;
+          }
+        }
+      }
+      return true;
+    }
 
     function addEquipment() {
       eqCount++;
-      const wrap = document.getElementById('equipmentRows');
+      const id = eqCount;
       const row = document.createElement('div');
       row.className = 'row3';
-      row.id = 'eq' + eqCount;
+      row.id = 'eq' + id;
       row.innerHTML = `
-        <div class="field"><input type="text" id="eqName${eqCount}" placeholder="Item name"></div>
-        <div class="field"><input type="number" id="eqQty${eqCount}" value="1" placeholder="Qty"></div>
-        <div class="field"><input type="number" id="eqCost${eqCount}" value="0" placeholder="Unit cost"></div>
-        <div class="field"><button class="btn-del" onclick="document.getElementById('eq${eqCount}').remove()">✕ Remove</button></div>
-      `;
-      wrap.appendChild(row);
+        <div class="field"><label for="eqName${id}">Equipment / Asset</label><input type="text" id="eqName${id}" placeholder="e.g. Laptop, machine"></div>
+        <div class="field"><label for="eqQty${id}">Quantity</label><input type="number" min="0" step="any" id="eqQty${id}" value="1" placeholder="Qty"></div>
+        <div class="field"><label for="eqCost${id}">Unit Cost</label><input type="number" min="0" step="any" id="eqCost${id}" value="0" placeholder="Cost per unit"></div>
+        <div class="field"><label for="invName${id}">&nbsp;</label><button type="button" class="btn-del" onclick="document.getElementById('eq${id}').remove()">✕ Remove</button></div>`;
+      document.getElementById('equipmentRows').appendChild(row);
     }
-
     function addInventory() {
       invCount++;
-      const wrap = document.getElementById('inventoryRows');
+      const id = invCount;
       const row = document.createElement('div');
       row.className = 'row3';
-      row.id = 'inv' + invCount;
+      row.id = 'inv' + id;
       row.innerHTML = `
-        <div class="field"><input type="text" id="invName${invCount}" placeholder="Product/Material"></div>
-        <div class="field"><input type="number" id="invQty${invCount}" value="1" placeholder="Qty"></div>
-        <div class="field"><input type="number" id="invCost${invCount}" value="0" placeholder="Unit cost"></div>
-        <div class="field"><button class="btn-del" onclick="document.getElementById('inv${invCount}').remove()">✕ Remove</button></div>
-      `;
-      wrap.appendChild(row);
+        <div class="field"><label for="invName${id}">Product / Material</label><input type="text" id="invName${id}" placeholder="e.g. Initial stock"></div>
+        <div class="field"><label for="invQty${id}">Quantity</label><input type="number" min="0" step="any" id="invQty${id}" value="1" placeholder="Qty"></div>
+        <div class="field"><label for="invCost${id}">Unit Cost</label><input type="number" min="0" step="any" id="invCost${id}" value="0" placeholder="Cost per unit"></div>
+        <div class="field"><label>&nbsp;</label><button type="button" class="btn-del" onclick="document.getElementById('inv${id}').remove()">✕ Remove</button></div>`;
+      document.getElementById('inventoryRows').appendChild(row);
     }
-
-    function getTotalEquipment() {
-      let total = 0;
-      document.querySelectorAll('[id^="eqQty"]').forEach(qtyEl => {
-        const i = qtyEl.id.replace('eqQty','');
-        const qty = parseFloat(qtyEl.value) || 0;
-        const cost = parseFloat(document.getElementById('eqCost'+i)?.value) || 0;
-        total += qty * cost;
+    function getDynamicRows(prefix, namePrefix, qtyPrefix, costPrefix) {
+      const rows = [];
+      document.querySelectorAll(`[id^="${qtyPrefix}"]`).forEach(qtyEl => {
+        const suffix = qtyEl.id.slice(qtyPrefix.length);
+        const qty = Number(qtyEl.value || 0);
+        const unitCost = Number(document.getElementById(costPrefix + suffix)?.value || 0);
+        const name = document.getElementById(namePrefix + suffix)?.value.trim() || (prefix === 'Equipment' ? 'Equipment item' : 'Inventory item');
+        if (qty > 0 && unitCost > 0) rows.push({name,quantity:qty,unitCost,total:qty*unitCost});
       });
-      return total;
+      return rows;
+    }
+    function sumFields(ids) { return ids.reduce((sum,id) => sum + (num(id) || 0),0); }
+
+    function buildModel() {
+      const currency = document.getElementById('currency').value;
+      const setupItems = [
+        ['Property purchase','setupPurchase'],['Security deposit','setupDeposit'],['Office setup','setupOffice'],
+        ['Factory / workshop setup','setupFactory'],['Renovation / interior','setupRenovation'],
+        ['Furniture','setupFurniture'],['Electrical installation','setupElectrical'],
+        ['Internet / communication setup','setupInternet'],['Signage / branding','setupSignage'],
+        ['Licences / registration','setupLicense'],['Legal / professional fees','setupLegal'],['Other setup costs','setupOther']
+      ].map(([label,id])=>({label,amount:num(id)||0})).filter(x=>x.amount>0);
+      const equipmentRows = getDynamicRows('Equipment','eqName','eqQty','eqCost');
+      const inventoryRows = getDynamicRows('Inventory','invName','invQty','invCost');
+      const preLaunchItems = [
+        ['Marketing','preMarketing'],['Website','preWebsite'],['Software / subscriptions','preSoftware'],
+        ['Branding','preBranding'],['Advertising','preAdvertising'],['Professional services','preProfessional'],
+        ['Training','preTraining'],['Recruitment','preRecruitment'],['Other pre-launch','preOther']
+      ].map(([label,id])=>({label,amount:num(id)||0})).filter(x=>x.amount>0);
+
+      const setupTotal = setupItems.reduce((a,x)=>a+x.amount,0);
+      const equipmentTotal = equipmentRows.reduce((a,x)=>a+x.total,0);
+      const inventoryTotal = inventoryRows.reduce((a,x)=>a+x.total,0);
+      const preLaunchTotal = preLaunchItems.reduce((a,x)=>a+x.amount,0);
+      const startup = setupTotal + equipmentTotal + inventoryTotal + preLaunchTotal;
+
+      const operatingItems = [
+        ['Salaries','opSalaries'],['Utilities','opUtilities'],['Internet','opInternet'],
+        ['Transportation','opTransport'],['Marketing','opMarketing'],['Software','opSoftware'],
+        ['Insurance','opInsurance'],['Maintenance','opMaintenance'],['Loan payments','opLoan'],
+        ['Miscellaneous','opMisc']
+      ].map(([label,id])=>({label,amount:num(id)||0})).filter(x=>x.amount>0);
+      const primaryRent = num('opRent') || 0;
+      const fallbackRent = num('setupRent') || 0;
+      const rent = primaryRent > 0 ? primaryRent : fallbackRent;
+      if (rent > 0) operatingItems.unshift({label:primaryRent>0?'Rent':'Rent (from Location & Setup)',amount:rent});
+      const monthly = operatingItems.reduce((a,x)=>a+x.amount,0);
+
+      const wcMonths = num('wcMonths') || 0;
+      const emergency = num('wcEmergency') || 0;
+      const arBuffer = num('wcAR') || 0;
+      const inventoryReserve = num('wcInventory') || 0;
+      const workingCapital = monthly * wcMonths;
+      const reserve = emergency + arBuffer + inventoryReserve;
+      const totalRequired = startup + workingCapital + reserve;
+      const availableItems = [
+        ['Personal capital','capPersonal'],['Partner investment','capPartner'],['Investor funding','capInvestor'],
+        ['Bank / loan funding','capBank'],['Other funding','capOther']
+      ].map(([label,id])=>({label,amount:num(id)||0})).filter(x=>x.amount>0);
+      const available = availableItems.reduce((a,x)=>a+x.amount,0);
+      const fundingPosition = available - totalRequired;
+      const fundingGap = Math.max(0,totalRequired-available);
+      const surplus = Math.max(0,available-totalRequired);
+
+      const sales = num('revSales') || 0;
+      const cogsPct = num('revCOGS') || 0;
+      const otherIncome = num('revOther') || 0;
+      const cogs = sales * cogsPct / 100;
+      const grossProfit = sales - cogs;
+      const netProfit = grossProfit + otherIncome - monthly;
+      const hasRevenue = sales > 0 || otherIncome > 0;
+      const contributionMargin = 1 - cogsPct/100;
+      const monthlyBreakEvenSales = contributionMargin > 0 ? monthly / contributionMargin : null;
+      const paybackMonths = netProfit > 0 ? startup / netProfit : null;
+      const cashAfterSetup = available - startup;
+      const runwayMonths = netProfit < 0 && cashAfterSetup > 0 ? cashAfterSetup / Math.abs(netProfit) : null;
+
+      return {
+        currency,bizName:document.getElementById('bizName').value.trim(),bizType:document.getElementById('bizType').value,
+        country:document.getElementById('country').value.trim(),
+        setupItems,equipmentRows,inventoryRows,preLaunchItems,operatingItems,availableItems,
+        setupTotal,equipmentTotal,inventoryTotal,preLaunchTotal,startup,monthly,wcMonths,workingCapital,
+        emergency,arBuffer,inventoryReserve,reserve,totalRequired,available,fundingPosition,fundingGap,surplus,
+        sales,cogsPct,cogs,grossProfit,otherIncome,netProfit,hasRevenue,monthlyBreakEvenSales,paybackMonths,
+        cashAfterSetup,runwayMonths,rentSource:primaryRent>0&&fallbackRent>0?'Rent field used; fallback rent ignored':(primaryRent>0?'Monthly operating rent field':(fallbackRent>0?'Location & Setup rent fallback':'No rent entered'))
+      };
     }
 
-    function getTotalInventory() {
-      let total = 0;
-      document.querySelectorAll('[id^="invQty"]').forEach(qtyEl => {
-        const i = qtyEl.id.replace('invQty','');
-        const qty = parseFloat(qtyEl.value) || 0;
-        const cost = parseFloat(document.getElementById('invCost'+i)?.value) || 0;
-        total += qty * cost;
-      });
-      return total;
-    }
-
-    function getSetupTotal() {
-      const ids = ['setupPurchase','setupDeposit','setupOffice','setupFactory','setupRenovation','setupFurniture','setupElectrical','setupInternet','setupSignage','setupLicense','setupLegal','setupOther'];
-      let total = 0;
-      ids.forEach(id => { total += parseFloat(document.getElementById(id)?.value) || 0; });
-      return total;
-    }
-
-    function getPreLaunchTotal() {
-      const ids = ['preMarketing','preWebsite','preSoftware','preBranding','preAdvertising','preProfessional','preTraining','preRecruitment','preOther'];
-      let total = 0;
-      ids.forEach(id => { total += parseFloat(document.getElementById(id)?.value) || 0; });
-      return total;
-    }
-
-    function getMonthlyTotal() {
-      const ids = ['opSalaries','opRent','opUtilities','opInternet','opTransport','opMarketing','opSoftware','opInsurance','opMaintenance','opLoan','opMisc','setupRent'];
-      let total = 0;
-      ids.forEach(id => { total += parseFloat(document.getElementById(id)?.value) || 0; });
-      return total;
-    }
-
-    function getAvailableCapital() {
-      const ids = ['capPersonal','capPartner','capInvestor','capBank','capOther'];
-      let total = 0;
-      ids.forEach(id => { total += parseFloat(document.getElementById(id)?.value) || 0; });
-      return total;
+    function setMetric(id,value) { const el=document.getElementById(id); if(el) el.textContent=value; }
+    function showMetric(id,show) { const el=document.getElementById(id); if(el) el.style.display=show?'block':'none'; }
+    function renderResults(m) {
+      const c=m.currency;
+      setMetric('rStartup',fmt(m.startup,c)); setMetric('rMonthly',fmt(m.monthly,c));
+      setMetric('rWC',fmt(m.workingCapital,c)); setMetric('rReserve',fmt(m.reserve,c));
+      setMetric('rTotalRequired',fmt(m.totalRequired,c)); setMetric('rAvailable',fmt(m.available,c));
+      if(m.fundingGap>0){setMetric('rGap',fmt(m.fundingGap,c));showMetric('rGapItem',true);showMetric('rSurplusItem',false);}
+      else {setMetric('rSurplus',fmt(m.surplus,c));showMetric('rGapItem',false);showMetric('rSurplusItem',true);}
+      showMetric('rGrossProfitItem',m.hasRevenue); showMetric('rMonthlyProfitItem',m.hasRevenue);
+      showMetric('rBreakEvenItem',m.hasRevenue && m.monthlyBreakEvenSales!==null);
+      showMetric('rPaybackItem',m.hasRevenue);
+      showMetric('rRunwayItem',m.hasRevenue);
+      if(m.hasRevenue){
+        setMetric('rGrossProfit',fmt(m.grossProfit,c));
+        setMetric('rMonthlyProfit',fmt(m.netProfit,c));
+        setMetric('rBreakEven',m.monthlyBreakEvenSales===null?'Not defined at 100% COGS':fmt(m.monthlyBreakEvenSales,c));
+        setMetric('rPayback',m.paybackMonths===null?'Not reached at current profit':fmtNumber(m.paybackMonths,1)+' months');
+        setMetric('rRunway',m.netProfit>=0?'No burn at this projection':(m.runwayMonths===null?'No cash remaining after startup':fmtNumber(m.runwayMonths,1)+' months'));
+      }
+      const note=document.getElementById('rentLogicNote');
+      if(note) note.textContent=m.rentSource;
+      document.getElementById('resultCard').style.display='block';
+      drawChart(m);
+      populateShareCapture(m);
     }
 
     function calculateStartup() {
-      const currency = document.getElementById('currency').value;
-      const symbol = currencySymbols[currency] || currency + ' ';
-
-      const startup = getSetupTotal() + getTotalEquipment() + getTotalInventory() + getPreLaunchTotal();
-      const monthly = getMonthlyTotal();
-      const wcMonths = parseFloat(document.getElementById('wcMonths').value);
-      const emergency = parseFloat(document.getElementById('wcEmergency').value) || 0;
-      const arBuffer = parseFloat(document.getElementById('wcAR').value) || 0;
-      const invReserve = parseFloat(document.getElementById('wcInventory').value) || 0;
-      const reserve = emergency + arBuffer + invReserve;
-      const workingCapital = monthly * wcMonths;
-      const totalRequired = startup + workingCapital + reserve;
-      const available = getAvailableCapital();
-      const gap = totalRequired - available;
-
-      // Revenue projection
-      const revSales = parseFloat(document.getElementById('revSales').value) || 0;
-      const revCOGS = parseFloat(document.getElementById('revCOGS').value) || 0;
-      const revOther = parseFloat(document.getElementById('revOther').value) || 0;
-      const cogsAmount = revSales * (revCOGS / 100);
-      const grossProfit = revSales - cogsAmount;
-      const monthlyNetProfit = grossProfit + revOther - monthly;
-      const breakEvenMonths = monthlyNetProfit > 0 ? Math.ceil(startup / monthlyNetProfit) : 0;
-      const runwayMonths = monthlyNetProfit >= 0 ? '∞' : Math.ceil(available / Math.abs(monthlyNetProfit));
-
-      lastCalculatedValues = { startup, monthly, workingCapital, reserve, totalRequired, available, gap };
-
-      const fmt = (n) => symbol + ' ' + n.toLocaleString(undefined, {maximumFractionDigits: 0});
-
-      document.getElementById('rStartup').textContent = fmt(startup);
-      document.getElementById('rMonthly').textContent = fmt(monthly);
-      document.getElementById('rWC').textContent = fmt(workingCapital);
-      document.getElementById('rReserve').textContent = fmt(reserve);
-      document.getElementById('rTotalRequired').textContent = fmt(totalRequired);
-      document.getElementById('rAvailable').textContent = fmt(available);
-
-      if(gap > 0) {
-        document.getElementById('rGap').textContent = fmt(gap);
-        document.getElementById('rGapItem').style.display = 'block';
-        document.getElementById('rSurplusItem').style.display = 'none';
-      } else {
-        document.getElementById('rSurplus').textContent = fmt(Math.abs(gap));
-        document.getElementById('rGapItem').style.display = 'none';
-        document.getElementById('rSurplusItem').style.display = 'block';
-      }
-
-      // Revenue-based results
-      if(revSales > 0) {
-        document.getElementById('rMonthlyProfitItem').style.display = 'block';
-        document.getElementById('rMonthlyProfit').textContent = fmt(monthlyNetProfit);
-        if(breakEvenMonths > 0) {
-          document.getElementById('rBreakEvenItem').style.display = 'block';
-          document.getElementById('rBreakEven').textContent = breakEvenMonths + ' months';
-        }
-        if(runwayMonths !== '∞' && runwayMonths > 0) {
-          document.getElementById('rRunwayItem').style.display = 'block';
-          document.getElementById('rRunway').textContent = runwayMonths + ' months';
-        }
-      } else {
-        document.getElementById('rMonthlyProfitItem').style.display = 'none';
-        document.getElementById('rBreakEvenItem').style.display = 'none';
-        document.getElementById('rRunwayItem').style.display = 'none';
-      }
-
-      // Populate capture
-      document.getElementById('pvBizLine').textContent = (document.getElementById('bizName').value || 'Your Business') + ' — ' + currency;
-      document.getElementById('pvStartup').textContent = fmt(startup);
-      document.getElementById('pvMonthly').textContent = fmt(monthly);
-      document.getElementById('pvWC').textContent = fmt(workingCapital);
-      document.getElementById('pvTotal').textContent = fmt(totalRequired);
-      document.getElementById('pvGap').textContent = gap > 0 ? fmt(gap) : 'Surplus: ' + fmt(Math.abs(gap));
-
-      document.getElementById('resultCard').style.display = 'block';
-      document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
-      drawChart(startup, monthly, workingCapital, reserve);
+      if(!validateInputs()) return;
+      const model=buildModel();
+      lastModel=model;
+      lastCalculatedValues={startup:model.startup,monthly:model.monthly,workingCapital:model.workingCapital,reserve:model.reserve,totalRequired:model.totalRequired,available:model.available,gap:model.fundingGap};
+      renderResults(model);
+      document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
     }
 
-    let chartInstance = null;
-    function drawChart(startup, monthly, wc, reserve) {
-      const ctx = document.getElementById('costChart').getContext('2d');
+    function drawChart(m) {
+      const canvas=document.getElementById('costChart');
+      if(!canvas || typeof Chart==='undefined') return;
+      const ctx=canvas.getContext('2d');
       if(chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Startup Cost', 'Monthly Operating', 'Working Capital', 'Reserves'],
-          datasets: [{
-            data: [startup, monthly, wc, reserve],
-            backgroundColor: ['#D4AF37', '#4FC3F7', '#34D399', '#FF6B6B'],
-            borderColor: '#FFFFFF',
-            borderWidth: 2
-          }]
+      chartInstance=new Chart(ctx,{
+        type:'doughnut',
+        data:{
+          labels:['One-time startup cost','Working-capital buffer','Additional reserves'],
+          datasets:[{data:[m.startup,m.workingCapital,m.reserve],backgroundColor:['#D4AF37','#4FC3F7','#34D399'],borderColor:'#FFFFFF',borderWidth:2}]
         },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: { position: 'bottom', labels: { color: '#0A0F14', font: { weight: '700' } } }
-          }
-        }
+        options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:'#0A0F14',font:{weight:'700'}}},tooltip:{callbacks:{label:(ctx)=>ctx.label+': '+fmt(ctx.parsed,m.currency)}}}}
       });
+      const note=document.getElementById('chartNote');
+      if(note) note.textContent='The chart reconciles to Total Funding Required. Monthly operating expenses are the basis for the working-capital buffer and are not added a second time.';
     }
 
     function resetStartup() {
-      if(!confirm('Reset all fields to defaults? This will clear your inputs.')) return;
-      const defaults = {
-        capPersonal: 500000, capPartner: 300000, capInvestor: 200000, capBank: 500000,
-        setupRent: 50000, setupOffice: 100000, setupFactory: 200000, setupRenovation: 150000,
-        setupFurniture: 80000, opSalaries: 150000, opRent: 50000, opUtilities: 25000,
-        opInternet: 5000, opTransport: 15000, opMarketing: 20000, opSoftware: 8000,
-        opInsurance: 10000, opMisc: 12000, wcEmergency: 50000, revSales: 0, revCOGS: 40
+      if(!confirm('Reset all fields to their starting values? This will clear your current entries.')) return;
+      const defaults={
+        capPersonal:0,capPartner:0,capInvestor:0,capBank:0,capOther:0,
+        setupPurchase:0,setupDeposit:0,setupRent:0,setupOffice:0,setupFactory:0,setupRenovation:0,setupFurniture:0,
+        setupElectrical:0,setupInternet:0,setupSignage:0,setupLicense:0,setupLegal:0,setupOther:0,
+        preMarketing:0,preWebsite:0,preSoftware:0,preBranding:0,preAdvertising:0,preProfessional:0,preTraining:0,preRecruitment:0,preOther:0,
+        opSalaries:0,opRent:0,opUtilities:0,opInternet:0,opTransport:0,opMarketing:0,opSoftware:0,opInsurance:0,opMaintenance:0,opLoan:0,opMisc:0,
+        wcEmergency:0,wcAR:0,wcInventory:0,revSales:0,revCOGS:40,revOther:0
       };
-      document.querySelectorAll('.card input[type="number"]').forEach(el => { if(el.id) el.value = 0; });
-      Object.keys(defaults).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = defaults[id];
-      });
-      document.getElementById('equipmentRows').innerHTML = '';
-      document.getElementById('inventoryRows').innerHTML = '';
-      eqCount = 0; invCount = 0;
-      addEquipment(); addInventory();
-      document.getElementById('resultCard').style.display = 'none';
-      window.scrollTo({top:0, behavior:'smooth'});
+      Object.entries(defaults).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});
+      document.getElementById('wcMonths').value='3';
+      document.getElementById('bizName').value='';
+      document.getElementById('country').value='';
+      document.getElementById('currency').value='USD';
+      document.getElementById('bizType').value='retail';
+      document.getElementById('equipmentRows').innerHTML='';
+      document.getElementById('inventoryRows').innerHTML='';
+      eqCount=0;invCount=0;addEquipment();addInventory();
+      document.getElementById('resultCard').style.display='none';
+      lastModel=null;lastCalculatedValues=null;
+      window.scrollTo({top:0,behavior:'smooth'});
     }
 
-    // ============================================
-    // EXPORT / SHARE
-    // ============================================
+    function reportRows(rows,currency) {
+      return rows.map(r=>`<tr><td style="padding:9px 8px;border-bottom:1px solid #D8DEE6;">${escapeHTML(r.label)}</td><td style="padding:9px 8px;border-bottom:1px solid #D8DEE6;text-align:right;font-weight:700;">${fmt(r.amount,currency)}</td></tr>`).join('');
+    }
+    function populateShareCapture(m) {
+      const date=new Date().toLocaleDateString();
+      document.getElementById('pvBizLine').textContent=(m.bizName||'Business not named')+' · '+(m.bizType||'Business type')+' · '+(m.country||'Country not specified')+' · '+m.currency;
+      document.getElementById('pvReportMeta').textContent='Prepared '+date+' · Planning estimate · Currency: '+m.currency;
+      const summary=[
+        ['One-time startup cost',fmt(m.startup,m.currency)],
+        ['Monthly operating expenses',fmt(m.monthly,m.currency)],
+        ['Working-capital period',m.wcMonths+' months'],
+        ['Working-capital requirement',fmt(m.workingCapital,m.currency)],
+        ['Emergency + other reserves',fmt(m.reserve,m.currency)],
+        ['TOTAL FUNDING REQUIRED',fmt(m.totalRequired,m.currency)],
+        ['Available capital',fmt(m.available,m.currency)],
+        [m.fundingGap>0?'Funding gap':'Funding surplus',fmt(m.fundingGap>0?m.fundingGap:m.surplus,m.currency)]
+      ];
+      document.getElementById('pvSummaryRows').innerHTML=summary.map(([a,b],i)=>`<tr><td style="padding:10px 8px;border-bottom:1px solid #D8DEE6;${i===5?'font-weight:800;color:#8A6512;':''}">${escapeHTML(a)}</td><td style="padding:10px 8px;border-bottom:1px solid #D8DEE6;text-align:right;font-weight:800;">${escapeHTML(b)}</td></tr>`).join('');
+      const fundingLines=[
+        ...m.availableItems.map(x=>[x.label,fmt(x.amount,m.currency)]),
+        ['Emergency reserve',fmt(m.emergency,m.currency)],
+        ['Receivables buffer',fmt(m.arBuffer,m.currency)],
+        ['Inventory replenishment reserve',fmt(m.inventoryReserve,m.currency)]
+      ];
+      document.getElementById('pvFundingRows').innerHTML=fundingLines.length?fundingLines.map(([a,b])=>`<tr><td style="padding:8px;border-bottom:1px solid #D8DEE6;">${escapeHTML(a)}</td><td style="padding:8px;text-align:right;font-weight:700;border-bottom:1px solid #D8DEE6;">${escapeHTML(b)}</td></tr>`).join(''):'<tr><td style="padding:8px;">No funding sources or additional reserves entered.</td></tr>';
+      const rev=[
+        ['Expected monthly sales',fmt(m.sales,m.currency)],['COGS rate',m.cogsPct+'%'],['Cost of goods sold',fmt(m.cogs,m.currency)],
+        ['Monthly gross profit',fmt(m.grossProfit,m.currency)],['Other monthly income',fmt(m.otherIncome,m.currency)],
+        ['Monthly net profit / loss',fmt(m.netProfit,m.currency)],
+        ['Monthly break-even sales',m.monthlyBreakEvenSales===null?'Not defined at 100% COGS':fmt(m.monthlyBreakEvenSales,m.currency)],
+        ['Estimated startup payback',m.paybackMonths===null?'Not reached at current projection':fmtNumber(m.paybackMonths,1)+' months'],
+        ['Cash runway after startup',m.netProfit>=0?'No burn at this projection':(m.runwayMonths===null?'No cash remaining after startup':fmtNumber(m.runwayMonths,1)+' months')]
+      ];
+      document.getElementById('pvRevenueRows').innerHTML=rev.map(([a,b])=>`<tr><td style="padding:8px;border-bottom:1px solid #D8DEE6;">${escapeHTML(a)}</td><td style="padding:8px;text-align:right;font-weight:700;border-bottom:1px solid #D8DEE6;">${escapeHTML(b)}</td></tr>`).join('');
+      const costs=[
+        {label:'Setup & location',amount:m.setupTotal},{label:'Machinery & equipment',amount:m.equipmentTotal},
+        {label:'Initial inventory',amount:m.inventoryTotal},{label:'Pre-launch expenses',amount:m.preLaunchTotal}
+      ];
+      const detail=costs.filter(x=>x.amount>0).map(x=>({label:x.label,amount:x.amount}));
+      m.setupItems.forEach(x=>detail.push({label:'Setup: '+x.label,amount:x.amount}));
+      m.preLaunchItems.forEach(x=>detail.push({label:'Pre-launch: '+x.label,amount:x.amount}));
+      m.equipmentRows.forEach(x=>detail.push({label:'Equipment: '+x.name+' ('+x.quantity+' × '+fmt(x.unitCost,m.currency)+')',amount:x.total}));
+      m.inventoryRows.forEach(x=>detail.push({label:'Inventory: '+x.name+' ('+x.quantity+' × '+fmt(x.unitCost,m.currency)+')',amount:x.total}));
+      detail.push({label:'Monthly operating expenses (reference only)',amount:m.monthly});
+      detail.push({label:'Rent treatment',amount:null,note:m.rentSource});
+      document.getElementById('pvCostRows').innerHTML=detail.map(x=>`<tr><td style="padding:8px;border-bottom:1px solid #D8DEE6;">${escapeHTML(x.label)}</td><td style="padding:8px;text-align:right;font-weight:700;border-bottom:1px solid #D8DEE6;">${x.amount===null?escapeHTML(x.note):escapeHTML(fmt(x.amount,m.currency))}</td></tr>`).join('');
+    }
+
     async function captureCanvas() {
-      const el = document.getElementById('shareCapture');
-      el.style.display = 'block';
-      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2 });
-      el.style.display = 'none';
-      return canvas;
+      if(!lastModel) throw new Error('Please calculate your funding requirements before creating a report.');
+      if(typeof html2canvas==='undefined') throw new Error('The image export library did not load. Please check your internet connection and try again.');
+      const el=document.getElementById('shareCapture');
+      const previous={left:el.style.left,top:el.style.top,display:el.style.display,visibility:el.style.visibility};
+      el.style.left='0';el.style.top='0';el.style.display='block';el.style.visibility='visible';el.style.zIndex='10000';
+      try {
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        return await html2canvas(el,{backgroundColor:'#F3F5F8',scale:2,useCORS:true,logging:false,windowWidth:900});
+      } finally {
+        el.style.left=previous.left;el.style.top=previous.top;el.style.display=previous.display;el.style.visibility=previous.visibility;
+      }
+    }
+
+    function generateDetailedPDF(m) {
+      if(!window.jspdf?.jsPDF) throw new Error('The PDF library did not load. Please try again when online.');
+      const {jsPDF}=window.jspdf;
+      const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+      const navy=[20,38,58],gold=[190,145,35],ink=[35,48,62],muted=[90,105,120];
+      const money=v=>fmt(v,m.currency);
+      const title=(text,y)=>{doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...navy);doc.text(text,14,y);};
+      doc.setFillColor(...navy);doc.rect(0,0,210,26,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(255,255,255);doc.text('COLDMATRIX | STARTUP FUNDING REPORT',14,16);
+      doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(220,228,238);
+      doc.text('Planning estimate · '+new Date().toLocaleDateString()+' · Currency '+m.currency,14,22);
+      doc.setTextColor(...ink);doc.setFontSize(10);doc.text('Business: '+(m.bizName||'Not specified'),14,36);
+      doc.text('Type: '+m.bizType+'   Country: '+(m.country||'Not specified'),14,42);
+      title('1. Funding Summary',52);
+      doc.autoTable({startY:56,head:[['Funding measure','Amount / basis']],body:[
+        ['One-time startup cost',money(m.startup)],['Monthly operating expenses',money(m.monthly)],
+        ['Working-capital period',m.wcMonths+' months'],['Working-capital requirement',money(m.workingCapital)],
+        ['Emergency and other reserves',money(m.reserve)],['TOTAL FUNDING REQUIRED',money(m.totalRequired)],
+        ['Available capital',money(m.available)],[m.fundingGap>0?'Funding gap':'Funding surplus',money(m.fundingGap>0?m.fundingGap:m.surplus)]
+      ],theme:'grid',headStyles:{fillColor:navy,textColor:255},styles:{fontSize:9,textColor:ink,cellPadding:3},columnStyles:{0:{cellWidth:105},1:{cellWidth:75}}});
+      let y=doc.lastAutoTable.finalY+10;
+      title('2. Startup Cost Breakdown',y);
+      const costRows=[
+        ['Location & setup',money(m.setupTotal)],['Machinery & equipment',money(m.equipmentTotal)],
+        ['Initial inventory',money(m.inventoryTotal)],['Pre-launch expenses',money(m.preLaunchTotal)]
+      ];
+      doc.autoTable({startY:y+4,head:[['Category','Amount']],body:costRows,theme:'striped',headStyles:{fillColor:navy,textColor:255},styles:{fontSize:9,textColor:ink,cellPadding:3}});
+      y=doc.lastAutoTable.finalY+10;
+      title('3. Monthly Operating Cost',y);
+      doc.autoTable({startY:y+4,head:[['Expense','Monthly amount']],body:m.operatingItems.length?m.operatingItems.map(x=>[x.label,money(x.amount)]):[['No monthly expenses entered',money(0)]],theme:'striped',headStyles:{fillColor:navy,textColor:255},styles:{fontSize:9,textColor:ink,cellPadding:3}});
+      y=doc.lastAutoTable.finalY+10;
+      title('4. Revenue & Cash-Flow Projection',y);
+      doc.autoTable({startY:y+4,head:[['Measure','Value']],body:[
+        ['Expected monthly sales',money(m.sales)],['COGS rate',m.cogsPct+'%'],['Cost of goods sold',money(m.cogs)],
+        ['Monthly gross profit',money(m.grossProfit)],['Other monthly income',money(m.otherIncome)],
+        ['Monthly net profit / loss',money(m.netProfit)],
+        ['Monthly break-even sales',m.monthlyBreakEvenSales===null?'Not defined at 100% COGS':money(m.monthlyBreakEvenSales)],
+        ['Estimated startup payback',m.paybackMonths===null?'Not reached at current projection':fmtNumber(m.paybackMonths,1)+' months'],
+        ['Cash runway after startup',m.netProfit>=0?'No burn at this projection':(m.runwayMonths===null?'No cash remaining after startup':fmtNumber(m.runwayMonths,1)+' months')]
+      ],theme:'striped',headStyles:{fillColor:navy,textColor:255},styles:{fontSize:9,textColor:ink,cellPadding:3}});
+      y=doc.lastAutoTable.finalY+10;
+      title('5. Funding Sources & Additional Reserves',y);
+      const sources=m.availableItems.map(x=>[x.label,money(x.amount)]);
+      const reserves=[['Emergency reserve',money(m.emergency)],['Receivables buffer',money(m.arBuffer)],['Inventory replenishment reserve',money(m.inventoryReserve)]];
+      doc.autoTable({startY:y+4,head:[['Funding source / reserve','Amount']],body:[...sources,...reserves],theme:'striped',headStyles:{fillColor:navy,textColor:255},styles:{fontSize:9,textColor:ink,cellPadding:3}});
+      y=doc.lastAutoTable.finalY+10;
+      title('6. Itemized Equipment & Inventory',y);
+      const itemRows=[
+        ...m.setupItems.map(x=>['Setup',x.label,'—','—',money(x.amount)]),
+        ...m.preLaunchItems.map(x=>['Pre-launch',x.label,'—','—',money(x.amount)]),
+        ...m.equipmentRows.map(x=>['Equipment',x.name,String(x.quantity),money(x.unitCost),money(x.total)]),
+        ...m.inventoryRows.map(x=>['Inventory',x.name,String(x.quantity),money(x.unitCost),money(x.total)])
+      ];
+      doc.autoTable({startY:y+4,head:[['Type','Description','Qty','Unit cost','Line total']],body:itemRows.length?itemRows:[['—','No itemized rows entered','—','—','—']],theme:'grid',headStyles:{fillColor:navy,textColor:255},styles:{fontSize:8,textColor:ink,cellPadding:2},columnStyles:{0:{cellWidth:23},1:{cellWidth:58},2:{cellWidth:18},3:{cellWidth:38},4:{cellWidth:38}}});
+      y=doc.lastAutoTable.finalY+10;
+      title('7. Assumptions & Interpretation',y);
+      const notes=[
+        'Working capital = monthly operating expenses × selected reserve months.',
+        'Total funding required = one-time startup cost + working capital + additional reserves.',
+        'Monthly rent is counted once: the Rent field in Monthly Operating Expenses takes priority; the Location & Setup rent field is used only when the primary Rent field is zero.',
+        'Monthly break-even sales assumes the entered COGS percentage behaves as a variable cost and other monthly expenses remain fixed.',
+        'Startup payback is an indicative simple payback estimate based on current projected monthly net profit; it is not the same as accounting break-even.',
+        'Cash runway is estimated from available capital remaining after one-time startup costs and the projected monthly cash loss.'
+      ];
+      doc.autoTable({startY:y+4,body:notes.map(x=>[x]),theme:'plain',styles:{fontSize:8,textColor:muted,cellPadding:2}});
+      const pages=doc.getNumberOfPages();
+      for(let page=1;page<=pages;page++){doc.setPage(page);doc.setDrawColor(...gold);doc.line(14,285,196,285);doc.setFontSize(7);doc.setTextColor(...muted);doc.text('ColdMatrix Tools · Planning estimate only · Not audited, certified or a financing commitment',14,290);}
+      const safe=(m.bizName||'Business').replace(/[^a-z0-9_-]+/gi,'_').slice(0,45);
+      doc.save('ColdMatrix_Startup_Funding_Report_'+safe+'.pdf');
     }
 
     async function downloadStartup(type) {
-      const canvas = await captureCanvas();
-      const bizName = document.getElementById('bizName').value || 'ColdMatrix';
-      if (type === 'pdf') {
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l' : 'p', unit: 'px', format: [canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-Startup-Report.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Startup-Report.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
-      }
+      try {
+        if(type==='pdf'){generateDetailedPDF(lastModel);return;}
+        const canvas=await captureCanvas();
+        const mime=type==='jpg'?'image/jpeg':'image/png';
+        const link=document.createElement('a');
+        link.download='ColdMatrix-Startup-Funding-Report.'+type;
+        link.href=canvas.toDataURL(mime,0.94);link.click();
+      } catch(err){alert(err.message||'The report could not be generated. Please calculate again and retry.');}
     }
 
     async function shareStartup() {
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'ColdMatrix-Startup-Report.png', { type: 'image/png' });
-        const caption = 'Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  💬 +92 333 3228470';
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: 'Startup Report', text: caption }); } catch (e) {}
-        } else {
-          const link = document.createElement('a');
-          link.download = 'ColdMatrix-Startup-Report.png';
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
-        }
-      });
-    }
-
-    function shareToolWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent('Check out this Startup Cost Calculator from ColdMatrix Tools! ' + window.location.href)); }
-    function copyToolLink(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>alert(window.location.href)); }
-
-let d; const bar = document.getElementById('cmInstallBar');
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); d = e; });
-window.cmInstallApp = function(){
-  if(d){ d.prompt(); d.userChoice.then(()=>{ d = null; }); }
-  else { alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge'); }
-};
-
-    // Lead modal
-    function openLeadModal() {
-      const resultCard = document.getElementById('resultCard');
-      if (!resultCard || resultCard.style.display === 'none' || resultCard.style.display === '') {
-        alert('Please calculate first to generate the PDF report.');
-        return;
-      }
-      document.getElementById('leadModal').style.display = 'flex';
-    }
-    function closeLeadModal() { document.getElementById('leadModal').style.display = 'none'; }
-
-    async function submitLeadAndDownload() {
-      const leadData = {
-        name: document.getElementById('leadName').value.trim(),
-        email: document.getElementById('leadEmail').value.trim(),
-        whatsapp: document.getElementById('leadWhatsApp').value.trim(),
-        city: document.getElementById('leadCity').value.trim(),
-        country: document.getElementById('leadCountry').value.trim()
-      };
-      if (!leadData.name || !leadData.email) { alert('Please enter your name and business email.'); return; }
-
-      const calcData = {
-        currency: document.getElementById('currency').value,
-        bizName: document.getElementById('bizName').value,
-        bizType: document.getElementById('bizType').value,
-        startup: document.getElementById('rStartup').textContent,
-        monthly: document.getElementById('rMonthly').textContent,
-        workingCapital: document.getElementById('rWC').textContent,
-        reserve: document.getElementById('rReserve').textContent,
-        totalRequired: document.getElementById('rTotalRequired').textContent,
-        available: document.getElementById('rAvailable').textContent,
-        gap: document.getElementById('rGapItem').style.display === 'none' ? 'Surplus' : document.getElementById('rGap').textContent
-      };
-
       try {
-        await fetch('https://formsubmit.co/ajax/contact@coldmatrixtools.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'New Lead from Startup Cost Calculator', ...leadData, message: JSON.stringify(calcData) })
-        });
-      } catch (e) {}
-
-      generateStartupPDF(leadData, calcData);
-      closeLeadModal();
+        const canvas=await captureCanvas();
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob) throw new Error('Could not prepare the report image. Please try again.');
+        const file=new File([blob],'ColdMatrix-Startup-Funding-Report.png',{type:'image/png'});
+        const caption='Startup funding estimate from ColdMatrix Tools. Planning estimate only — verify all assumptions before making financial commitments.';
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'ColdMatrix Startup Funding Report',text:caption});
+        } else {
+          const link=document.createElement('a');link.download=file.name;link.href=URL.createObjectURL(blob);link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+          window.open('https://wa.me/?text='+encodeURIComponent(caption),'_blank','noopener');
+        }
+      } catch(err){if(err.name!=='AbortError')alert(err.message||'WhatsApp sharing could not be started.');}
+    }
+    function shareToolWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent('Explore the ColdMatrix Startup Cost & Working Capital Calculator: '+window.location.href),'_blank','noopener');}
+    function copyToolLink(){
+      if(navigator.clipboard?.writeText) navigator.clipboard.writeText(window.location.href).then(()=>alert('Calculator link copied.')).catch(()=>alert(window.location.href));
+      else alert(window.location.href);
     }
 
-    function generateStartupPDF(leadData, calcData) {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-      const PRIMARY = [26, 54, 93];
-      const TEXT_DARK = [45, 55, 72];
-      const WHITE = [255, 255, 255];
+    let deferredInstallPrompt;
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;});
+    window.cmInstallApp=async function(){
+      if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;}
+      else alert('📱 To install ColdMatrix:\\n\\n• Android: Browser menu (⋮) → Install app / Add to Home Screen\\n• iPhone: Share → Add to Home Screen\\n• Desktop Chrome/Edge: Use the install icon in the address bar.');
+    };
 
-      doc.setFillColor(...PRIMARY);
-      doc.rect(0, 0, 210, 8, 'F');
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(22);
-      doc.setTextColor(...PRIMARY);
-      doc.text("COLDMATRIX ADVANCED SOLUTIONS", 14, 25);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9);
-      doc.setTextColor(128, 128, 128);
-      doc.text("Startup Funding & Financial Modeling", 14, 30);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.setTextColor(...TEXT_DARK);
-      doc.text("FUNDING ESTIMATE REPORT", 200, 25, { align: "right" });
-      doc.setFont("helvetica", "normal");
-      doc.text(`Date: ${new Date().toLocaleDateString()}`, 200, 30, { align: "right" });
-      doc.text(`Ref ID: CM-${Math.floor(100000 + Math.random() * 900000)}`, 200, 35, { align: "right" });
-      doc.setDrawColor(226, 232, 240);
-      doc.setLineWidth(0.5);
-      doc.line(14, 40, 196, 40);
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(12);
-      doc.setTextColor(...PRIMARY);
-      doc.text("1. Business & Client Information", 14, 50);
-
-      const clientMeta = [
-        ["Client Name:", leadData.name, "Business Name:", calcData.bizName || '—'],
-        ["Email:", leadData.email, "Business Type:", calcData.bizType],
-        ["WhatsApp:", leadData.whatsapp, "Country:", leadData.country],
-        ["City:", leadData.city, "Currency:", calcData.currency]
-      ];
-
-      doc.autoTable({
-        startY: 54, body: clientMeta, theme: 'plain',
-        styles: { fontSize: 10, cellPadding: 2, textColor: TEXT_DARK },
-        columnStyles: { 0: { fontStyle: 'bold', cellWidth: 40 }, 2: { fontStyle: 'bold', cellWidth: 35 } },
-        margin: { left: 14 }
-      });
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(12);
-      doc.setTextColor(...PRIMARY);
-      doc.text("2. Startup Financial Metrics", 14, doc.lastAutoTable.finalY + 12);
-
-      const metrics = [
-        ["Parameter", "Value", "Notes"],
-        ["Total Startup Cost", calcData.startup, "One-time setup"],
-        ["Monthly Operating", calcData.monthly, "Recurring expenses"],
-        ["Working Capital", calcData.workingCapital, "Buffer reserve"],
-        ["Emergency/Reserve", calcData.reserve, "Contingency fund"],
-        ["Total Funding Required", calcData.totalRequired, "Capital needed"],
-        ["Available Capital", calcData.available, "Current resources"],
-        ["Gap / Surplus", calcData.gap, "Additional funding or surplus"]
-      ];
-
-      doc.autoTable({
-        startY: doc.lastAutoTable.finalY + 16,
-        head: [metrics[0]], body: metrics.slice(1),
-        theme: 'striped',
-        headStyles: { fillColor: PRIMARY, textColor: WHITE, fontStyle: 'bold' },
-        styles: { fontSize: 10, cellPadding: 4, textColor: TEXT_DARK },
-        columnStyles: { 0: { fontStyle: 'bold', cellWidth: 55 }, 1: { cellWidth: 55 }, 2: { cellWidth: 55 } },
-        margin: { left: 14, right: 14 }
-      });
-
-      doc.setFillColor(...PRIMARY);
-      doc.rect(0, 287, 210, 10, 'F');
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8);
-      doc.setTextColor(...WHITE);
-      doc.text("ColdMatrix Advanced Solutions © 2026 | Global Engineering Tools Infrastructure", 105, 293, { align: "center" });
-
-      doc.save(`ColdMatrix_Startup_Estimate_${leadData.name.replace(/\s+/g, '_')}.pdf`);
-    }
-
-    // INITIAL DEFAULTS
-    document.addEventListener("DOMContentLoaded", function() {
-      const defaults = {
-        capPersonal: 500000, capPartner: 300000, capInvestor: 200000, capBank: 500000,
-        setupRent: 50000, setupOffice: 100000, setupFactory: 200000, setupRenovation: 150000,
-        setupFurniture: 80000, opSalaries: 150000, opRent: 50000, opUtilities: 25000,
-        opInternet: 5000, opTransport: 15000, opMarketing: 20000, opSoftware: 8000,
-        opInsurance: 10000, opMisc: 12000, wcEmergency: 50000, revSales: 500000, revCOGS: 40
-      };
-      Object.keys(defaults).forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.value = defaults[id];
-      });
-      addEquipment();
-      addInventory();
+    document.addEventListener('DOMContentLoaded',function(){
+      addEquipment();addInventory();
+      const cogs=document.getElementById('revCOGS');if(cogs)cogs.value=40;
     });
   </script>
 
@@ -1336,7 +1373,7 @@ window.cmInstallApp = function(){
         "name": "How many months of working capital do I need?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most experts recommend 3-6 months. New businesses with no revenue history should aim for 6 months."
+          "text": "Choose a working-capital period based on ramp-up time, supplier terms, customer collections, seasonality and operating risk. Three to six months can be a planning scenario, not a universal rule."
         }
       },
       {
@@ -1344,7 +1381,7 @@ window.cmInstallApp = function(){
         "name": "Should I quit my job before starting a business?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ideally no. Keep your job until the business pays you a salary."
+          "text": "That decision depends on personal finances and business readiness. Avoid relying on optimistic forecasts; build a realistic cash reserve and transition plan."
         }
       },
       {
@@ -1384,15 +1421,62 @@ window.cmInstallApp = function(){
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+  /* Install bar intentionally retains the original compact styling. */
+
+  /* Startup calculator: consistent, readable silver-and-gold control system */
+  .card {
+    background: #E5E9EF !important;
+    background-image: none !important;
+    color: #172536 !important;
+    border-color: #C49A2C !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.9) !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .card h2, .field label { color: #172536 !important; }
+  .field input, .field select {
+    background: #F9FAFC !important;
+    color: #172536 !important;
+    border: 2px solid #C49A2C !important;
+    min-height: 48px;
+    box-shadow: inset 0 1px 2px rgba(20,38,58,.06);
+  }
+  .field input:focus, .field select:focus {
+    border-color: #E2B93B !important;
+    box-shadow: 0 0 0 3px rgba(212,175,55,.2) !important;
+  }
+  .field input::placeholder { color: #718096 !important; opacity: 1; }
+  .field select {
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M2 3 L11 11 L20 3' fill='none' stroke='%23B58A20' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important; background-position: right 14px center !important;
+    background-size: 22px 14px !important; padding-right: 48px !important;
+  }
+  .btn-calc {
+    background: linear-gradient(135deg,#FFE27A 0%,#D4AF37 48%,#B98512 100%) !important;
+    color: #101820 !important; border: 2px solid #F5D66B !important;
+    min-height: 68px; box-shadow: 0 6px 18px rgba(181,138,32,.28) !important;
+  }
+  .btn-calc:hover { filter: brightness(1.04); }
+  .btn-reset {
+    background: linear-gradient(135deg,#26394D,#142334) !important;
+    color: #F5D66B !important; border: 2px solid #C49A2C !important;
+  }
+  .btn-reset:hover { background: #30465D !important; }
+  .btn-add {
+    background: #F7F8FA !important; color: #172536 !important;
+    border: 2px dashed #B58A20 !important;
+  }
+  .row3 { grid-template-columns: minmax(0,1.4fr) minmax(90px,.65fr) minmax(120px,.9fr) minmax(92px,.55fr); gap: 10px; }
+  .result-item { background:#FFFFFF !important; border-color:#C49A2C !important; }
+  .result-item .val { color:#172536 !important; }
+  .result-item .lbl { color:#42536A !important; }
+  .result-item.highlight { background:#FFF8DF !important; }
+  #resultCard { background:#E5E9EF !important; background-image:none !important; }
+  .chart-wrap { background:#FFFFFF !important; }
+  .action-btn { min-height:48px; }
+  @media(max-width:600px) {
+    .row3 { grid-template-columns:1fr !important; }
+    .card { padding:20px 16px !important; }
+  }
 </style>
 
 <div id="cookie-notice">
