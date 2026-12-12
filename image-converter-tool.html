@@ -410,12 +410,13 @@
   </div>
 </nav>
 
-<div class="container">
+<div class="container tool-container">
   <a href="index.html#tools" class="back-link">← Back to Tools</a>
 
 <div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
 
-  <h1>🖼️ <span>ColdMatrix</span> Image Converter &amp; Resizer</h1>
+  <h1 class="image-tool-title">🖼️ Image Converter &amp; Resizer</h1>
+  <p class="subtitle image-tool-subtitle">Convert • resize • compress • batch-process JPG, PNG, WebP &amp; PDF.</p>
 <!-- ========================================== -->
 <!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
 <!-- ========================================== -->
@@ -454,7 +455,7 @@ h3 { margin-bottom: 16px !important; }
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
-<p class="subtitle">JPG · PNG · WebP · PDF — convert, resize, compress instantly.</p>
+
 
   <div class="share-tool-card">
     <div class="share-tool-title">Share Image Converter</div>
@@ -478,12 +479,12 @@ h3 { margin-bottom: 16px !important; }
       <button class="format-tab" data-format="application/pdf"><i class="fa-solid fa-file-pdf"></i> PDF<small>Document</small></button>
     </div>
 
-    <div style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:700;color:#0A0F14;margin-bottom:10px;">📤 UPLOAD IMAGE</div>
+    <div style="font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:700;color:#0A0F14;margin-bottom:10px;">📤 UPLOAD IMAGE(S) — SINGLE OR BATCH</div>
 
-    <div class="upload-area" id="dropArea">
-      <input type="file" id="fileInput" accept="image/*" style="display:none;">
+    <div class="upload-area" id="dropArea" role="button" tabindex="0" aria-label="Choose one or more images to convert">
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
       <i class="fas fa-cloud-upload-alt"></i>
-      <p>Tap here to upload an image<br><small>JPG, PNG, BMP, WebP, GIF — one at a time</small></p>
+      <p>Choose images to convert<br><small>Select up to 20 images • JPG, PNG, WebP, BMP or GIF</small></p>
     </div>
 
     <div class="original-preview" id="originalPreview">
@@ -502,15 +503,53 @@ h3 { margin-bottom: 16px !important; }
       <small style="color:#4a4d55;font-size:0.75rem;display:block;margin-bottom:14px;font-weight:600;">Enter only one dimension to maintain aspect ratio automatically.</small>
 
       <div class="field" id="qualityField">
-        <label>Compression / Size (%)</label>
-        <input type="number" id="quality" value="85" min="10" max="100">
-        <small style="color:#4a4d55;font-size:0.75rem;display:block;margin-top:4px;font-weight:600;">Lower % = smaller file size. Higher % = better quality.</small>
+        <label>Image quality (%)</label>
+        <input type="number" id="quality" value="85" min="10" max="100" step="1">
+        <small style="color:#4a4d55;font-size:0.75rem;display:block;margin-top:4px;font-weight:600;">Applies to JPG and WebP. PNG is lossless; this setting does not reduce PNG quality.</small>
       </div>
 
-      <div class="btn-stack">
-        <button class="btn-gold" id="convertBtn" onclick="convertImage()"><i class="fas fa-magic"></i> Convert &amp; Download</button>
-        <button class="btn-reset" onclick="window.location.reload()">↺ Reset / Choose Another Image</button>
+      <div class="grid-2">
+        <div class="field">
+          <label for="resizeMode">Resize behaviour</label>
+          <select id="resizeMode">
+            <option value="contain" selected>Fit inside (keep full image)</option>
+            <option value="cover">Fill dimensions (crop edges)</option>
+            <option value="stretch">Stretch to exact dimensions</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="backgroundColor">Canvas background</label>
+          <select id="backgroundColor">
+            <option value="transparent" selected>Transparent where supported</option>
+            <option value="#FFFFFF">White</option>
+            <option value="#000000">Black</option>
+          </select>
+        </div>
       </div>
+      <div class="field">
+        <label for="maxDimension">Maximum output dimension (px)</label>
+        <select id="maxDimension">
+          <option value="0">No extra limit (up to 12,000 px)</option>
+          <option value="4096">4,096 px</option>
+          <option value="2560">2,560 px</option>
+          <option value="1920">1,920 px</option>
+          <option value="1200">1,200 px</option>
+        </select>
+        <small style="color:#4a4d55;font-size:0.75rem;display:block;margin-top:4px;font-weight:600;">A safety limit can reduce very large images while preserving their proportions.</small>
+      </div>
+      <div class="batch-panel">
+        <div class="batch-heading"><i class="fas fa-layer-group"></i> Batch processing</div>
+        <p>Batch mode works with all four output choices above: JPG, PNG, WebP and PDF. Select up to 20 source images in one picker action, choose one output format, then apply the same resize and compression settings to every image. Each source produces its own converted file; processing is sequential to reduce peak memory use.</p>
+        <div class="batch-meta" id="batchMeta">No images selected · Maximum 20 images per batch</div>
+        <div class="conversion-status" id="conversionStatus" role="status" aria-live="polite" style="display:none;"></div>
+      </div>
+
+
+    </div>
+
+    <div class="btn-stack">
+      <button class="btn-gold" id="convertBtn" onclick="convertImage()"><i class="fas fa-magic"></i> Convert &amp; Download</button>
+      <button class="btn-reset" onclick="window.location.reload()">↺ Reset / Choose Another Image</button>
     </div>
 
     <div class="result-section" id="resultSection" style="display:none;">
@@ -533,6 +572,17 @@ h3 { margin-bottom: 16px !important; }
         <button class="action-btn wa" onclick="shareResult()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
         <button class="action-btn copy" onclick="copyToClipboard()"><i class="fas fa-copy"></i> Copy</button>
       </div>
+    </div>
+
+    <div class="batch-results" id="batchResults" style="display:none;">
+      <div class="batch-results-title"> <i class="fas fa-images"></i> Batch conversion results</div>
+      <div class="batch-summary" id="batchSummary" aria-live="polite"></div>
+      <div class="batch-result-list" id="batchResultList"></div>
+      <div class="batch-download-row">
+        <button type="button" class="batch-download-btn" id="downloadAllBtn"><i class="fas fa-download"></i> Download Batch ZIP</button>
+        <button type="button" class="batch-download-btn batch-share-btn" id="shareAllBtn"><i class="fas fa-share-alt"></i> Share Batch</button>
+      </div>
+      <small class="batch-note">Download Batch ZIP packages all successful outputs into one ZIP file. You can also download each result separately. Batch sharing depends on device and browser support; PDF batches contain one A4 PDF per source image.</small>
     </div>
 
     <div style="margin-top:20px;padding:14px;background:#FFFFFF;border:2px dashed var(--gold);border-radius:12px;text-align:center;color:#0A0F14;font-weight:600;font-size:0.85rem;">
@@ -568,14 +618,14 @@ h3 { margin-bottom: 16px !important; }
 
     <h3>Key Benefits of Using This Tool</h3>
     <ul>
-      <li><strong>100% Private:</strong> Files are processed locally in your browser. Nothing is uploaded, stored, or shared.</li>
+      <li><strong>Local image processing:</strong> Selected image files are processed in your browser and are not sent to a ColdMatrix image-processing server by this workflow.</li>
       <li><strong>No Sign-Up:</strong> Start converting immediately — no account or registration required.</li>
-      <li><strong>Fast Processing:</strong> No waiting for uploads or server queues. Results appear instantly.</li>
+      <li><strong>No processing upload:</strong> Conversion runs on your device without waiting for a remote image-processing queue; speed depends on image size and device capability.</li>
       <li><strong>Multi-Format Support:</strong> Convert between JPG, PNG, WebP, and PDF in one tool.</li>
       <li><strong>Smart Resizing:</strong> Enter width or height, and the aspect ratio is maintained automatically.</li>
       <li><strong>Compression Control:</strong> Adjust quality from 10% to 100% to balance file size and clarity.</li>
       <li><strong>Size Comparison:</strong> See the original and converted sizes to measure savings.</li>
-      <li><strong>Download &amp; Share:</strong> Export as JPG, PNG, or PDF, and share via WhatsApp.</li>
+      <li><strong>Download &amp; Share:</strong> Download individual results or use supported device sharing to attach converted files.</li>
     </ul>
 
     <h3>How to Use the Image Converter</h3>
@@ -617,11 +667,98 @@ h3 { margin-bottom: 16px !important; }
 
     <h3>Frequently Asked Questions</h3>
     <p><strong>Q: Is my image uploaded to a server?</strong><br>A: No. All processing happens locally in your browser. Your files never leave your device.</p>
-    <p><strong>Q: Can I convert multiple images at once?</strong><br>A: Currently, this tool processes one image at a time for maximum privacy and speed.</p>
+    <p><strong>Q: Can I convert multiple images at once?</strong><br>A: Yes. Select up to 20 images together in the file picker. Choose one output format (JPG, PNG, WebP or PDF); the same resize and quality settings are applied to each image. Processing runs one file at a time to manage memory.</p>
     <p><strong>Q: What is the best format for website images?</strong><br>A: WebP is the best for modern websites. JPG is a safe fallback for older browsers.</p>
     <p><strong>Q: Does resizing reduce quality?</strong><br>A: Minimal quality loss if you keep compression quality high (85% or above).</p>
     <p><strong>Q: Can I convert a PDF back to an image?</strong><br>A: This tool focuses on image-to-PDF conversion. For PDF-to-image, you may need a dedicated PDF tool.</p>
-    <p><strong>Q: Is the tool free?</strong><br>A: Yes, it's 100% free with no watermarks, no sign-up, and no limitations.</p>
+    <p><strong>Q: Is the tool free?</strong><br>A: Yes, it is free to use. Your device's memory, browser capabilities and the selected output settings determine the practical size of images that can be processed.</p>
+
+    <h3>Understanding Pixels, Dimensions and Aspect Ratio</h3>
+    <p>A digital image is a rectangular grid of pixels. Its dimensions are written as width × height, such as 2400 × 1600 pixels. The total pixel count is the width multiplied by the height. A 2400 × 1600 image contains 3,840,000 pixels, or about 3.84 megapixels. Pixel dimensions describe the image's digital detail; they do not by themselves specify a physical print size.</p>
+    <p>The aspect ratio is the relationship between width and height. A 2400 × 1600 image has a 3:2 ratio. A 1920 × 1080 image has a 16:9 ratio. Keeping the original ratio prevents stretching. When both output dimensions are entered, the resize mode determines how the image fits those dimensions.</p>
+    <ul>
+      <li><strong>Fit inside:</strong> Shows the entire image inside the requested canvas. It may leave unused space on two sides.</li>
+      <li><strong>Fill dimensions:</strong> Fills the complete canvas while preserving proportions. Parts outside the frame are cropped.</li>
+      <li><strong>Stretch:</strong> Forces the image to the exact width and height. This can distort circles, faces and other shapes if the ratio changes.</li>
+    </ul>
+
+    <h3>How Image Quality and Compression Work</h3>
+    <p>Compression describes how image data is represented to reduce storage or transfer size. JPEG and lossy WebP use quality settings that trade some image information for smaller files. A higher quality value generally retains more visual detail and produces a larger file, but the percentage is an encoder setting—not a promise of a particular file size or a universal visual-quality score.</p>
+    <p>PNG uses lossless compression. It can reduce file size without discarding pixel values, but a quality percentage does not control PNG's lossless compression in the same way it controls JPEG or lossy WebP. A PNG may remain larger than a JPEG or WebP, particularly for photographs. PNG is often appropriate for sharp graphics, screenshots and transparency.</p>
+    <p>Repeatedly opening and saving a lossy JPEG can accumulate compression damage if each save re-encodes the image. Keep an untouched original and perform edits from that original whenever possible. For a final web export, compare the result at its intended display size rather than judging only the file-size number.</p>
+
+    <h3>JPG, PNG, WebP and PDF: Technical Differences</h3>
+    <table class="edu-table">
+      <thead><tr><th>Format</th><th>Compression / transparency</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JPEG / JPG</strong></td><td>Usually lossy; no alpha transparency</td><td>Photographs, product images and broad compatibility</td></tr>
+        <tr><td><strong>PNG</strong></td><td>Lossless; supports alpha transparency</td><td>Logos, interface captures, diagrams and crisp text</td></tr>
+        <tr><td><strong>WebP</strong></td><td>Supports lossy and lossless encoding; supports transparency</td><td>Modern websites and smaller web image delivery</td></tr>
+        <tr><td><strong>PDF</strong></td><td>Document container; can contain raster images</td><td>Sharing a fixed-page image document or printable image</td></tr>
+      </tbody>
+    </table>
+    <p>Changing a file extension does not convert its format. A valid PDF must contain a PDF document structure, page objects and embedded image or other page content. This tool creates an actual single-page PDF for each selected image when PDF is chosen; it does not merely rename a JPEG file.</p>
+
+    <h3>Transparency and Background Colour</h3>
+    <p>Transparency is stored as an alpha channel: each pixel can have an opacity value in addition to its colour. PNG and WebP can preserve transparency. JPEG cannot. When converting a transparent image to JPEG or PDF, transparent areas must be placed over a solid background because those formats do not preserve the same transparent pixels. Choose a white or black background when a predictable appearance is important.</p>
+    <p>If a transparent PNG is converted to WebP, choose the transparent background option to retain transparent areas. If you choose a solid background, those transparent areas are intentionally flattened. Always inspect the preview against both light and dark backgrounds when preparing logos or product cut-outs.</p>
+
+    <h3>Resolution, DPI and Print Size</h3>
+    <p>Pixels are the actual samples in a digital image. DPI (dots per inch) is a printer-output term; PPI (pixels per inch) describes how many image pixels are placed in each inch of a digital or print layout. For a given pixel width, increasing the print PPI reduces the physical print width. For example, a 3000-pixel-wide image placed at 300 pixels per inch spans 10 inches across before any printer margins are considered.</p>
+    <p>Resizing this tool changes pixel dimensions. It does not certify print sharpness, create missing detail or guarantee a particular print result. Enlarging a small image creates interpolated pixels; it cannot recover original detail that was never captured. For print work, confirm the required pixel dimensions and output specifications with the print provider.</p>
+
+    <h3>Choosing Practical Image Sizes</h3>
+    <p>There is no single correct pixel size for every website or social platform. Requirements change, and a platform may resize or recompress uploads. Start with the destination's current published specifications. For a responsive website, prepare appropriately sized versions for the actual display widths rather than sending a very large original to every screen. For product catalogues, use consistent dimensions and framing so products appear uniform.</p>
+    <ul>
+      <li><strong>Website hero or banner:</strong> Use dimensions suited to the largest intended display and provide smaller responsive variants where possible.</li>
+      <li><strong>Product catalogue:</strong> Keep aspect ratio, background and framing consistent across the collection.</li>
+      <li><strong>Profile image:</strong> Check the platform's current square or circular crop guidance before exporting.</li>
+      <li><strong>Email attachment:</strong> Reduce pixel dimensions when the recipient does not need the full-resolution original.</li>
+      <li><strong>Print:</strong> Work from the highest-quality original and confirm the print provider's required dimensions and colour profile.</li>
+    </ul>
+
+    <h3>Batch Conversion: How It Works</h3>
+    <p>Batch processing applies one shared set of output settings to several selected images. Choose up to 20 files in one upload-picker action, select JPG, PNG, WebP or PDF as the single target format for the batch, set resize dimensions and quality where available, then start conversion. Each file is processed sequentially, which reduces the peak memory demand compared with decoding many large images at once. Each successful output is listed with its original and converted file sizes and its own download action.</p>
+    <p>Batch conversion creates one separate output file for each selected image. The Download Batch ZIP action packages those outputs into one ZIP archive without recompressing the image files. When PDF is selected, each source image becomes its own single-page A4 PDF and all successful PDFs are included in the batch ZIP. On compatible devices, the batch sharing action can pass multiple output files to the operating system's share sheet; if the browser does not support file sharing, download the ZIP and attach it manually in the app you use.</p>
+    <p>For reliable batch work, select a manageable group, especially on phones with limited memory. Large photographs can require substantially more working memory than their compressed file size suggests because the browser decodes them into pixel buffers. If a batch fails, reduce the number of files or process the largest images individually.</p>
+
+    <h3>File Size: What the Comparison Means</h3>
+    <p>The comparison reports the original file's byte size and the converted output's byte size. A positive saving means the output is smaller. A negative saving means the output is larger. A larger file is not necessarily a failure: converting a JPEG photograph to PNG can increase file size because PNG preserves pixel data without JPEG-style lossy compression.</p>
+    <p>File size is affected by pixel dimensions, image content, colour variation, transparency, encoder implementation and quality settings. A photograph with fine texture can compress differently from a flat illustration of the same dimensions. Compare both file size and visual quality before choosing a final export.</p>
+
+    <h3>Browser Processing, Privacy and File Safety</h3>
+    <p>Image decoding, resizing and encoding are performed locally in the browser using browser image and canvas capabilities. The selected image files are not sent to a ColdMatrix image-processing server by this conversion workflow. The page itself still loads website resources and may use normal site services such as hosting, analytics or consent-related resources according to the site's policies.</p>
+    <p>Local processing is not the same as a guarantee that every file is safe or that every browser can process every format. Only select files you trust. Keep backups of important originals. The browser may not support every camera RAW format, HEIC/HEIF variant, animated image behaviour or unusual colour profile. Animated GIF input is decoded as a browser image and this tool exports a still frame, not the original animation.</p>
+    <p>Some image formats carry metadata such as camera model, capture time, GPS coordinates, orientation and editing information. Canvas-based conversion generally creates a new raster output and does not preserve the original metadata. If you need metadata for professional, archival or legal purposes, retain the original file and use a dedicated metadata workflow.</p>
+
+    <h3>Common Problems and How to Resolve Them</h3>
+    <ul>
+      <li><strong>File will not open:</strong> Confirm that the browser supports the image format. Try exporting the source from its original app as JPG or PNG.</li>
+      <li><strong>Conversion appears stuck:</strong> Very large images can take time or exceed device memory. Try a smaller image or lower maximum dimension.</li>
+      <li><strong>Transparent area turns white:</strong> Confirm that the selected output format supports transparency and that the background option is set to transparent.</li>
+      <li><strong>Output looks stretched:</strong> Use Fit inside or Fill dimensions rather than Stretch, and enter only one dimension if you want the original aspect ratio.</li>
+      <li><strong>Output is larger:</strong> Try WebP or JPEG for photographs, reduce pixel dimensions, or adjust lossy quality. PNG is not designed to make every photograph smaller.</li>
+      <li><strong>PDF does not open:</strong> Download the generated PDF again and open it with a current PDF reader. Do not rename an image file to .pdf.</li>
+      <li><strong>Sharing does not attach the file:</strong> Use the device share sheet when available, or download the converted file and attach it manually.</li>
+    </ul>
+
+    <h3>Worked Examples</h3>
+    <p><strong>Example 1 — preparing a website photograph:</strong> An original photograph is 4000 × 3000 pixels and 5 MB. If the intended display area is no wider than 1600 pixels, set the width to 1600 and leave height blank. The tool calculates the proportional height as 1200 pixels. Exporting as WebP at a visually acceptable quality may reduce file size; inspect the image before publishing.</p>
+    <p><strong>Example 2 — preserving a logo:</strong> A logo has transparent margins and crisp lettering. Keep PNG or use transparent WebP where supported. Do not choose JPEG if the transparent background must remain transparent, because JPEG requires a solid background.</p>
+    <p><strong>Example 3 — preparing an email attachment:</strong> A 6000 × 4000 image is unnecessarily large for an email preview. Resize it to a width appropriate for the recipient's use, then compare JPEG or WebP output size and visual quality. Keep the full-resolution original separately.</p>
+    <p><strong>Example 4 — converting a group of product photos:</strong> Select a set of product images, choose the same output format and dimensions, and process them as a batch. Review each result because source photos may have different aspect ratios, lighting and framing. A shared setting does not guarantee identical visual composition.</p>
+
+    <h3>Frequently Asked Questions — Advanced</h3>
+    <p><strong>Q: Can I convert many images together?</strong><br>A: Yes. Select up to 20 images in one file-picker action. Choose JPG, PNG, WebP or PDF before converting; the selected output format and shared resize settings apply to every selected image. Each image gets its own result and download.</p>
+    <p><strong>Q: Does batch processing create a ZIP file?</strong><br>A: Yes. Download Batch ZIP packages the successful converted files into one ZIP archive. You can also download each result separately or use supported device sharing.</p>
+    <p><strong>Q: Does WebP support transparency?</strong><br>A: Yes. WebP supports transparency. Choose the transparent background setting to preserve transparent areas when the source image contains them.</p>
+    <p><strong>Q: Why is PNG sometimes larger than JPG?</strong><br>A: PNG uses lossless compression and is often larger for photographs. JPEG discards some image information to reduce file size.</p>
+    <p><strong>Q: Does a quality setting of 85 mean 85% visual quality?</strong><br>A: No. It is an encoder quality parameter. It does not represent a calibrated visual-quality score or guarantee a specific file size.</p>
+    <p><strong>Q: Can I enlarge a low-resolution image without losing quality?</strong><br>A: Enlarging increases pixel dimensions but cannot restore detail absent from the original. Upscaling may look softer or pixelated.</p>
+    <p><strong>Q: Will my EXIF and GPS metadata remain?</strong><br>A: Canvas-based conversion creates a new image and does not preserve the original file's metadata. Keep the original if metadata is important.</p>
+    <p><strong>Q: Does this tool preserve animated GIFs?</strong><br>A: No. Browser image decoding generally provides a still image frame for this workflow. Use a dedicated animation converter when you need to preserve all frames.</p>
+    <p><strong>Q: Can I convert HEIC or camera RAW files?</strong><br>A: Support depends on the browser and operating system. If the file cannot be decoded, export it to a supported format such as JPG or PNG first.</p>
+    <p><strong>Q: What happens if a file is too large?</strong><br>A: Browser memory and canvas limits vary by device. The tool checks dimensions and reports processing errors; reduce the output dimensions or process fewer files at once.</p>
 
     <h3>Why Choose ColdMatrix Image Converter?</h3>
     <p>Unlike many online converters that upload your images to their servers, ColdMatrix keeps everything on your device. This means maximum privacy, instant processing, and no risk of data leaks. Combined with a beautiful, executive-grade interface, it's the perfect tool for professionals who need fast, reliable image handling.</p>
@@ -717,170 +854,462 @@ h3 { margin-bottom: 16px !important; }
 
 <script>
     let currentFile = null, currentBlob = null, currentUrl = null, selectedFormat = 'image/jpeg';
-    let originalFile = null;
+    let originalFile = null, selectedFiles = [], batchOutputs = [];
+    const MAX_BATCH_FILES = 20, MAX_FILE_BYTES = 50 * 1024 * 1024;
+    const MAX_DIMENSION = 12000, MAX_PIXELS = 40000000;
+    const $ = id => document.getElementById(id);
 
-    document.getElementById('formatTabs').addEventListener('click', function(e) {
+    function revokeOutputUrls() {
+        batchOutputs.forEach(item => { if (item.url) URL.revokeObjectURL(item.url); });
+        batchOutputs = [];
+        currentUrl = null;
+        currentBlob = null;
+    }
+
+    $('formatTabs').addEventListener('click', function(e) {
         const tab = e.target.closest('.format-tab');
         if (!tab) return;
-        document.querySelectorAll('.format-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.format-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-pressed', 'false');
+        });
         tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
         selectedFormat = tab.dataset.format;
-        document.getElementById('qualityField').style.display = selectedFormat === 'application/pdf' ? 'none' : 'block';
+        $('qualityField').style.display = selectedFormat === 'application/pdf' || selectedFormat === 'image/png' ? 'none' : 'block';
+        $('backgroundColor').disabled = selectedFormat === 'image/jpeg' || selectedFormat === 'application/pdf';
+    });
+    document.querySelectorAll('.format-tab').forEach(t => t.setAttribute('aria-pressed', t.classList.contains('active') ? 'true' : 'false'));
+
+    const dropArea = $('dropArea');
+    const fileInput = $('fileInput');
+    dropArea.addEventListener('click', () => fileInput.click());
+    dropArea.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+    dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('drag-active'); });
+    dropArea.addEventListener('dragleave', () => dropArea.classList.remove('drag-active'));
+    dropArea.addEventListener('drop', e => {
+        e.preventDefault();
+        dropArea.classList.remove('drag-active');
+        if (e.dataTransfer && e.dataTransfer.files) handleFiles(Array.from(e.dataTransfer.files));
+    });
+    fileInput.addEventListener('change', e => {
+        handleFiles(Array.from(e.target.files || []));
+        fileInput.value = '';
     });
 
-    const dropArea = document.getElementById('dropArea');
-    const fileInput = document.getElementById('fileInput');
-    dropArea.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
-
-    function handleFile(file) {
-        if (!file || !file.type.startsWith('image/')) return;
-        currentFile = file;
-        originalFile = file;
-        currentBlob = null;
-        currentUrl = null;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            document.getElementById('previewOriginal').src = e.target.result;
-            document.getElementById('originalPreview').style.display = 'block';
+    function handleFiles(files) {
+        const imageFiles = files.filter(f => f && (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|svg|tiff?)$/i.test(f.name)));
+        if (!imageFiles.length) {
+            setStatus('Choose a supported image file. Some formats depend on browser support.', true);
+            return;
+        }
+        if (imageFiles.length > MAX_BATCH_FILES) {
+            setStatus('Please select no more than ' + MAX_BATCH_FILES + ' images in one batch.', true);
+            return;
+        }
+        const tooLarge = imageFiles.find(f => f.size > MAX_FILE_BYTES);
+        if (tooLarge) {
+            setStatus('"' + tooLarge.name + '" is larger than the 50 MB per-file limit. Choose a smaller file.', true);
+            return;
+        }
+        revokeOutputUrls();
+        selectedFiles = imageFiles;
+        currentFile = originalFile = imageFiles[0];
+        $('batchMeta').textContent = imageFiles.length + ' image' + (imageFiles.length === 1 ? '' : 's') + ' selected · ' +
+            formatBytes(imageFiles.reduce((sum, f) => sum + f.size, 0)) + ' total';
+        $('previewOriginal').src = URL.createObjectURL(currentFile);
+        $('previewOriginal').onload = function() {
+            URL.revokeObjectURL(this.src);
+            this.onload = null;
         };
-        reader.readAsDataURL(file);
-        document.getElementById('previewOriginalSize').textContent = formatBytes(file.size);
-        document.getElementById('optionsSection').style.display = 'block';
-        document.getElementById('resultSection').style.display = 'none';
+        $('originalPreview').style.display = 'block';
+        $('previewOriginalSize').textContent = formatBytes(currentFile.size) + ' · ' + imageFiles.length + ' file(s) selected';
+        $('optionsSection').style.display = 'block';
+        $('resultSection').style.display = 'none';
+        $('batchResults').style.display = 'none';
+        setStatus('Ready. Choose your output settings, then convert ' + imageFiles.length + ' image(s).', false);
+    }
+
+    function setStatus(message, isError) {
+        const el = $('conversionStatus');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.toggle('status-error', !!isError);
+        el.style.display = 'block';
+    }
+
+    function loadImage(file) {
+        return new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                if (!img.naturalWidth || !img.naturalHeight) reject(new Error('The image has no readable pixel dimensions.'));
+                else resolve(img);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                reject(new Error('This image format could not be decoded by your browser. Try exporting it as JPG or PNG.'));
+            };
+            img.src = url;
+        });
+    }
+
+    function canvasToBlob(canvas, type, quality) {
+        return new Promise((resolve, reject) => {
+            try {
+                canvas.toBlob(blob => {
+                    if (!blob) return reject(new Error('The browser could not encode this image. Try smaller dimensions or another format.'));
+                    if (type && blob.type && blob.type !== type) return reject(new Error(type.split('/')[1].toUpperCase() + ' encoding is not supported by this browser.'));
+                    resolve(blob);
+                }, type, quality);
+            } catch (err) { reject(err); }
+        });
+    }
+
+    function buildPdfFromJpeg(jpegBytes, imageWidth, imageHeight) {
+        const portrait = imageHeight >= imageWidth;
+        const pageW = portrait ? 595.28 : 841.89, pageH = portrait ? 841.89 : 595.28, margin = 24;
+        const scale = Math.min((pageW - margin * 2) / imageWidth, (pageH - margin * 2) / imageHeight);
+        const drawW = imageWidth * scale, drawH = imageHeight * scale;
+        const x = (pageW - drawW) / 2, y = (pageH - drawH) / 2;
+        const content = new TextEncoder().encode(
+            'q\n' + drawW.toFixed(3) + ' 0 0 ' + drawH.toFixed(3) + ' ' + x.toFixed(3) + ' ' + y.toFixed(3) +
+            ' cm\n/Im0 Do\nQ\n'
+        );
+        const enc = s => new TextEncoder().encode(s);
+        const chunks = [enc('%PDF-1.4\n%CM01\n')];
+        const offsets = [0];
+        let byteLength = chunks[0].length;
+        function addObject(number, parts) {
+            offsets[number] = byteLength;
+            const all = [enc(number + ' 0 obj\n'), ...parts, enc('\nendobj\n')];
+            all.forEach(part => { chunks.push(part); byteLength += part.length; });
+        }
+        addObject(1, [enc('<< /Type /Catalog /Pages 2 0 R >>')]);
+        addObject(2, [enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>')]);
+        addObject(3, [enc('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW + ' ' + pageH +
+            '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>')]);
+        addObject(4, [
+            enc('<< /Type /XObject /Subtype /Image /Width ' + imageWidth + ' /Height ' + imageHeight +
+                ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\nstream\n'),
+            jpegBytes, enc('\nendstream')
+        ]);
+        addObject(5, [enc('<< /Length ' + content.length + ' >>\nstream\n'), content, enc('endstream')]);
+        const xrefOffset = byteLength;
+        let xref = 'xref\n0 6\n0000000000 65535 f \n';
+        for (let i = 1; i <= 5; i++) xref += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+        xref += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF';
+        chunks.push(enc(xref));
+        return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    async function renderOne(file, settings) {
+        const img = await loadImage(file);
+        const sourceW = img.naturalWidth, sourceH = img.naturalHeight;
+        let outW = settings.targetW || sourceW, outH = settings.targetH || sourceH;
+        if (settings.targetW && !settings.targetH) outH = Math.max(1, Math.round(outW * sourceH / sourceW));
+        if (settings.targetH && !settings.targetW) outW = Math.max(1, Math.round(outH * sourceW / sourceH));
+        if (settings.maxDimension && Math.max(outW, outH) > settings.maxDimension) {
+            const factor = settings.maxDimension / Math.max(outW, outH);
+            outW = Math.max(1, Math.round(outW * factor));
+            outH = Math.max(1, Math.round(outH * factor));
+        }
+        if (Math.max(outW, outH) > MAX_DIMENSION || outW * outH > MAX_PIXELS) {
+            throw new Error('Requested output is too large for reliable browser processing. Reduce the dimensions or use the maximum-dimension setting.');
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = outW; canvas.height = outH;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) throw new Error('Canvas processing is unavailable in this browser.');
+        if (settings.background !== 'transparent' || settings.format === 'image/jpeg' || settings.format === 'application/pdf') {
+            ctx.fillStyle = settings.background === 'transparent' ? '#FFFFFF' : settings.background;
+            ctx.fillRect(0, 0, outW, outH);
+        }
+        if (settings.resizeMode === 'stretch') {
+            ctx.drawImage(img, 0, 0, outW, outH);
+        } else {
+            const scale = settings.resizeMode === 'cover' ? Math.max(outW / sourceW, outH / sourceH) : Math.min(outW / sourceW, outH / sourceH);
+            const dw = sourceW * scale, dh = sourceH * scale;
+            ctx.drawImage(img, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+        }
+
+        let blob, outputType = settings.format;
+        if (settings.format === 'application/pdf') {
+            const pdfCanvas = document.createElement('canvas');
+            pdfCanvas.width = outW; pdfCanvas.height = outH;
+            const pdfCtx = pdfCanvas.getContext('2d');
+            pdfCtx.fillStyle = settings.background === 'transparent' ? '#FFFFFF' : settings.background;
+            pdfCtx.fillRect(0, 0, outW, outH);
+            pdfCtx.drawImage(canvas, 0, 0);
+            const jpeg = await canvasToBlob(pdfCanvas, 'image/jpeg', 0.92);
+            blob = buildPdfFromJpeg(new Uint8Array(await jpeg.arrayBuffer()), outW, outH);
+            outputType = 'application/pdf';
+        } else {
+            blob = await canvasToBlob(canvas, settings.format, settings.quality);
+            if (!blob.type || blob.type !== settings.format) throw new Error('The browser returned an unexpected output format. No file was downloaded.');
+        }
+        return { file, blob, url: URL.createObjectURL(blob), outputType, width: outW, height: outH,
+            outputName: file.name.replace(/\.[^/.]+$/, '') + '_converted.' + (outputType === 'application/pdf' ? 'pdf' : outputType === 'image/jpeg' ? 'jpg' : outputType.split('/')[1]) };
+    }
+
+    function readSettings() {
+        const wRaw = $('resizeW').value.trim(), hRaw = $('resizeH').value.trim();
+        const targetW = wRaw ? Number(wRaw) : null, targetH = hRaw ? Number(hRaw) : null;
+        if ((targetW !== null && (!Number.isInteger(targetW) || targetW < 1)) ||
+            (targetH !== null && (!Number.isInteger(targetH) || targetH < 1))) {
+            throw new Error('Enter whole-number pixel dimensions greater than zero.');
+        }
+        if (targetW && targetW > MAX_DIMENSION || targetH && targetH > MAX_DIMENSION) {
+            throw new Error('Width and height cannot exceed ' + MAX_DIMENSION.toLocaleString() + ' pixels.');
+        }
+        const q = Number($('quality').value);
+        if (!Number.isFinite(q) || q < 10 || q > 100) throw new Error('Image quality must be between 10 and 100.');
+        return { format: selectedFormat, quality: q / 100, targetW, targetH,
+            resizeMode: $('resizeMode').value, background: $('backgroundColor').value,
+            maxDimension: Number($('maxDimension').value) || 0 };
     }
 
     async function convertImage() {
-        if (!originalFile) return;
-        const btn = document.getElementById('convertBtn');
+        if (!selectedFiles.length) {
+            setStatus('Please upload at least one image before converting. You can select up to 20 images for batch processing.', true);
+            $('conversionStatus').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            $('dropArea').focus();
+            return;
+        }
+        const btn = $('convertBtn');
+        let settings;
+        try { settings = readSettings(); } catch (err) { setStatus(err.message, true); return; }
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Converting...';
+        const outputs = [], failures = [];
+        revokeOutputUrls();
+        $('resultSection').style.display = 'none';
+        $('batchResults').style.display = 'none';
+        try {
+            for (let i = 0; i < selectedFiles.length; i++) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing ' + (i + 1) + ' of ' + selectedFiles.length + '...';
+                setStatus('Processing ' + selectedFiles[i].name + ' (' + (i + 1) + '/' + selectedFiles.length + ')', false);
+                try {
+                    const output = await renderOne(selectedFiles[i], settings);
+                    outputs.push(output);
+                } catch (fileError) {
+                    failures.push({ file: selectedFiles[i], message: fileError && fileError.message ? fileError.message : 'Unsupported or unreadable image.' });
+                }
+            }
+            if (!outputs.length) throw new Error(failures.length ? failures[0].file.name + ': ' + failures[0].message : 'No images could be converted.');
+            batchOutputs = outputs;
+            const first = outputs[0];
+            currentFile = originalFile = first.file;
+            currentBlob = first.blob;
+            currentUrl = first.url;
+            $('resultSection').style.display = 'block';
+            const convImg = $('previewConverted');
+            if (first.outputType !== 'application/pdf') {
+                convImg.src = first.url;
+                convImg.style.display = 'block';
+                $('convertedPlaceholder').style.display = 'none';
+            } else {
+                convImg.style.display = 'none';
+                $('convertedPlaceholder').style.display = 'block';
+                $('convertedPlaceholder').textContent = 'PDF ready · ' + first.width + ' × ' + first.height + ' px image on an A4 page';
+            }
+            $('previewConvertedSize').textContent = formatBytes(first.blob.size);
+            $('origSizeDisplay').textContent = formatBytes(first.file.size);
+            $('convSizeDisplay').textContent = formatBytes(first.blob.size);
+            const saved = (1 - first.blob.size / first.file.size) * 100;
+            $('savedDisplay').textContent = saved > 0 ? 'Saved ' + saved.toFixed(1) + '%' : saved < 0 ? 'Output is ' + Math.abs(saved).toFixed(1) + '% larger' : 'Same file size';
+            $('sizeCompare').style.display = 'block';
+            $('actionButtons').style.display = 'grid';
+            if (outputs.length > 1 || failures.length) renderBatchResults(outputs, failures);
+            setStatus(outputs.length + ' converted successfully' + (failures.length ? '; ' + failures.length + ' file(s) could not be processed. See the batch list for details.' : '.'), failures.length > 0);
+            $('resultSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) {
+            outputs.forEach(item => { if (item.url) URL.revokeObjectURL(item.url); });
+            batchOutputs = [];
+            setStatus('Conversion stopped: ' + (err && err.message ? err.message : 'Unexpected processing error.') +
+                ' Your original files have not been changed.', true);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-magic"></i> Convert &amp; Download';
+        }
+    }
 
-        const format = selectedFormat;
-        const quality = parseInt(document.getElementById('quality').value) / 100;
-        const targetW = parseInt(document.getElementById('resizeW').value) || null;
-        const targetH = parseInt(document.getElementById('resizeH').value) || null;
-
-        const img = new Image();
-        const reader = new FileReader();
-        await new Promise((resolve) => {
-            reader.onload = (e) => { img.src = e.target.result; };
-            reader.readAsDataURL(originalFile);
-            img.onload = resolve;
+    function renderBatchResults(outputs, failures = []) {
+        $('batchResults').style.display = 'block';
+        $('batchSummary').textContent = outputs.length + ' files ready · ' +
+            formatBytes(outputs.reduce((sum, item) => sum + item.blob.size, 0)) + ' combined output size' +
+            (failures.length ? ' · ' + failures.length + ' failed' : '');
+        const list = $('batchResultList');
+        list.replaceChildren();
+        outputs.forEach((item, index) => {
+            const row = document.createElement('div');
+            row.className = 'batch-result-item';
+            const info = document.createElement('div');
+            info.className = 'batch-result-info';
+            const name = document.createElement('strong');
+            name.textContent = item.outputName;
+            const detail = document.createElement('small');
+            detail.textContent = formatBytes(item.file.size) + ' → ' + formatBytes(item.blob.size) + ' · ' + item.width + ' × ' + item.height + ' px';
+            info.append(name, detail);
+            const button = document.createElement('button');
+            button.type = 'button'; button.className = 'batch-item-download'; button.textContent = 'Download';
+            button.addEventListener('click', () => downloadOutput(item));
+            row.append(info, button);
+            list.appendChild(row);
         });
-
-        let canvasW = targetW || img.naturalWidth;
-        let canvasH = targetH || img.naturalHeight;
-        if (targetW && !targetH) canvasH = Math.round(targetW / img.naturalWidth * img.naturalHeight);
-        else if (targetH && !targetW) canvasW = Math.round(targetH / img.naturalHeight * img.naturalWidth);
-
-        const canvas = document.createElement('canvas');
-        canvas.width = canvasW;
-        canvas.height = canvasH;
-        const ctx = canvas.getContext('2d');
-        if (format !== 'image/png') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-        const scale = Math.min(canvasW / img.naturalWidth, canvasH / img.naturalHeight);
-        const dw = Math.round(img.naturalWidth * scale);
-        const dh = Math.round(img.naturalHeight * scale);
-        const dx = Math.round((canvasW - dw) / 2);
-        const dy = Math.round((canvasH - dh) / 2);
-        ctx.drawImage(img, dx, dy, dw, dh);
-
-        let blob;
-        if (format === 'application/pdf') {
-            const pdfCanvas = document.createElement('canvas');
-            pdfCanvas.width = canvasW;
-            pdfCanvas.height = canvasH;
-            const pdfCtx = pdfCanvas.getContext('2d');
-            pdfCtx.fillStyle = '#FFFFFF';
-            pdfCtx.fillRect(0, 0, pdfCanvas.width, pdfCanvas.height);
-            pdfCtx.drawImage(canvas, 0, 0);
-            blob = await new Promise(resolve => pdfCanvas.toBlob(resolve, 'image/jpeg', 0.92));
-        } else {
-            blob = await new Promise(resolve => canvas.toBlob(resolve, format, quality));
-        }
-        currentBlob = blob;
-        currentUrl = URL.createObjectURL(blob);
-
-        document.getElementById('resultSection').style.display = 'block';
-        const convImg = document.getElementById('previewConverted');
-        if (format !== 'application/pdf') {
-            convImg.src = currentUrl;
-            convImg.style.display = 'block';
-            document.getElementById('convertedPlaceholder').style.display = 'none';
-        } else {
-            convImg.style.display = 'none';
-            document.getElementById('convertedPlaceholder').style.display = 'block';
-            document.getElementById('convertedPlaceholder').textContent = '📄 PDF ready for download';
-        }
-        document.getElementById('previewConvertedSize').textContent = formatBytes(blob.size);
-
-        document.getElementById('origSizeDisplay').textContent = formatBytes(originalFile.size);
-        document.getElementById('convSizeDisplay').textContent = formatBytes(blob.size);
-        const saved = ((1 - blob.size / originalFile.size) * 100).toFixed(1);
-        document.getElementById('savedDisplay').textContent = saved > 0 ? `Saved ${saved}%` : 'No additional compression possible';
-        document.getElementById('sizeCompare').style.display = 'block';
-        document.getElementById('actionButtons').style.display = 'grid';
-
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-magic"></i> Convert & Download';
-        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        failures.forEach(failure => {
+            const row = document.createElement('div');
+            row.className = 'batch-result-item batch-failed-item';
+            const info = document.createElement('div');
+            info.className = 'batch-result-info';
+            const name = document.createElement('strong');
+            name.textContent = failure.file.name;
+            const detail = document.createElement('small');
+            detail.textContent = 'Not converted: ' + failure.message;
+            info.append(name, detail);
+            row.append(info);
+            list.appendChild(row);
+        });
     }
 
-    function downloadImage() {
-        if (!currentUrl) return;
-        const ext = selectedFormat === 'application/pdf' ? 'pdf' : selectedFormat.split('/')[1];
+    function downloadOutput(item) {
+        if (!item || !item.url) return;
         const a = document.createElement('a');
-        a.href = currentUrl;
-        a.download = (originalFile.name.replace(/\.[^/.]+$/, '')) + '_converted.' + ext;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = item.url; a.download = item.outputName;
+        document.body.appendChild(a); a.click(); a.remove();
     }
-    function shareResult() {
-        window.open('https://wa.me/?text=' + encodeURIComponent("🖼️ Image converted with ColdMatrix Tools!\n\n🔗 https://coldmatrixtools.com/image-converter-tool.html"));
+    function downloadImage() { downloadOutput(batchOutputs[0]); }
+    function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+            crc ^= bytes[i];
+            for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+    async function buildZipBlob(items) {
+        const encoder = new TextEncoder();
+        const localParts = [], centralParts = [];
+        let offset = 0;
+        const now = new Date();
+        const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+        const dosDate = ((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+        const put16 = (view, at, value) => view.setUint16(at, value, true);
+        const put32 = (view, at, value) => view.setUint32(at, value >>> 0, true);
+        for (const item of items) {
+            const name = encoder.encode(item.outputName);
+            const data = new Uint8Array(await item.blob.arrayBuffer());
+            const crc = crc32(data);
+            const local = new Uint8Array(30 + name.length);
+            const lv = new DataView(local.buffer);
+            put32(lv, 0, 0x04034b50); put16(lv, 4, 20); put16(lv, 6, 0x0800);
+            put16(lv, 8, 0); put16(lv, 10, dosTime); put16(lv, 12, dosDate);
+            put32(lv, 14, crc); put32(lv, 18, data.length); put32(lv, 22, data.length);
+            put16(lv, 26, name.length); put16(lv, 28, 0); local.set(name, 30);
+            localParts.push(local, data);
+            const central = new Uint8Array(46 + name.length);
+            const cv = new DataView(central.buffer);
+            put32(cv, 0, 0x02014b50); put16(cv, 4, 20); put16(cv, 6, 20);
+            put16(cv, 8, 0x0800); put16(cv, 10, 0); put16(cv, 12, dosTime); put16(cv, 14, dosDate);
+            put32(cv, 16, crc); put32(cv, 20, data.length); put32(cv, 24, data.length);
+            put16(cv, 28, name.length); put16(cv, 30, 0); put16(cv, 32, 0);
+            put16(cv, 34, 0); put16(cv, 36, 0); put32(cv, 38, 0); put32(cv, 42, offset);
+            central.set(name, 46); centralParts.push(central);
+            offset += local.length + data.length;
+        }
+        const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+        const end = new Uint8Array(22), ev = new DataView(end.buffer);
+        put32(ev, 0, 0x06054b50); put16(ev, 4, 0); put16(ev, 6, 0);
+        put16(ev, 8, items.length); put16(ev, 10, items.length);
+        put32(ev, 12, centralSize); put32(ev, 16, offset); put16(ev, 20, 0);
+        return new Blob([...localParts, ...centralParts, end], { type: 'application/zip' });
+    }
+    async function downloadAllResults() {
+        if (!batchOutputs.length) return;
+        const totalBytes = batchOutputs.reduce((sum, item) => sum + item.blob.size, 0);
+        if (totalBytes > 120 * 1024 * 1024) {
+            alert('This batch is larger than 120 MB. To avoid excessive browser memory use, download the files individually from the results list.');
+            return;
+        }
+        const button = $('downloadAllBtn');
+        button.disabled = true;
+        button.textContent = 'Preparing ZIP...';
+        try {
+            const zip = await buildZipBlob(batchOutputs);
+            const url = URL.createObjectURL(zip);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'coldmatrix-image-conversion-batch.zip';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 30000);
+        } catch (err) {
+            alert('The ZIP could not be created on this device. Use the individual Download buttons instead.');
+        } finally {
+            button.disabled = false;
+            button.innerHTML = '<i class="fas fa-download"></i> Download Batch ZIP';
+        }
+    }
+    async function shareFiles(items) {
+        const files = items.map(item => new File([item.blob], item.outputName, { type: item.blob.type }));
+        if (navigator.share && navigator.canShare && navigator.canShare({ files })) {
+            try { await navigator.share({ title: 'ColdMatrix converted images', text: 'Converted with ColdMatrix Image Converter', files }); return true; }
+            catch (err) { if (err.name === 'AbortError') return true; }
+        }
+        return false;
+    }
+    async function shareResult() {
+        if (!batchOutputs.length) return;
+        const shared = await shareFiles([batchOutputs[0]]);
+        if (!shared) {
+            window.open('https://wa.me/?text=' + encodeURIComponent('🖼️ I converted an image with ColdMatrix. I will attach the downloaded file here. https://coldmatrixtools.com/image-converter-tool.html'), '_blank', 'noopener');
+            alert('Your browser cannot attach this file directly. The converted image is ready to download; attach it in WhatsApp after it opens.');
+        }
+    }
+    async function shareAllResults() {
+        const shared = await shareFiles(batchOutputs);
+        if (!shared) alert('This browser does not support sharing multiple files. Download the batch results and attach them in your preferred app.');
     }
     async function copyToClipboard() {
         if (!currentBlob) return;
         try {
-            await navigator.clipboard.write([new ClipboardItem({ [currentBlob.type]: currentBlob })]);
-            alert('Image copied!');
-        } catch {
-            alert('Copy failed. Please download.');
-        }
+            if (!navigator.clipboard || !window.ClipboardItem) throw new Error('Clipboard image support is unavailable.');
+            const type = currentBlob.type;
+            await navigator.clipboard.write([new ClipboardItem({ [type]: currentBlob })]);
+            alert('Converted image copied.');
+        } catch (err) { alert('Copying is not supported for this output in your browser. Please download the file.'); }
     }
     function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return '—';
         if (bytes === 0) return '0 Bytes';
         const k = 1024, sizes = ['Bytes', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
         return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     }
     function shareToolWhatsApp() {
-        window.open('https://wa.me/?text=' + encodeURIComponent("🖼️ Image Converter & Resizer — free, instant, private.\n👉 https://coldmatrixtools.com/image-converter-tool.html"));
+        window.open('https://wa.me/?text=' + encodeURIComponent('🖼️ Image Converter & Resizer — convert, resize and compress images privately in your browser.\n👉 https://coldmatrixtools.com/image-converter-tool.html'), '_blank', 'noopener');
     }
-    function copyToolLink() {
-        navigator.clipboard.writeText("https://coldmatrixtools.com/image-converter-tool.html").then(() => alert('Link copied!'));
+    async function copyToolLink() {
+        try { await navigator.clipboard.writeText('https://coldmatrixtools.com/image-converter-tool.html'); alert('Tool link copied.'); }
+        catch { alert('Copy is unavailable in this browser. Visit https://coldmatrixtools.com/image-converter-tool.html'); }
     }
+    $('downloadAllBtn').addEventListener('click', downloadAllResults);
+    $('shareAllBtn').addEventListener('click', shareAllResults);
 
-window.deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e) {
-  e.preventDefault();
-  window.deferredPrompt = e;
-});
-window.cmInstallApp = function() {
-  if (window.deferredPrompt) {
-    window.deferredPrompt.prompt();
-    window.deferredPrompt.userChoice.then(function() {
-      window.deferredPrompt = null;
+    window.deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      window.deferredPrompt = e;
     });
-  } else {
-    alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
-  }
-};
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js').catch(function() {});
-}
-
+    window.cmInstallApp = function() {
+      if (window.deferredPrompt) {
+        window.deferredPrompt.prompt();
+        window.deferredPrompt.userChoice.then(function() { window.deferredPrompt = null; });
+      } else {
+        alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
+      }
+    };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(function() {});
+    }
 </script>
 
 <script type="application/ld+json">
@@ -890,26 +1319,42 @@ if ('serviceWorker' in navigator) {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is the best image format for websites?",
+      "name": "Can I convert multiple images at once?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WebP is the best for modern websites due to smaller file size. JPG is a safe fallback for older browsers."
+        "text": "Yes. Select up to 20 images in the file picker. The browser processes them sequentially with the same output settings and provides separate downloads."
       }
     },
     {
       "@type": "Question",
-      "name": "Does resizing reduce image quality?",
+      "name": "Does WebP support transparent backgrounds?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Minimal quality loss if you keep compression quality high (85% or above)."
+        "text": "Yes. WebP supports transparency. Select the transparent background option to preserve transparent areas where the browser encoder supports WebP."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I convert PNG to JPG?",
+      "name": "Does the PDF option create a real PDF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, select JPG as the output format and upload your PNG image. The conversion happens instantly in your browser."
+        "text": "Yes. The tool creates a single-page PDF document containing the converted image fitted onto an A4 page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are images uploaded to a ColdMatrix processing server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Image decoding, resizing and encoding are performed locally in the browser. The selected image files are not sent to a ColdMatrix image-processing server by this conversion workflow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does batch conversion create a ZIP file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The batch download action packages the separate converted files into one ZIP archive without recompressing the image files."
       }
     }
   ]
@@ -987,38 +1432,249 @@ document.addEventListener("DOMContentLoaded", function() {
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+<!-- ColdMatrix Image Converter: scoped feature additions -->
 <style>
-/* ===== MAKE UPLOAD BOX STAND OUT ===== */
-.upload-area {
-    background: #0A0F14 !important; /* Dark background */
-    border: 3px dashed var(--gold-bright) !important; /* Thick bright gold dashed border */
-    box-shadow: inset 0 0 20px rgba(212,175,55,0.15), 0 4px 15px rgba(0,0,0,0.3) !important;
-    padding: 40px 20px !important;
-    margin-bottom: 24px !important;
+.batch-panel{margin:16px 0 4px;padding:15px 16px;background:linear-gradient(145deg,#f4f6f8,#e4e8ed);border:1.5px solid rgba(212,175,55,.75);border-radius:12px;color:#101820}
+.batch-heading{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:800;letter-spacing:.5px;color:#142337;text-transform:uppercase;margin-bottom:6px}
+.batch-panel p{font-size:.8rem;line-height:1.55;color:#344252;margin:0 0 8px}
+.batch-meta{font-size:.78rem;font-weight:800;color:#775b0c}
+.conversion-status{margin-top:10px;padding:10px 12px;border-radius:8px;background:#e7f5ef;color:#075c3d;font-size:.8rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.conversion-status.status-error{background:#fff0ef;color:#9f241c;border:1px solid #e8b3ae}
+.batch-results{margin-top:18px;padding:16px;background:linear-gradient(145deg,#f1f4f7,#dce2e9);border:2px solid var(--gold);border-radius:14px;color:#101820}
+.batch-results-title{font-family:'Oswald',sans-serif;font-weight:800;font-size:1rem;color:#17283b;margin-bottom:8px}
+.batch-summary{font-size:.82rem;font-weight:800;color:#087348;margin-bottom:10px}
+.batch-result-list{display:grid;gap:8px}
+.batch-result-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#fff;border:1px solid #d4af37;border-radius:9px}
+.batch-result-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.batch-result-info strong{font-size:.78rem;color:#182638;overflow-wrap:anywhere}
+.batch-result-info small{font-size:.7rem;color:#536171}
+.batch-item-download,.batch-download-btn{border:1.5px solid #b28a1c;border-radius:8px;background:#17283b;color:#fff;font-weight:800;padding:9px 12px;font-size:.72rem;white-space:nowrap;cursor:pointer}
+.batch-download-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.batch-share-btn{background:#087c53;border-color:#087c53}
+.batch-note{display:block;color:#465466;font-size:.7rem;line-height:1.5;margin-top:10px}
+.batch-failed-item{border-color:#d99b95;background:#fff6f5}
+.upload-area.drag-active{background:#17283b!important;border-style:solid!important;outline:3px solid rgba(212,175,55,.25)}
+.edu-table{width:100%;border-collapse:collapse;margin:14px 0 20px;background:rgba(255,255,255,.55);font-size:.86rem}
+.edu-table th,.edu-table td{padding:10px 9px;border:1px solid rgba(10,15,20,.2);text-align:left;vertical-align:top}
+.edu-table th{background:#e5e9ee;font-weight:800}
+.edu-table td{color:#17212d}
+@media(max-width:520px){.batch-download-row{grid-template-columns:1fr}.batch-result-item{align-items:flex-start}.batch-item-download{padding:8px}.edu-table{font-size:.76rem}.edu-table th,.edu-table td{padding:8px 6px}}
+</style>
+
+
+
+
+<style id="cm-image-tool-consolidated-ui">
+/* Main tool width: 8px mobile gutters; navigation retains its original container. */
+.tool-container {
+  width: calc(100% - 16px) !important;
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 16px 0 30px !important;
+  box-sizing: border-box !important;
+}
+.tool-container .laptop-body,
+.tool-container .detail-section,
+.tool-container .pakistani-block,
+.tool-container .related-tools-section,
+.tool-container .lead-capture,
+.tool-container .disclaimer-box {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
-.upload-area:hover {
-    background: #111a24 !important;
-    border-color: #FFFFFF !important;
-    box-shadow: 0 0 25px rgba(212,175,55,0.5) !important;
-    transform: translateY(-3px) !important;
+/* Large, high-visibility format selectors: 4 across on desktop, 2 across on mobile. */
+.tool-container .format-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 4px 0 24px !important;
+}
+.tool-container .format-tab {
+  min-width: 0 !important;
+  min-height: 132px !important;
+  padding: 20px 12px !important;
+  justify-content: center !important;
+  border-width: 2px !important;
+  border-radius: 15px !important;
+  font-size: 1rem !important;
+  gap: 8px !important;
+}
+.tool-container .format-tab i { font-size: 1.65rem !important; }
+.tool-container .format-tab small { font-size: .78rem !important; }
+
+/* Soft charcoal upload surface with concise guidance. */
+.tool-container .upload-area {
+  min-height: 174px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 25px 16px !important;
+  margin: 0 0 18px !important;
+  border: 2px dashed #D4AF37 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #59636D 0%, #48535E 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 5px 14px rgba(0,0,0,.14) !important;
+  transform: none !important;
+}
+.tool-container .upload-area:hover,
+.tool-container .upload-area:focus-visible {
+  background: linear-gradient(145deg, #65717C 0%, #515D68 100%) !important;
+  border-color: #FFD84A !important;
+  transform: none !important;
+  outline: 3px solid rgba(212,175,55,.18) !important;
+}
+.tool-container .upload-area i { color: #FFD33D !important; font-size: 2.5rem !important; }
+.tool-container .upload-area p {
+  color: #FFFFFF !important; font-size: 1.05rem !important;
+  font-weight: 800 !important; line-height: 1.4 !important; margin: 6px 0 0 !important;
+}
+.tool-container .upload-area small {
+  display: block !important; color: #F0F3F6 !important;
+  font-size: .84rem !important; font-weight: 600 !important;
+  line-height: 1.45 !important; margin-top: 6px !important;
 }
 
-.upload-area i {
-    color: var(--gold-bright) !important;
-    font-size: 3rem !important; /* Bigger icon */
-    margin-bottom: 12px !important;
+/* Premium primary action: rich metallic gold, taller and more substantial. */
+.tool-container .btn-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin: 16px 0 22px !important;
+}
+.tool-container .btn-stack .btn-gold {
+  width: 100% !important;
+  min-height: 78px !important;
+  padding: 20px 18px !important;
+  border: 2px solid #F0D477 !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #E8C65A 0%, #D4AF37 48%, #B88916 100%) !important;
+  color: #101820 !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.38) !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .55px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+.tool-container .btn-stack .btn-reset {
+  width: 100% !important;
+  min-height: 64px !important;
+  padding: 16px 18px !important;
+  border: 2px solid #D4AF37 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #F0F2F5 0%, #D7DDE4 100%) !important;
+  color: #A77B12 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 1.04rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .4px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+.tool-container .btn-stack .btn-gold:hover:not(:disabled),
+.tool-container .btn-stack .btn-reset:hover {
+  filter: brightness(1.035) !important;
+  transform: translateY(-1px) !important;
+}
+.tool-container .btn-stack .btn-gold:disabled {
+  opacity: .58 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+.tool-container .btn-stack .btn-gold:focus-visible,
+.tool-container .btn-stack .btn-reset:focus-visible {
+  outline: 3px solid #FFFFFF !important;
+  outline-offset: 3px !important;
 }
 
-.upload-area p {
-    color: #FFFFFF !important; /* White text */
-    font-size: 1.1rem !important;
+/* Restore the compact, single-line install bar appearance from the live reference.
+   This is a narrowly scoped correction to prevent the label wrapping. */
+#cmInstallBar {
+  width: 95% !important;
+  max-width: 600px !important;
+  min-height: 58px !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  border-radius: 50px !important;
+  margin: 18px auto 22px !important;
+  font-size: .78rem !important;
+  line-height: 1.15 !important;
+}
+#cmInstallBar button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  margin: 0 0 0 8px !important;
+  min-height: 34px !important;
+  padding: 6px 16px !important;
+  font-size: .82rem !important;
 }
 
-.upload-area small {
-    color: #C8CDD4 !important; /* Light grey subtext */
-    font-size: 0.85rem !important;
+/* Uniform silver/gold panels from the guide through all closing information. */
+.tool-container .detail-section,
+.tool-container .pakistani-block,
+.tool-container .related-tools-section,
+.tool-container .lead-capture,
+.tool-container .disclaimer-box {
+  margin: 18px 0 !important; padding: 22px 20px !important;
+  border: 2px solid #D4AF37 !important; border-radius: 16px !important;
+  background: linear-gradient(145deg, #E0E4E9 0%, #CDD3DA 100%) !important;
+  color: #142233 !important;
+  box-shadow: 0 7px 18px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.85) !important;
+  line-height: 1.7 !important; overflow-wrap: anywhere !important;
+}
+.tool-container .detail-section h2,
+.tool-container .detail-section h3,
+.tool-container .pakistani-block h2,
+.tool-container .related-tools-section h3,
+.tool-container .lead-capture h3 { color: #101D2B !important; }
+.tool-container .detail-section p,
+.tool-container .detail-section li,
+.tool-container .pakistani-block p,
+.tool-container .related-tools-section,
+.tool-container .lead-capture p,
+.tool-container .disclaimer-box { color: #172433 !important; }
+.tool-container .related-tools-section > div { display:flex !important; flex-wrap:wrap !important; gap:8px !important; }
+.tool-container .related-tools-section a {
+  margin:0 !important; background:#17283B !important; color:#FFFFFF !important;
+  border:1px solid #D4AF37 !important; border-radius:9px !important; padding:9px 13px !important;
+}
+.tool-container .lead-capture button { background:#D4AF37 !important; color:#101820 !important; border:2px solid #A07818 !important; }
+.tool-container .batch-panel { border-color:#D4AF37 !important; }
+.tool-container .batch-panel p { color:#263648 !important; }
+
+@media (max-width: 760px) {
+  .tool-container { width:calc(100% - 16px) !important; padding:12px 0 24px !important; }
+  .tool-container .format-tabs { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+  .tool-container .format-tab { min-height:116px !important; padding:17px 10px !important; font-size:1.02rem !important; }
+  .tool-container .format-tab i { font-size:1.55rem !important; }
+  .tool-container .format-tab small { font-size:.78rem !important; }
+  .tool-container .laptop-body { padding:19px 14px !important; }
+  .tool-container .detail-section,
+  .tool-container .pakistani-block,
+  .tool-container .related-tools-section,
+  .tool-container .lead-capture,
+  .tool-container .disclaimer-box { padding:19px 15px !important; margin:15px 0 !important; }
+}
+@media (max-width: 380px) {
+  .tool-container { width:calc(100% - 12px) !important; }
+  .tool-container .format-tabs { gap:8px !important; }
+  .tool-container .format-tab { min-height:108px !important; padding:14px 7px !important; }
+  .tool-container .btn-stack .btn-gold { min-height:58px !important; font-size:1rem !important; }
 }
 </style>
+
 </body>
 </html>

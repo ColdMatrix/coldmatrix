@@ -20,11 +20,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ColdMatrix BMI Calculator — Your Premium Health Companion</title>
-  <meta name="description" content="A warm, premium BMI calculator — with kind guidance, healthy weight range, BMR, daily calories, and hydration goals for everyone.">
+  <meta name="description" content="An adult BMI screening calculator with healthy-weight reference, estimated resting energy and optional waist-to-height insight.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="ColdMatrix BMI Calculator — Your Premium Health Companion">
-  <meta property="og:description" content="A gentle, warm BMI calculator — with kind guidance for everyone.">
+  <meta property="og:description" content="An adult BMI screening tool with practical health context and downloadable results.">
   <meta property="og:url" content="https://coldmatrixtools.com/cold-matrix-bmi-calculator.html">
   <meta property="og:image" content="https://coldmatrixtools.com/bmi_calc.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,11 +38,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --silver-bg-1: #8A9098; --silver-bg-2: #B0B6C0; --silver-bg-3: #7A8088;
-      --silver-card-1: #B0B6C0; --silver-card-2: #C8CDD4; --silver-card-3: #9AA0AA;
-      --silver-bg: linear-gradient(135deg, #8A9098 0%, #B0B6C0 25%, #7A8088 50%, #B0B6C0 75%, #8A9098 100%);
-      --silver-card: linear-gradient(145deg, #B0B6C0 0%, #C8CDD4 50%, #9AA0AA 100%);
-      --silver-card-hover: linear-gradient(145deg, #B8BEC7 0%, #D0D4DB 50%, #A8AEB8 100%);
+      --silver-bg-1: #BBC2CB; --silver-bg-2: #BBC2CB; --silver-bg-3: #BBC2CB;
+      --silver-card-1: #C8CED6; --silver-card-2: #C8CED6; --silver-card-3: #C8CED6;
+      --silver-bg: #BBC2CB;
+      --silver-card: #C8CED6;
+      --silver-card-hover: #D0D5DC;
       --gold: #D4AF37; --gold-bright: #FFD700; --gold-deep: #B8860B; --gold-dark: #8B6914;
       --gold-shine: linear-gradient(135deg, #FFF4B8 0%, #FFD700 25%, #C8993A 50%, #FFD700 75%, #FFF4B8 100%);
       --gold-glow: rgba(255, 215, 0, 0.55);
@@ -54,20 +54,20 @@
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: linear-gradient(135deg, #8A9098 0%, #B0B6C0 25%, #7A8088 50%, #B0B6C0 75%, #8A9098 100%);
+      background: #BBC2CB;
       background-attachment: fixed;
       color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6;
       min-height: 100vh; overflow-x: hidden; position: relative;
     }
     body::before {
       content: ''; position: fixed; inset: 0;
-      background: radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.4), transparent 35%), radial-gradient(circle at 85% 90%, rgba(255, 255, 255, 0.25), transparent 40%), radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06), transparent 60%);
+      background: none;
       pointer-events: none; z-index: 1;
     }
     .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     .particle { position: absolute; width: 5px; height: 5px; background: var(--gold-bright); border-radius: 50%; box-shadow: 0 0 14px var(--gold-glow); opacity: 0.65; animation: floatParticle 14s ease-in-out infinite; }
     @keyframes floatParticle { 0%,100% { transform: translateY(0) scale(1); opacity: 0.4; } 50% { transform: translateY(-110px) scale(1.5); opacity: 0.9; } }
-    .container { max-width: 780px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+    .container { width:100%; max-width:1180px; margin:0 auto; padding:0 10px; position:relative; z-index:2; }
     .navbar { position: sticky; top: 0; z-index: 100; background: linear-gradient(180deg, rgba(138, 144, 152, 0.96), rgba(122, 128, 136, 0.96)); backdrop-filter: blur(20px); border-bottom: 4px solid transparent; border-image: var(--gold-shine) 1; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; flex-wrap: wrap; gap: 12px; max-width: 900px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
     .logo { font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, #FFF8DC 0%, #FFD700 20%, #FFB800 40%, #FFD700 60%, #FFF8DC 80%, #FFD700 100%); background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: goldShine 3s linear infinite; text-decoration: none; display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7)); }
@@ -75,18 +75,13 @@
     .nav-links a { color: #F5F6F8; text-decoration: none; font-weight: 700; font-size: 0.85rem; transition: all 0.25s; white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
     .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); text-shadow: 0 0 10px var(--gold-glow), 0 1px 3px rgba(0, 0, 0, 0.6); }
     .back-link { display: inline-block; margin: 14px 0 4px; color: var(--gold-bright); text-decoration: none; font-weight: 800; font-size: 0.85rem; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
-    .install-bar { display: flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg, #B0B6C0 0%, #C8CDD4 50%, #9AA0AA 100%); border: 3px solid var(--gold); color: var(--text); padding: 10px 20px; border-radius: 10px; margin: 16px 0; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.3px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 20px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
-    .install-bar button { background: var(--gold-shine); background-size: 200% 100%; color: var(--text); border: 2px solid var(--gold-deep); padding: 7px 20px; border-radius: 6px; font-weight: 900; cursor: pointer; font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; transition: all 0.3s; box-shadow: 0 3px 12px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+    .install-bar { width:min(100%,520px); min-height:54px; display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,#B0B6C0 0%,#C8CDD4 50%,#9AA0AA 100%); border:3px solid var(--gold); color:var(--text); padding:7px 16px; border-radius:999px; margin:14px auto 18px; font-weight:700; font-size:.82rem; letter-spacing:.3px; box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 20px var(--gold-glow),inset 0 1px 0 rgba(255,255,255,.6); }
+    .install-bar button { background:var(--gold-shine); background-size:200% 100%; color:var(--text); border:2px solid var(--gold-deep); padding:7px 15px; min-height:34px; border-radius:8px; font-weight:900; cursor:pointer; font-size:.76rem; letter-spacing:.8px; text-transform:uppercase; transition:all .3s; box-shadow:0 3px 12px var(--gold-glow),inset 0 1px 0 rgba(255,255,255,.5); flex:0 0 auto; white-space:nowrap; }
     .install-bar button:hover { transform: translateY(-1px); box-shadow: 0 5px 20px var(--gold-glow); }
     h1 { font-family: 'Oswald', sans-serif; font-size: 2.1rem; font-weight: 700; margin: 22px 0 6px; text-align: center; color: #FFFFFF; line-height: 1.2; letter-spacing: 0.3px; text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.2); }
     h1 .coldmatrix { font-family: 'Playfair Display', serif; font-weight: 800; background: linear-gradient(135deg, #FFF8DC 0%, #FFD700 20%, #FFB800 40%, #FFD700 60%, #FFF8DC 80%, #FFD700 100%); background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: goldShine 3s linear infinite; filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.8)) drop-shadow(0 2px 4px rgba(139, 105, 20, 0.6)); }
     @keyframes goldShine { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-    .subtitle { color: #F5F6F8; margin-bottom: 6px; font-size: 1rem; text-align: center; font-weight: 600; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 22px; }
-    .top-btn { flex: 1; min-width: 140px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; background: var(--silver-card); border: 3px solid var(--gold); border-radius: 12px; color: var(--text); font-family: 'Oswald', sans-serif; font-weight: 800; font-size: 0.82rem; text-decoration: none; cursor: pointer; letter-spacing: 0.6px; text-transform: uppercase; transition: all 0.28s ease; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
-    .top-btn:hover { background: var(--silver-card-hover); border-color: var(--gold-bright); box-shadow: 0 8px 26px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.9); transform: translateY(-2px); }
-    .top-btn.wa i { color: var(--whatsapp-green); font-size: 1.15rem; }
-    .top-btn i { color: var(--gold-dark); font-size: 1rem; }
+    .subtitle { color:#8B6914; margin:0 auto 10px; max-width:900px; padding:0 5px; font-size:1.08rem; line-height:1.55; text-align:center; font-weight:800; text-shadow:0 1px 0 rgba(255,255,255,.65); }
     .share-tool-card { background: var(--silver-card); border: 3px solid var(--gold); border-radius: 14px; padding: 16px 18px; margin-bottom: 20px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25), 0 0 20px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
     .share-tool-title { font-weight: 900; font-size: 0.74rem; color: var(--gold-dark); text-align: center; letter-spacing: 1.6px; margin-bottom: 12px; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5); }
     .share-tool-buttons { display: flex; gap: 10px; justify-content: center; }
@@ -152,9 +147,9 @@
     .recommend-box { margin-top: 24px; text-align: left; background: rgba(255, 255, 255, 0.95); border: 3px solid var(--gold); border-left: 5px solid var(--gold-deep); border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); }
     .recommend-box .l { font-size: 0.72rem; color: #8B6914; text-transform: uppercase; letter-spacing: 1.3px; font-weight: 900; margin-bottom: 10px; }
     .recommend-box p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.85; font-weight: 500; }
-    .health-card { margin: 24px 0; padding: 28px 26px; background: var(--silver-card); border: 4px solid var(--gold); border-radius: 18px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3), 0 0 24px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.7); color: var(--text); }
+    .health-card { margin:24px 0; padding:32px 34px; background:linear-gradient(145deg,#EEF1F5 0%,#E3E7ED 55%,#D9DEE6 100%); border: 4px solid var(--gold); border-radius: 18px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3), 0 0 24px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.7); color: var(--text); }
     .health-card h2 { font-family: 'Oswald', sans-serif; font-size: 1.12rem; font-weight: 700; margin-bottom: 16px; color: #8B6914; text-transform: uppercase; border-bottom: 2px solid #8B6914; padding-bottom: 10px; letter-spacing: 0.7px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); }
-    .health-stat-tile { background: linear-gradient(145deg, #FFFFFF, #D8DCE3); border: 3px solid var(--gold); border-left: 5px solid var(--gold-deep); border-radius: 14px; padding: 16px 18px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); transition: all 0.25s; }
+    .health-stat-tile { background: linear-gradient(145deg, #FFFFFF 0%, #F5F7F9 55%, #E7EBF0 100%); border: 3px solid var(--gold); border-left: 5px solid var(--gold-deep); border-radius: 14px; padding: 16px 18px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); transition: all 0.25s; }
     .health-stat-tile:hover { box-shadow: 0 7px 22px var(--gold-glow); transform: translateY(-2px); }
     .health-stat-tile .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--gold-shine); background-size: 200% 100%; display: flex; align-items: center; justify-content: center; font-size: 1rem; margin-bottom: 10px; color: var(--text); box-shadow: 0 3px 10px var(--gold-glow); }
     .health-stat-tile .l { font-size: 0.68rem; color: #8B6914; text-transform: uppercase; letter-spacing: 0.9px; font-weight: 900; }
@@ -173,14 +168,14 @@
     .accordion-head.open i { transform: rotate(180deg); }
     .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; font-size: 0.88rem; color: var(--text-mid); line-height: 1.75; font-weight: 500; }
     .accordion-body div { padding: 0 2px 16px; }
-    .related-tools-section { margin: 22px 0; padding: 20px; background: var(--silver-card); border: 3px solid var(--gold); border-radius: 14px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+    .related-tools-section { margin:22px 0; padding:20px; background:linear-gradient(145deg,#EEF1F5 0%,#E3E7ED 55%,#D9DEE6 100%); border: 3px solid var(--gold); border-radius: 14px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
     .related-tools-section h3 { color: #8B6914; font-size: 1rem; margin-bottom: 12px; font-family: 'Oswald', sans-serif; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 700; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
     .related-tools-section a { color: #1A5FB4; text-decoration: none; background: rgba(255, 255, 255, 0.9); border: 2px solid var(--gold); padding: 8px 16px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; display: inline-block; margin: 4px 4px 4px 0; transition: all 0.25s; }
     .related-tools-section a:hover { background: #FFFFFF; border-color: var(--gold-bright); color: var(--gold-dark); box-shadow: 0 3px 12px var(--gold-glow); }
-    .disclaimer-box { margin: 22px 0; padding: 18px 20px; background: linear-gradient(145deg, #FFFDF5, #F8F2DF); border: 3px solid var(--gold); border-left: 5px solid var(--gold-deep); border-radius: 12px; font-size: 0.87rem; color: var(--text-mid); line-height: 1.8; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); }
+    .disclaimer-box { margin:22px 0; padding:18px 20px; background:linear-gradient(145deg,#F4F6F8,#E5E9EF); border: 3px solid var(--gold); border-left: 5px solid var(--gold-deep); border-radius: 12px; font-size: 0.87rem; color: var(--text-mid); line-height: 1.8; font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); }
     .disclaimer-box strong { color: #8B6914; font-weight: 900; }
     #shareCapture { display: none; }
-    footer { text-align: center; color: var(--text-mid); font-size: 0.85rem; padding: 40px 20px 24px; border-top: 4px solid transparent; border-image: var(--gold-shine) 1; margin-top: 40px; line-height: 1.75; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.6)); }
+    footer { text-align: center; color: var(--text-mid); font-size: 0.85rem; padding: 40px 20px 24px; border-top: 4px solid transparent; border-image: var(--gold-shine) 1; margin-top: 40px; line-height: 1.75; background:linear-gradient(145deg,#E8ECF1 0%,#DDE2E9 100%); }
     footer a { color: #8B6914; text-decoration: none; font-weight: 800; transition: all 0.2s; }
     footer a:hover { color: var(--gold-deep); text-shadow: 0 0 10px var(--gold-glow); }
     footer .legal-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 15px; border-top: 2px solid rgba(139, 105, 20, 0.4); padding-top: 15px; }
@@ -191,16 +186,95 @@
     .music-toggle input { width: auto; accent-color: var(--gold-deep); }
     @media (max-width: 600px) {
       .row2, .stat-grid, .gender-row { grid-template-columns: 1fr; }
-      h1 { font-size: 1.6rem; }
-      .health-card { padding: 22px 18px; }
-      .card { padding: 24px 20px; }
+      h1 { font-size:1.82rem; margin-top:18px; }
+      .health-card { padding:20px 14px; border-width:3px; border-radius:16px; margin:16px 0; }
+      .card { padding:20px 14px; border-width:3px; border-radius:17px; margin-bottom:16px; }
       .btn-calc { min-height: 60px; font-size: 1.05rem; }
       .nav-inner { padding-left: 14px; padding-right: 14px; }
       .nav-links { gap: 10px; }
       .nav-links a { font-size: 0.76rem; }
       .result-bmi { font-size: 3.4rem; }
-      .share-tool-buttons { flex-direction: column; }
-      .share-tool-btn { width: 100%; }
+      .share-tool-buttons { flex-direction:column; }
+      .share-tool-btn { width:100%; }
+      .container { padding-left:7px; padding-right:7px; }
+      .subtitle { font-size:.96rem; margin-bottom:8px; }
+      .install-bar { width:calc(100% - 8px); min-height:48px; padding:6px 11px; gap:8px; margin:12px auto 16px; font-size:.73rem; }
+      .install-bar button { padding:6px 12px; min-height:31px; font-size:.72rem; }
+      .related-tools-section { padding:16px 13px; margin:16px 0; }
+      .disclaimer-box { padding:15px 14px; margin:16px 0; }
+      .result-box { padding:25px 14px; }
+      .result-message { padding:17px 15px; }
+    }
+
+    #cookie-notice { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:95%; max-width:900px; background:#E8EBEF; border:2px solid #D4AF37; border-radius:12px; padding:18px 24px; box-shadow:0 10px 30px rgba(0,0,0,.6); z-index:99999; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:15px; font-family:'Inter',sans-serif; }
+    #cookie-notice p { color:#0A0F14; font-size:.9rem; font-weight:600; line-height:1.5; margin:0; text-align:center; width:100%; }
+    #cookie-notice a { color:#A07828; text-decoration:underline; }
+    #cookieAcceptBtn, #cookieDeclineBtn { padding:10px 30px; font-weight:800; border-radius:8px; cursor:pointer; font-size:.85rem; min-width:120px; }
+    #cookieAcceptBtn { background:#D4AF37; color:#0A0F14; border:2px solid #A07828; }
+    #cookieDeclineBtn { background:#FFFFFF; color:#0A0F14; border:2px solid #0A0F14; }
+    #cookie-notice[hidden] { display:none !important; }
+    .health-card p, .health-card li { overflow-wrap:anywhere; }
+    @media (max-width:600px) { #cookie-notice { width:calc(100% - 20px); padding:14px; gap:10px; } #cookieAcceptBtn, #cookieDeclineBtn { flex:1; min-width:0; } }
+
+
+
+    /* Premium BMI result insight and accessible interaction details */
+    .fitness-insight { margin-top:18px; padding:18px 20px; text-align:left; border:2px solid #B8860B; border-left:6px solid #D4AF37; border-radius:14px; background:linear-gradient(145deg,#FFFDF5,#F3EBD5); box-shadow:0 5px 16px rgba(50,40,10,.12); }
+    .fitness-insight-title { color:#805D12; font-family:'Oswald',sans-serif; font-size:1rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; }
+    .fitness-insight-title i { margin-right:7px; }
+    .fitness-insight p { color:#2A2A42; font-size:.88rem; line-height:1.75; font-weight:600; }
+    .health-card p, .health-card li { overflow-wrap:anywhere; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, .accordion-head:focus-visible { outline:3px solid #8B6914; outline-offset:3px; }
+    @media (min-width:900px) {
+      .card { padding:34px 34px; }
+      h1 { font-size:2.45rem; }
+      .subtitle { font-size:1.12rem; }
+    }
+    @media (max-width:600px) {
+      .fitness-insight { padding:15px 13px; }
+    }
+    /* Precise visual refinements requested: solid gold wordmark, clearer gold headings, balanced related-tool grid. */
+    .logo,
+    h1 .coldmatrix {
+      background: none !important;
+      background-image: none !important;
+      color: #FFD700 !important;
+      -webkit-text-fill-color: #FFD700 !important;
+      animation: none !important;
+      filter: none !important;
+      text-shadow: none !important;
+    }
+    .subtitle {
+      color: #B98200 !important;
+      font-weight: 900 !important;
+      text-shadow: none !important;
+    }
+    .health-card h2,
+    .health-card h3,
+    .health-card .accordion-head,
+    .related-tools-section h3,
+    .health-card > p[style*="color:#8B6914"],
+    .health-card p strong[style*="color:#8B6914"] {
+      color: #A97800 !important;
+    }
+    .health-card h2 { border-bottom-color: #A97800 !important; }
+    .related-tools-section > div {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .related-tools-section a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 54px;
+      margin: 0;
+      padding: 9px 10px;
+      text-align: center;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
   </style>
 <link rel="stylesheet" href="global-fixes.css">
@@ -239,45 +313,8 @@
     </div>
 
     <h1><span class="coldmatrix">ColdMatrix</span> BMI Calculator</h1>
-<!-- ========================================== -->
-<!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
-<!-- ========================================== -->
-<style>
-  .cm-byline-wrapper { display: flex; align-items: center; gap: 14px; margin: 16px 0 24px 0; padding: 10px 14px; background: #11151C; border: 2px solid #D4AF37; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; }
-  .cm-byline-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #D4AF37); color: #0A0F14; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Oswald', sans-serif; font-size: 1.2rem; flex-shrink: 0; border: 2px solid #FFF; }
-  .cm-byline-content { display: flex; flex-direction: column; gap: 3px; line-height: 1.4; }
-  .cm-byline-name { color: #FFD700; font-weight: 800; font-size: 0.9rem; text-decoration: none; transition: color 0.2s; }
-  .cm-byline-name:hover { color: #FFFFFF; text-decoration: underline; }
-  .cm-byline-role { color: #C8CDD4; font-size: 0.78rem; font-weight: 600; }
-  .cm-byline-date { color: #8B98A5; font-size: 0.72rem; font-weight: 500; margin-top: 2px; }
-  @media (max-width: 500px) {
-    .cm-byline-wrapper { padding: 12px 14px; gap: 10px; }
-    .cm-byline-avatar { width: 40px; height: 40px; font-size: 1rem; }
-    .cm-byline-name { font-size: 0.85rem; }
-    .cm-byline-role { font-size: 0.72rem; }
-  }
-/* ===== TYPOGRAPHY SCALE (SITE-WIDE) ===== */
-h1 { font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.01em !important; line-height: 1.2 !important; }
-h2 { font-size: 1.6rem !important; font-weight: 700 !important; line-height: 1.3 !important; }
-h3 { font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; }
-body { font-size: 1rem; line-height: 1.6; }
-@media (max-width: 600px) {
-  h1 { font-size: 1.9rem !important; }
-  h2 { font-size: 1.35rem !important; }
-  h3 { font-size: 1.1rem !important; }
-}
-/* ===== SPACING SYSTEM (SITE-WIDE, 8px GRID) ===== */
-.edu-section, .related-tools-section, .coldmatrix-note, .local-bridge, .disclaimer-silver .inner, .disclaimer-box {
-  padding: 24px !important;
-}
-h2 { margin-bottom: 24px !important; }
-h3 { margin-bottom: 16px !important; }
-</style>
 
-<!-- ========================================== -->
-<!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
-<!-- ========================================== -->
-    <p class="subtitle">Your warm, intelligent health companion — because you deserve to feel good.</p>
+    <p class="subtitle">A thoughtful adult BMI check with healthy-weight range, energy estimates and optional waist-to-height insight.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share This Tool</div>
@@ -295,16 +332,17 @@ h3 { margin-bottom: 16px !important; }
       <h2>👤 Tell Us About Yourself</h2>
 
       <div class="row2">
-        <div class="field"><label>Your Name</label><input type="text" id="inputName" placeholder="e.g. Sara, Ahmed"></div>
-        <div class="field"><label>Your Age</label><input type="number" id="inputAge" value="25" min="2" max="110"></div>
+        <div class="field"><label for="inputName">Your Name</label><input type="text" id="inputName" maxlength="50" autocomplete="name" placeholder="e.g. Sara, Ahmed"></div>
+        <div class="field"><label for="inputAge">Your Age</label><input type="number" id="inputAge" value="25" min="20" max="110" step="1" inputmode="numeric" aria-describedby="ageHint"><div class="hint" id="ageHint">This tool uses adult BMI categories. For anyone under 20, use an age- and sex-specific BMI percentile assessment.</div></div>
       </div>
 
       <div class="field">
-        <label>Gender — Please Select</label>
+        <label>Sex used for energy estimate — Please Select</label>
         <div class="gender-row">
           <button type="button" class="gender-btn active" data-gender="male" onclick="setGender('male')"><i class="fa-solid fa-mars"></i> Male</button>
           <button type="button" class="gender-btn" data-gender="female" onclick="setGender('female')"><i class="fa-solid fa-venus"></i> Female</button>
         </div>
+        <div class="hint">Adult BMI categories are the same across sexes. This selection is used only for the resting-energy estimate.</div>
         <div class="music-toggle" id="musicToggleRow" style="display:none;">
           <input type="checkbox" id="musicToggle" onchange="toggleSoftTone()">
           <label for="musicToggle" style="margin:0; color:var(--text-mid); font-weight:700; cursor:pointer;">🎵 Soft soothing tone for you — gentle background</label>
@@ -312,7 +350,7 @@ h3 { margin-bottom: 16px !important; }
       </div>
 
       <div class="row2">
-        <div class="field"><label>Activity Level</label>
+        <div class="field"><label for="inputActivity">Activity Level</label>
           <select id="inputActivity">
             <option value="1.2">Sedentary — little or no exercise</option>
             <option value="1.375">Light — 1 to 3 days per week</option>
@@ -321,15 +359,15 @@ h3 { margin-bottom: 16px !important; }
             <option value="1.9">Very Active — athlete or physical job</option>
           </select>
         </div>
-        <div class="field"><label>Your Weight</label>
+        <div class="field"><label for="inputWeight">Your Weight</label>
           <div class="input-group">
-            <input type="number" id="inputWeight" value="70" step="any" placeholder="e.g. 70">
+            <input type="number" id="inputWeight" value="70" min="1" step="any" inputmode="decimal" placeholder="e.g. 70">
             <select id="weightUnit"><option value="kg">kg</option><option value="lb">lb (pounds)</option></select>
           </div>
         </div>
       </div>
 
-      <div class="field"><label>Your Height — Total cm, inches, or feet &amp; inches</label>
+      <div class="field"><label for="heightUnit">Your Height — cm, metres, inches, or feet &amp; inches</label>
         <div class="unit-select">
           <select id="heightUnit" onchange="onHeightUnitChange()">
             <option value="cm">Centimeters (cm) — e.g. 170</option>
@@ -338,7 +376,7 @@ h3 { margin-bottom: 16px !important; }
             <option value="ft">Feet &amp; Inches — e.g. 5 ft 8 in</option>
           </select>
         </div>
-        <div id="heightSingleWrap"><input type="number" id="inputHeight" value="170" step="any" placeholder="e.g. 170 cm"></div>
+        <div id="heightSingleWrap"><input type="number" id="inputHeight" value="170" min="1" step="any" inputmode="decimal" placeholder="e.g. 170 cm"></div>
         <div id="heightFeetWrap" class="split-group" style="display:none;">
           <input type="number" id="inputFeet" step="any" placeholder="Feet — e.g. 5">
           <input type="number" id="inputInches" step="any" placeholder="Inches — e.g. 8">
@@ -346,9 +384,9 @@ h3 { margin-bottom: 16px !important; }
       </div>
 
       <div class="field">
-        <label>Waist Circumference (cm) — Optional</label>
-        <input type="number" id="inputWaist" step="any" placeholder="e.g. 82">
-        <div class="hint">Helps calculate waist-to-height ratio + hydration &amp; nourishment tips.</div>
+        <label for="inputWaist">Waist Circumference (cm) — Optional</label>
+        <input type="number" id="inputWaist" min="1" max="250" step="any" inputmode="decimal" placeholder="e.g. 82">
+        <div class="hint">Optional screening measure. Enter your waist measurement in centimetres.</div>
       </div>
 
       <div class="btn-stack">
@@ -356,12 +394,13 @@ h3 { margin-bottom: 16px !important; }
         <button class="btn-reset" onclick="resetForm()">↺ Reset</button>
       </div>
 
-      <div class="result-box" id="resultBox">
+      <div class="result-box" id="resultBox" aria-live="polite" aria-atomic="false">
         <div class="result-greeting" id="resultGreeting"></div>
         <div class="result-compliment" id="resultCompliment"></div>
-        <div class="result-bmi-label">Your BMI Score</div>
+        <div class="result-bmi-label">Your Adult BMI Screening Score</div>
         <div class="result-bmi" id="resultBMI">—</div>
         <div class="result-category" id="resultCategory"></div>
+        <div class="result-compliment" id="resultContext">Screening information only — not a diagnosis.</div>
         <div class="result-message" id="resultMessage"></div>
 
         <div class="gauge-wrap">
@@ -371,10 +410,14 @@ h3 { margin-bottom: 16px !important; }
 
         <div class="stat-grid" id="statGrid"></div>
         <div class="recommend-box"><div class="l">💡 Gentle Direction For You</div><p id="resultTip"></p></div>
+        <div class="fitness-insight" id="fitnessInsight">
+          <div class="fitness-insight-title"><i class="fa-solid fa-heart-pulse"></i> Beyond the BMI Number</div>
+          <p id="fitnessInsightText">BMI is one starting point. Strength, stamina, mobility, sleep, nutrition and personal wellbeing also matter.</p>
+        </div>
 
         <div class="share-bar" id="shareBarWrap">
-          <span class="share-bar-title">📋 Please Take Your Report</span>
-          <button class="share-btn wa" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+          <span class="share-bar-title">📋 Save or Share Your Personal Report</span>
+          <button class="share-btn wa" type="button" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
           <button class="share-btn pdf" onclick="downloadResult('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
           <button class="share-btn jpg" onclick="downloadResult('jpg')"><i class="fa-solid fa-image"></i> JPG</button>
           <button class="share-btn png" onclick="downloadResult('png')"><i class="fa-solid fa-image"></i> PNG</button>
@@ -386,7 +429,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>🌿 Your Complete Wellness Picture</h2>
       <div class="stat-grid" style="margin-top:0;">
         <div class="health-stat-tile"><div class="ic"><i class="fa-solid fa-apple-whole"></i></div><div class="l">Nourishment</div><div class="v">Enjoy whole foods — colorful fruits, fresh vegetables, wholesome grains, and quality protein. Savor each bite and listen to your body.</div></div>
-        <div class="health-stat-tile"><div class="ic"><i class="fa-solid fa-droplet"></i></div><div class="l">Hydration</div><div class="v">Sip water gently throughout your day — at least 2–3 litres. Herbal teas count too. Dehydration makes you tired and affects BMI accuracy.</div></div>
+        <div class="health-stat-tile"><div class="ic"><i class="fa-solid fa-droplet"></i></div><div class="l">Hydration</div><div class="v">Drink regularly and consider thirst, activity, climate and urine colour as practical cues. Fluid needs vary; follow clinician advice if you have a fluid restriction.</div></div>
         <div class="health-stat-tile"><div class="ic"><i class="fa-solid fa-dumbbell"></i></div><div class="l">Joyful Movement</div><div class="v">Find activities you love — dancing, walking, yoga, swimming. Start gently. Movement should feel like a gift, not punishment.</div></div>
         <div class="health-stat-tile"><div class="ic"><i class="fa-solid fa-spa"></i></div><div class="l">Rest &amp; Self-Care</div><div class="v">Aim for 7–9 hours of restful sleep. Make space for hobbies, nature, and moments of quiet. You deserve rest.</div></div>
       </div>
@@ -394,13 +437,16 @@ h3 { margin-bottom: 16px !important; }
 
     <div class="health-card" id="learnCard" style="display:none;">
       <h2>📖 Understanding Your Results</h2>
-      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)">What is BMI? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>Body Mass Index is a simple screening tool that estimates body fat using your weight and height. Doctors worldwide use it as a starting point for health conversations — not as a final judgment.</div></div></div>
-      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)">What are BMR and TDEE? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>BMR is the energy your body needs at complete rest. TDEE adds your daily activities. Both are gentle estimates to guide you, not strict rules to follow.</div></div></div>
-      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)">Are there limitations? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>BMI doesn't know the difference between muscle and fat, or where your body stores energy. Athletes, older adults, and pregnant women may get different readings. Always pair it with how you feel and professional guidance.</div></div></div>
+      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">What does BMI tell me? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>BMI is weight in kilograms divided by height in metres squared. It is a screening measure, not a direct measurement of body fat and not a diagnosis. A clinician interprets it alongside medical history, examination and other measures.</div></div></div>
+      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">Why does this tool ask for sex and activity level? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>Adult BMI category cut-offs are the same for men and women. The sex selection is used only in the Mifflin–St Jeor resting-energy estimate. Activity level produces a rough daily energy estimate; neither value changes your BMI category.</div></div></div>
+      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">What are resting energy and daily energy needs? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>Resting energy is an estimate of energy used at rest. The daily estimate multiplies it by a selected activity factor. These equations can differ from an individual's measured needs and should not be treated as a calorie prescription.</div></div></div>
+      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">Can this calculator assess children or teenagers? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>No. This page uses adult BMI cut-offs. For ages 2–19, BMI must be interpreted using age- and sex-specific growth-chart percentiles. Please use a suitable child or adolescent assessment with a parent/carer and healthcare professional.</div></div></div>
+      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">What can BMI miss? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>BMI does not distinguish muscle from fat, show where fat is stored, or describe fitness, nutrition or overall health. Pregnancy, fluid retention, high muscle mass, age-related changes and some medical conditions can affect interpretation.</div></div></div>
+      <div class="accordion-item"><div class="accordion-head" onclick="toggleAccordion(this)" role="button" tabindex="0" aria-expanded="false">How should I use the waist-to-height ratio? <i class="fa-solid fa-chevron-down"></i></div><div class="accordion-body"><div>Divide waist circumference by height using the same units. A ratio below 0.5 is a commonly used adult guide, but it is a screening measure rather than a diagnosis. Its interpretation depends on clinical context.</div></div></div>
     </div>
 
     <div class="health-card">
-      <h2>📋 Standard BMI Categories (WHO)</h2>
+      <h2>📋 Adult BMI Reference Categories</h2>
       <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
         <thead><tr><th style="text-align:left;padding:10px 8px;">BMI Range</th><th style="text-align:left;padding:10px 8px;">Category</th></tr></thead>
         <tbody>
@@ -414,29 +460,113 @@ h3 { margin-bottom: 16px !important; }
           <tr><td style="padding:8px 6px;">40 and above</td><td style="padding:8px 6px;">Obese Class III</td></tr>
         </tbody>
       </table>
+      <p style="font-size:.82rem;color:var(--text-mid);margin-top:12px;line-height:1.7;">These are adult screening bands. Children and teenagers require age- and sex-specific BMI-for-age percentiles.</p>
     </div>
 
     <!-- ✅ PART 2 CONTINUES BELOW ✅ -->
     
-    <div class="health-card">
+    <div class="health-card" id="completeHealthGuide">
       <h2>📚 Complete Health Guide — Beyond BMI</h2>
-      <div style="font-size:0.92rem; color:var(--text-mid); line-height:1.9; text-align:left;">
-        <p style="margin-bottom:14px;"><strong style="color:#8B6914;">Dear Friend, BMI is just a starting point — true health is a beautiful daily practice.</strong> At ColdMatrix Tools, we believe your body is your home, and it deserves gentle, consistent care — not harsh rules or guilt. Here is a complete, practical guide we wrote with love, especially for our sisters, mothers, daughters, and brothers who want to feel better without pressure.</p>
+      <div style="font-size:0.94rem; color:var(--text-mid); line-height:1.85; text-align:left;">
+        <p style="margin-bottom:16px;"><strong style="color:#806016;">A number is a starting point, not your identity.</strong> BMI can help organise a first conversation about weight and height, but it cannot describe your complete health. Use the result as one piece of information, without shame, extreme dieting or rushed decisions.</p>
 
-        <p style="margin-bottom:12px;"><strong style="color:#8B6914;">1. Hydration — Don't Stay Dehydrated 💧</strong><br>
-        Your body is 60% water. When you are even slightly dehydrated, you feel tired, your head aches, your skin looks dull, and your BMI calculation can even be less accurate. Aim for <strong style="color:var(--gold-deep);">2.5 to 3 litres</strong> daily for most adults — more if you work in heat or exercise. Keep a 1-litre bottle near you and sip every hour. Add lemon, mint, or a pinch of pink salt for taste and minerals.</p>
+        <h3 style="color:#806016; margin:20px 0 8px;">1. What BMI measures — and what it does not</h3>
+        <p>BMI is calculated by dividing weight in kilograms by height in metres squared: <strong>BMI = kg ÷ (m × m)</strong>. For example, a person weighing 70 kg and measuring 1.75 m has a BMI of 70 ÷ 3.0625 = 22.9. The calculation is the same for adult men and women. BMI is a screening measure; it does not directly measure body fat, muscle, bone density, fitness or the distribution of body fat.</p>
 
-        <p style="margin-bottom:12px;"><strong style="color:#8B6914;">2. Nourishing Food — Eat With Love, Not Fear 🍎</strong><br>
-        Forget extreme diets. Your body needs balance: <strong style="color:var(--gold-deep);">half plate colorful vegetables and fruits</strong>, <strong style="color:var(--gold-deep);">quarter whole grains</strong>, <strong style="color:var(--gold-deep);">quarter quality protein</strong>. Healthy fats like nuts, seeds, ghee in small amounts, and olive oil help your brain and hormones. Eat slowly, chew well, and stop when 80% full.</p>
+        <h3 style="color:#806016; margin:20px 0 8px;">2. Why this calculator is for adults</h3>
+        <p>This page applies adult BMI categories. Children and teenagers are growing, so their BMI must be interpreted against age- and sex-specific growth-chart percentiles rather than adult cut-offs. Do not use this page to classify anyone under 20. A parent or carer should use an age-appropriate child or teen assessment and seek advice from a qualified healthcare professional.</p>
 
-        <p style="margin-bottom:12px;"><strong style="color:#8B6914;">3. Joyful Movement — Walk, Dance, Breathe 🏃‍♀️</strong><br>
-        Movement should feel like a gift, not punishment. Start super gently: <strong style="color:var(--gold-deep);">20–30 minute walk after dinner</strong> with your favorite music. Add 2–3 days of light strength. Dancing in your room counts! Consistency beats intensity every time.</p>
+        <h3 style="color:#806016; margin:20px 0 8px;">3. Understanding the adult BMI categories</h3>
+        <p>The category bands shown in the table above are commonly used adult screening ranges: below 18.5 is below the healthy-weight range; 18.5 to under 25 is the healthy-weight range; 25 to under 30 is overweight; and 30 or above is obesity, divided into three classes. The calculator also displays the lower BMI bands as mild, moderate and severe thinness. These labels are screening classifications, not a diagnosis or a judgement about appearance.</p>
 
-        <p style="margin-bottom:12px;"><strong style="color:#8B6914;">4. Restful Sleep — 7 to 9 Hours is Super Power 😴</strong><br>
-        Sleep is when your body repairs. Poor sleep raises cortisol, makes you hungrier, and makes weight management harder. Aim for <strong style="color:var(--gold-deep);">7–9 hours</strong> in a dark, cool room. No screens 30 minutes before bed.</p>
+        <h3 style="color:#806016; margin:20px 0 8px;">4. How to measure weight and height accurately</h3>
+        <ul style="padding-left:22px; margin-bottom:14px;">
+          <li>Use a reliable scale on a firm, level surface. Weigh under similar conditions when comparing readings over time.</li>
+          <li>Measure height without shoes, standing upright against a flat wall or height measure. Keep your head level and heels on the floor.</li>
+          <li>For feet and inches, enter whole feet in the feet box and the remaining inches in the inches box. Do not enter total inches in the feet field.</li>
+          <li>Select the correct weight and height units before calculating. A unit-selection mistake can change the result substantially.</li>
+          <li>If a measurement seems surprising, repeat it rather than making a health decision from a single reading.</li>
+        </ul>
 
-        <p style="margin-bottom:0;"><strong style="color:#8B6914;">5. Stay Stress-Free — Kindness is Medicine 🌸</strong><br>
-        Chronic stress raises cortisol, which stores fat around your belly. You deserve peace. Practice <strong style="color:var(--gold-deep);">5 minutes of deep breathing daily</strong>. Be as kind to yourself as you would be to a dear sister. Small steps, big love — that is the ColdMatrix way.</p>
+        <h3 style="color:#806016; margin:20px 0 8px;">5. Healthy-weight range: what the estimate means</h3>
+        <p>The range shown is calculated by applying BMI values of 18.5 and 24.9 to the height entered. It is a mathematical reference range, not a personalised target. It does not account for body composition, pregnancy, age-related changes, medical history or individual clinical goals. A clinician may recommend a different interpretation for your circumstances.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">6. Resting energy estimate (Mifflin–St Jeor)</h3>
+        <p>The resting-energy estimate uses the Mifflin–St Jeor equation. For the male equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) + 5. For the female equation: 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) − 161. The equation was developed from measurements in healthy adults aged 19–78. It predicts an average and may differ from your measured energy expenditure, especially outside the studied group or with illness, unusual body composition or other individual factors.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">7. Daily energy needs and activity factors</h3>
+        <p>The daily energy estimate multiplies resting energy by the activity factor you select. The factors are broad approximations, not a measurement of your daily movement. Work, step count, exercise intensity, recovery, sleep and individual metabolism all affect energy use. Treat this result as an educational estimate, not a prescribed calorie limit. Avoid using it to justify restrictive diets; seek a registered dietitian or clinician for a tailored plan.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">8. Optional waist-to-height ratio</h3>
+        <p>When you enter waist circumference in centimetres, the calculator divides it by your height in centimetres. For example, an 84 cm waist and 170 cm height gives 84 ÷ 170 = 0.49. A ratio below 0.5 is a commonly used adult guide; 0.5–0.59 and 0.6 or above can indicate progressively higher central-adiposity screening levels. This is not a diagnosis. Clinical guidance recommends considering it alongside BMI and other health information.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">9. Hydration: why one number does not fit everyone</h3>
+        <p>Fluid needs vary with temperature, physical activity, body size, food intake, pregnancy, medicines and health conditions. The calculator provides only a rough weight-based reference, not a required daily target. People with kidney, heart or liver conditions, or anyone advised to restrict fluids, should follow their healthcare team's instructions rather than a general calculator estimate. Do not add salt or electrolyte products routinely unless there is a specific reason and appropriate advice.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">10. Nutrition without extreme rules</h3>
+        <p>A sustainable eating pattern usually emphasises variety: vegetables and fruit, fibre-rich grains, beans and pulses, nuts and seeds, and suitable protein sources. Portion needs differ between people and cultures. There is no single meal plan that fits everyone. Consider affordability, food preferences, allergies, medical conditions and cultural practices. Avoid crash diets, unverified supplements and advice that promises rapid results.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">11. Movement, strength and everyday activity</h3>
+        <p>Choose movement that is accessible and enjoyable: walking, cycling, swimming, household activity, dancing or adapted exercise. Gradual consistency is often more practical than sudden intense routines. Strength-building activity can support muscle and function. If you have pain, a chronic condition, balance concerns or have been inactive for a long time, ask a healthcare professional how to begin safely.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">12. Sleep, stress and the wider health picture</h3>
+        <p>Sleep quality, stress, medicines, hormonal changes, illness, genetics and social circumstances can all affect health and weight. BMI cannot assess these factors. If weight changes unexpectedly, fatigue persists, eating feels distressing or you have concerns about your health, a clinician can help investigate the cause rather than assuming BMI explains it.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">13. When BMI may be less informative</h3>
+        <p>BMI may be less representative for people with high muscle mass, during pregnancy, with fluid retention or swelling, after some amputations, and in some older adults. It also cannot show where fat is carried. A healthcare professional may consider waist measurement, medical history, examination, blood pressure, laboratory results and other appropriate measures.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">14. How to use your result responsibly</h3>
+        <ol style="padding-left:22px; margin-bottom:14px;">
+          <li>Check that your age is within the adult range and that the units are correct.</li>
+          <li>Read the BMI and category as a screening result, not a verdict.</li>
+          <li>Review the healthy-weight range and energy estimates as approximate context only.</li>
+          <li>If you entered waist measurement, interpret the ratio alongside the other information.</li>
+          <li>Save or share the report only if you are comfortable sharing personal health information.</li>
+          <li>Discuss persistent concerns or major changes with a qualified healthcare professional.</li>
+        </ol>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">15. Privacy and your report</h3>
+        <p>The calculations on this page run in your browser. The result is prepared locally for display and export; it is not a substitute for secure medical-record storage. Your name, measurements and health report are sensitive personal information. Do not share a report publicly or send it to someone unless you choose to do so. Review the site's privacy policy for information about analytics, cookies and other website services.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">16. Common mistakes to avoid</h3>
+        <ul style="padding-left:22px; margin-bottom:14px;">
+          <li>Mixing pounds with kilograms or inches with centimetres.</li>
+          <li>Entering total inches into the feet field.</li>
+          <li>Using adult BMI bands for a child or teenager.</li>
+          <li>Assuming BMI directly measures body fat or overall fitness.</li>
+          <li>Treating estimated calories or fluid figures as exact prescriptions.</li>
+          <li>Making a major diet or exercise change based only on one calculator result.</li>
+        </ul>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">17. BMI is not a fitness score</h3>
+        <p>BMI compares weight with height; it does not test how well your heart and lungs work during activity, how much strength you have, how mobile you are, or how comfortably you perform everyday tasks. Two people with the same BMI can have very different fitness levels, muscle mass, health histories and activity habits. Use this result as one screening reference—not as a grade for your fitness or appearance.</p>
+        <p>A broader fitness picture can include everyday walking capacity, aerobic endurance, muscle strength, balance, flexibility, recovery, sleep quality and how you feel during normal activities. These are separate dimensions; this calculator does not measure them.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">18. Muscle, body composition and waist measurement</h3>
+        <p>Muscle and fat are not interchangeable. A person who trains regularly or has a naturally muscular build may have a higher BMI without having the same body-fat distribution as someone with less muscle. BMI cannot estimate body-fat percentage. This tool deliberately does not claim to measure body fat or diagnose body composition. If the BMI result seems inconsistent with your build or health, a clinician can decide whether waist measurement or a validated body-composition assessment is appropriate.</p>
+        <p>Waist-to-height ratio adds information about central fat distribution, but it is still a screening measure. NICE recommends using it alongside BMI in adults with BMI below 35 kg/m². A commonly used guide is to keep waist circumference below half of height; a ratio of 0.50–0.59 indicates increased central adiposity and 0.60 or above indicates high central adiposity. These bands do not replace an individual clinical assessment.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">19. Age, ethnicity and individual context</h3>
+        <p>The standard adult categories used on this page apply from age 20, but interpretation is not identical for every person. In adults aged 65 and over, muscle loss, strength, mobility, medical conditions and nutritional status may change how a BMI result should be understood. Some ethnic groups may experience cardiometabolic risk at lower BMI values; local clinical guidance may therefore use different action points. This calculator does not apply ethnicity-specific adjustments, so discuss individual risk with a qualified professional when relevant.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">20. Build a balanced fitness picture</h3>
+        <p>For general wellbeing, consider a sustainable combination of regular movement, muscle-strengthening activity, varied nourishing foods, sufficient sleep and recovery. Choose activities that suit your current ability and increase them gradually. If you are new to exercise, have symptoms, are recovering from illness or have a health condition, ask a qualified professional what level of activity is suitable. The aim is consistency and wellbeing—not punishment for a BMI result.</p>
+        <p>When tracking progress, compare like with like: use similar measurement conditions, record trends rather than reacting to a single day's reading, and include non-scale indicators such as stamina, strength, mobility, energy and comfort. Weight can fluctuate with hydration, meals, clothing, time of day and other normal factors.</p>
+
+        <h3 style="color:#806016; margin:20px 0 8px;">21. Frequently asked questions</h3>
+        <p><strong>Does sex change my BMI?</strong> No. The adult BMI formula and category bands used here do not change by sex. The sex selection affects only the resting-energy equation.</p>
+        <p><strong>Why is my BMI different from another calculator?</strong> Check the units, height and weight entered, rounding, and whether the other tool uses adult or age-specific child categories.</p>
+        <p><strong>Does a normal BMI guarantee good health?</strong> No. BMI is one screening indicator and cannot rule out health conditions or replace a broader assessment.</p>
+        <p><strong>Can I use the calorie estimate as a diet plan?</strong> No. It is a rough estimate, not an individual prescription. A registered dietitian or clinician can help set appropriate goals.</p>
+        <p><strong>Is the waist-to-height ratio a diagnosis?</strong> No. It is another screening measure and should be considered in context.</p>
+        <p><strong>What if I am pregnant or have a medical condition?</strong> BMI and general fluid or calorie estimates may not be appropriate for your situation. Ask your healthcare professional for individual guidance.</p>
+        <p><strong>Does BMI measure fitness or body fat?</strong> No. It does not measure body-fat percentage, strength, endurance, mobility or fitness. Those require different assessments.</p>
+        <p><strong>Can a muscular person have a higher BMI?</strong> Yes. Higher muscle mass can affect BMI interpretation. Consider the full clinical picture rather than assuming the number describes body fat.</p>
+        <p><strong>Should older adults interpret BMI differently?</strong> Adults aged 65 and over may need a broader assessment that considers muscle, strength, mobility, medical conditions and nutrition.</p>
+
+        <div style="margin-top:18px; padding:16px 18px; background:linear-gradient(145deg,#FFFDF5,#F4EBD0); border:2px solid var(--gold); border-radius:12px;">
+          <strong style="color:#806016;">A kind reminder:</strong> Your worth is not measured by a BMI number. Use this tool for awareness, not self-criticism. For medical decisions, rely on qualified professional advice and the full context of your health.
+        </div>
       </div>
     </div>
 
@@ -460,21 +590,35 @@ h3 { margin-bottom: 16px !important; }
       </div>
     </div>
 
+    <div class="health-card" id="healthReferences">
+      <h2>🔎 Health References &amp; Method Notes</h2>
+      <p style="color:var(--text-mid);line-height:1.8;">The educational notes on this page are informed by public clinical guidance and the published resting-energy equation. These links provide further reading; they do not replace individual medical advice.</p>
+      <ul style="padding-left:22px;line-height:1.9;">
+        <li><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC — Adult BMI Categories</a></li>
+        <li><a href="https://www.cdc.gov/bmi/child-teen-calculator/bmi-categories.html" target="_blank" rel="noopener">CDC — Child and Teen BMI Categories</a></li>
+        <li><a href="https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity" target="_blank" rel="noopener">NICE — Assessing overweight, obesity and central adiposity</a></li>
+        <li><a href="https://www.nhs.uk/health-assessment-tools/calculate-your-waist-to-height-ratio" target="_blank" rel="noopener">NHS — Waist-to-height ratio</a></li>
+        <li><a href="https://www.nice.org.uk/guidance/ng246/chapter/identifying-and-assessing-overweight-obesity-and-central-adiposity" target="_blank" rel="noopener">NICE NG246 — Adult BMI, central adiposity and waist-to-height ratio guidance</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin et al. (1990) — Predictive equation for resting energy expenditure</a></li>
+      </ul>
+      <p style="font-size:.82rem;margin-top:10px;">Method note: BMI uses metric weight and height after unit conversion. Healthy-weight reference uses BMI 18.5–24.9. Resting energy uses the Mifflin–St Jeor equation; daily energy applies the selected activity multiplier. The optional fluid reference is weight (kg) × 0.033 litres and is not a prescribed target. Waist-to-height ratio is waist ÷ height in matching units.</p>
+    </div>
+
     <div class="disclaimer-box">
-      <strong>⚠️ Disclaimer:</strong> This BMI calculator and health guide are for educational purposes only and are not a substitute for professional medical advice. BMI is a screening tool, not a diagnosis. Always consult with a qualified healthcare professional for personalized medical guidance — especially if pregnant, under 18, elderly, or managing a chronic condition.
+      <strong>⚠️ Disclaimer:</strong> This calculator is an adult screening and educational tool, not a diagnosis or a substitute for professional medical advice. It is not designed for people under 20, pregnancy or situations where BMI is not an appropriate measure. Seek qualified medical guidance for individual interpretation, especially if you have a chronic condition, unexpected weight change or concerns about eating or body image.
     </div>
 
     <!-- ============================================ -->
     <!-- COMPREHENSIVE GOLDEN REPORT (for sharing) -->
     <!-- ============================================ -->
-    <div id="shareCapture">
+    <div id="shareCapture" aria-hidden="true">
       <div style="background: linear-gradient(160deg, #FFFEF8 0%, #FFF8E1 40%, #F5E6B8 100%); border-radius: 20px; padding: 34px 28px; font-family: 'Inter', sans-serif; width: 520px; text-align: center; border: 5px solid #D4AF37; box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(255,215,0,0.6); position: relative; overflow: hidden;">
 
         <div style="position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #FFF4B8, #FFD700, #C8993A, #FFD700, #FFF4B8); background-size: 200% 100%;"></div>
 
         <div style="margin-bottom: 8px;">
           <div style="font-size: 1.6rem; font-weight: 900; color: #8B6914; letter-spacing: 0.6px; margin-bottom: 4px;">💓 ColdMatrix Health Report</div>
-          <div style="font-size: 0.78rem; color: #6A6A82; font-style: italic; font-weight: 600;">Your warm, intelligent health companion</div>
+          <div style="font-size: 0.78rem; color: #6A6A82; font-style: italic; font-weight: 600;">Adult screening summary — measurements and estimates</div>
         </div>
 
         <div style="border-top: 2px solid rgba(139,105,20,0.4); margin: 18px 0 16px;"></div>
@@ -490,8 +634,10 @@ h3 { margin-bottom: 16px !important; }
         <div style="font-size: 1.1rem; font-weight: 900; color: #1A1A2E; margin-bottom: 18px; letter-spacing: 0.5px;" id="pvCategory"></div>
 
         <div style="font-size: 0.86rem; color: #2A2A42; text-align: left; background: rgba(255,255,255,0.8); padding: 14px 16px; border-radius: 12px; border: 2px solid rgba(212,175,55,0.5); line-height: 1.7; font-weight: 600; margin-bottom: 18px;" id="pvStats"></div>
+        <div style="font-size:.72rem;color:#6A6A82;font-weight:700;margin-bottom:12px;" id="pvDate"></div>
 
-        <div style="font-size: 0.88rem; color: #1A1A2E; text-align: left; background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,248,225,0.95)); padding: 16px 18px; border-radius: 12px; border-left: 5px solid #8B6914; line-height: 1.8; font-weight: 500; margin-bottom: 18px;" id="pvMessage"></div>
+        <div style="font-size: 0.88rem; color: #1A1A2E; text-align: left; background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(255,248,225,0.97)); padding: 16px 18px; border-radius: 12px; border-left: 5px solid #8B6914; line-height: 1.8; font-weight: 500; margin-bottom: 12px;" id="pvMessage"></div>
+        <div style="font-size: 0.82rem; color: #2A2A42; text-align: left; background: rgba(255,255,255,0.78); padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(212,175,55,0.7); line-height: 1.7; font-weight: 600; margin-bottom: 18px;" id="pvTip"></div>
 
         <div style="border-top: 2px solid rgba(139,105,20,0.4); margin: 16px 0 14px;"></div>
 
@@ -545,12 +691,22 @@ h3 { margin-bottom: 16px !important; }
     let audioCtx = null, osc = null, gainNode = null;
 
     function shareToolWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent('Check out this beautiful BMI Calculator from ColdMatrix Tools! ' + window.location.href)); }
-    function copyToolLink(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>{ alert(window.location.href); }); }
+    async function copyToolLink(){
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          alert('Tool link copied to your clipboard.');
+        } else {
+          window.prompt('Copy this ColdMatrix BMI Calculator link:', window.location.href);
+        }
+      } catch(e) {
+        window.prompt('Copy this ColdMatrix BMI Calculator link:', window.location.href);
+      }
+    }
 
     function setGender(g){
       currentGender = g;
       document.querySelectorAll('.gender-btn').forEach(b => b.classList.toggle('active', b.dataset.gender === g));
-      document.body.classList.toggle('female-theme', g === 'female');
       document.getElementById('musicToggleRow').style.display = g === 'female' ? 'flex' : 'none';
       if (g !== 'female') stopTone();
     }
@@ -579,20 +735,19 @@ h3 { margin-bottom: 16px !important; }
     }
 
     function warmMessage(name, gender, cat, bmi){
-      const isFemale = gender === 'female';
-      const hi = isFemale ? `Hi ${name}, my dear` : `Hi ${name}`;
-
+      const hi = name ? `Hello ${name}` : 'Hello';
+      const reassurance = ' Please remember: this is a screening number, not a judgement of your appearance, effort or worth.';
       const messages = {
-        'Severe Thinness': `${hi} — thank you for checking in on yourself today, that is a beautiful first step. Your BMI of ${bmi.toFixed(1)} is lower than the healthy range, which means your body may be asking for a little more nourishment and gentle care. Please don't feel worried — this is something you can improve with love and patience. Kindly try to add nourishing, calorie-rich foods (like banana with peanut butter, milk with dates, nuts, and cheese), complete 7–8 hours of restful sleep at night, and stay hydrated throughout the day. Most importantly, please speak with a kind doctor or dietitian who can guide you gently — you deserve to feel strong, energetic, and radiant. We believe in you, and you are not alone. 💛`,
-        'Moderate Thinness': `${hi} — it's wonderful that you're taking care of your health, that itself says a lot about you. Your BMI is ${bmi.toFixed(1)}, a little below the healthy range, but please don't stress — small loving changes make a big difference. Try to enjoy protein-rich meals (dal, eggs, chicken, beans), healthy fats like ghee in small amounts, nuts, and seeds. Add one extra nourishing snack during the day, complete your sleep, and drink enough water. If it feels right, a caring dietitian can make a soft plan just for you. You're doing better than you think, and every step counts. We are gently cheering for you. 💛`,
-        'Mild Thinness': `${hi} — you're so close to the healthy range, just a gentle step away, and that's a beautiful place to be. Your BMI of ${bmi.toFixed(1)} means your frame is light, and a little more nourishment will help you feel even more energetic and glowing. Kindly don't skip breakfast, add a healthy snack like fruit with yogurt or a handful of nuts, and enjoy balanced home-cooked meals with love. Complete your 7–8 hours of sleep, stay hydrated, and be gentle with yourself. Small steps, big love — you have got this, and we are proud of you for caring. 💛`,
-        'Normal Weight': `${hi} — wonderful news! Your BMI is ${bmi.toFixed(1)}, right in the beautiful healthy range (18.5–24.9). You've taken such good care of yourself, and it truly shows. You've built a healthy balance between your height, weight, and lifestyle — please keep doing what you're doing. Continue your nourishing meals, stay hydrated, move gently and joyfully, and get your restful sleep. You are glowing exactly the way you are — keep rising and shining like this, because you inspire others just by caring for yourself. 💛`,
-        'Overweight': `${hi} — thank you for checking in on yourself today, that is already a beautiful first step. Your BMI is ${bmi.toFixed(1)}, which means you're gently above the healthy range — but please don't feel stressed at all, this is a very common place to be and small loving changes make the biggest difference. Kindly try to review your daily meals, avoid junk and oily foods when possible, and spare a little time for a walk or light workout — even 20 minutes after dinner with your favorite music helps. Please also take care of your water intake and sleep — dehydration and tiredness make us feel hungrier than we really are. And remember — you are worthy exactly as you are, and every small step you take is a step toward feeling lighter and more energetic. If it feels right, a caring doctor or dietitian can guide you further — but please know, we believe in you, and you are not alone. 💛`,
-        'Obese Class I': `${hi} — please hear this with warmth and love: you are valuable, worthy, and deserving of good health exactly as you are. Your BMI is ${bmi.toFixed(1)}, which is in a higher range, and we gently want to encourage you to take care of yourself with kindness. Please don't feel any shame — you are not alone, and so many people have walked this path and felt so much better with small gentle steps. Kindly try to start with short daily movement you enjoy (like music walks or light dancing for 15–20 minutes), review your meals slowly (less fried food, more vegetables and protein), stay hydrated, and get your 7–8 hours of sleep. Most importantly, please speak with a compassionate doctor who can support you with a safe, personalized plan. One kind step at a time — your future self will thank your present self. We believe in you. 💛`,
-        'Obese Class II': `${hi} — your health matters deeply, and we thank you for the courage to check in today. Your BMI is ${bmi.toFixed(1)}, which is in a range where health risks can increase over time — so we lovingly encourage you to connect with a healthcare professional soon, so they can support you with a safe and gentle plan. Please don't feel alone or judged — this is about health and comfort, not appearance. Small daily movement you enjoy, nourishing home food, plenty of water, and restful sleep can make a beautiful difference, one step at a time. With loving support, positive changes are very possible, and hope is real. You are not alone. 💛`,
-        'Obese Class III': `${hi} — please know with all our heart: you are valuable, and you deserve good health and happiness. Your BMI is ${bmi.toFixed(1)}, which is a range that needs caring medical attention soon, as it can affect your heart, joints, and energy. We say this with the gentlest respect — not to worry you, but to lovingly encourage you to reach out to a compassionate healthcare team quickly. There are kind, modern options that can help you feel lighter, stronger, and more at ease — and you don't have to do this alone. Please take one kind step today by speaking with a caring doctor who listens with respect. There is hope, there is help, and we are with you in spirit. You are super powerful for facing this. 💛`
+        'Severe Thinness': `${hi} — your BMI is well below the usual adult reference range. If this is unexpected, or you have symptoms or unplanned weight change, please arrange a healthcare review. You deserve supportive, individual guidance.${reassurance}`,
+        'Moderate Thinness': `${hi} — your BMI is below the usual adult reference range. A clinician or registered dietitian can help explore possible reasons and discuss nourishing, practical support, especially if the change was unplanned.${reassurance}`,
+        'Mild Thinness': `${hi} — your BMI is a little below the usual adult reference range. Consider your energy, eating pattern, strength and overall wellbeing; a qualified professional can help interpret the result in context.${reassurance}`,
+        'Normal Weight': `${hi} — your BMI is within the usual adult reference range. That is a useful screening finding. Continue caring for your wellbeing through balanced nourishment, enjoyable movement, strength, sleep and routine health checks.${reassurance}`,
+        'Overweight': `${hi} — your BMI is above the usual adult reference range. This does not define you or diagnose a condition. If you would like to explore it, a healthcare professional can consider your waist measurement, health history and personal goals with you.${reassurance}`,
+        'Obese Class I': `${hi} — your BMI falls within the first adult obesity category. This is a screening classification, not a personal judgement. A respectful healthcare review can help put it in context and identify support that suits your needs.${reassurance}`,
+        'Obese Class II': `${hi} — your BMI falls within the second adult obesity category. Consider arranging a supportive healthcare review to discuss your individual health indicators and options, without pressure or shame.${reassurance}`,
+        'Obese Class III': `${hi} — your BMI falls within the third adult obesity category. A qualified healthcare professional can offer a comprehensive, respectful assessment and help you consider appropriate support tailored to your circumstances.${reassurance}`
       };
-      return messages[cat] || `${hi} — thank you for checking in on your health. Every step toward awareness is a step toward wellness.`;
+      return messages[cat] || `${hi} — use this result as one starting point for a wider, supportive health conversation.${reassurance}`;
     }
 
     function whoCategory(bmi){
@@ -613,6 +768,7 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('inputHeight').value = '170';
       document.getElementById('inputWaist').value = '';
       setGender('male');
+      document.getElementById('inputActivity').value = '1.55';
       document.getElementById('weightUnit').value = 'kg';
       document.getElementById('heightUnit').value = 'cm';
       document.getElementById('inputFeet').value = '';
@@ -627,63 +783,97 @@ h3 { margin-bottom: 16px !important; }
     }
 
     function calculateBMI(){
-      const name = document.getElementById('inputName').value.trim() || (currentGender === 'female' ? 'Sara' : 'Ahmed');
+      const name = document.getElementById('inputName').value.trim().slice(0,50);
       const gender = currentGender;
-      const age = parseFloat(document.getElementById('inputAge').value) || 25;
-      const activity = parseFloat(document.getElementById('inputActivity').value);
+      const ageRaw = document.getElementById('inputAge').value.trim();
+      const age = Number(ageRaw);
+      const activity = Number(document.getElementById('inputActivity').value);
       const weight = getWeightInKg();
       const height = getHeightInCm();
-      const waist = parseFloat(document.getElementById('inputWaist').value) || 0;
+      const waistRaw = document.getElementById('inputWaist').value.trim();
+      const waist = waistRaw === '' ? null : Number(waistRaw);
 
-      if (weight <= 0 || height <= 0){ alert('Please enter your weight and height so we can help you better. 🤍'); return; }
+      if (!Number.isFinite(age) || age < 20 || age > 110 || !Number.isInteger(age)){
+        alert('This calculator uses adult BMI categories. Please enter an age from 20 to 110. For anyone under 20, use an age- and sex-specific BMI percentile assessment.');
+        document.getElementById('inputAge').focus(); return;
+      }
+      if (!Number.isFinite(weight) || weight < 20 || weight > 500){
+        alert('Please enter a valid weight. The converted value must be between 20 kg and 500 kg.');
+        document.getElementById('inputWeight').focus(); return;
+      }
+      if (!Number.isFinite(height) || height < 100 || height > 250){
+        alert('Please enter a valid height between 100 cm and 250 cm after unit conversion.');
+        return;
+      }
+      if (document.getElementById('heightUnit').value === 'ft'){
+        const ft = Number(document.getElementById('inputFeet').value);
+        const inchText = document.getElementById('inputInches').value.trim();
+        const inch = inchText === '' ? 0 : Number(inchText);
+        if (!Number.isFinite(ft) || ft < 3 || ft > 8 || !Number.isFinite(inch) || inch < 0 || inch >= 12){
+          alert('For feet and inches, enter 3–8 feet and 0–less than 12 inches.');
+          return;
+        }
+      }
+      if (waist !== null && (!Number.isFinite(waist) || waist <= 0 || waist > 250)){
+        alert('Please enter a valid waist measurement in centimetres, or leave it blank.');
+        document.getElementById('inputWaist').focus(); return;
+      }
+      if (!Number.isFinite(activity) || activity < 1.2 || activity > 1.9){
+        alert('Please select a valid activity level.'); return;
+      }
 
+      const displayName = name || 'Friend';
       const hM = height / 100;
       const bmi = weight / (hM * hM);
+      if (!Number.isFinite(bmi) || bmi < 8 || bmi > 100){
+        alert('These measurements produce an unusual BMI value. Please check your height and weight.'); return;
+      }
       const { cat } = whoCategory(bmi);
       const wu = document.getElementById('weightUnit').value;
       const uf = wu === 'lb' ? 2.20462 : 1;
       const minW = (18.5 * hM * hM * uf).toFixed(1);
       const maxW = (24.9 * hM * hM * uf).toFixed(1);
 
-      let bmr = gender === 'male' ? (10 * weight + 6.25 * height - 5 * age + 5) : (10 * weight + 6.25 * height - 5 * age - 161);
-      bmr = Math.max(0, Math.round(bmr));
-      const tdee = Math.round(bmr * activity);
-      const water = (weight * 0.033).toFixed(1);
+      // Mifflin–St Jeor resting-energy estimate; this is a prediction, not a measurement.
+      let ree = gender === 'male'
+        ? (10 * weight + 6.25 * height - 5 * age + 5)
+        : (10 * weight + 6.25 * height - 5 * age - 161);
+      ree = Math.max(0, Math.round(ree));
+      const tdee = Math.round(ree * activity);
+      const fluidRef = (weight * 0.033).toFixed(1);
 
       let wr = null, wn = '';
-      if (waist > 0){
-        wr = (waist / height).toFixed(2);
-        wn = wr < 0.5 ? 'Healthy' : (wr < 0.6 ? 'Increased — gentle care suggested' : 'High — please consult doctor with love');
+      if (waist !== null){
+        const ratio = waist / height;
+        wn = bmi >= 35 ? 'Shown for context; guideline bands are generally used with BMI below 35'
+          : (ratio < 0.4 ? 'Below 0.40 — interpret with individual context'
+          : (ratio < 0.5 ? '0.40–0.49 — healthy central-adiposity screening range'
+          : (ratio < 0.6 ? '0.50–0.59 — increased central-adiposity screening range'
+          : '0.60 or above — high central-adiposity screening range')));
+        wr = ratio.toFixed(2);
       }
 
-      document.getElementById('resultGreeting').textContent = `Hi ${name}! 💓`;
-
-      const compliments = gender === 'female' ? [
-        `${name}, your presence already lights up this screen — thank you for caring for yourself today. 🌸`,
-        `${name}, we love that you're here — your smile is the first health win today! ✨`,
-        `${name}, you're doing something beautiful for yourself — that deserves a big smile. 💖`
-      ] : [
-        `${name}, respect for taking charge of your health — that's real super power! 💪`,
-        `${name}, checking your health is a strong, smart move — well done! 🌟`,
-        `${name}, you showed up for yourself today — that is strength.`
-      ];
-      document.getElementById('resultCompliment').textContent = compliments[Math.floor(Math.random() * compliments.length)];
-
+      document.getElementById('resultGreeting').textContent = `Hi ${displayName}!`;
+      document.getElementById('resultCompliment').textContent = 'Your measurements have been converted to standard metric units for this calculation.';
       document.getElementById('resultBMI').textContent = bmi.toFixed(1);
       document.getElementById('resultCategory').textContent = cat;
-      document.getElementById('resultMessage').textContent = warmMessage(name, gender, cat, bmi);
+      document.getElementById('resultMessage').textContent = warmMessage(displayName, gender, cat, bmi);
+      document.getElementById('resultContext').textContent = 'Adult screening categories are the same across sexes. BMI is not a diagnosis and should be considered with other health information.';
 
-      let tip = '';
-      if (cat === 'Normal Weight'){
-        tip = `Wonderful! To stay in this beautiful range: keep hydrating (${water}L), eat colorful balanced meals, move joyfully 150 mins/week, sleep well, and never stay dehydrated. Your body loves routine and kindness. Keep smiling! 🌟`;
-      } else if (cat === 'Overweight' || cat.includes('Obese')){
-        tip = gender === 'female'
-          ? `Dear ${name}, here is a super gentle plan made with love: 1) Never stay dehydrated — keep a 1L bottle and sip every hour. 2) Nourishment: half plate colorful vegetables, quarter whole grains, quarter protein. 3) Joyful movement: start with 20-minute evening walks with favorite music. 4) Sleep 7–8 hours, no phone 30 minutes before bed. 5) Kindness — talk to yourself like a dear sister. Small steps, big love. You are worthy and we are with you. 💗`
-          : `Dear ${name}, here is a practical gentle plan: 1) Hydration: ${water}L water daily. 2) Food: balanced home meals, less fried & sugary drinks, more fiber and protein. 3) Movement: 30-min brisk walk daily + 2 days light strength. 4) Sleep & stress: 7–8 hours, deep breaths. 5) Support: consider a dietitian or doctor who listens with respect. No extreme diets. Steady, kind progress wins. We believe in you!`;
-      } else {
-        tip = `To reach a healthier range gently: increase nourishing calories with healthy fats (nuts, milk, ghee in small amounts), protein, and strength training 3x/week. Stay hydrated, sleep well, and be patient — your body will build strength with love. Consider a dietitian for a personalized kind plan. You deserve to feel strong and energetic. 💪`;
-      }
+      const tips = {
+        'Severe Thinness': 'Please prioritise a professional review, especially if the result is unexpected or you have fatigue, weakness or unplanned weight loss. Avoid trying to correct this with a sudden diet or exercise change.',
+        'Moderate Thinness': 'A clinician or registered dietitian can help review appetite, nutrition, symptoms and recent weight changes, then suggest a realistic plan if one is needed.',
+        'Mild Thinness': 'Focus on regular nourishing meals, strength and energy levels. If you are unsure why your weight is low, ask a healthcare professional for individual advice.',
+        'Normal Weight': 'Your BMI is within the adult reference range. Keep building a balanced fitness picture through enjoyable movement, strength, mobility, sleep and good nutrition.',
+        'Overweight': 'If you want to make a change, start with achievable habits you can maintain. A professional can help consider waist measurement, health history and goals; avoid crash diets.',
+        'Obese Class I': 'Consider a supportive review with a healthcare professional. Small, sustainable changes to movement, food routines and sleep may be more useful than rapid or restrictive plans.',
+        'Obese Class II': 'A clinician can help assess relevant health indicators and discuss support options without judgement. Avoid extreme diets or intense exercise plans without appropriate guidance.',
+        'Obese Class III': 'A comprehensive, respectful healthcare assessment is a good next step. Support can be tailored to your health, mobility, preferences and circumstances.'
+      };
+      const tip = tips[cat] || 'Use this result as one part of a wider health conversation. Avoid major changes based only on a calculator.';
       document.getElementById('resultTip').textContent = tip;
+      document.getElementById('fitnessInsightText').textContent =
+        'BMI does not measure body-fat percentage, strength, stamina, mobility or cardiovascular fitness. Consider these alongside your result: waist-to-height ratio (if appropriate), everyday activity, strength, sleep, nutrition and how you feel. This calculator does not diagnose or measure body composition.';
 
       document.getElementById('resultBox').style.display = 'block';
       document.getElementById('learnCard').style.display = 'block';
@@ -692,74 +882,134 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('gaugeMarker').style.left = (2 + ((cl - 12) / (45 - 12)) * 96) + '%';
 
       let sh = `
-        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-weight-scale"></i></div><div class="l">Healthy Weight Range</div><div class="v">${minW}–${maxW} <small>${wu}</small></div></div>
-        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-fire"></i></div><div class="l">Resting Energy (BMR)</div><div class="v">${bmr} <small>kcal/day</small></div></div>
-        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-utensils"></i></div><div class="l">Daily Energy Needs</div><div class="v">${tdee} <small>kcal/day</small></div></div>
-        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-droplet"></i></div><div class="l">Suggested Water</div><div class="v">${water} <small>litres/day</small></div></div>
+        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-weight-scale"></i></div><div class="l">Healthy Weight Reference</div><div class="v">${minW}–${maxW} <small>${wu}</small></div></div>
+        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-fire"></i></div><div class="l">Estimated Resting Energy</div><div class="v">${ree} <small>kcal/day</small></div></div>
+        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-utensils"></i></div><div class="l">Estimated Daily Energy</div><div class="v">${tdee} <small>kcal/day</small></div></div>
+        <div class="stat-tile"><div class="ic"><i class="fa-solid fa-droplet"></i></div><div class="l">Fluid Reference (Approx.)</div><div class="v">${fluidRef} <small>L/day*</small></div></div>
       `;
-      if (wr){
+      if (wr !== null){
         sh += `<div class="stat-tile" style="grid-column:1/-1;"><div class="ic"><i class="fa-solid fa-ruler"></i></div><div class="l">Waist-to-Height Ratio</div><div class="v">${wr} <small>— ${wn}</small></div></div>`;
       }
+      sh += `<div class="stat-tile" style="grid-column:1/-1;"><div class="l">Important context</div><div class="v" style="font-size:.82rem;font-weight:600;line-height:1.6;">*The fluid figure is a rough reference only, not a daily requirement. Energy figures are estimates, not calorie prescriptions.</div></div>`;
       document.getElementById('statGrid').innerHTML = sh;
 
-      const message = warmMessage(name, gender, cat, bmi);
-      document.getElementById('pvName').textContent = name;
+      document.getElementById('pvName').textContent = displayName;
       document.getElementById('pvBMI').textContent = bmi.toFixed(1);
       document.getElementById('pvCategory').textContent = cat;
-      document.getElementById('pvStats').innerHTML = `<strong>Healthy weight range:</strong> ${minW}–${maxW} ${wu}<br><strong>Resting energy (BMR):</strong> ${bmr} kcal/day<br><strong>Daily energy needs:</strong> ${tdee} kcal/day<br><strong>Suggested water:</strong> ${water} L/day` + (wr ? `<br><strong>Waist-to-height ratio:</strong> ${wr} (${wn})` : '');
-      document.getElementById('pvMessage').textContent = message;
-
+      const heightText = `${height.toFixed(1)} cm`;
+      const weightText = `${(wu === 'lb' ? weight * 2.20462 : weight).toFixed(1)} ${wu}`;
+      const activityLabel = document.getElementById('inputActivity').selectedOptions[0].textContent;
+      document.getElementById('pvStats').innerHTML =
+        `<strong>Age:</strong> ${age} years<br><strong>Sex used for energy estimate:</strong> ${gender === 'female' ? 'Female' : 'Male'}<br><strong>Activity selection:</strong> ${activityLabel}<br><strong>Height:</strong> ${heightText}<br><strong>Weight:</strong> ${weightText}<br><strong>Healthy-weight reference:</strong> ${minW}–${maxW} ${wu}<br><strong>Estimated resting energy:</strong> ${ree} kcal/day<br><strong>Estimated daily energy:</strong> ${tdee} kcal/day<br><strong>Approximate fluid reference:</strong> ${fluidRef} L/day (not a prescription)` +
+        (wr !== null ? `<br><strong>Waist-to-height ratio:</strong> ${wr} (${wn})` : '');
+      document.getElementById('pvMessage').textContent = warmMessage(displayName, gender, cat, bmi);
+      document.getElementById('pvTip').textContent = 'Gentle next step: ' + tip + ' Remember, this report is a screening summary—not a diagnosis or fitness score.';
+      document.getElementById('pvDate').textContent = 'Prepared ' + new Date().toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'});
       document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function toggleAccordion(h){
       const b = h.nextElementSibling;
-      const o = h.classList.contains('open');
-      document.querySelectorAll('.accordion-head').forEach(x => { x.classList.remove('open'); x.nextElementSibling.style.maxHeight = null; });
-      if (!o){ h.classList.add('open'); b.style.maxHeight = b.scrollHeight + 'px'; }
+      const open = h.classList.contains('open');
+      document.querySelectorAll('.accordion-head').forEach(x => {
+        x.classList.remove('open');
+        x.setAttribute('aria-expanded','false');
+        x.nextElementSibling.style.maxHeight = null;
+      });
+      if (!open){
+        h.classList.add('open');
+        h.setAttribute('aria-expanded','true');
+        b.style.maxHeight = b.scrollHeight + 'px';
+      }
     }
+    document.addEventListener('keydown', function(event){
+      const head = event.target.closest && event.target.closest('.accordion-head');
+      if (head && (event.key === 'Enter' || event.key === ' ')){
+        event.preventDefault(); toggleAccordion(head);
+      }
+    });
 
     async function captureCanvas(){
       const e = document.getElementById('shareCapture');
-      e.style.display = 'block';
-      const c = await html2canvas(e, { backgroundColor: '#FFF8E1', scale: 2 });
-      e.style.display = 'none';
-      return c;
-    }
-    async function downloadResult(t){
-      const c = await captureCanvas();
-      if (t === 'pdf'){
-        const { jsPDF } = window.jspdf;
-        const i = c.toDataURL('image/jpeg', 0.95);
-        const p = new jsPDF({ orientation: c.width > c.height ? 'l' : 'p', unit: 'px', format: [c.width, c.height] });
-        p.addImage(i, 'JPEG', 0, 0, c.width, c.height);
-        p.save('ColdMatrix-Health-Report.pdf');
-      } else {
-        const m = t === 'jpg' ? 'image/jpeg' : 'image/png';
-        const a = document.createElement('a');
-        a.download = 'ColdMatrix-Health-Report.' + t;
-        a.href = c.toDataURL(m, 0.95);
-        a.click();
+      const previous = { display:e.style.display, position:e.style.position, left:e.style.left, top:e.style.top, zIndex:e.style.zIndex };
+      try {
+        e.style.display = 'block';
+        e.style.position = 'fixed';
+        e.style.left = '-10000px';
+        e.style.top = '0';
+        e.style.zIndex = '-1';
+        return await html2canvas(e, { backgroundColor:'#FFF8E1', scale:2, useCORS:true, logging:false });
+      } finally {
+        Object.assign(e.style, previous);
       }
     }
-    async function shareWhatsApp(){
-      const c = await captureCanvas();
-      c.toBlob(async (b) => {
-        const f = new File([b], 'Health-Report.png', { type: 'image/png' });
-        const cap = 'Thank you for trusting ColdMatrix Tools!';
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [f] })){
-          try { await navigator.share({ files: [f], title: 'My Health Report', text: cap }); } catch(e){}
+
+    async function downloadResult(type){
+      try {
+        const canvas = await captureCanvas();
+        if (type === 'pdf'){
+          if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF library is unavailable.');
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+          const pageW = 190, pageH = 277;
+          const sourceSliceH = Math.floor(canvas.width * pageH / pageW);
+          let y = 0, page = 0;
+          while (y < canvas.height){
+            const sliceH = Math.min(sourceSliceH, canvas.height - y);
+            const slice = document.createElement('canvas');
+            slice.width = canvas.width;
+            slice.height = sliceH;
+            const ctx = slice.getContext('2d');
+            ctx.fillStyle = '#FFF8E1';
+            ctx.fillRect(0,0,slice.width,slice.height);
+            ctx.drawImage(canvas,0,y,canvas.width,sliceH,0,0,canvas.width,sliceH);
+            if (page > 0) pdf.addPage();
+            const img = slice.toDataURL('image/jpeg',0.92);
+            const imgH = pageW * sliceH / canvas.width;
+            pdf.addImage(img,'JPEG',10,10,pageW,imgH,undefined,'FAST');
+            y += sliceH; page++;
+          }
+          pdf.save('ColdMatrix-BMI-Health-Report.pdf');
         } else {
-          const a = document.createElement('a');
-          a.download = 'Health-Report.png';
-          a.href = c.toDataURL('image/png');
-          a.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent(cap), '_blank');
+          const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
+          const ext = type === 'jpg' ? 'jpg' : 'png';
+          const blob = await new Promise((resolve,reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Image export failed.')),mime,type === 'jpg' ? 0.94 : undefined));
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = 'ColdMatrix-BMI-Health-Report.' + ext;
+          link.href = url; link.click();
+          setTimeout(() => URL.revokeObjectURL(url),1500);
         }
-      });
+      } catch(error) {
+        console.error('ColdMatrix report export:',error);
+        alert('The report could not be created just now. Please try again or use another export format.');
+      }
     }
 
-    let d; const bar = document.getElementById('cmInstallBar');
+    async function shareWhatsApp(){
+      try {
+        const canvas = await captureCanvas();
+        const blob = await new Promise((resolve,reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Image creation failed.')),'image/png'));
+        const file = new File([blob],'ColdMatrix-BMI-Health-Report.png',{type:'image/png'});
+        const caption = 'My ColdMatrix BMI screening report. This is for information only, not a medical diagnosis.';
+        if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'My BMI Screening Report',text:caption});
+        } else {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url; link.download = file.name; link.click();
+          setTimeout(() => URL.revokeObjectURL(url),1500);
+          window.open('https://wa.me/?text=' + encodeURIComponent(caption + ' Please attach the downloaded report image.'),'_blank');
+          alert('Your report image has been downloaded. Attach it to the WhatsApp message that just opened.');
+        }
+      } catch(error) {
+        if (error && error.name === 'AbortError') return;
+        console.error('ColdMatrix report sharing:',error);
+        alert('Sharing is unavailable right now. You can still download the PDF, JPG or PNG report.');
+      }
+    }
+
+    let d;
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); d = e; });
     window.cmInstallApp = function(){
       if (d){ d.prompt(); d.userChoice.then(() => { d = null; }); }
@@ -782,70 +1032,25 @@ h3 { margin-bottom: 16px !important; }
     "name": "ColdMatrix BMI Calculator",
     "url": "https://coldmatrixtools.com/cold-matrix-bmi-calculator.html",
     "applicationCategory": "HealthApplication",
-    "description": "A warm, premium BMI calculator with kind guidance for everyone — BMI, BMR, daily calories, healthy weight range.",
+    "description": "An adult BMI screening calculator with healthy-weight reference, estimated resting energy and optional waist-to-height ratio.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is BMI and how is it calculated?",
-        "acceptedAnswer": { "@type": "Answer", "text": "BMI (Body Mass Index) is a screening tool calculated as weight in kilograms divided by height in meters squared. It estimates body fat but is not a diagnosis." }
-      },
-      {
-        "@type": "Question",
-        "name": "What are BMR and TDEE?",
-        "acceptedAnswer": { "@type": "Answer", "text": "BMR is the energy your body needs at complete rest. TDEE adds your daily activities. Both are gentle estimates to guide you, not strict rules to follow." }
-      },
-      {
-        "@type": "Question",
-        "name": "Does BMI work the same for men and women?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, BMI ranges are the same for adult men and women. However, BMR differs — women typically have a lower BMR than men of the same height and weight." }
-      }
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"What is BMI and how is it calculated?","acceptedAnswer":{"@type":"Answer","text":"BMI is calculated as weight in kilograms divided by height in metres squared. It is a screening measure, not a diagnosis."}},
+      {"@type":"Question","name":"Does sex change adult BMI categories?","acceptedAnswer":{"@type":"Answer","text":"No. The adult BMI formula and category bands used here are the same across sexes. The sex selection affects only the resting-energy estimate."}},
+      {"@type":"Question","name":"Can this calculator assess children and teenagers?","acceptedAnswer":{"@type":"Answer","text":"No. This page uses adult BMI categories. For ages 2 to 19, BMI is interpreted using age- and sex-specific growth-chart percentiles."}},
+      {"@type":"Question","name":"What are resting energy and daily energy needs?","acceptedAnswer":{"@type":"Answer","text":"Resting energy is estimated with the Mifflin–St Jeor equation. Daily energy is an approximate estimate using an activity factor. Neither is a calorie prescription."}},
+      {"@type":"Question","name":"Is waist-to-height ratio a diagnosis?","acceptedAnswer":{"@type":"Answer","text":"No. Waist-to-height ratio is a screening measure and should be considered alongside BMI and other health information."}},
+      {"@type":"Question","name":"Does BMI measure fitness or body fat?","acceptedAnswer":{"@type":"Answer","text":"No. BMI does not measure body-fat percentage, strength, endurance, mobility or fitness. Those require different assessments."}},
+      {"@type":"Question","name":"Can a muscular person have a higher BMI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Higher muscle mass can affect BMI interpretation. Consider the full clinical picture rather than assuming the number describes body fat."}}
     ]
   }
   </script>
-
-  <!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
-<style>
-  /* 1. Premium Cookie Banner */
-  #cookie-notice {
-    position: fixed !important; bottom: 20px !important; left: 50% !important;
-    transform: translateX(-50%) !important; width: 95% !important; max-width: 900px !important;
-    background: #E8EBEF !important; border: 2px solid #D4AF37 !important; border-radius: 12px !important;
-    padding: 18px 24px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
-    z-index: 99999 !important; display: flex !important; flex-direction: row !important;
-    flex-wrap: wrap !important; justify-content: center !important; align-items: center !important;
-    gap: 15px !important; font-family: 'Inter', sans-serif !important;
-  }
-  #cookie-notice p { color: #0A0F14 !important; font-size: 0.9rem !important; font-weight: 600 !important; line-height: 1.5 !important; margin: 0 !important; text-align: center !important; width: 100% !important; }
-  #cookie-notice a { color: #A07828 !important; text-decoration: underline !important; }
-  #cookieAcceptBtn, #cookieDeclineBtn { padding: 10px 30px !important; font-weight: 800 !important; border-radius: 8px !important; cursor: pointer !important; font-size: 0.85rem !important; min-width: 120px !important; display: inline-block !important; }
-  #cookieAcceptBtn { background: #D4AF37 !important; color: #0A0F14 !important; border: 2px solid #A07828 !important; }
-  #cookieDeclineBtn { background: #FFFFFF !important; color: #0A0F14 !important; border: 2px solid #0A0F14 !important; }
-
-  /* 2. Fix Educational Content Margins */
-  .edu-section, .coldmatrix-note, .local-bridge {
-    background-color: #E8EBEF !important; color: #0A0F14 !important; padding: 24px !important;
-    border: 2px solid #D4AF37 !important; border-radius: 12px !important; margin: 0 auto 24px auto !important;
-    width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
-  }
-  .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
-
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
-</style>
 
 <div id="cookie-notice">
   <p>We use cookies to improve your experience and serve relevant ads. Read our <a href="privacy-policy.html">Privacy Policy</a> and <a href="cookie-policy.html">Cookie Policy</a>.</p>
@@ -856,30 +1061,26 @@ h3 { margin-bottom: 16px !important; }
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   var banner = document.getElementById('cookie-notice');
+  if (!banner) return;
   var choice = localStorage.getItem('cookieChoice');
-  var choiceTime = localStorage.getItem('cookieTime');
+  var choiceTime = Number(localStorage.getItem('cookieTime') || 0);
   var now = Date.now();
   var sevenDays = 7 * 24 * 60 * 60 * 1000;
-
-  if (choice && choiceTime && (now - parseInt(choiceTime)) < sevenDays) {
-    banner.style.display = 'none';
-  }
+  if (choice && choiceTime && (now - choiceTime) < sevenDays) banner.hidden = true;
   document.getElementById('cookieAcceptBtn').onclick = function() {
     localStorage.setItem('cookieChoice', 'accepted');
-    localStorage.setItem('cookieTime', now);
-    banner.style.display = 'none';
+    localStorage.setItem('cookieTime', String(Date.now()));
+    banner.hidden = true;
     location.reload();
   };
   document.getElementById('cookieDeclineBtn').onclick = function() {
     localStorage.setItem('cookieChoice', 'declined');
-    localStorage.setItem('cookieTime', now);
-    banner.style.display = 'none';
+    localStorage.setItem('cookieTime', String(Date.now()));
+    banner.hidden = true;
   };
 });
 </script>
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
-<!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
-<!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
 </body>
 </html>

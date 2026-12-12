@@ -5,32 +5,39 @@
   <script>if(location.protocol==='file:'||(location.hostname!=='coldmatrixtools.com'&&location.hostname!=='www.coldmatrixtools.com')){window['ga-disable-G-DCJ7K7LSCF']=true;}</script>
   <script>
   (function(){
-    if (localStorage.getItem('cookieChoice') === 'accepted') {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-DCJ7K7LSCF');
+    try {
+      var choice = localStorage.getItem('cookieChoice');
+      var savedAt = Number(localStorage.getItem('cookieTime') || 0);
+      var consentIsCurrent = choice === 'accepted' && savedAt > 0 && (Date.now() - savedAt) < 7 * 24 * 60 * 60 * 1000;
+      if (consentIsCurrent) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DCJ7K7LSCF');
+      }
+    } catch (_) {
+      // If browser storage is unavailable, do not load analytics without consent.
     }
   })();
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR & Barcode Studio — Generate, Scan, and Read Codes | ColdMatrix</title>
-  <meta name="description" content="Generate QR codes and scan QR codes or barcodes. Create Wi-Fi, vCard and WhatsApp codes or read codes using a camera or image upload.">
+  <meta name="description" content="Create and customise 9 QR code types, export images and PDF, and scan QR codes and barcodes. Free QR generator, WiFi QR maker, vCard QR, WhatsApp QR, and barcode scanner.">
   <meta name="keywords" content="QR code generator, barcode scanner, WiFi QR code, WhatsApp QR, vCard QR, phone QR, email QR, SMS QR, map QR, text QR, free QR code maker, scan barcode online">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="QR & Barcode Studio — Generate, Scan, and Read Codes | ColdMatrix">
-  <meta property="og:description" content="Generate 9 types of QR codes and scan QR codes & barcodes with camera or image upload.">
+  <meta property="og:description" content="Create and customise 9 QR code types, export images and PDF, and scan QR codes and barcodes.">
   <meta property="og:url" content="https://coldmatrixtools.com/qr-code-generator.html">
   <meta property="og:image" content="https://coldmatrixtools.com/qr_generator.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QR & Barcode Studio — Generate, Scan, and Read Codes | ColdMatrix">
-  <meta name="twitter:description" content="Generate 9 types of QR codes and scan QR codes & barcodes with camera or image upload.">
+  <meta name="twitter:description" content="Create and customise 9 QR code types, export images and PDF, and scan QR codes and barcodes.">
   <meta name="twitter:image" content="https://coldmatrixtools.com/qr_generator.jpg">
   <meta name="theme-color" content="#0A0F14">
 
@@ -39,11 +46,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://unpkg.com/@zxing/library@0.20.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://unpkg.com/@zxing/library@0.20.0" defer></script>
+    <link rel="stylesheet" href="global-fixes.css">
   <style>
+
     :root {
       --bg:#0A0F14; --surface:#12181F; --surface2:#1B232C; --border:#2A3540;
       --text:#EAEDF0; --muted:#A0B0C0; --accent:#D4AF37; --accent-glow:rgba(212,175,55,0.35);
@@ -60,7 +69,7 @@
         radial-gradient(circle at 90% 100%, rgba(212,175,55,0.06), transparent 55%);
       color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; min-height: 100vh;
     }
-    .container { max-width: 800px; margin:0 auto; padding:0 20px; }
+    .container { max-width: 960px; margin:0 auto; padding:0 20px; }
     .navbar { position:sticky; top:0; z-index:100; background:rgba(10,15,20,0.94); backdrop-filter:blur(14px); border-bottom:2px solid #D4AF37; }
     .nav-inner { display:flex; justify-content:space-between; align-items:center; padding:14px 0; flex-wrap:wrap; gap:12px; max-width:900px; margin:0 auto; padding-left:20px; padding-right:20px; }
     .logo { font-size:1.25rem; font-weight:800; color:#FFD700; text-decoration:none; display:flex; align-items:center; gap:8px; letter-spacing:0.5px; }
@@ -122,7 +131,6 @@
       padding: 22px 20px;
       margin-bottom: 18px;
       position: relative;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
     }
     .card h2 {
       font-family:'Oswald',sans-serif; font-size:1rem; font-weight:700;
@@ -265,25 +273,18 @@
     .share-pdf { background:#E53935; border:none; }
     .share-jpg, .share-png { background: var(--silver-bg); color:#0A0F14; border:2px solid var(--gold); }
 
-    #shareCapture { display:none; }
-
     /* ============================================ */
-    /* SILVER EDUCATIONAL CONTENT — Narrow + Table fix */
+    /* Silver educational content and responsive tables */
     /* ============================================ */
     .detail-section {
-      max-width: 800px;
       margin: 30px auto;
       padding: 30px 24px;
-      background: #C8CDD4;
-      background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
       border: 2px solid var(--gold);
-      border-radius: 16px;
       color: #0A0F14;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
       line-height: 1.85;
       font-size: 0.95rem;
     }
-    .detail-section h2 { font-family:'Oswald',sans-serif; color:#0A0F14; font-size:1.35rem; margin-bottom:16px; border-bottom:2px solid var(--gold); padding-bottom:10px; font-weight: 800; }
+    .detail-section h2 { font-family:'Oswald',sans-serif; font-size:1.35rem; margin-bottom:16px; border-bottom:2px solid var(--gold); padding-bottom:10px; font-weight: 800; }
     .detail-section h3 { color:#0A0F14; font-size:1.1rem; margin:22px 0 10px; font-weight: 800; }
     .detail-section p, .detail-section ul, .detail-section ol { margin-bottom:14px; color: #0A0F14; font-weight: 500; }
     .detail-section ul, .detail-section ol { padding-left:24px; }
@@ -297,49 +298,48 @@
 
     /* Pakistani block */
     .pakistani-block {
-      max-width: 800px;
       margin: 30px auto;
       padding: 24px 20px;
-      background: #C8CDD4;
-      background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
       border: 2px solid var(--gold);
-      border-radius: 16px;
       color: #0A0F14;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
       line-height: 1.8;
       font-size: 0.95rem;
     }
-    .pakistani-block h2 { color:#0A0F14; font-family:'Oswald',sans-serif; font-size:1.2rem; margin-bottom:12px; font-weight: 800; }
+    .pakistani-block h2 { font-family:'Oswald',sans-serif; font-size:1.2rem; margin-bottom:12px; font-weight: 800; }
     .pakistani-block p { color: #0A0F14; font-weight: 500; margin-top: 10px; }
     .pakistani-block strong { color: #0A0F14; font-weight: 800; }
 
     /* Related tools */
     .related-tools-section {
-      max-width: 800px;
       margin: 20px auto;
-      padding: 20px;
-      background: rgba(255,255,255,0.03);
+      padding: 24px;
       border: 2px solid var(--gold);
-      border-radius: 12px;
     }
-    .related-tools-section h3 { color: #FFD700; font-size:1rem; margin-bottom:10px; }
+    .related-tools-section h3 { font-family:'Oswald',sans-serif; font-size:1.15rem; margin-bottom:16px; }
+    .related-tools-section > div {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+      gap:10px;
+    }
     .related-tools-section a {
-      color: #4FC3F7; text-decoration: none;
-      background: rgba(79,195,247,0.1);
-      padding: 8px 16px; border-radius: 20px;
-      font-size: 0.85rem; font-weight: 600;
-      display: inline-block; margin: 4px 4px 4px 0;
+      display:flex; align-items:center; justify-content:flex-start;
+      width:100%; min-width:0; min-height:52px; box-sizing:border-box;
+      padding:11px 14px; margin:0;
+      color:#173B57; text-decoration:none;
+      background:linear-gradient(145deg,#F8FAFC,#E4E8ED);
+      border:1.5px solid rgba(184,134,11,.8); border-radius:10px;
+      box-shadow:0 2px 7px rgba(10,15,20,.08);
+      font-size:.88rem; font-weight:700; line-height:1.35;
+      overflow-wrap:anywhere;
+      transition:background .2s ease,border-color .2s ease,transform .2s ease;
     }
+    .related-tools-section a:hover { background:#FFFFFF; border-color:#A87500; transform:translateY(-1px); }
 
     /* Disclaimer box */
     .disclaimer-box {
-      max-width: 800px;
       margin: 20px auto;
       padding: 16px 18px;
-      background: #C8CDD4;
-      background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
       border: 2px solid var(--gold);
-      border-radius: 12px;
       font-size: 0.85rem; color: #0A0F14;
       line-height: 1.7; font-weight: 500;
     }
@@ -347,16 +347,13 @@
 
     /* Lead capture — silver */
     .lead-capture {
-      max-width: 800px;
       margin: 30px auto;
       padding: 28px 24px;
-      background: #C8CDD4;
-      background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
       border: 2px solid var(--gold);
       border-radius: 16px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
     }
-    .lead-capture h3 { font-family:'Oswald',sans-serif; color:#0A0F14; font-size:1.2rem; margin-bottom:12px; letter-spacing: 0.5px; font-weight: 800; }
+    .lead-capture h3 { font-family:'Oswald',sans-serif; font-size:1.2rem; margin-bottom:12px; letter-spacing: 0.5px; font-weight: 800; }
     .lead-capture p { color:#0A0F14; margin-bottom:16px; font-size:0.9rem; font-weight: 500; }
     .lead-capture form { display:flex; flex-direction:column; gap:12px; }
     .lead-capture input[type="email"] {
@@ -439,114 +436,169 @@
       h1 { font-size: 1.4rem; }
     }
     /* ============================================ */
-/* FIX — Educational content stays inside screen with margins */
-/* ============================================ */
+/* Obsolete one-off hero and education-width overrides removed. */
 
-/* Desktop: side margins so blocks don't touch viewport edges */
-.detail-section,
-.pakistani-block,
-.related-tools-section,
-.disclaimer-box,
-.lead-capture {
-  margin-left: 20px !important;
-  margin-right: 20px !important;
-}
-
-/* Wider screens: center with max-width */
-@media (min-width: 841px) {
-  .detail-section,
-  .pakistani-block,
-  .related-tools-section,
-  .disclaimer-box,
-  .lead-capture {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    max-width: 800px !important;
-  }
-}
-
-/* Mobile: proper padding inside the border */
-@media (max-width: 840px) {
-  .detail-section,
-  .pakistani-block,
-  .lead-capture {
-    margin: 20px 12px !important;
-    padding: 20px 16px !important;
-  }
-  .related-tools-section,
-  .disclaimer-box {
-    margin: 16px 12px !important;
-    padding: 16px 14px !important;
-  }
-  .detail-section h2 {
-    font-size: 1.15rem !important;
-    line-height: 1.35 !important;
-  }
-  .detail-section h3 {
-    font-size: 1rem !important;
-    line-height: 1.4 !important;
-  }
-  .detail-section p,
-  .detail-section li {
-    font-size: 0.92rem !important;
-    line-height: 1.7 !important;
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-  }
-}
-/* ============================================ */
-/* HERO — Premium title + subtitle box */
-/* ============================================ */
-h1 {
-  background: #C8CDD4 !important;
-  background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4) !important;
-  border: 2px solid #D4AF37 !important;
-  border-radius: 14px 14px 0 0 !important;
-  padding: 16px 20px !important;
-  margin-bottom: 0 !important;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.7) !important;
-  color: #0A0F14 !important;
-  text-shadow: none !important;
-  font-size: 1.5rem !important;
-  line-height: 1.3 !important;
-}
-h1 .coldmatrix,
-h1 .title {
-  color: #B8952B !important;
-  text-shadow: none !important;
-}
-h1 .icon {
-  color: #D4AF37 !important;
-}
-
-.subtitle {
-  background: #C8CDD4 !important;
-  background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4) !important;
-  border: 2px solid #D4AF37 !important;
-  border-top: none !important;
-  border-radius: 0 0 14px 14px !important;
-  padding: 14px 20px !important;
-  margin-bottom: 22px !important;
-  color: #0A0F14 !important;
-  font-size: 0.85rem !important;
-  font-weight: 600 !important;
-  line-height: 1.5 !important;
-  text-shadow: none !important;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.5) !important;
-}
-
-@media (max-width: 600px) {
-  h1 { font-size: 1.15rem !important; padding: 14px 16px !important; }
-  .subtitle { font-size: 0.78rem !important; padding: 12px 16px !important; }
-}
-  
     /* NAV MOBILE FIX */
     @media (max-width: 600px) {
       .nav-inner { padding-left:14px; padding-right:14px; }
       .nav-links { gap:10px; }
       .nav-links a { font-size:0.78rem; }
     }
-  </style>
+
+    /* QR STUDIO ENHANCEMENTS — focused, component-scoped styles */
+    .studio-design-panel {
+      margin: 16px 0 18px;
+      padding: 16px;
+      border: 1px solid rgba(212,175,55,.75);
+      border-radius: 12px;
+      background: rgba(10,15,20,.055);
+    }
+    .studio-design-panel h3 {
+      color:#0A0F14; font:700 .95rem 'Oswald',sans-serif;
+      letter-spacing:.5px; text-transform:uppercase; margin-bottom:12px;
+    }
+    .design-grid {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+    }
+    .design-grid label {
+      display:block; color:#0A0F14; font-size:.78rem; font-weight:800; margin-bottom:5px;
+    }
+    .design-grid select, .design-grid input[type="color"] {
+      width:100%; min-height:42px; border:2px solid var(--gold); border-radius:9px;
+      background:#fff; color:#0A0F14; padding:7px 9px; font:600 .85rem Inter,sans-serif;
+    }
+    .design-grid input[type="color"] { padding:4px; cursor:pointer; }
+    .qr-result-meta {
+      color:#0A0F14; font-size:.82rem; font-weight:600; margin:0 0 12px;
+      overflow-wrap:anywhere;
+    }
+    .qr-error {
+      display:none; margin:12px 0 0; padding:10px 12px; border-radius:9px;
+      border:1px solid #B42318; background:#FEE4E2; color:#7A271A;
+      font-size:.84rem; font-weight:700;
+    }
+    .qr-success-note {
+      color:#176B3A; font-size:.8rem; font-weight:700; margin-top:8px;
+    }
+    #shareCapture {
+      display:none; position:fixed; left:-10000px; top:0; width:380px;
+      z-index:-1; pointer-events:none;
+    }
+    .detail-section h3 { scroll-margin-top:90px; }
+    .detail-section table { display:block; overflow-x:auto; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline:3px solid #1687D9; outline-offset:3px;
+    }
+    @media(max-width:640px) {
+      .design-grid { grid-template-columns:1fr 1fr; }
+      .container { padding-left:12px; padding-right:12px; }
+      .card { padding:18px 14px; }
+      .qr-code-wrapper { max-width:100%; padding:12px; }
+      .qr-code-wrapper canvas, .qr-code-wrapper img { max-width:100%; height:auto; }
+      .share-tool-buttons { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:390px) {
+      .design-grid { grid-template-columns:1fr; }
+      .share-tool-buttons { grid-template-columns:1fr; }
+    }
+
+  
+/* Consolidated typography, spacing and author-date rules */
+.cm-byline-date { color:#596675; font-size:0.69rem; font-weight:500; margin-top:2px; }
+  @media (max-width:500px) {.cm-byline-date { font-size:0.66rem; }
+  }
+/* Component-level typography and spacing are defined with each studio section. */
+
+/* Consolidated cookie consent rules */
+
+  /* 1. Premium Cookie Banner */
+  #cookie-notice {
+    position: fixed !important; bottom: 20px !important; left: 50% !important;
+    transform: translateX(-50%) !important; width: 95% !important; max-width: 900px !important;
+    background: #E8EBEF !important; border: 2px solid #D4AF37 !important; border-radius: 12px !important;
+    padding: 18px 24px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+    z-index: 99999 !important; display: flex !important; flex-direction: row !important;
+    flex-wrap: wrap !important; justify-content: center !important; align-items: center !important;
+    gap: 15px !important; font-family: 'Inter', sans-serif !important;
+  }
+  #cookie-notice p { color: #0A0F14 !important; font-size: 0.9rem !important; font-weight: 600 !important; line-height: 1.5 !important; margin: 0 !important; text-align: center !important; width: 100% !important; }
+  #cookie-notice a { color: #A07828 !important; text-decoration: underline !important; }
+  #cookieAcceptBtn, #cookieDeclineBtn { padding: 10px 30px !important; font-weight: 800 !important; border-radius: 8px !important; cursor: pointer !important; font-size: 0.85rem !important; min-width: 120px !important; display: inline-block !important; }
+  #cookieAcceptBtn { background: #D4AF37 !important; color: #0A0F14 !important; border: 2px solid #A07828 !important; }
+  #cookieDeclineBtn { background: #FFFFFF !important; color: #0A0F14 !important; border: 2px solid #0A0F14 !important; }
+
+#cookie-notice[hidden] { display:none !important; }
+
+  /* Unified content-panel geometry and metallic silver surface. */
+  .detail-section,.pakistani-block,.related-tools-section,.disclaimer-box,.lead-capture {
+    width:calc(100% - 40px); max-width:920px; margin-left:auto; margin-right:auto;
+    box-sizing:border-box; border-radius:16px;
+    background:linear-gradient(135deg,#E2E5E9 0%,#C9CED5 48%,#DDE1E6 100%);
+    color:#111923; box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 9px 22px rgba(0,0,0,.24);
+  }
+  .detail-section h2,.pakistani-block h2,.related-tools-section h3,.lead-capture h3 {
+    color:#785200; text-shadow:0 1px 0 rgba(255,255,255,.55);
+  }
+
+  /* Deep, high-contrast gold hero title on a polished silver panel. */
+  h1.studio-hero-title {
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+    gap:2px; width:100%; min-width:0; margin:0; padding:18px 20px 12px;
+    border:2px solid #D4AF37; border-bottom:0; border-radius:14px 14px 0 0;
+    background:linear-gradient(135deg,#E2E5E9 0%,#C9CED5 48%,#DDE1E6 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 7px 18px rgba(0,0,0,.22);
+    color:#A66F00; font-size:clamp(1.55rem,5vw,2.35rem); font-weight:850;
+    line-height:1.12; letter-spacing:-.025em;
+    text-shadow:none;
+    overflow-wrap:anywhere;
+  }
+  .studio-hero-title .hero-brand { display:flex; align-items:center; gap:10px; color:#A66F00; white-space:nowrap; }
+  .studio-hero-title .icon { display:inline-block; flex:0 0 auto; font-size:.9em; line-height:1; }
+  .studio-hero-title .coldmatrix,.studio-hero-title .title {
+    display:block; color:#A66F00; background:none; -webkit-text-fill-color:#A66F00;
+    font-weight:850; text-shadow:none;
+  }
+  .studio-hero-title .title { padding-left:0; white-space:normal; }
+  .studio-hero-title + .subtitle {
+    width:100%; margin:0 0 22px; padding:12px 20px 15px;
+    border:2px solid #D4AF37; border-top:1px solid rgba(212,175,55,.7);
+    border-radius:0 0 14px 14px;
+    background:linear-gradient(135deg,#E2E5E9 0%,#C9CED5 48%,#DDE1E6 100%);
+    color:#202833; font-size:.92rem; font-weight:600; line-height:1.55;
+    text-shadow:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 7px 18px rgba(0,0,0,.18);
+  }
+
+  /* Compact install bar: preserve the approved single-row proportions. */
+  #cmInstallBar.install-bar {
+    width:min(100%,500px) !important; max-width:500px !important; min-height:50px !important; height:50px !important;
+    margin:14px auto 18px !important; padding:6px 12px !important; display:flex !important; flex-direction:row !important;
+    align-items:center !important; justify-content:space-between !important; gap:8px !important; border-radius:999px !important;
+    box-sizing:border-box !important; background:linear-gradient(105deg,#E6B800 0%,#FFD700 48%,#E6B800 100%) !important;
+    color:#10151C !important; box-shadow:0 4px 13px rgba(212,175,55,.28) !important;
+    font-size:.78rem !important; line-height:1.1 !important; white-space:nowrap !important;
+  }
+  #cmInstallBar .install-label {
+    flex:1 1 auto !important; min-width:0 !important; display:block !important; white-space:nowrap !important; overflow:hidden !important;
+    text-overflow:ellipsis !important; text-align:center !important; font-size:inherit !important; line-height:1.1 !important;
+  }
+  #cmInstallBar button {
+    flex:0 0 auto !important; min-width:74px !important; min-height:32px !important; height:32px !important; margin:0 !important;
+    padding:4px 13px !important; border:1.5px solid #FFD700 !important; border-radius:7px !important;
+    background:#0A0F14 !important; color:#FFD700 !important; font-size:.78rem !important; line-height:1 !important; white-space:nowrap !important;
+  }
+  @media(max-width:640px) {
+    .detail-section,.pakistani-block,.related-tools-section,.disclaimer-box,.lead-capture { width:calc(100% - 24px); }
+    #cmInstallBar.install-bar { width:min(100%,500px) !important; min-height:48px !important; height:48px !important; padding:5px 9px !important; margin:12px auto 16px !important; font-size:.70rem !important; }
+    #cmInstallBar button { min-width:68px !important; min-height:30px !important; height:30px !important; padding:4px 10px !important; font-size:.73rem !important; }
+    h1.studio-hero-title { padding:15px 15px 10px; font-size:clamp(1.5rem,7vw,2rem); }
+    .studio-hero-title + .subtitle { padding:10px 15px 13px; font-size:.84rem; }
+  }
+  @media(max-width:390px) {
+    #cmInstallBar.install-bar { font-size:.64rem !important; }
+    #cmInstallBar button { min-width:62px !important; padding-left:8px !important; padding-right:8px !important; }
+  }
+
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -554,47 +606,14 @@ h1 .icon {
     "name": "ColdMatrix QR & Barcode Studio",
     "url": "https://coldmatrixtools.com/qr-code-generator.html",
     "applicationCategory": "UtilityApplication",
-    "description": "Generate 9 types of QR codes and scan QR codes & barcodes with camera or image upload.",
+    "description": "Create and customise 9 QR code types, export images and PDF, and scan QR codes and barcodes.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
-<link rel="stylesheet" href="global-fixes.css">
-
 <!-- ========================================== -->
 <!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
 <!-- ========================================== -->
-<style>
-  .cm-byline-wrapper { display:flex; align-items:center; gap:12px; margin:28px auto 12px; padding:10px 14px; max-width:620px; background:linear-gradient(145deg,#D5D9DE,#C8CDD4); border:1px solid #D4AF37; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.65); font-family:'Inter',sans-serif; }
-  .cm-byline-avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#FFD700,#D4AF37); color:#0A0F14; display:flex; align-items:center; justify-content:center; font-weight:900; font-family:'Oswald',sans-serif; font-size:1rem; flex-shrink:0; border:2px solid #FFFFFF; }
-  .cm-byline-content { display:flex; flex-direction:column; gap:2px; line-height:1.35; }
-  .cm-byline-name { color:#8A6500; font-weight:800; font-size:0.86rem; text-decoration:none; transition:color 0.2s; }
-  .cm-byline-name:hover { color:#0A0F14; text-decoration:underline; }
-  .cm-byline-role { color:#26313B; font-size:0.74rem; font-weight:600; }
-  .cm-byline-date { color:#596675; font-size:0.69rem; font-weight:500; margin-top:2px; }
-  @media (max-width:500px) {
-    .cm-byline-wrapper { padding:9px 11px; gap:9px; margin-top:22px; }
-    .cm-byline-avatar { width:34px; height:34px; font-size:0.95rem; }
-    .cm-byline-name { font-size:0.82rem; }
-    .cm-byline-role { font-size:0.69rem; }
-    .cm-byline-date { font-size:0.66rem; }
-  }
-/* ===== TYPOGRAPHY SCALE (SITE-WIDE) ===== */
-h1 { font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.01em !important; line-height: 1.2 !important; }
-h2 { font-size: 1.6rem !important; font-weight: 700 !important; line-height: 1.3 !important; }
-h3 { font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; }
-body { font-size: 1rem; line-height: 1.6; }
-@media (max-width: 600px) {
-  h1 { font-size: 1.9rem !important; }
-  h2 { font-size: 1.35rem !important; }
-  h3 { font-size: 1.1rem !important; }
-}
-/* ===== SPACING SYSTEM (SITE-WIDE, 8px GRID) ===== */
-.edu-section, .related-tools-section, .coldmatrix-note, .local-bridge, .disclaimer-silver .inner, .disclaimer-box {
-  padding: 24px !important;
-}
-h2 { margin-bottom: 24px !important; }
-h3 { margin-bottom: 16px !important; }
-</style>
+
 </head>
 <body>
   <nav class="navbar">
@@ -614,16 +633,15 @@ h3 { margin-bottom: 16px !important; }
   <div class="container">
   <a href="index.html#tools" class="back-link">← Back to Tools</a>
 
-<div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
+<div class="install-bar" id="cmInstallBar"><span class="install-label">📱 Add ColdMatrix to Home Screen</span><button onclick="cmInstallApp()">Install</button></div>
 
-    <h1>
-      <span class="icon">📱</span>
-      <span class="coldmatrix">ColdMatrix</span>
+    <h1 class="studio-hero-title">
+      <span class="hero-brand"><span class="icon" aria-hidden="true">📱</span><span class="coldmatrix">ColdMatrix</span></span>
       <span class="title">QR &amp; Barcode Studio</span>
     </h1>
 
 
-<p class="subtitle">Generate 9 types of QR codes — and scan any QR or barcode instantly.</p>
+<p class="subtitle">Create custom QR codes, export them, and scan QR codes or barcodes.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share QR &amp; Barcode Studio</div>
@@ -656,6 +674,18 @@ h3 { margin-bottom: 16px !important; }
 
         <div id="dynamicFields"></div>
 
+        <div class="studio-design-panel" aria-labelledby="qrDesignHeading">
+          <h3 id="qrDesignHeading">QR Design &amp; Output</h3>
+          <div class="design-grid">
+            <div><label for="qrSizeSelect">Image size</label><select id="qrSizeSelect"><option value="220">Standard — 220 px</option><option value="320">High — 320 px</option><option value="480">Print — 480 px</option></select></div>
+            <div><label for="qrLevelSelect">Error correction</label><select id="qrLevelSelect"><option value="H">High — 30%</option><option value="Q">Quartile — 25%</option><option value="M">Medium — 15%</option><option value="L">Low — 7%</option></select></div>
+            <div><label for="qrForeground">Code colour</label><input id="qrForeground" type="color" value="#0A0F14" aria-label="QR code foreground colour"></div>
+            <div><label for="qrBackground">Background</label><input id="qrBackground" type="color" value="#FFFFFF" aria-label="QR code background colour"></div>
+          </div>
+          <p class="qr-success-note">For reliable scanning, keep strong contrast and test the final code before printing.</p>
+        </div>
+        <div class="qr-error" id="qrError" role="alert" aria-live="polite"></div>
+
         <div class="btn-stack">
           <button class="btn-generate" onclick="generateQR()">⚡ Generate QR Code</button>
           <button class="btn-reset" onclick="resetGenerator()">↺ Reset</button>
@@ -663,12 +693,15 @@ h3 { margin-bottom: 16px !important; }
 
         <div class="qr-result" id="qrResult">
           <div class="qr-code-wrapper" id="qrCodeBox"></div>
+          <p class="qr-result-meta" id="qrResultMeta"></p>
           <div class="share-bar" id="shareBarWrap" style="display:none;">
-            <span style="width:100%; text-align:center; font-size:0.8rem; color:#0A0F14; margin-bottom:2px; font-weight: 700;">📋 Take your QR code:</span>
+            <span style="width:100%; text-align:center; font-size:0.8rem; color:#0A0F14; margin-bottom:2px; font-weight: 700;">📋 Save or share your QR result:</span>
             <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
             <button class="share-btn share-pdf" onclick="downloadResult('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
             <button class="share-btn share-jpg" onclick="downloadResult('jpg')"><i class="fa-solid fa-image"></i> JPG</button>
             <button class="share-btn share-png" onclick="downloadResult('png')"><i class="fa-solid fa-image"></i> PNG</button>
+            <button class="share-btn share-jpg" onclick="copyQRImage()"><i class="fa-solid fa-copy"></i> Copy Image</button>
+            <button class="share-btn share-jpg" onclick="copyQRData()"><i class="fa-solid fa-clipboard"></i> Copy Data</button>
           </div>
         </div>
       </div>
@@ -684,7 +717,7 @@ h3 { margin-bottom: 16px !important; }
 
         <div id="cameraScanPane">
           <div class="camera-wrap" id="cameraWrap">
-            <video id="scanVideo" playsinline autoplay muted></video>
+            <video id="scanVideo" playsinline autoplay muted aria-label="Live camera view for QR and barcode scanning"></video>
             <div class="viewfinder"></div>
             <div class="scan-line"></div>
           </div>
@@ -698,7 +731,7 @@ h3 { margin-bottom: 16px !important; }
 
         <div id="uploadScanPane" style="display:none;">
           <div class="scan-drop-area" id="scanDropArea">
-            <input type="file" id="scanFileInput" accept="image/*" style="display:none;">
+            <input type="file" id="scanFileInput" accept="image/*" aria-label="Choose an image containing a QR code or barcode" style="display:none;">
             <i class="fa-solid fa-image"></i>
             <p>Tap to upload or drop an image containing a QR code / barcode</p>
           </div>
@@ -732,7 +765,7 @@ h3 { margin-bottom: 16px !important; }
   </div>
 
   <!-- ============================================ -->
-  <!-- EDUCATIONAL CONTENT — SILVER, NARROW, NO DUPLICATION -->
+  <!-- EDUCATIONAL CONTENT — UNIFIED SILVER PANELS -->
   <!-- ============================================ -->
   <div class="detail-section">
     <h2>📖 The Complete QR &amp; Barcode Studio Guide</h2>
@@ -820,14 +853,77 @@ h3 { margin-bottom: 16px !important; }
     </ul>
 
     <h3>Frequently Asked Questions</h3>
-    <p><strong>Is the QR &amp; Barcode Studio free?</strong><br>A: Yes, 100% free, no registration, and works offline after first load.</p>
-    <p><strong>Can I scan barcodes with this tool?</strong><br>A: Yes — the camera scanner supports common 1D and 2D barcode formats including EAN, UPC, Code 128, Code 39, and more.</p>
+    <p><strong>Is the QR &amp; Barcode Studio free?</strong><br>A: Yes. The studio is free to use and does not require registration. Loading external scanning or export libraries may require an internet connection.</p>
+    <p><strong>Can I scan barcodes with this tool?</strong><br>A: The scanner can read QR codes and many common 1D and 2D barcode formats. Results depend on the barcode type, image quality and device.</p>
     <p><strong>Which QR type should I use for my business card?</strong><br>A: Use the Contact (vCard) type to let people save your details instantly.</p>
     <p><strong>Can I generate a Wi-Fi QR code for my home?</strong><br>A: Yes, select the Wi-Fi type, enter your network name and password, and generate. Guests can scan to connect instantly.</p>
-    <p><strong>What is the maximum data a QR code can hold?</strong><br>A: A standard QR code can hold up to 3KB of data — about 4,296 alphanumeric characters or 7,089 numeric characters.</p>
+    <p><strong>How much information can a QR code store?</strong><br>A: Capacity depends on the QR version, character mode and error-correction level. More complex data creates a denser pattern, which can be harder to scan at small print sizes. Keep the payload concise whenever possible.</p>
     <p><strong>Does the QR code expire?</strong><br>A: No, QR codes do not expire. As long as the underlying data remains valid, the code works forever.</p>
     <p><strong>Can I use the generated QR code commercially?</strong><br>A: Yes, all QR codes generated are royalty-free and can be used for any commercial or personal purpose.</p>
     <p><strong>What if my QR code doesn't scan?</strong><br>A: Ensure sufficient contrast, adequate size, and test with multiple devices. Try regenerating with simpler data if issues persist.</p>
+
+    <h3>Static QR Codes and Dynamic QR Codes</h3>
+    <p>A static QR code stores its destination or message directly in the code. Once created, its encoded content does not change. If a static website QR code contains a particular URL, changing the destination normally requires generating and distributing a new code. A dynamic QR service generally uses a short redirect address that can be updated later through that service. Dynamic codes may also provide scan analytics, but they depend on the provider, its account rules and continued service availability. This studio creates static QR codes: the data you enter is encoded directly into the pattern.</p>
+
+    <h3>Choosing the Right QR Content</h3>
+    <ul>
+      <li><strong>Website:</strong> use a stable HTTPS landing page rather than a long temporary link. Check that the page works on mobile before printing.</li>
+      <li><strong>WhatsApp:</strong> include the complete international number without spaces or punctuation. Use a pre-filled message only when it helps the recipient understand why the chat is opening.</li>
+      <li><strong>Wi-Fi:</strong> confirm the network name, password and security type exactly. A QR code containing a password should be treated like a written password.</li>
+      <li><strong>Contact:</strong> include only details that you want the scanner to save. Check spelling, country code and company information.</li>
+      <li><strong>Maps:</strong> use decimal latitude and longitude and verify the pin in a map application before distributing the code.</li>
+      <li><strong>SMS and phone:</strong> verify the country code and destination number. Device behaviour can vary depending on its messaging or calling application.</li>
+      <li><strong>Plain text:</strong> use concise instructions or reference information. A QR code is not a secure container for confidential data.</li>
+    </ul>
+
+    <h3>Understanding QR Error Correction</h3>
+    <p>QR error correction adds recovery information so a scanner may still read a code when part of its pattern is obscured or damaged. The available levels are commonly described as L, M, Q and H, with progressively greater recovery capability and less room for the original data. Higher correction can help in demanding print conditions, but it does not make a code immune to damage, glare, poor contrast or excessive obstruction. A higher level also makes a dense code more complex for the same payload. Choose a level that suits the amount of data and the physical conditions, then test the finished output.</p>
+
+    <h3>Size, Resolution and Print Preparation</h3>
+    <p>The size selector controls the pixel dimensions of the generated QR image. A larger pixel image gives more flexibility when placing it in a design, but the physical print size, printer quality, viewing distance and amount of encoded data all affect readability. Avoid stretching a small image to a much larger size in a graphics editor. Keep the code square, preserve the clear quiet zone around its edges, and do not crop its outer modules. For packaging, posters, menus or labels, print a sample at the intended size and scan it with more than one phone before approving a production run.</p>
+
+    <h3>Colour and Contrast Guidance</h3>
+    <p>The foreground colour represents the QR modules and the background colour fills the spaces around them. A dark foreground on a light background is the most dependable starting point. Avoid similar shades, low contrast, gradients inside the code, transparent backgrounds and reflective surfaces. Some camera applications struggle with light modules on a dark background. The colour controls are provided for design flexibility, not as a guarantee that every colour combination will scan. Test the final image under realistic lighting and on the actual material where it will appear.</p>
+
+    <h3>Using the Camera Scanner</h3>
+    <p>Camera scanning requires browser permission and, on most devices, a secure HTTPS page. When permission is granted, the scanner requests available cameras and prefers a rear-facing camera when the device identifies one. Keep the code inside the viewfinder, avoid strong reflections and hold the phone steady. If the device has multiple cameras, use Switch Camera to try another lens. Press Stop when finished; this releases the active scanning session. If camera access is unavailable, the image-upload scanner provides another way to read a saved picture.</p>
+
+    <h3>Scanning an Image or Screenshot</h3>
+    <p>Use Upload Image when a code is saved in a photograph, screenshot, PDF page converted to an image, or product label picture. Choose a clear image in which the complete code is visible. Blurry, tiny, tilted, heavily compressed or partially covered codes may fail to decode. If the scan fails, crop around the code while retaining its quiet zone, improve brightness and sharpness, or take another photograph with less glare. The studio accepts image files up to 12 MB to avoid unnecessarily large uploads being processed in the browser.</p>
+
+    <h3>What Happens After a Scan?</h3>
+    <p>The scanner displays the decoded content and offers an action suited to common formats, such as opening an HTTP or HTTPS website, preparing a phone call or email, saving a vCard contact, opening map coordinates, or copying text. Always inspect unfamiliar content before following it. A QR code can point to a deceptive website or contain misleading instructions just like a link received in a message. Do not enter passwords, payment details or personal information on a page merely because it was opened by scanning a code.</p>
+
+    <h3>Privacy and Safe Sharing</h3>
+    <p>Think carefully before encoding personal or business information. A QR code can be photographed, copied and shared by anyone who can see it. Wi-Fi QR codes reveal the network credentials they contain to anyone who scans or decodes them. Contact QR codes may expose phone numbers and email addresses. Use a guest Wi-Fi network when appropriate, share only the minimum information needed, and replace a password if a code containing it has been distributed too widely. Scan history in this studio is kept for the current page session and is not intended as a permanent archive.</p>
+
+    <h3>Common Reasons a QR Code Fails</h3>
+    <ul>
+      <li><strong>Incomplete URL:</strong> include the protocol, such as https://, and confirm the destination loads.</li>
+      <li><strong>Wrong Wi-Fi details:</strong> check capitalisation, spaces, punctuation and the selected security type.</li>
+      <li><strong>Low contrast:</strong> return to a dark code on a light background and avoid colour combinations that look attractive but are difficult to distinguish.</li>
+      <li><strong>Insufficient quiet zone:</strong> leave a clean margin around all four sides of the code.</li>
+      <li><strong>Overcrowded payload:</strong> shorten long URLs or remove unnecessary contact fields to create a less dense pattern.</li>
+      <li><strong>Distorted image:</strong> do not stretch, skew, crop or cover the code with a logo or decorative element.</li>
+      <li><strong>Unreliable destination:</strong> the code may scan correctly even when the website, phone number or network details it contains are no longer valid.</li>
+    </ul>
+
+    <h3>QR Codes Compared with Product Barcodes</h3>
+    <p>QR codes are two-dimensional symbols that can hold different kinds of text and links. Many retail barcodes, such as common EAN and UPC formats, are one-dimensional symbols designed around product identification numbers. Other barcode families encode different data structures and are used for shipping, inventory, asset labels and industrial workflows. A scanner may decode a symbol successfully without knowing whether its content is accurate, authorised or current. For stock control or regulated workflows, confirm that the chosen barcode standard and data format match the receiving system.</p>
+
+    <h3>Practical Business Applications</h3>
+    <p>Small businesses can use website QR codes on brochures, WhatsApp codes on service counters, Wi-Fi codes in guest areas, and vCards on staff or sales-team cards. Warehouses can use labels to open an item record or internal reference, while event organisers can place registration links at entry points. For each application, decide who will scan the code, what device or app they will use, what action should follow, and how the destination will be maintained. A simple test plan prevents many distribution mistakes.</p>
+
+    <h3>Export Formats: PNG, JPG and PDF</h3>
+    <p>PNG is generally suitable when you want a crisp raster image with clean edges. JPG can be convenient for photographs or systems that request a compressed image, but compression may introduce artefacts around the modules. The PDF option places the branded QR report on an A4 page for convenient printing and sharing. After exporting, open the actual file and scan the code from the screen or a printed sample. Do not assume that a successful download guarantees a successful scan.</p>
+
+    <h3>Frequently Asked Questions About Scanning</h3>
+    <p><strong>Why does the camera not start?</strong><br>Check that the page is open over HTTPS, allow camera permission in the browser, close other apps using the camera and try again. Image upload remains available as an alternative.</p>
+    <p><strong>Why does the scanner show the same result more than once?</strong><br>The camera may see the same code across multiple frames. The studio suppresses immediate repeat detections, but moving the code out of view and back may register it again.</p>
+    <p><strong>Can I scan a QR code displayed on the same phone?</strong><br>Use a screenshot or saved image and select Upload Image. A phone camera cannot normally scan its own display without another device or a separate image-scanning workflow.</p>
+    <p><strong>Does a successful scan mean a link is safe?</strong><br>No. Scanning only reads the encoded content. Check the address and the identity of the destination before opening it or entering information.</p>
+    <p><strong>Can I change a QR code after printing?</strong><br>A static code cannot have its stored content edited. You must generate and distribute a replacement, unless the code points to a redirect service that you control.</p>
+    <p><strong>Will every barcode format scan?</strong><br>Results depend on the symbol format, image quality, scanner library and device. Use a compatible barcode standard and test the actual labels used in your workflow.</p>
 
     <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This studio combines a full-featured QR generator with a professional-grade scanner — everything you need in one premium tool.</p>
   </div>
@@ -863,7 +959,7 @@ h3 { margin-bottom: 16px !important; }
   <!-- DISCLAIMER — SILVER -->
   <!-- ============================================ -->
   <div class="disclaimer-box">
-    <strong>⚠️ Disclaimer:</strong> QR codes and barcodes generated or scanned with this tool are for general use. All generation and scanning happens locally in your browser — no data is uploaded. Always verify critical codes with official sources before commercial use.
+    <strong>⚠️ Use with care:</strong> QR content is generated in your browser. Check unfamiliar scanned links and verify important contact, payment, product or inventory data before acting on it.
   </div>
 
   <!-- ============================================ -->
@@ -942,30 +1038,31 @@ h3 { margin-bottom: 16px !important; }
   <script>
     let currentType = 'url';
     let qrCodeInstance = null;
+    let lastQRData = '';
 
     const qrTypes = {
       url: {
         label: 'Website URL',
-        fields: [{ id:'urlInput', type:'url', placeholder:'https://example.com', label:'Website URL' }],
+        fields: [{ id:'urlInput', type:'url', placeholder:'https://example.com', label:'Website URL', required:true }],
         formatter: (vals)=>vals.urlInput
       },
       whatsapp: {
         label: 'WhatsApp Number',
         fields: [
-          { id:'waNumber', type:'text', placeholder:'15551234567', label:'Phone Number (with country code)' },
+          { id:'waNumber', type:'tel', placeholder:'15551234567', label:'Phone Number (with country code)', required:true },
           { id:'waMessage', type:'text', placeholder:'Hi, I\'m interested...', label:'Pre-filled Message (optional)' }
         ],
         formatter: (vals)=>`https://wa.me/${vals.waNumber.replace(/\+/g,'')}${vals.waMessage ? '?text='+encodeURIComponent(vals.waMessage) : ''}`
       },
       phone: {
         label: 'Phone Number',
-        fields: [{ id:'phNumber', type:'tel', placeholder:'+15551234567', label:'Phone Number' }],
+        fields: [{ id:'phNumber', type:'tel', placeholder:'+15551234567', label:'Phone Number', required:true }],
         formatter: (vals)=>`tel:${vals.phNumber}`
       },
       email: {
         label: 'Email Address',
         fields: [
-          { id:'emAddr', type:'email', placeholder:'name@example.com', label:'Email Address' },
+          { id:'emAddr', type:'email', placeholder:'name@example.com', label:'Email Address', required:true },
           { id:'emSub', type:'text', placeholder:'Subject', label:'Subject (optional)' },
           { id:'emBody', type:'text', placeholder:'Message body...', label:'Message (optional)' }
         ],
@@ -974,7 +1071,7 @@ h3 { margin-bottom: 16px !important; }
       wifi: {
         label: 'Wi-Fi Network',
         fields: [
-          { id:'wifiSSID', type:'text', placeholder:'Network Name (SSID)', label:'Network Name' },
+          { id:'wifiSSID', type:'text', placeholder:'Network Name (SSID)', label:'Network Name', required:true },
           { id:'wifiPass', type:'text', placeholder:'Password', label:'Password' },
           { id:'wifiEnc', type:'select', options:[{v:'WPA',t:'WPA/WPA2'},{v:'WEP',t:'WEP'},{v:'nopass',t:'None'}], value:'WPA', label:'Encryption' }
         ],
@@ -983,7 +1080,7 @@ h3 { margin-bottom: 16px !important; }
       contact: {
         label: 'Contact (vCard)',
         fields: [
-          { id:'vcName', type:'text', placeholder:'Full Name', label:'Full Name' },
+          { id:'vcName', type:'text', placeholder:'Full Name', label:'Full Name', required:true },
           { id:'vcPhone', type:'tel', placeholder:'Phone', label:'Phone' },
           { id:'vcEmail', type:'email', placeholder:'Email', label:'Email' },
           { id:'vcOrg', type:'text', placeholder:'Company', label:'Company' },
@@ -994,22 +1091,22 @@ h3 { margin-bottom: 16px !important; }
       map: {
         label: 'Map Location',
         fields: [
-          { id:'mapLat', type:'text', placeholder:'24.8607', label:'Latitude' },
-          { id:'mapLng', type:'text', placeholder:'67.0011', label:'Longitude' }
+          { id:'mapLat', type:'number', placeholder:'24.8607', label:'Latitude', required:true },
+          { id:'mapLng', type:'number', placeholder:'67.0011', label:'Longitude', required:true }
         ],
         formatter: (vals)=>`geo:${vals.mapLat},${vals.mapLng}`
       },
       sms: {
         label: 'SMS Message',
         fields: [
-          { id:'smsNumber', type:'tel', placeholder:'15551234567', label:'Phone Number' },
-          { id:'smsBody', type:'text', placeholder:'Your message...', label:'Message' }
+          { id:'smsNumber', type:'tel', placeholder:'15551234567', label:'Phone Number', required:true },
+          { id:'smsBody', type:'text', placeholder:'Your message...', label:'Message', required:true }
         ],
         formatter: (vals)=>`sms:${vals.smsNumber}${vals.smsBody ? '?body='+encodeURIComponent(vals.smsBody) : ''}`
       },
       text: {
         label: 'Plain Text',
-        fields: [{ id:'txtMsg', type:'textarea', placeholder:'Type anything...', label:'Your Text' }],
+        fields: [{ id:'txtMsg', type:'textarea', placeholder:'Type anything...', label:'Your Text', required:true }],
         formatter: (vals)=>vals.txtMsg
       }
     };
@@ -1020,13 +1117,13 @@ h3 { margin-bottom: 16px !important; }
       let html = '';
       def.fields.forEach(f => {
         if (f.type === 'select') {
-          html += `<div class="field"><label>${f.label}</label><select id="${f.id}">`;
+          html += `<div class="field"><label for="${f.id}">${f.label}</label><select id="${f.id}">`;
           f.options.forEach(o => html += `<option value="${o.v}" ${o.v===f.value?'selected':''}>${o.t}</option>`);
           html += `</select></div>`;
         } else if (f.type === 'textarea') {
-          html += `<div class="field"><label>${f.label}</label><textarea id="${f.id}" rows="3" placeholder="${f.placeholder}"></textarea></div>`;
+          html += `<div class="field"><label for="${f.id}">${f.label}${f.required?' *':''}</label><textarea id="${f.id}" rows="3" placeholder="${f.placeholder}" ${f.required?'required':''}></textarea></div>`;
         } else {
-          html += `<div class="field"><label>${f.label}</label><input type="${f.type}" id="${f.id}" placeholder="${f.placeholder}"></div>`;
+          html += `<div class="field"><label for="${f.id}">${f.label}${f.required?' *':''}</label><input type="${f.type}" id="${f.id}" placeholder="${f.placeholder}" ${f.required?'required':''}></div>`;
         }
       });
       document.getElementById('dynamicFields').innerHTML = html;
@@ -1055,32 +1152,134 @@ h3 { margin-bottom: 16px !important; }
 
     buildFields('url');
 
+    function showQRError(message) {
+      const box = document.getElementById('qrError');
+      box.textContent = message;
+      box.style.display = 'block';
+    }
+
+    function clearQRError() {
+      const box = document.getElementById('qrError');
+      box.textContent = '';
+      box.style.display = 'none';
+    }
+
+    function escapeWifiValue(value) {
+      return String(value || '').replace(/([\\;,:"])/g, '\\$1');
+    }
+
+    function escapeVCardValue(value) {
+      return String(value || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+    }
+
+    function validateQRFields(type, vals) {
+      const def = qrTypes[type];
+      for (const field of def.fields) {
+        if (field.required && !String(vals[field.id] || '').trim()) {
+          return `Please enter ${field.label.toLowerCase()}.`;
+        }
+      }
+      if (type === 'url') {
+        try {
+          const u = new URL(vals.urlInput.trim());
+          if (!['http:', 'https:'].includes(u.protocol)) return 'Please use a valid website address beginning with http:// or https://.';
+        } catch (_) { return 'Please enter a complete, valid website URL (including https://).'; }
+      }
+      if (type === 'whatsapp') {
+        const digits = vals.waNumber.replace(/\D/g, '');
+        if (digits.length < 7 || digits.length > 15) return 'Enter a WhatsApp number with country code (7–15 digits).';
+      }
+      if (type === 'phone' || type === 'sms') {
+        const digits = (type === 'phone' ? vals.phNumber : vals.smsNumber).replace(/\D/g, '');
+        if (digits.length < 5 || digits.length > 15) return 'Please enter a valid phone number, including its country code where needed.';
+      }
+      if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals.emAddr.trim())) return 'Please enter a valid email address.';
+      if (type === 'map') {
+        const lat = Number(vals.mapLat), lng = Number(vals.mapLng);
+        if (!Number.isFinite(lat) || lat < -90 || lat > 90) return 'Latitude must be between −90 and 90.';
+        if (!Number.isFinite(lng) || lng < -180 || lng > 180) return 'Longitude must be between −180 and 180.';
+      }
+      if (type === 'wifi' && vals.wifiEnc !== 'nopass' && !vals.wifiPass) return 'Enter the Wi-Fi password, or select “None” for an open network.';
+      if (type === 'wifi' && /[;\r\n]/.test(vals.wifiSSID)) return 'The Wi-Fi network name cannot contain a semicolon or line break.';
+      return '';
+    }
+
     function generateQR() {
+      clearQRError();
+      if (typeof QRCode === 'undefined') {
+        showQRError('The QR generator library did not load. Check your connection and reload the page.');
+        return;
+      }
       const def = qrTypes[currentType];
       const vals = {};
       def.fields.forEach(f => {
         const el = document.getElementById(f.id);
-        if (el) vals[f.id] = el.value || '';
+        if (el) vals[f.id] = (el.value || '').trim();
       });
-      const data = def.formatter(vals);
-      if (!data || data.trim() === '') {
-        alert('Please fill in the required fields.');
+      const validationMessage = validateQRFields(currentType, vals);
+      if (validationMessage) { showQRError(validationMessage); return; }
+
+      let data = def.formatter(vals);
+      if (currentType === 'whatsapp') {
+        const digits = vals.waNumber.replace(/\D/g, '');
+        data = `https://wa.me/${digits}${vals.waMessage ? '?text=' + encodeURIComponent(vals.waMessage) : ''}`;
+      } else if (currentType === 'wifi') {
+        data = `WIFI:T:${vals.wifiEnc};S:${escapeWifiValue(vals.wifiSSID)};P:${escapeWifiValue(vals.wifiPass)};;`;
+      } else if (currentType === 'contact') {
+        data = `BEGIN:VCARD\nVERSION:3.0\nFN:${escapeVCardValue(vals.vcName)}\n${vals.vcPhone ? 'TEL;TYPE=CELL:' + escapeVCardValue(vals.vcPhone) + '\n' : ''}${vals.vcEmail ? 'EMAIL:' + escapeVCardValue(vals.vcEmail) + '\n' : ''}${vals.vcOrg ? 'ORG:' + escapeVCardValue(vals.vcOrg) + '\n' : ''}${vals.vcTitle ? 'TITLE:' + escapeVCardValue(vals.vcTitle) + '\n' : ''}END:VCARD`;
+      }
+      if (!data || !data.trim()) { showQRError('Please complete the required fields.'); return; }
+
+      const size = Number(document.getElementById('qrSizeSelect').value) || 220;
+      const level = document.getElementById('qrLevelSelect').value;
+      const foreground = document.getElementById('qrForeground').value;
+      const background = document.getElementById('qrBackground').value;
+      if (foreground.toLowerCase() === background.toLowerCase()) {
+        showQRError('Choose different foreground and background colours so the code remains visible.');
         return;
       }
 
       const qrBox = document.getElementById('qrCodeBox');
       qrBox.innerHTML = '';
-      qrCodeInstance = new QRCode(qrBox, {
-        text: data,
-        width: 220,
-        height: 220,
-        colorDark : "#0A0F14",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-      });
-
+      try {
+        qrCodeInstance = new QRCode(qrBox, {
+          text: data, width: size, height: size,
+          colorDark: foreground, colorLight: background,
+          correctLevel: QRCode.CorrectLevel[level] || QRCode.CorrectLevel.H
+        });
+      } catch (err) {
+        showQRError('This content is too long or cannot be encoded. Shorten it and try again.');
+        return;
+      }
+      lastQRData = data;
+      document.getElementById('qrResultMeta').textContent = `${def.label} • ${size} × ${size} px • ${level} error correction`;
       document.getElementById('qrResult').style.display = 'block';
       document.getElementById('shareBarWrap').style.display = 'flex';
+      document.getElementById('qrResult').scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+
+    async function copyQRData() {
+      if (!lastQRData) return;
+      try {
+        await navigator.clipboard.writeText(lastQRData);
+        alert('QR content copied.');
+      } catch (_) {
+        showQRError('Clipboard access is unavailable in this browser. You can select and copy the content after scanning the code.');
+      }
+    }
+
+    async function copyQRImage() {
+      const canvas = document.querySelector('#qrCodeBox canvas');
+      if (!canvas) return;
+      try {
+        if (!navigator.clipboard || !window.ClipboardItem) throw new Error('Image clipboard unavailable');
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Image conversion failed');
+        await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+        alert('QR image copied.');
+      } catch (_) {
+        showQRError('Image copying is not supported here. Use the PNG download instead.');
+      }
     }
 
     async function updateCapture() {
@@ -1090,79 +1289,112 @@ h3 { margin-bottom: 16px !important; }
       pvImg.innerHTML = '';
       const img = document.createElement('img');
       img.src = qrCanvas.toDataURL();
-      img.style.width = '100px';
-      img.style.height = '100px';
+      img.alt = 'Generated QR code';
+      img.style.width = Math.min(qrCanvas.width, 300) + 'px';
+      img.style.height = 'auto';
+      img.style.maxWidth = '100%';
       pvImg.appendChild(img);
+      if (img.decode) { try { await img.decode(); } catch (_) {} }
       document.getElementById('pvType').textContent = qrTypes[currentType].label + ' QR Code';
+      const payload = document.createElement('div'); payload.textContent = lastQRData.length > 180 ? lastQRData.slice(0,177) + '…' : lastQRData; payload.style.cssText='font-size:10px;color:#555;overflow-wrap:anywhere;margin:8px 0 0;'; pvImg.appendChild(payload);
     }
 
     async function captureCanvas() {
+      if (!lastQRData) throw new Error('Generate a QR code before exporting.');
+      if (typeof html2canvas !== 'function') throw new Error('The image export library did not load.');
       await updateCapture();
       const el = document.getElementById('shareCapture');
       el.style.display = 'block';
-      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2 });
-      el.style.display = 'none';
-      return canvas;
+      try {
+        return await html2canvas(el, { backgroundColor: '#ffffff', scale: 2, useCORS: true });
+      } finally {
+        el.style.display = 'none';
+      }
     }
 
     async function downloadResult(type) {
-      const canvas = await captureCanvas();
-      if (type === 'pdf') {
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l' : 'p', unit: 'px', format: [canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-QR-Code.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-QR-Code.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
+      try {
+        const canvas = await captureCanvas();
+        if (type === 'pdf') {
+          if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('The PDF export library did not load.');
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:'a4'});
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
+          const imgData = canvas.toDataURL('image/jpeg', 0.95);
+          const margin = 14;
+          const width = Math.min(110, pageW - margin * 2);
+          const height = width * canvas.height / canvas.width;
+          pdf.setFont('helvetica','bold'); pdf.setFontSize(17);
+          pdf.text('ColdMatrix QR Code', pageW/2, 24, {align:'center'});
+          pdf.addImage(imgData, 'JPEG', (pageW-width)/2, 34, width, height);
+          pdf.setFont('helvetica','normal'); pdf.setFontSize(8);
+          pdf.text('Generated with ColdMatrix QR & Barcode Studio', pageW/2, pageH-12, {align:'center'});
+          pdf.save('ColdMatrix-QR-Code.pdf');
+        } else {
+          const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
+          const link = document.createElement('a');
+          link.download = 'ColdMatrix-QR-Code.' + type;
+          link.href = canvas.toDataURL(mime, 0.95);
+          link.click();
+        }
+      } catch (err) {
+        showQRError(err.message || 'The export could not be created. Please try again.');
       }
     }
 
     async function shareWhatsApp() {
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob) => {
+      try {
+        const canvas = await captureCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Could not prepare the QR image.');
         const file = new File([blob], 'ColdMatrix-QR-Code.png', { type: 'image/png' });
-        const caption = 'Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  💬 +92 333 3228470';
+        const caption = 'QR code created with ColdMatrix QR & Barcode Studio.';
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: 'QR Code', text: caption }); } catch (e) {}
+          await navigator.share({ files: [file], title: 'QR Code', text: caption });
         } else {
           const link = document.createElement('a');
           link.download = 'ColdMatrix-QR-Code.png';
-          link.href = canvas.toDataURL('image/png');
+          link.href = URL.createObjectURL(blob);
           link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
+          setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+          window.open('https://wa.me/?text=' + encodeURIComponent(caption + ' Please attach the downloaded QR image.'), '_blank', 'noopener,noreferrer');
         }
-      });
+      } catch (err) {
+        if (err.name !== 'AbortError') showQRError(err.message || 'WhatsApp sharing is unavailable in this browser.');
+      }
     }
 
- window.deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e) {
-  e.preventDefault();
-  window.deferredPrompt = e;
-});
-window.cmInstallApp = function() {
-  if (window.deferredPrompt) {
-    window.deferredPrompt.prompt();
-    window.deferredPrompt.userChoice.then(function() {
-      window.deferredPrompt = null;
+    window.deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      window.deferredPrompt = e;
     });
-  } else {
-    alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
-  }
-};
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js').catch(function() {});
-}
+    window.cmInstallApp = function() {
+      if (window.deferredPrompt) {
+        window.deferredPrompt.prompt();
+        window.deferredPrompt.userChoice.then(function() {
+          window.deferredPrompt = null;
+        });
+      } else {
+        alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
+      }
+    };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(function() {});
+    }
     function shareToolWhatsApp(){
       const text = encodeURIComponent('Check out QR & Barcode Studio from ColdMatrix Tools! ' + window.location.href);
-      window.open('https://wa.me/?text='+text, '_blank');
+      window.open('https://wa.me/?text='+text, '_blank', 'noopener,noreferrer');
     }
-    function copyToolLink(){
-      navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>{ alert(window.location.href); });
+    async function copyToolLink(){
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(window.location.href);
+        alert('Link copied!');
+      } catch (_) {
+        window.prompt('Copy this tool link:', window.location.href);
+      }
     }
 
     document.getElementById('modeToggle').addEventListener('click', e=>{
@@ -1189,6 +1421,8 @@ if ('serviceWorker' in navigator) {
     let videoInputDevices = [];
     let currentDeviceIndex = 0;
     let camActive = false;
+    let lastDetectedText = '';
+    let lastDetectedAt = 0;
 
     function getReader(){
       if(!zxingReader){ zxingReader = new ZXing.BrowserMultiFormatReader(); }
@@ -1198,6 +1432,14 @@ if ('serviceWorker' in navigator) {
     async function startCameraScan(){
       const statusEl = document.getElementById('camStatus');
       try{
+        if (!window.isSecureContext && !['localhost','127.0.0.1'].includes(location.hostname)) {
+          statusEl.textContent = 'Camera scanning requires HTTPS. Open this page on its secure website address or use Upload Image.';
+          return;
+        }
+        if (typeof ZXing === 'undefined') {
+          statusEl.textContent = 'The scanner library did not load. Check your connection or use another browser.';
+          return;
+        }
         statusEl.textContent = 'Requesting camera access...';
         const reader = getReader();
         videoInputDevices = await ZXing.BrowserMultiFormatReader.listVideoInputDevices();
@@ -1224,7 +1466,13 @@ if ('serviceWorker' in navigator) {
       const deviceId = videoInputDevices[currentDeviceIndex] ? videoInputDevices[currentDeviceIndex].deviceId : undefined;
       reader.decodeFromVideoDevice(deviceId, 'scanVideo', (result, err) => {
         if(result && camActive){
-          handleScanResult(result.getText(), result.getBarcodeFormat ? result.getBarcodeFormat() : null);
+          const decoded = result.getText();
+          const now = Date.now();
+          if (decoded !== lastDetectedText || now - lastDetectedAt > 2500) {
+            lastDetectedText = decoded;
+            lastDetectedAt = now;
+            handleScanResult(decoded, result.getBarcodeFormat ? result.getBarcodeFormat() : null);
+          }
         }
       }).catch(()=>{ document.getElementById('camStatus').textContent = 'Could not start this camera. Try "Switch Camera".'; });
     }
@@ -1239,6 +1487,8 @@ if ('serviceWorker' in navigator) {
 
     function stopCameraScan(){
       camActive = false;
+      lastDetectedText = '';
+      lastDetectedAt = 0;
       if(zxingReader){ try{ zxingReader.reset(); }catch(e){} }
       document.getElementById('cameraWrap').style.display = 'none';
       document.getElementById('startCamBtn').style.display = 'inline-flex';
@@ -1256,20 +1506,31 @@ if ('serviceWorker' in navigator) {
     scanDropArea.addEventListener('drop', e=>{ if(e.dataTransfer.files[0]) decodeImageFile(e.dataTransfer.files[0]); });
 
     function decodeImageFile(file){
-      const reader = new FileReader();
-      reader.onload = e=>{
-        const previewImg = document.getElementById('scanUploadPreview');
-        previewImg.src = e.target.result;
-        previewImg.style.display = 'block';
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        alert('Please select a supported image file.');
+        return;
+      }
+      if (file.size > 12 * 1024 * 1024) {
+        alert('Please choose an image smaller than 12 MB.');
+        return;
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const previewImg = document.getElementById('scanUploadPreview');
+      previewImg.onload = () => URL.revokeObjectURL(objectUrl);
+      previewImg.onerror = () => URL.revokeObjectURL(objectUrl);
+      previewImg.src = objectUrl;
+      previewImg.style.display = 'block';
+      try {
         const reader2 = getReader();
-        reader2.decodeFromImageUrl(e.target.result).then(result=>{
+        reader2.decodeFromImageUrl(objectUrl).then(result=>{
           handleScanResult(result.getText(), result.getBarcodeFormat ? result.getBarcodeFormat() : null);
         }).catch(()=>{
           document.getElementById('scanResultPanel').style.display='none';
-          alert('No QR code or barcode could be found in this image. Try a clearer or closer photo.');
+          alert('No QR code or barcode could be found in this image. Try a clearer, brighter or closer photo.');
         });
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        alert('The image scanner is unavailable. Please reload the page and try again.');
+      }
     }
 
     let scanHistory = [];
@@ -1298,9 +1559,18 @@ if ('serviceWorker' in navigator) {
       addBtn('Copy Text', 'fa-solid fa-copy', 'neutral', ()=>{
         navigator.clipboard.writeText(text).then(()=>alert('Copied!')).catch(()=>{});
       });
+      addBtn('Download TXT', 'fa-solid fa-download', 'neutral', ()=>{
+        const blob = new Blob([String(text)], {type:'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'ColdMatrix-Scan-Result.txt';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+      });
 
       if(/^https?:\/\//i.test(text)){
-        addBtn('Open Link', 'fa-solid fa-arrow-up-right-from-square', 'primary', ()=>window.open(text, '_blank'));
+        addBtn('Open Link', 'fa-solid fa-arrow-up-right-from-square', 'primary', ()=>window.open(text, '_blank', 'noopener,noreferrer'));
       } else if(/^tel:/i.test(text)){
         addBtn('Call Number', 'fa-solid fa-phone', 'primary', ()=>window.location.href=text);
       } else if(/^mailto:/i.test(text)){
@@ -1317,19 +1587,19 @@ if ('serviceWorker' in navigator) {
         addBtn('Save Contact', 'fa-solid fa-address-card', 'primary', ()=>{
           const blob = new Blob([text], {type:'text/vcard'});
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob); a.download = 'contact.vcf'; a.click();
+          a.href = URL.createObjectURL(blob); a.download = 'contact.vcf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
         });
       } else if(/^geo:/i.test(text)){
         addBtn('Open in Maps', 'fa-solid fa-map-location-dot', 'primary', ()=>{
           const coords = text.replace('geo:','');
-          window.open('https://www.google.com/maps?q='+coords, '_blank');
+          window.open('https://www.google.com/maps?q='+encodeURIComponent(coords), '_blank', 'noopener,noreferrer');
         });
       } else {
         addBtn('Search Google', 'fa-solid fa-magnifying-glass', 'primary', ()=>window.open('https://www.google.com/search?q='+encodeURIComponent(text), '_blank'));
       }
 
       addBtn('Share on WhatsApp', 'fa-brands fa-whatsapp', 'wa', ()=>{
-        window.open('https://wa.me/?text='+encodeURIComponent(text), '_blank');
+        window.open('https://wa.me/?text='+encodeURIComponent(text), '_blank', 'noopener,noreferrer');
       });
     }
 
@@ -1348,7 +1618,10 @@ if ('serviceWorker' in navigator) {
       scanHistory.forEach(h=>{
         const row = document.createElement('div');
         row.className = 'scan-history-item';
-        row.innerHTML = `<span class="h-text">${h.formatLabel}: ${h.text}</span>`;
+        const text = document.createElement('span');
+        text.className = 'h-text';
+        text.textContent = `${h.formatLabel}: ${h.text}`;
+        row.appendChild(text);
         const btn = document.createElement('button');
         btn.textContent = 'Copy';
         btn.onclick = ()=>navigator.clipboard.writeText(h.text).then(()=>alert('Copied!'));
@@ -1374,7 +1647,7 @@ if ('serviceWorker' in navigator) {
         "name": "Is the QR & Barcode Studio free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, 100% free, no registration, and works offline after first load."
+          "text": "Yes. The studio is free to use and does not require registration. Loading external scanning or export libraries may require an internet connection."
         }
       },
       {
@@ -1382,7 +1655,7 @@ if ('serviceWorker' in navigator) {
         "name": "Can I scan barcodes with this tool?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes — the camera scanner supports common 1D and 2D barcode formats including EAN, UPC, Code 128, Code 39, and more."
+          "text": "The scanner can read QR codes and many common 1D and 2D barcode formats. Results depend on the barcode type, image quality and device."
         }
       },
       {
@@ -1396,42 +1669,8 @@ if ('serviceWorker' in navigator) {
     ]
   }
   </script>
-<!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
-<style>
-  /* 1. Premium Cookie Banner */
-  #cookie-notice {
-    position: fixed !important; bottom: 20px !important; left: 50% !important;
-    transform: translateX(-50%) !important; width: 95% !important; max-width: 900px !important;
-    background: #E8EBEF !important; border: 2px solid #D4AF37 !important; border-radius: 12px !important;
-    padding: 18px 24px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
-    z-index: 99999 !important; display: flex !important; flex-direction: row !important;
-    flex-wrap: wrap !important; justify-content: center !important; align-items: center !important;
-    gap: 15px !important; font-family: 'Inter', sans-serif !important;
-  }
-  #cookie-notice p { color: #0A0F14 !important; font-size: 0.9rem !important; font-weight: 600 !important; line-height: 1.5 !important; margin: 0 !important; text-align: center !important; width: 100% !important; }
-  #cookie-notice a { color: #A07828 !important; text-decoration: underline !important; }
-  #cookieAcceptBtn, #cookieDeclineBtn { padding: 10px 30px !important; font-weight: 800 !important; border-radius: 8px !important; cursor: pointer !important; font-size: 0.85rem !important; min-width: 120px !important; display: inline-block !important; }
-  #cookieAcceptBtn { background: #D4AF37 !important; color: #0A0F14 !important; border: 2px solid #A07828 !important; }
-  #cookieDeclineBtn { background: #FFFFFF !important; color: #0A0F14 !important; border: 2px solid #0A0F14 !important; }
+<!-- ColdMatrix cookie consent notice -->
 
-  /* 2. Fix Educational Content Margins */
-  .edu-section, .coldmatrix-note, .local-bridge {
-    background-color: #E8EBEF !important; color: #0A0F14 !important; padding: 24px !important;
-    border: 2px solid #D4AF37 !important; border-radius: 12px !important; margin: 0 auto 24px auto !important;
-    width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
-  }
-  .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
-
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
-</style>
 
 <div id="cookie-notice">
   <p>We use cookies to improve your experience and serve relevant ads. Read our <a href="privacy-policy.html">Privacy Policy</a> and <a href="cookie-policy.html">Cookie Policy</a>.</p>
@@ -1442,32 +1681,39 @@ if ('serviceWorker' in navigator) {
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   var banner = document.getElementById('cookie-notice');
-  var choice = localStorage.getItem('cookieChoice');
-  var choiceTime = localStorage.getItem('cookieTime');
-  var now = Date.now();
   var sevenDays = 7 * 24 * 60 * 60 * 1000;
-
-  if (choice && choiceTime && (now - parseInt(choiceTime)) < sevenDays) {
-    banner.style.display = 'none';
+  try {
+    var choice = localStorage.getItem('cookieChoice');
+    var choiceTime = Number(localStorage.getItem('cookieTime') || 0);
+    if (choice && choiceTime > 0 && (Date.now() - choiceTime) < sevenDays) {
+      banner.hidden = true;
+    }
+  } catch (_) {
+    // Keep the consent notice visible when browser storage is unavailable.
   }
   document.getElementById('cookieAcceptBtn').onclick = function() {
-    localStorage.setItem('cookieChoice', 'accepted');
-    localStorage.setItem('cookieTime', now);
-    banner.style.display = 'none';
-    location.reload();
+    try {
+      localStorage.setItem('cookieChoice', 'accepted');
+      localStorage.setItem('cookieTime', String(Date.now()));
+      location.reload();
+    } catch (_) {
+      banner.hidden = true;
+    }
   };
   document.getElementById('cookieDeclineBtn').onclick = function() {
-    localStorage.setItem('cookieChoice', 'declined');
-    localStorage.setItem('cookieTime', now);
-    banner.style.display = 'none';
+    try {
+      localStorage.setItem('cookieChoice', 'declined');
+      localStorage.setItem('cookieTime', String(Date.now()));
+    } catch (_) {}
+    banner.hidden = true;
   };
 });
 </script>
-<!-- ===== END ULTIMATE INLINE FIX ===== -->
-<!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
+<!-- End cookie consent notice -->
+<!-- Cookie settings reset helper -->
+
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
-<!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+<!-- End cookie settings reset helper -->
 </body>
 </html>
 

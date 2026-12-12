@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Stopwatch &amp; Timer | Lap Tracking</title>
-    <meta name="description" content="Use an online stopwatch and countdown timer with lap tracking, millisecond precision and presets. Works offline for sports and daily tasks.">
+    <title>ColdMatrix Stopwatch & Timer — Free Online Chronograph with Lap Tracking</title>
+    <meta name="description" content="Free online stopwatch and countdown timer with centisecond display, lap splits, quick presets, CSV export, and optional completion sound. Useful for workouts, cooking, study sessions, presentations, and everyday timing.">
     <meta property="og:title" content="ColdMatrix Stopwatch & Timer — Free Online Chronograph">
-    <meta property="og:description" content="Precision stopwatch with lap tracking and countdown timer. Free, no ads, works offline.">
+    <meta property="og:description" content="Use a stopwatch with lap split analysis or a countdown timer with quick presets and an optional completion tone.">
     <meta property="og:url" content="https://coldmatrixtools.com/stopwatch-timer.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0A0F14">
@@ -510,6 +510,203 @@
     margin-top: 20px !important;
   }
 </style>
+<style id="cm-stopwatch-advanced-ui">
+.mode-tabs { gap:12px; }
+.mode-tab { font-family:'Inter',sans-serif; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #FFD700 !important; outline-offset:3px; }
+.shortcut-hint { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:7px; margin:-7px 0 16px; color:#AEB8C3; font-size:.72rem; }
+.shortcut-hint span:first-child { color:#D4AF37; font-weight:700; margin-right:3px; }
+.shortcut-hint kbd { padding:2px 6px; border:1px solid rgba(212,175,55,.55); border-radius:5px; background:#18212B; color:#F3D36A; font:700 .7rem 'Inter',sans-serif; }
+.shortcut-divider { color:#586574; }
+.laps-card { max-height:330px !important; }
+.laps-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.laps-heading h3 { margin:0 !important; }
+.lap-actions { display:flex; gap:7px; }
+.lap-action { border:1px solid rgba(10,15,20,.35); border-radius:7px; padding:6px 10px; background:rgba(255,255,255,.42); color:#101820; font:700 .72rem 'Inter',sans-serif; cursor:pointer; }
+.lap-action:disabled { opacity:.4; cursor:not-allowed; }
+.lap-summary { margin:10px 0; padding:9px 10px; border-radius:8px; background:rgba(255,255,255,.35); color:#18212B; font-size:.76rem; line-height:1.55; }
+.lap-item { display:grid !important; grid-template-columns: minmax(54px,.7fr) 1.2fr 1.2fr; gap:8px; align-items:center; }
+.lap-item .lap-split, .lap-item .lap-total { font-family:'Oswald',monospace; text-align:right; }
+.lap-item .lap-split { font-weight:700; }
+.lap-item.best-lap { background:rgba(212,175,55,.18); border-radius:6px; padding-left:6px; padding-right:6px; }
+.lap-column-head { display:grid; grid-template-columns:minmax(54px,.7fr) 1.2fr 1.2fr; gap:8px; padding:5px 0; border-bottom:1px solid rgba(0,0,0,.22); color:#37414B; font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+.lap-column-head span:nth-child(n+2) { text-align:right; }
+.alarm-stop-btn { margin:12px auto 0; padding:9px 16px; border:1px solid #FFD700; border-radius:8px; background:#171E27; color:#FFD700; font:800 .78rem 'Inter',sans-serif; cursor:pointer; }
+.alarm-stop-btn[hidden] { display:none !important; }
+@media(max-width:500px) { .shortcut-hint { font-size:.66rem; gap:5px; } .lap-item,.lap-column-head { grid-template-columns:48px 1fr 1fr; gap:5px; font-size:.74rem; } .lap-actions { width:100%; } .lap-action { flex:1; } .laps-card { max-height:300px !important; } }
+@media(prefers-reduced-motion:reduce) { .time-display-boxes.running .time-box span:first-child { animation:none !important; } *,*::before,*::after { transition-duration:.01ms !important; } }
+</style>
+
+
+<style id="cm-stopwatch-premium-workspace-v2">
+  :root {
+    --cm-pearl: #F8FAFC;
+    --cm-silver-1: #FFFFFF;
+    --cm-silver-2: #EEF2F6;
+    --cm-silver-3: #D9E0E8;
+    --cm-ink: #101B2A;
+    --cm-muted-ink: #435164;
+    --cm-gold-edge: #D6A928;
+  }
+  .container {
+    width: min(100% - 40px, 1240px) !important;
+    max-width: 1240px !important;
+    padding: 22px 20px 34px !important;
+  }
+  .brand-header { padding: 12px 0 14px !important; }
+  .brand-title { letter-spacing: .15px; }
+  .share-tool-card {
+    max-width: 100%;
+    border: 1px solid rgba(255,215,0,.82) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, #101C2C 0%, #15263B 52%, #0B1420 100%) !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+  .tool-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr);
+    align-items: start;
+    gap: 26px;
+    margin-top: 22px;
+  }
+  .tool-console {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(255,224,120,.9);
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 58%, rgba(212,175,55,.06));
+    box-shadow: 0 18px 42px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.13);
+  }
+  .mode-tabs { margin-bottom: 14px !important; }
+  .mode-tab {
+    min-height: 62px;
+    border-radius: 14px !important;
+    font-size: 1rem !important;
+    box-shadow: 0 5px 14px rgba(0,0,0,.2);
+  }
+  .mode-tab:not(.active) {
+    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.035)) !important;
+    border-color: rgba(238,196,70,.8) !important;
+  }
+  .shortcut-hint { margin: 0 0 16px !important; font-size: .76rem !important; }
+  .display-card, .timer-progress-card {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F0F3F7 24%, #D9E0E8 55%, #F9FBFD 78%, #D6DDE6 100%) !important;
+    border: 2px solid #E5BD43 !important;
+    border-radius: 22px !important;
+    color: var(--cm-ink) !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,.28), 0 0 22px rgba(255,215,0,.18), inset 0 2px 0 rgba(255,255,255,.98), inset 0 -5px 12px rgba(91,107,128,.13) !important;
+    padding: clamp(24px, 3vw, 38px) 18px !important;
+  }
+  .time-box {
+    background: linear-gradient(155deg, #FFFFFF 0%, #E7ECF2 52%, #D5DDE7 100%) !important;
+    border: 1.5px solid #B88B20 !important;
+    border-radius: 13px !important;
+    box-shadow: 0 5px 12px rgba(28,42,60,.14), inset 0 2px 0 #FFFFFF, inset 0 -2px 5px rgba(75,91,112,.12) !important;
+  }
+  .time-box span:first-child {
+    background: linear-gradient(180deg, #15243A 0%, #34465D 48%, #0C1728 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)) !important;
+  }
+  .time-unit, .time-label { color: #8A6500 !important; font-weight: 800 !important; }
+  .time-colon { color: #C28E00 !important; text-shadow: 0 1px 0 #FFF !important; }
+  .progress-bar-container { background: #C7D0DC !important; border-color: #A8B4C3 !important; box-shadow: inset 0 2px 5px rgba(24,39,58,.18); }
+  .progress-bar-fill { background: linear-gradient(90deg, #B88716 0%, #FFD700 48%, #FFF0A3 100%) !important; box-shadow: 0 0 12px rgba(255,215,0,.55); }
+  .timer-inputs input {
+    background: linear-gradient(145deg,#FFFFFF,#E8EDF3) !important;
+    color: #101B2A !important;
+    border: 2px solid #D1A52C !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 2px 5px rgba(35,51,72,.08), 0 4px 10px rgba(0,0,0,.16) !important;
+  }
+  .timer-inputs label { color: #F3D36A !important; }
+  .preset-btn {
+    background: linear-gradient(145deg,#FFFFFF,#DCE3EC) !important;
+    color: #17243A !important;
+    border: 1px solid #D7B34D !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,.18), inset 0 1px 0 #FFF !important;
+  }
+  .btn-primary {
+    min-height: 72px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(110deg,#FFE66D 0%,#FFD000 34%,#F0B900 68%,#FFE36A 100%) !important;
+    border: 1px solid #FFF0A3 !important;
+    color: #111827 !important;
+    box-shadow: 0 9px 22px rgba(212,158,0,.27), inset 0 2px 0 rgba(255,255,255,.78), inset 0 -3px 0 rgba(139,94,0,.16) !important;
+    font-size: 1.16rem !important;
+    letter-spacing: .7px !important;
+  }
+  .btn-secondary {
+    background: linear-gradient(145deg,#FFFFFF 0%,#E8EDF3 45%,#C9D2DE 100%) !important;
+    border: 1px solid #E7C14F !important;
+    color: #152238 !important;
+    box-shadow: 0 5px 12px rgba(0,0,0,.2), inset 0 1px 0 #FFF !important;
+  }
+  .laps-card, .lap-summary {
+    background: linear-gradient(145deg,#FFFFFF 0%,#F0F3F7 38%,#D9E1EA 72%,#F9FBFD 100%) !important;
+    color: #152238 !important;
+    border: 1.5px solid #E5BD43 !important;
+    box-shadow: 0 10px 24px rgba(0,0,0,.22), inset 0 1px 0 #FFF !important;
+  }
+  .laps-card { border-radius: 17px !important; padding: 17px !important; max-height: 420px !important; }
+  .laps-card h3 { color: #14233A !important; font-size: 1.08rem !important; }
+  .lap-summary { border-color: rgba(164,177,194,.7) !important; }
+  .lap-item { border-bottom-color: rgba(36,54,77,.16) !important; }
+  .lap-item .lap-num { color: #8A6500 !important; }
+  .lap-item .lap-time { color: #14233A !important; }
+  .no-laps { color: #4A586A !important; }
+  .detail-section {
+    margin: 0 !important;
+    padding: clamp(24px, 3vw, 36px) !important;
+    background: linear-gradient(145deg,#FFFFFF 0%,#F5F7FA 24%,#E2E8F0 58%,#FFFFFF 82%,#DCE3EC 100%) !important;
+    border: 2px solid #E4BD48 !important;
+    border-radius: 22px !important;
+    color: #182538 !important;
+    box-shadow: 0 16px 38px rgba(0,0,0,.3), inset 0 2px 0 #FFF, inset 0 -4px 10px rgba(67,84,106,.09) !important;
+    line-height: 1.82 !important;
+    font-size: .96rem !important;
+  }
+  .detail-section h2 { color: #101D30 !important; font-size: 1.7rem !important; }
+  .detail-section h3 { color: #14243A !important; border-left: 3px solid #D7AA2D; padding-left: 10px; }
+  .detail-section p, .detail-section li { color: #27364A !important; }
+  .detail-section strong { color: #101D30 !important; }
+  .detail-section a { color: #805B00 !important; }
+  @media (min-width: 1000px) {
+    .container { padding-top: 28px !important; }
+    .tool-workspace { grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr); gap: 30px; }
+    .tool-console { padding: 26px; }
+    .display-card, .timer-progress-card { min-height: 190px; display:flex; flex-direction:column; justify-content:center; }
+    .time-display-boxes { gap: 10px !important; }
+    .time-box { min-width: clamp(72px, 7vw, 104px) !important; padding: 12px 14px !important; }
+    .time-box span:first-child { font-size: clamp(3rem, 4vw, 4.3rem) !important; }
+    .ms-box span:first-child { font-size: clamp(2.4rem, 3.3vw, 3.4rem) !important; }
+    .detail-section { position: relative; }
+  }
+  @media (min-width: 1500px) {
+    .container { max-width: 1360px !important; }
+    .tool-workspace { grid-template-columns: minmax(0, 1.1fr) minmax(480px, .9fr); }
+  }
+  @media (max-width: 999px) {
+    .tool-workspace { grid-template-columns: minmax(0,1fr); gap: 20px; }
+    .detail-section { margin-top: 0 !important; }
+  }
+  @media (max-width: 600px) {
+    .container { width:100% !important; padding:15px !important; }
+    .tool-console { padding: 14px 12px; border-radius: 19px; }
+    .detail-section { padding: 22px 17px !important; }
+    .display-card, .timer-progress-card { padding: 22px 9px !important; }
+    .time-box { min-width: 0 !important; padding: 7px 7px !important; }
+    .time-box span:first-child { font-size: clamp(1.8rem, 8vw, 2.5rem) !important; }
+    .ms-box span:first-child { font-size: clamp(1.55rem, 7vw, 2.05rem) !important; }
+    .time-display-boxes { gap: 4px !important; }
+    .time-colon { font-size: 1.8rem !important; margin: 0 !important; }
+    .time-unit { font-size: .58rem !important; letter-spacing: .5px !important; }
+    .time-label { font-size: .67rem !important; }
+  }
+</style>
+
 </head>
 <body>
     <nav class="navbar"><div class="nav-inner"><a href="index.html" class="logo"><i class="fa-solid fa-snowflake"></i> ColdMatrix</a><ul class="nav-links"><li><a href="index.html">🏠 Home</a></li><li><a href="index.html#tools">🛠️ Tools</a></li><li><a href="blog.html">📝 Blog</a></li><li><a href="about.html">ℹ️ About</a></li><li><a href="contact.html">📞 Contact</a></li></ul></div></nav>
@@ -589,13 +786,17 @@ h3 { margin-bottom: 16px !important; }
             </div>
         </div>
 
-        <div class="mode-tabs">
-            <div class="mode-tab active" id="tabStopwatch" onclick="switchMode('stopwatch')">⏱️ Stopwatch</div>
-            <div class="mode-tab" id="tabTimer" onclick="switchMode('timer')">⏲️ Countdown Timer</div>
+        <div class="tool-workspace">
+          <section class="tool-console" aria-label="Stopwatch and countdown controls">
+        <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+            <button type="button" class="mode-tab active" id="tabStopwatch" onclick="switchMode('stopwatch')" role="tab" aria-selected="true" aria-controls="stopwatchMode">⏱️ Stopwatch</button>
+            <button type="button" class="mode-tab" id="tabTimer" onclick="switchMode('timer')" role="tab" aria-selected="false" aria-controls="timerMode">⏲️ Countdown Timer</button>
         </div>
 
+        <div class="shortcut-hint"><span>⌨️ Keyboard shortcuts</span><kbd>Space</kbd> Start / Pause <span class="shortcut-divider">•</span><kbd>L</kbd> Lap <span class="shortcut-divider">•</span><kbd>R</kbd> Reset</div>
+
         <!-- STOPWATCH -->
-        <div id="stopwatchMode">
+        <div id="stopwatchMode" role="tabpanel" aria-labelledby="tabStopwatch">
             <div class="display-card premium-card">
                 <div class="time-display-boxes" id="stopwatchDisplay">
                     <div class="time-box"><span id="swHours">00</span><span class="time-unit">HRS</span></div>
@@ -617,11 +818,18 @@ h3 { margin-bottom: 16px !important; }
                 </div>
             </div>
 
-            <div class="laps-card premium-card"><h3>📋 Laps</h3><div id="lapsList"><div class="no-laps">No laps recorded yet</div></div></div>
+            <div class="laps-card premium-card">
+                <div class="laps-heading"><h3>📋 Lap Analysis</h3><div class="lap-actions">
+                    <button type="button" class="lap-action" id="exportLapsBtn" onclick="exportLapsCSV()" disabled>↓ Export CSV</button>
+                    <button type="button" class="lap-action" id="clearLapsBtn" onclick="clearLaps()" disabled>Clear</button>
+                </div></div>
+                <div class="lap-summary" id="lapSummary" aria-live="polite">Record laps to see split and performance statistics.</div>
+                <div id="lapsList" aria-live="polite"><div class="no-laps">No laps recorded yet</div></div>
+            </div>
         </div>
 
         <!-- TIMER -->
-        <div id="timerMode" style="display:none;">
+        <div id="timerMode" role="tabpanel" aria-labelledby="tabTimer" style="display:none;">
             <div class="timer-inputs">
                 <div class="input-group"><input type="number" id="timerHours" value="0" min="0" max="99" placeholder="0"><label>Hours</label></div>
                 <div class="input-group"><input type="number" id="timerMinutes" value="5" min="0" max="59" placeholder="5"><label>Minutes</label></div>
@@ -645,7 +853,8 @@ h3 { margin-bottom: 16px !important; }
                     <div class="time-box"><span id="tmSeconds">00</span><span class="time-unit">SEC</span></div>
                     <div class="time-box ms-box"><span id="tmCentiseconds">00</span><span class="time-unit">1/100</span></div>
                 </div>
-                <div class="time-label" id="timerStatus">Ready</div>
+                <div class="time-label" id="timerStatus" role="status" aria-live="polite">Ready</div>
+                <button type="button" class="alarm-stop-btn" id="stopAlarmBtn" onclick="stopTimerAlarm()" hidden>■ Stop Alarm</button>
                 <div class="progress-bar-container">
                     <div class="progress-bar-fill" id="timerProgressBar" style="width:100%;"></div>
                 </div>
@@ -658,10 +867,11 @@ h3 { margin-bottom: 16px !important; }
             </div>
         </div>
 
+          </section>
         <!-- Comprehensive educational static section -->
         <div class="detail-section">
             <h2>📖 Complete Guide to Stopwatch & Timer</h2>
-            <p>The ColdMatrix Stopwatch & Timer is a free, online chronograph designed for precise time measurement in sports, cooking, workouts, presentations, classroom activities, and many other use cases. It offers a stopwatch with lap tracking and millisecond accuracy, plus a countdown timer that continues even if you switch tabs or lock your device.</p>
+            <p>The ColdMatrix Stopwatch & Timer is a browser-based timekeeping tool for measuring elapsed time and setting a countdown. Use the stopwatch to record cumulative time and individual lap splits, or switch to the countdown timer for a focused work block, cooking interval, workout set, classroom activity, or presentation. The display updates in hundredths of a second (centiseconds); this is a convenient display resolution, not a claim of laboratory-grade measurement accuracy. Timing is calculated from clock references rather than by counting animation frames, helping the display catch up after a browser tab has been inactive.</p>
 
             <h3>What Is a Stopwatch?</h3>
             <p>A stopwatch is a timepiece designed to measure the amount of time elapsed from a particular moment when activated, and to stop measuring when deactivated. It is commonly used in sports (e.g., running, swimming, racing) to record the duration of an event. A stopwatch can be cumulative (measures total time) or can record split/lap times.</p>
@@ -671,21 +881,21 @@ h3 { margin-bottom: 16px !important; }
 
             <h3>Key Features of This Tool</h3>
             <ul>
-                <li><strong>Stopwatch with Lap Tracking:</strong> Start, pause, resume, and record laps with millisecond precision.</li>
+                <li><strong>Stopwatch with Lap Analysis:</strong> Record split and cumulative lap times, then review fastest and average splits.</li>
                 <li><strong>Countdown Timer:</strong> Set hours, minutes, and seconds, and see a live progress bar.</li>
                 <li><strong>Preset Buttons:</strong> Quickly set common timers like 1, 5, 10, 15, or 30 minutes.</li>
-                <li><strong>Background Operation:</strong> Timer continues accurately even if you switch tabs or lock your phone.</li>
-                <li><strong>Visual Feedback:</strong> Animated time pulse and flashing progress bar when the timer ends.</li>
+                <li><strong>Deadline-Based Countdown:</strong> Remaining time is recalculated from a target end time when the page updates after background throttling.</li>
+                <li><strong>Completion Feedback:</strong> Visual “Time’s Up!” status and an optional short browser-generated tone when audio is available.</li>
                 <li><strong>No sign-up needed:</strong> Open the page and start timing — zero accounts, zero downloads.</li>
-                <li><strong>Free & Offline:</strong> Works after initial load without internet connection.</li>
+                <li><strong>Keyboard Shortcuts:</strong> Space to start/pause, L for lap, and R to reset when focus is outside a text field.</li><li><strong>CSV Lap Export:</strong> Save split and cumulative lap records for spreadsheet review.</li>
                 <li><strong>Premium Design:</strong> Silver and gold themed interface for a professional look.</li>
             </ul>
 
             <h3>How to Use the Stopwatch</h3>
             <ol>
                 <li>Click the <strong>Stopwatch</strong> tab if not already active.</li>
-                <li>Press <strong>▶ Start</strong> to begin timing. The display will start updating every 10 milliseconds.</li>
-                <li>To record a lap, click <strong>🏁 Lap</strong>. The current elapsed time will be added to the laps list.</li>
+                <li>Press <strong>▶ Start</strong> to begin timing. The display refreshes frequently and shows hundredths of a second; actual measurement precision depends on the device and browser.</li>
+                <li>To record a lap, click <strong>🏁 Lap</strong>. The tool stores both the split since the previous lap and the cumulative elapsed time.</li>
                 <li>To pause, press the same <strong>big button</strong> again (it becomes ⏸ Pause). Press it once more to resume.</li>
                 <li>To reset all laps and the time, click <strong>↺ Reset</strong>.</li>
             </ol>
@@ -696,7 +906,7 @@ h3 { margin-bottom: 16px !important; }
                 <li>Set the desired hours, minutes, and seconds using the input fields, or use a preset button.</li>
                 <li>Press <strong>▶ Start</strong> to begin the countdown. The progress bar will shrink as time passes.</li>
                 <li>The same button toggles between <strong>Start / Pause / Resume</strong> — no need to hunt for a separate pause button.</li>
-                <li>When the timer reaches zero, the bar will flash, and the status will show “Time’s Up!”.</li>
+                <li>When the timer reaches zero, the progress bar empties and the status shows “Time’s Up!”. A short tone is attempted if browser audio is available.</li>
                 <li>To reset to the original duration, click <strong>↺ Reset</strong>.</li>
             </ol>
 
@@ -705,15 +915,15 @@ h3 { margin-bottom: 16px !important; }
                 <li><strong>Use laps strategically:</strong> In interval training, record each split to analyse performance.</li>
                 <li><strong>Keep it visible:</strong> For presentations, place the timer on a secondary screen or projector.</li>
                 <li><strong>Combine with presets:</strong> Set common cooking times (e.g., 5 min for tea, 10 min for pasta) for convenience.</li>
-                <li><strong>Background accuracy:</strong> The timer reads your device’s real clock, so it stays accurate even when the tab is hidden.</li>
+                <li><strong>Background accuracy:</strong> The countdown compares the current device time with a target end time, so it can catch up when the page runs again after background throttling.</li>
             </ul>
 
             <h3>Frequently Asked Questions</h3>
             <p><strong>Does the timer keep running if I switch tabs or minimize the browser?</strong><br>Yes — it uses your device’s real clock, so it remains accurate even in the background.</p>
-            <p><strong>Can I record multiple laps?</strong><br>Absolutely. The stopwatch supports unlimited lap recording, displayed in a scrollable list.</p>
+            <p><strong>Can I record multiple laps?</strong><br>Absolutely. The stopwatch records split and cumulative lap times, highlights the fastest split, calculates an average and can export records to CSV.</p>
             <p><strong>Do I need an account or install anything?</strong><br>No. Just open the page and start timing. Nothing to download, nothing to sign up for.</p>
             <p><strong>Does this work on mobile?</strong><br>Yes, the tool is fully responsive and works on smartphones, tablets, and desktops.</p>
-            <p><strong>Can I change the display format?</strong><br>The display shows hours, minutes, seconds, and centiseconds (1/100 sec). This is ideal for most timing needs.</p>
+            <p><strong>Can I change the display format?</strong><br>The display shows hours, minutes, seconds and centiseconds (1/100 sec). This describes display resolution, not certified measurement accuracy.</p>
 
             <h3>Use Cases</h3>
             <ul>
@@ -725,10 +935,72 @@ h3 { margin-bottom: 16px !important; }
             </ul>
 
             <h3>Why Choose ColdMatrix Stopwatch & Timer?</h3>
-            <p>It’s fast, accurate, easy to use, and completely free. The premium silver and gold design makes it a pleasure to use, while the background timing ensures you never miss a beat. No account, no ads, and no distractions — just precise timing.</p>
+            <p>It combines an elapsed-time stopwatch, lap analysis, a deadline-based countdown, quick presets, keyboard controls and downloadable lap records in one browser tool. It is designed for convenient everyday timing, with clear limits stated for precision and background audio.</p>
+
+
+            <h3>Elapsed Time, Split Time and Lap Time: What Is the Difference?</h3>
+            <p><strong>Elapsed time</strong> is the total time since the stopwatch started, excluding any period while it was paused. A <strong>split time</strong> is the duration of one segment. A <strong>cumulative lap time</strong> is the total elapsed time at the moment a lap marker is recorded. If a runner records cumulative readings at 2:10, 4:25 and 6:50, the three segment splits are 2:10, 2:15 and 2:25. The cumulative time at the third marker is 6:50.</p>
+            <p>This tool shows both the split duration and cumulative elapsed time for each lap. It highlights the fastest recorded split and calculates the average split from the laps recorded so far. The average is a simple arithmetic mean; it does not adjust for distance, workload, terrain or other external factors.</p>
+
+            <h3>How the Stopwatch Measures Time</h3>
+            <p>The stopwatch records a starting point using the browser's high-resolution monotonic clock and calculates elapsed time from that reference. It does not assume that every screen refresh or JavaScript interval occurs at an exact millisecond. Browsers may delay visual updates when a tab is in the background or a device is under heavy load, but the elapsed-time calculation is based on clock readings. When the page updates again, the display catches up.</p>
+            <p>The display shows hundredths of a second (1/100 second), also called centisecond resolution. Two decimal places do not mean that the browser, touchscreen, computer or internet connection can measure a physical event to certified 0.01-second accuracy. Human reaction time, click timing, hardware scheduling and browser behaviour affect practical measurements. For official athletics, laboratory work, industrial safety checks or legal evidence, use equipment and procedures approved for that purpose.</p>
+
+            <h3>How the Countdown Timer Calculates Remaining Time</h3>
+            <p>When you start the countdown, the tool calculates a target end time. On each update it compares the current device time with that target and displays the remaining interval. This deadline-based method is more reliable than subtracting a fixed amount every time a repeating callback runs, because browser callbacks can be delayed by background-tab throttling, processor load or power-saving modes.</p>
+            <p>If you pause, the remaining interval is captured and the countdown stops. Resume creates a new target end time using the saved remainder. Reset returns the display to the duration currently entered in the hour, minute and second fields. Switching between stopwatch and timer views does not erase the other mode's current session.</p>
+
+            <h3>Choosing a Suitable Timer Duration</h3>
+            <p>Choose a duration that matches the activity and leave a practical buffer where interruptions are possible. For focused study, a 25-minute work interval followed by a planned break is one common approach, but it is not a medical or productivity rule. For cooking, follow the recipe and food-safety instructions rather than relying on a generic preset. For exercise, use the timing plan recommended by your coach or training programme and stop if you feel unwell.</p>
+            <ul><li><strong>Short tasks:</strong> Use seconds or the 1-minute preset for quick checks and short intervals.</li><li><strong>Repeated work blocks:</strong> Use 10- or 15-minute presets when they match your schedule.</li><li><strong>Long sessions:</strong> Enter hours and minutes directly, and keep the device powered and accessible.</li><li><strong>Presentations:</strong> Set a little less than the maximum speaking slot so you have time to conclude.</li></ul>
+
+            <h3>Understanding the Progress Bar</h3>
+            <p>The countdown progress bar represents the proportion of the original duration that remains. At the start it is full. As remaining time decreases, the bar contracts; when the countdown reaches zero, it is empty and the status changes to “Time’s Up!”. The bar is a visual aid, not a separate measurement. Read the numerical display when you need the actual remaining time.</p>
+
+            <h3>Timer Completion Sound and Browser Permissions</h3>
+            <p>When the countdown finishes, the page attempts to play a short tone using the browser's built-in audio capability and reveals a Stop Alarm control. Audio may be unavailable if the browser blocks sound, the device is muted, the tab has been suspended, or the operating system restricts background playback. Some browsers require audio to be initiated after a user gesture. Keep the page open and sound enabled if you intend to rely on the tone. The visual “Time’s Up!” message remains the fallback. This is not a guaranteed alarm clock and should not be used as the sole warning for safety-critical tasks.</p>
+
+            <h3>Keyboard Shortcuts for Faster Control</h3>
+            <p>On a physical keyboard, press <strong>Space</strong> to start, pause or resume the currently visible mode. In Stopwatch mode, press <strong>L</strong> to record a lap. Press <strong>R</strong> to reset the currently visible mode. Shortcuts are ignored while you are typing in an input field, so entering a timer duration will not accidentally trigger the controls. On touch devices, use the on-screen buttons.</p>
+
+            <h3>Reviewing and Exporting Lap Results</h3>
+            <p>Each lap entry contains a split duration and a cumulative total. The summary reports the number of recorded laps, fastest split, average split and latest cumulative time. The fastest split is highlighted for quick review. Use <strong>Export CSV</strong> to save lap records as a comma-separated values file that can be opened in spreadsheet software. The file contains lap number, split time and cumulative elapsed time; it does not contain GPS, distance, heart-rate or participant information. Use Clear to remove the current lap list, or Reset to clear both the stopwatch and all laps.</p>
+
+            <h3>Practical Examples of Lap Tracking</h3>
+            <p><strong>Running:</strong> Record a lap at each kilometre marker. Compare split times to see whether pace is consistent, while remembering that hills, surface, weather and distance measurement can affect the comparison.</p>
+            <p><strong>Swimming:</strong> Record a split at the end of each pool length or set. For reliable comparisons, use the same pool length and the same start/stop method each time.</p>
+            <p><strong>Study or work sessions:</strong> Use laps to mark completed focus blocks or task stages. A lap is a timestamp marker; add your own notes separately if you need to remember what each stage represented.</p>
+            <p><strong>Cooking preparation:</strong> Use the stopwatch to measure elapsed preparation steps and the countdown for a separate cooking interval. This page runs one visible countdown at a time; it is not a multi-alarm kitchen timer.</p>
+
+            <h3>Device, Tab and Power Considerations</h3>
+            <p>The tool runs in the browser on the device where the page is open. A browser may reduce background update frequency to conserve battery, but the countdown calculates remaining time from its target end time when the script runs again. If you close the tab, force-stop the browser, restart the device or clear the page, an active session is not guaranteed to be restored. Keep the page open for a session you need to monitor.</p>
+            <p>For longer sessions, prevent the device from shutting down unexpectedly, check battery level and avoid aggressive battery-saving settings. If the device clock is manually changed while a countdown is running, the displayed remainder may be affected because the countdown deadline uses the device's wall clock. The stopwatch uses a monotonic clock for elapsed-time calculation and is less sensitive to manual clock changes during a session.</p>
+
+            <h3>Accuracy, Resolution and Appropriate Use</h3>
+            <p>Three concepts are useful when evaluating a timer:</p>
+            <ul><li><strong>Resolution:</strong> The smallest increment shown by the display. This page shows 0.01-second increments.</li><li><strong>Precision:</strong> How consistently repeated measurements can be made under similar conditions.</li><li><strong>Accuracy:</strong> How close a measurement is to the true duration of the event.</li></ul>
+            <p>A centisecond display describes resolution only. The tool is intended for everyday timing, personal training records, cooking, study intervals, meetings and informal comparisons. It is not a certified chronometer, official sports timing system, industrial process controller, medical device or safety alarm.</p>
+
+            <h3>Privacy and Local Processing</h3>
+            <p>Stopwatch and countdown calculations are performed in the browser. Lap records remain in the current page session unless you export them. Exporting creates a file on your device; sharing the page link opens the selected sharing application. Do not include confidential names or sensitive notes in exported records if you plan to share them. The page may load third-party assets such as fonts or icon libraries, and the website may use separate site-wide services described in its Privacy and Cookie policies.</p>
+
+            <h3>Troubleshooting Common Timer Problems</h3>
+            <ul><li><strong>No sound at completion:</strong> Check device volume, silent mode, browser audio settings and whether the page was allowed to play audio after you pressed Start. Use the visible completion message as a fallback.</li><li><strong>The display appears to pause in another tab:</strong> Return to the page; the deadline-based countdown should refresh its remaining time. Browsers may throttle visual updates while hidden.</li><li><strong>The timer will not start:</strong> Enter a duration greater than zero. Hours must be between 0 and 99; minutes and seconds must each be between 0 and 59.</li><li><strong>Lap button is unavailable:</strong> Start or resume the stopwatch first. Laps are recorded only while it is running.</li><li><strong>CSV does not open automatically:</strong> Check the browser's downloads area and open the downloaded file with a spreadsheet application.</li><li><strong>Controls do not respond:</strong> Reload the page after checking the initial page load. If a browser extension blocks scripts, try a standard browser profile.</li></ul>
+
+            <h3>Frequently Asked Questions: More Detail</h3>
+            <p><strong>Can I run the stopwatch and countdown simultaneously?</strong><br>The interface is designed around one visible mode at a time. Switching views does not automatically reset the other session, but this is not a two-display multi-timer dashboard.</p>
+            <p><strong>Are lap times saved permanently?</strong><br>No. Lap data is held in the current page session. Export the CSV before resetting or closing the page if you need a copy.</p>
+            <p><strong>Does the completion tone always play?</strong><br>No. Audio depends on browser and device permissions, sound settings and background execution. The visual completion status is the primary confirmation.</p>
+            <p><strong>Can I enter seconds beyond 59?</strong><br>Use the hours, minutes and seconds fields in their displayed ranges. Enter 1 hour and 5 minutes rather than 65 minutes in the minutes field.</p>
+            <p><strong>What does the CSV export include?</strong><br>It includes lap number, split duration and cumulative elapsed time. It does not include distance, speed, GPS or personal notes.</p>
+            <p><strong>Will the timer survive closing the browser?</strong><br>No session persistence is promised. Keep the page open during timing and export lap data before leaving if you need to retain it.</p>
+
+            <h3>Limitations and Responsible Use</h3>
+            <p>This tool provides convenient browser-based timekeeping, not certified measurement or guaranteed notification. Browser scheduling, device hardware, power management, audio restrictions and manual changes to the device clock can affect the experience. For official competition, laboratory testing, industrial control, medical dosing, emergency response, food-safety critical monitoring or any task where a missed alert could cause harm, use an approved dedicated instrument and follow the relevant procedure.</p>
 
             <p><strong>Disclaimer:</strong> This tool is provided for general time measurement purposes. Always double-check critical timings with a dedicated physical timer if extreme accuracy is required.</p>
         </div>
+        </div><!-- /.tool-workspace -->
 
         <!-- LEAD CAPTURE -->
         <div class="lead-capture">
@@ -781,193 +1053,194 @@ h3 { margin-bottom: 16px !important; }
 </footer>
 
     <script>
-        // ============================================
-        // STOPWATCH
-        // ============================================
-        let swInterval = null;
-        let swRunning = false;
-        let swStartTime = 0;
-        let swAccumulated = 0;
-        let lapCount = 0;
-
-        function swUpdateDisplay(ms) {
-            const h = Math.floor(ms / 3600000);
-            const m = Math.floor((ms % 3600000) / 60000);
-            const s = Math.floor((ms % 60000) / 1000);
-            const cs = Math.floor((ms % 1000) / 10);
-            document.getElementById('swHours').textContent = String(h).padStart(2, '0');
-            document.getElementById('swMinutes').textContent = String(m).padStart(2, '0');
-            document.getElementById('swSeconds').textContent = String(s).padStart(2, '0');
-            document.getElementById('swCentiseconds').textContent = String(cs).padStart(2, '0');
+        // STOPWATCH — monotonic elapsed-time calculation
+        let swInterval=null, swRunning=false, swStartTime=0, swAccumulated=0;
+        let lapCount=0, lapRecords=[], lastLapElapsed=0;
+        function formatDuration(ms) {
+            ms=Math.max(0,Math.floor(ms));
+            const h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
+            const sec=Math.floor((ms%60000)/1000), cs=Math.floor((ms%1000)/10);
+            return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
         }
-
-        function swStart() {
-            const btn = document.getElementById('swStart');
-            if (swRunning) {
-                // Pause
-                swRunning = false;
-                clearInterval(swInterval);
-                swAccumulated += Date.now() - swStartTime;
-                btn.textContent = '▶ Resume';
-                document.getElementById('swLap').disabled = true;
+        function swElapsed(){ return swAccumulated+(swRunning?performance.now()-swStartTime:0); }
+        function swUpdateDisplay(ms) {
+            const h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
+            const sec=Math.floor((ms%60000)/1000), cs=Math.floor((ms%1000)/10);
+            document.getElementById('swHours').textContent=String(h).padStart(2,'0');
+            document.getElementById('swMinutes').textContent=String(m).padStart(2,'0');
+            document.getElementById('swSeconds').textContent=String(sec).padStart(2,'0');
+            document.getElementById('swCentiseconds').textContent=String(cs).padStart(2,'0');
+        }
+        function swStart(){
+            const btn=document.getElementById('swStart');
+            if(swRunning){
+                swAccumulated=swElapsed(); swRunning=false; clearInterval(swInterval);
+                btn.textContent='▶ Resume'; document.getElementById('swLap').disabled=true;
                 document.getElementById('stopwatchDisplay').classList.remove('running');
-            } else {
-                // Start / Resume
-                swRunning = true;
-                swStartTime = Date.now();
-                swInterval = setInterval(() => {
-                    const total = swAccumulated + (Date.now() - swStartTime);
-                    swUpdateDisplay(total);
-                }, 10);
-                btn.textContent = '⏸ Pause';
-                document.getElementById('swLap').disabled = false;
+                swUpdateDisplay(swAccumulated);
+            }else{
+                swRunning=true; swStartTime=performance.now();
+                swInterval=setInterval(()=>swUpdateDisplay(swElapsed()),10);
+                btn.textContent='⏸ Pause'; document.getElementById('swLap').disabled=false;
                 document.getElementById('stopwatchDisplay').classList.add('running');
             }
         }
-
-        function swLap() {
-            lapCount++;
-            const total = swAccumulated + (swRunning ? Date.now() - swStartTime : 0);
-            const h = Math.floor(total / 3600000);
-            const m = Math.floor((total % 3600000) / 60000);
-            const s = Math.floor((total % 60000) / 1000);
-            const cs = Math.floor((total % 1000) / 10);
-            const lapTimeStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
-            if (lapCount === 1) {
-                document.getElementById('lapsList').innerHTML = '';
-            }
-            const lapItem = document.createElement('div');
-            lapItem.className = 'lap-item';
-            lapItem.innerHTML = `<span class="lap-num">Lap ${lapCount}</span><span class="lap-time">${lapTimeStr}</span>`;
-            document.getElementById('lapsList').appendChild(lapItem);
+        function swLap(){
+            if(!swRunning)return;
+            const total=swElapsed(), split=total-lastLapElapsed;
+            lapCount++; lastLapElapsed=total; lapRecords.push({lap:lapCount,split,total});
+            renderLaps();
         }
-
-        function swReset() {
-            swRunning = false;
-            clearInterval(swInterval);
-            swAccumulated = 0;
-            swStartTime = 0;
-            lapCount = 0;
-            swUpdateDisplay(0);
+        function renderLaps(){
+            const list=document.getElementById('lapsList'), summary=document.getElementById('lapSummary');
+            const exportBtn=document.getElementById('exportLapsBtn'), clearBtn=document.getElementById('clearLapsBtn');
+            exportBtn.disabled=clearBtn.disabled=lapRecords.length===0;
+            if(!lapRecords.length){list.innerHTML='<div class="no-laps">No laps recorded yet</div>';summary.textContent='Record laps to see split and performance statistics.';return;}
+            const best=Math.min(...lapRecords.map(x=>x.split));
+            const avg=lapRecords.reduce((sum,x)=>sum+x.split,0)/lapRecords.length;
+            summary.textContent=`Laps: ${lapRecords.length} • Best split: ${formatDuration(best)} • Average split: ${formatDuration(avg)} • Total: ${formatDuration(lapRecords[lapRecords.length-1].total)}`;
+            list.innerHTML='<div class="lap-column-head"><span>Lap</span><span>Split</span><span>Total</span></div>';
+            lapRecords.slice().reverse().forEach(record=>{
+                const item=document.createElement('div'); item.className='lap-item'+(record.split===best?' best-lap':'');
+                const num=document.createElement('span');num.className='lap-num';num.textContent=`Lap ${record.lap}`;
+                const split=document.createElement('span');split.className='lap-split';split.textContent=formatDuration(record.split);
+                const total=document.createElement('span');total.className='lap-total';total.textContent=formatDuration(record.total);
+                item.append(num,split,total);list.appendChild(item);
+            });
+        }
+        function clearLaps(){lapRecords=[];lapCount=0;lastLapElapsed=0;renderLaps();}
+        function exportLapsCSV(){
+            if(!lapRecords.length)return;
+            const rows=[['Lap','Split (hh:mm:ss.cc)','Total elapsed (hh:mm:ss.cc)']];
+            lapRecords.forEach(r=>rows.push([r.lap,formatDuration(r.split),formatDuration(r.total)]));
+            const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+            const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob);
+            const link=document.createElement('a');link.href=url;link.download='coldmatrix-stopwatch-laps.csv';
+            document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        }
+        function swReset(){
+            swRunning=false;clearInterval(swInterval);swAccumulated=0;swStartTime=0;swUpdateDisplay(0);
             document.getElementById('stopwatchDisplay').classList.remove('running');
-            document.getElementById('swStart').textContent = '▶ Start';
-            document.getElementById('swLap').disabled = true;
-            document.getElementById('lapsList').innerHTML = '<div class="no-laps">No laps recorded yet</div>';
+            document.getElementById('swStart').textContent='▶ Start';document.getElementById('swLap').disabled=true;clearLaps();
         }
 
-        // ============================================
-        // TIMER — single-button toggle (Start / Pause / Resume)
-        // ============================================
-        let tmInterval = null;
-        let tmRunning = false;
-        let tmRemaining = 0;
-        let tmTotal = 0;
-
-        function tmUpdateDisplay(ms) {
-            const h = Math.floor(ms / 3600000);
-            const m = Math.floor((ms % 3600000) / 60000);
-            const s = Math.floor((ms % 60000) / 1000);
-            const cs = Math.floor((ms % 1000) / 10);
-            document.getElementById('tmHours').textContent = String(h).padStart(2, '0');
-            document.getElementById('tmMinutes').textContent = String(m).padStart(2, '0');
-            document.getElementById('tmSeconds').textContent = String(s).padStart(2, '0');
-            document.getElementById('tmCentiseconds').textContent = String(cs).padStart(2, '0');
+        // COUNTDOWN TIMER — deadline-based timing with input validation and optional sound
+        let tmInterval=null,tmRunning=false,tmRemaining=0,tmTotal=0,tmEndTime=0;
+        let alarmContext=null,alarmTimeouts=[];
+        function tmUpdateDisplay(ms){
+            const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000);
+            const sec=Math.floor((ms%60000)/1000),cs=Math.floor((ms%1000)/10);
+            document.getElementById('tmHours').textContent=String(h).padStart(2,'0');
+            document.getElementById('tmMinutes').textContent=String(m).padStart(2,'0');
+            document.getElementById('tmSeconds').textContent=String(sec).padStart(2,'0');
+            document.getElementById('tmCentiseconds').textContent=String(cs).padStart(2,'0');
         }
-
-        function getTimerInput() {
-            const h = parseInt(document.getElementById('timerHours').value) || 0;
-            const m = parseInt(document.getElementById('timerMinutes').value) || 0;
-            const s = parseInt(document.getElementById('timerSeconds').value) || 0;
-            return (h * 3600 + m * 60 + s) * 1000;
-        }
-
-        function updateTimerDisplay() {
-            tmRemaining = getTimerInput();
-            tmTotal = tmRemaining;
-            tmUpdateDisplay(tmRemaining);
-            updateTimerProgress(100);
-        }
-
-        function updateTimerProgress(pct) {
-            const bar = document.getElementById('timerProgressBar');
-            if (bar) bar.style.width = pct + '%';
-        }
-
-        function setPreset(mins) {
-            document.getElementById('timerHours').value = 0;
-            document.getElementById('timerMinutes').value = mins;
-            document.getElementById('timerSeconds').value = 0;
-            updateTimerDisplay();
-            document.getElementById('timerStatus').textContent = 'Ready';
-            if (tmRunning) tmReset();
-        }
-
-        document.getElementById('timerHours').addEventListener('input', updateTimerDisplay);
-        document.getElementById('timerMinutes').addEventListener('input', updateTimerDisplay);
-        document.getElementById('timerSeconds').addEventListener('input', updateTimerDisplay);
-        updateTimerDisplay();
-
-        function tmStart() {
-            const btn = document.getElementById('tmStart');
-            if (tmRunning) {
-                // Pause
-                tmRunning = false;
-                clearInterval(tmInterval);
-                btn.textContent = '▶ Resume';
-                document.getElementById('timerStatus').textContent = 'Paused';
-                document.getElementById('timerDisplay').classList.remove('running');
-            } else {
-                // Start / Resume
-                if (tmRemaining <= 0) tmRemaining = getTimerInput();
-                if (tmRemaining <= 0) return;
-                tmTotal = tmRemaining;
-                tmRunning = true;
-                const endTime = Date.now() + tmRemaining;
-                tmInterval = setInterval(() => {
-                    tmRemaining = Math.max(0, endTime - Date.now());
-                    tmUpdateDisplay(tmRemaining);
-                    const pct = tmTotal > 0 ? (tmRemaining / tmTotal) * 100 : 0;
-                    updateTimerProgress(pct);
-                    if (tmRemaining <= 0) {
-                        clearInterval(tmInterval);
-                        tmRunning = false;
-                        document.getElementById('timerDisplay').classList.remove('running');
-                        btn.textContent = '▶ Start';
-                        document.getElementById('timerStatus').textContent = '⏰ Time\'s Up!';
-                        updateTimerProgress(0);
-                        document.getElementById('timerProgressBar').style.boxShadow = '0 0 20px rgba(255,215,0,0.8)';
-                        setTimeout(() => { document.getElementById('timerProgressBar').style.boxShadow = 'none'; }, 2000);
-                    }
-                }, 10);
-                btn.textContent = '⏸ Pause';
-                document.getElementById('timerStatus').textContent = 'Counting down...';
-                document.getElementById('timerDisplay').classList.add('running');
+        function getTimerInput(){
+            const vals=['timerHours','timerMinutes','timerSeconds'].map(id=>{
+                const n=Number(document.getElementById(id).value);return Number.isFinite(n)?Math.floor(n):0;
+            });
+            const [h,m,sec]=vals;
+            if(h<0||h>99||m<0||m>59||sec<0||sec>59){
+                document.getElementById('timerStatus').textContent='Enter hours 0–99 and minutes/seconds 0–59.';return 0;
             }
+            return (h*3600+m*60+sec)*1000;
         }
-
-        function tmReset() {
-            tmRunning = false;
-            clearInterval(tmInterval);
-            tmRemaining = getTimerInput();
-            tmTotal = tmRemaining;
-            tmUpdateDisplay(tmRemaining);
-            document.getElementById('tmStart').textContent = '▶ Start';
-            document.getElementById('timerStatus').textContent = 'Ready';
-            document.getElementById('timerDisplay').classList.remove('running');
-            updateTimerProgress(100);
+        function updateTimerDisplay(){
+            if(tmRunning)return;
+            tmRemaining=getTimerInput();tmTotal=tmRemaining;tmUpdateDisplay(tmRemaining);updateTimerProgress(100);
+        }
+        function updateTimerProgress(pct){const bar=document.getElementById('timerProgressBar');if(bar)bar.style.width=Math.max(0,Math.min(100,pct))+'%';}
+        function setPreset(mins){
+            if(tmRunning)tmReset();stopTimerAlarm();
+            document.getElementById('timerHours').value=0;document.getElementById('timerMinutes').value=mins;
+            document.getElementById('timerSeconds').value=0;document.getElementById('timerStatus').textContent='Ready';updateTimerDisplay();
+        }
+        ['timerHours','timerMinutes','timerSeconds'].forEach(id=>{
+            document.getElementById(id).addEventListener('input',updateTimerDisplay);
+            document.getElementById(id).addEventListener('change',updateTimerDisplay);
+        });
+        updateTimerDisplay();
+        function stopTimerAlarm(){
+            alarmTimeouts.forEach(clearTimeout);alarmTimeouts=[];
+            document.getElementById('stopAlarmBtn').hidden=true;
+        }
+        function playTimerAlarm(){
+            stopTimerAlarm();document.getElementById('stopAlarmBtn').hidden=false;
+            const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;
+            try{
+                alarmContext=alarmContext||new AudioCtor();
+                if(alarmContext.state==='suspended')alarmContext.resume();
+                for(let i=0;i<6;i++){
+                    alarmTimeouts.push(setTimeout(()=>{
+                        if(!alarmContext)return;
+                        const osc=alarmContext.createOscillator(),gain=alarmContext.createGain();
+                        osc.type='sine';osc.frequency.value=i%2?880:660;
+                        gain.gain.setValueAtTime(.0001,alarmContext.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(.14,alarmContext.currentTime+.02);
+                        gain.gain.exponentialRampToValueAtTime(.0001,alarmContext.currentTime+.27);
+                        osc.connect(gain);gain.connect(alarmContext.destination);osc.start();osc.stop(alarmContext.currentTime+.29);
+                    },i*420));
+                }
+                alarmTimeouts.push(setTimeout(stopTimerAlarm,3200));
+            }catch(e){/* Visual completion state remains available when audio is blocked. */}
+        }
+        function tmStart(){
+            const btn=document.getElementById('tmStart');
+            if(tmRunning){
+                tmRemaining=Math.max(0,tmEndTime-Date.now());tmRunning=false;clearInterval(tmInterval);
+                ['timerHours','timerMinutes','timerSeconds'].forEach(id=>document.getElementById(id).disabled=false);
+                btn.textContent='▶ Resume';document.getElementById('timerStatus').textContent='Paused';
+                document.getElementById('timerDisplay').classList.remove('running');tmUpdateDisplay(tmRemaining);
+                updateTimerProgress(tmTotal>0?tmRemaining/tmTotal*100:0);return;
+            }
+            if(tmRemaining<=0)tmRemaining=getTimerInput();
+            if(tmRemaining<=0){document.getElementById('timerStatus').textContent='Set a duration greater than zero.';return;}
+            stopTimerAlarm();tmTotal=tmRemaining;tmEndTime=Date.now()+tmRemaining;tmRunning=true;
+            ['timerHours','timerMinutes','timerSeconds'].forEach(id=>document.getElementById(id).disabled=true);
+            const tick=()=>{
+                tmRemaining=Math.max(0,tmEndTime-Date.now());tmUpdateDisplay(tmRemaining);
+                updateTimerProgress(tmTotal>0?tmRemaining/tmTotal*100:0);
+                if(tmRemaining<=0){
+                    clearInterval(tmInterval);tmRunning=false;document.getElementById('timerDisplay').classList.remove('running');
+                    btn.textContent='▶ Start';document.getElementById('timerStatus').textContent='⏰ Time’s Up!';
+                    updateTimerProgress(0);document.getElementById('timerProgressBar').style.boxShadow='0 0 20px rgba(255,215,0,.8)';
+                    playTimerAlarm();
+                }
+            };
+            tmInterval=setInterval(tick,50);btn.textContent='⏸ Pause';
+            document.getElementById('timerStatus').textContent='Counting down…';
+            document.getElementById('timerDisplay').classList.add('running');tick();
+        }
+        function tmReset(){
+            tmRunning=false;clearInterval(tmInterval);stopTimerAlarm();
+            ['timerHours','timerMinutes','timerSeconds'].forEach(id=>document.getElementById(id).disabled=false);
+            document.getElementById('timerProgressBar').style.boxShadow='none';
+            tmRemaining=getTimerInput();tmTotal=tmRemaining;tmUpdateDisplay(tmRemaining);
+            document.getElementById('tmStart').textContent='▶ Start';document.getElementById('timerStatus').textContent='Ready';
+            document.getElementById('timerDisplay').classList.remove('running');updateTimerProgress(100);
         }
 
         // ============================================
         // MODE SWITCHING
         // ============================================
         function switchMode(mode) {
-            document.getElementById('tabStopwatch').classList.toggle('active', mode === 'stopwatch');
-            document.getElementById('tabTimer').classList.toggle('active', mode === 'timer');
-            document.getElementById('stopwatchMode').style.display = mode === 'stopwatch' ? 'block' : 'none';
-            document.getElementById('timerMode').style.display = mode === 'timer' ? 'block' : 'none';
-            if (mode === 'timer') swReset();
-            if (mode === 'stopwatch') tmReset();
+            const isStopwatch=mode==='stopwatch';
+            document.getElementById('tabStopwatch').classList.toggle('active',isStopwatch);
+            document.getElementById('tabTimer').classList.toggle('active',!isStopwatch);
+            document.getElementById('tabStopwatch').setAttribute('aria-selected',String(isStopwatch));
+            document.getElementById('tabTimer').setAttribute('aria-selected',String(!isStopwatch));
+            document.getElementById('stopwatchMode').style.display=isStopwatch?'block':'none';
+            document.getElementById('timerMode').style.display=isStopwatch?'none':'block';
         }
+        document.addEventListener('keydown',function(event){
+            const target=event.target;
+            const typing=target&&(['INPUT','TEXTAREA','SELECT'].includes(target.tagName)||target.isContentEditable);
+            if(typing||event.altKey||event.ctrlKey||event.metaKey)return;
+            const timerVisible=document.getElementById('timerMode').style.display!=='none';
+            if(event.code==='Space'){event.preventDefault();timerVisible?tmStart():swStart();}
+            else if(!timerVisible&&event.key.toLowerCase()==='l'){swLap();}
+            else if(event.key.toLowerCase()==='r'){timerVisible?tmReset():swReset();}
+        });
 
         // ============================================
         // PWA INSTALL
@@ -1020,7 +1293,7 @@ if ('serviceWorker' in navigator) {
           "name": "How accurate is the ColdMatrix Stopwatch & Timer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The stopwatch and timer use your device's real-time clock for millisecond-level accuracy, and continue running accurately even in the background."
+            "text": "The stopwatch uses a monotonic browser clock and displays hundredths of a second. The countdown uses a device-clock deadline and can catch up after background throttling. Actual precision depends on the device and browser."
           }
         },
         {
@@ -1041,7 +1314,7 @@ if ('serviceWorker' in navigator) {
       "name": "ColdMatrix Stopwatch & Timer",
       "url": "https://coldmatrixtools.com/stopwatch-timer.html",
       "applicationCategory": "UtilityApplication",
-      "description": "Precision online stopwatch and countdown timer with lap tracking, millisecond accuracy, and preset buttons. Free and works offline.",
+      "description": "Browser-based stopwatch and countdown timer with lap split analysis, CSV export, keyboard shortcuts, quick presets and optional completion tone.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
     </script>
