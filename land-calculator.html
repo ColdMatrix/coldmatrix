@@ -19,8 +19,8 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Land Area Calculator | Marla, Kanal, Acre &amp; More</title>
-  <meta name="description" content="Convert land area between marla, kanal, acre, bigha, hectare, square feet, square metres and other commonly used measurement units.">
+  <title>ColdMatrix Global Land Area Calculator — Marla, Kanal, Acre, Sq Ft, Sq M & 30+ Units</title>
+  <meta name="description" content="Convert land area between 35+ global units — Marla, Kanal, Acre, Bigha, Hectare, Square Feet, Square Meter, Cent, Guntha, Dunam, Tsubo, Mu and more. Free, accurate, global.">
   <meta name="keywords" content="land calculator, marla to square feet, kanal to acre, acre to hectare, bigha calculator, land area converter, square feet to square meter, plot size calculator, murabba calculator">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
@@ -309,7 +309,8 @@ h3 { margin-bottom: 16px !important; }
 
     <div style="margin-bottom:16px">
       <label>Amount</label>
-      <input id="amountInput" type="number" value="1" step="any" min="0" oninput="convert()" placeholder="Enter amount">
+      <input id="amountInput" type="number" value="1" step="any" min="0" oninput="convert()" placeholder="Enter amount" inputmode="decimal" aria-describedby="landInputError">
+      <p id="landInputError" class="land-input-error" role="alert" aria-live="polite"></p>
     </div>
 
     <div class="quick-chips">
@@ -322,20 +323,24 @@ h3 { margin-bottom: 16px !important; }
       <button class="quick-chip" onclick="setAmount(1000)">1000</button>
     </div>
 
-    <div style="margin-bottom:14px">
-      <label>From Unit</label>
-      <select id="fromUnit" onchange="convert()"></select>
+    <div class="land-unit-field">
+      <label for="fromUnit">From Unit <span>Starting measurement</span></label>
+      <select id="fromUnit" onchange="convert()" aria-label="Select the land area unit to convert from"></select>
+    </div>
+    <div class="land-unit-field land-to-field">
+      <label for="toUnit">To Unit <span>Choose your result measurement</span></label>
+      <select id="toUnit" onchange="convert()" aria-label="Select the land area unit to convert to"></select>
     </div>
 
-    <button class="btn-convert" onclick="convert()">🔄 Convert Now</button>
+    <button class="btn-convert" onclick="convert()"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i><span>Convert Now</span></button>
     <button class="btn-reset-full" onclick="resetCalc()">↺ Reset</button>
 
     <div class="popular-pairs">
       <span class="popular-label">⚡ Quick Conversions</span>
       <button class="pair-chip" onclick="setPair('marla_pk', 1)">🇵🇰 1 Marla</button>
-      <button class="pair-chip" onclick="setPair('kanal_pk', 1)">🇵🇰 1 Kanal</button>
+      <button class="pair-chip" onclick="setPair('kanal', 1)">🇵🇰 1 Kanal</button>
       <button class="pair-chip" onclick="setPair('marla_pk', 10)">🇵🇰 10 Marla</button>
-      <button class="pair-chip" onclick="setPair('kanal_pk', 5)">🇵🇰 5 Kanal</button>
+      <button class="pair-chip" onclick="setPair('kanal', 5)">🇵🇰 5 Kanal</button>
       <button class="pair-chip" onclick="setPair('acre', 1)">🇺🇸 1 Acre</button>
       <button class="pair-chip" onclick="setPair('bigha_up', 1)">🇮🇳 1 Bigha</button>
       <button class="pair-chip" onclick="setPair('hectare', 1)">🌍 1 Hectare</button>
@@ -346,9 +351,30 @@ h3 { margin-bottom: 16px !important; }
   <div class="result-banner">
     <div class="result-banner-title" id="resultBannerTitle">Enter a value above</div>
     <div class="result-banner-sub" id="resultBannerSub">Your land area in every major unit worldwide</div>
+    <button type="button" class="land-copy-result" onclick="copyLandResult()"><i class="fa-solid fa-copy"></i> Copy conversion</button>
   </div>
 
-  <div id="resultsContainer"></div>
+  <div id="resultsContainer" aria-live="polite"></div>
+
+  <section class="land-report-card" id="landReportCard" aria-labelledby="landReportTitle" hidden>
+    <div class="land-report-heading">
+      <div>
+        <p class="land-report-kicker">COLDMATRIX · LAND CONVERSION REPORT</p>
+        <h2 id="landReportTitle">Your land conversion is ready</h2>
+      </div>
+      <span class="land-report-icon" aria-hidden="true">↗</span>
+    </div>
+    <p class="land-report-prompt"><strong>Your conversion is ready.</strong> Save a clean A4 report for your records, download it as an image, or share the report through WhatsApp.</p>
+    <label class="land-report-label" for="landReportReference">Optional reference / plot description</label>
+    <input id="landReportReference" class="land-report-reference" type="text" maxlength="100" placeholder="e.g. Plot 12, Sector B">
+    <div class="land-report-actions">
+      <button type="button" class="land-report-btn land-wa" onclick="shareLandReport()"><i class="fa-brands fa-whatsapp"></i> WhatsApp Image</button>
+      <button type="button" class="land-report-btn land-pdf" onclick="downloadLandPDF()"><i class="fa-solid fa-file-pdf"></i> A4 PDF</button>
+      <button type="button" class="land-report-btn land-jpg" onclick="downloadLandImage('jpeg')"><i class="fa-solid fa-file-image"></i> A4 JPG</button>
+      <button type="button" class="land-report-btn land-png" onclick="downloadLandImage('png')"><i class="fa-solid fa-image"></i> A4 PNG</button>
+    </div>
+    <p class="land-report-footnote">The report includes your entered amount, selected unit, reference (if provided), and the full conversion table.</p>
+  </section>
 
 <!-- ⬇️⬇️⬇️ CONTINUE WITH PART 2 IN NEXT MESSAGE ⬇️⬇️⬇️ -->
 
@@ -458,6 +484,98 @@ h3 { margin-bottom: 16px !important; }
     <p><strong>Q: Is this calculator accurate for legal use?</strong><br>A: The math is precise. However, always verify with your local land registry or a certified surveyor for legal transactions, as some regions have local variations.</p>
     <p><strong>Q: Why are there multiple Bigha values?</strong><br>A: Bigha varies by state — UP/Bihar (~2,529 m²), West Bengal (~1,338 m²), Rajasthan/Gujarat (~1,619 m²). Choose the correct variant for your state.</p>
     <p><strong>Q: Does this tool work offline?</strong><br>A: Yes, after the first load it works entirely offline.</p>
+
+
+    <h3>How the Conversion Engine Calculates Every Result</h3>
+    <p>This calculator uses square metres (m²) as its common reference area. Each unit in the conversion table has a defined area factor expressed in square metres. To convert an entered amount, the calculator first multiplies the amount by the selected unit's factor. That produces the equivalent area in square metres. It then divides that square-metre result by the factor of each destination unit. Using one common reference makes it possible to convert between units that do not have a direct relationship with one another.</p>
+    <p><strong>Formula:</strong> Area in m² = entered amount × square-metre factor of the selected unit. Destination value = area in m² ÷ square-metre factor of the destination unit. The calculation is performed using the stored factors; the displayed figures are formatted for readability. A displayed value rounded to two or three decimal places should not be mistaken for a loss of precision in the underlying calculation.</p>
+    <p>For example, using the traditional Marla factor in this tool, 1 Marla is approximately 25.2929 m². To convert 5 traditional Marla into square metres, multiply 5 by 25.2929. The result is approximately 126.4645 m². To express that same area in square feet, divide the square-metre result by the square-metre factor for one square foot. The result is approximately 1,361.25 ft². The same method is applied to every other unit in the database.</p>
+
+    <h3>Worked Examples: Marla, Kanal, Acre and Hectare</h3>
+    <p>Worked examples help you check whether a result is in the right range before using it in a quotation, property comparison or survey discussion. The examples below use the specific factors configured in this calculator. Local property records may use a different convention, so first confirm which standard applies to the land being measured.</p>
+    <ul>
+      <li><strong>5 traditional Marla:</strong> 5 × 272.25 ft² = 1,361.25 ft². This is approximately 126.46 m².</li>
+      <li><strong>1 Kanal:</strong> The calculator defines a Kanal as 20 traditional Marla, or 5,445 ft². This is approximately 505.86 m².</li>
+      <li><strong>1 Acre:</strong> 1 Acre = 43,560 ft², approximately 4,046.86 m². Under the traditional 5,445 ft² Kanal convention used here, this equals 8 Kanal.</li>
+      <li><strong>1 Hectare:</strong> 1 Hectare = 10,000 m², approximately 2.471 Acres. It is a metric unit often useful for comparing larger agricultural or development sites.</li>
+      <li><strong>1 Murabba:</strong> The database defines 1 Murabba as 25 Acres. This is a large agricultural-area unit; confirm the local revenue-record convention before relying on the term in a transaction.</li>
+    </ul>
+    <p>These examples are also useful as sanity checks. If a conversion differs substantially, check the selected source unit, the local definition of the traditional unit, and whether the land document uses a different regional standard.</p>
+
+    <h3>Calculating Land Area from Length and Width</h3>
+    <p>When a plot is rectangular, its area is calculated by multiplying its length by its width, provided both measurements use the same unit. A plot measuring 60 ft by 40 ft has an area of 2,400 square feet. To convert that area into square yards, divide by 9 because one square yard contains 9 square feet. To convert it into square metres, multiply by approximately 0.09290304.</p>
+    <p>Do not multiply a length in feet by a width in metres without converting one measurement first. For instance, a 20 m length and a 30 ft width must be converted into a common unit before multiplication. Convert 30 ft to metres, or convert 20 m to feet, then calculate the area. Mixing units produces a mathematically incorrect result even when the multiplication itself is correct.</p>
+    <p>For a square plot, multiply one side by itself. For a triangular parcel, the basic area formula is one-half multiplied by the base and perpendicular height. For a trapezoid, add the lengths of the two parallel sides, divide by two, and multiply by the perpendicular distance between them. These formulas apply to ideal geometric shapes; irregular boundaries generally need a survey plan or a method that divides the parcel into measured sections.</p>
+
+    <h3>How to Estimate an Irregular Plot</h3>
+    <p>Many real plots are not perfect rectangles. A corner may be cut off, a boundary may follow a road curve, or the parcel may have several changes in direction. A rough estimate can be made by dividing the drawing into simple shapes such as rectangles and triangles, calculating each part separately, and adding the areas. If a triangle or corner is excluded from the parcel, subtract its area rather than adding it.</p>
+    <p>This approach is suitable for an initial estimate from reliable dimensions, not for establishing a legal boundary. The result depends on the accuracy and completeness of the measurements. If the boundary is curved, angled, disputed or not physically accessible, use the official survey drawing and a qualified surveyor's method. Never treat a hand sketch or an approximate online map measurement as a substitute for a cadastral or licensed survey.</p>
+
+    <h3>Measurement Checklist Before You Compare Two Properties</h3>
+    <ol>
+      <li><strong>Confirm the unit:</strong> Ask whether the area is stated in square feet, square yards, Marla, Kanal, Acre, Hectare or another local unit.</li>
+      <li><strong>Confirm the local definition:</strong> A familiar name such as Marla, Bigha, Katha, Dunam or Jerib may represent different areas in different places.</li>
+      <li><strong>Obtain the source dimensions:</strong> Request the length and width, survey plan or official area statement rather than relying only on an advertised plot label.</li>
+      <li><strong>Check the shape:</strong> Confirm whether the quoted area is a simple rectangular measurement or an irregular surveyed parcel.</li>
+      <li><strong>Check what is included:</strong> Verify whether the stated area is gross plot area, net usable area, a share in common land, or an area subject to easements or rights of way.</li>
+      <li><strong>Convert both properties to one unit:</strong> Use square metres or square feet as a common comparison unit, while retaining the original units for the record.</li>
+      <li><strong>Keep the source document:</strong> Record the document date, issuing authority and the unit convention stated in the survey or title papers.</li>
+    </ol>
+
+    <h3>Gross Area, Net Area and Usable Area Are Not Always the Same</h3>
+    <p>A land-area conversion changes the unit used to express an area; it does not determine which parts of a property are legally or practically available to the owner. A site plan may show a gross parcel area, while a development plan may separately identify roads, shared access, drainage reserves, setbacks or other excluded areas. A building project may also have a usable footprint that is smaller than the total land parcel because of planning rules, easements, access requirements or site conditions.</p>
+    <p>Before comparing prices per square foot or per square metre, make sure the areas being compared represent the same thing. Comparing the gross area of one property with the net usable area of another can make the price comparison misleading. Ask the seller, agent, developer or relevant authority to explain the measurement basis in writing.</p>
+
+    <h3>Understanding Regional Units and Their Variations</h3>
+    <p>Traditional land units developed locally and should not be assumed to have one universal value. The calculator therefore lists separate entries for selected regional variants instead of combining them under one generic name. For example, it distinguishes traditional and modern Marla, several Bigha and Katha variants, and Jerib entries for Iran and Afghanistan. Select the entry that matches the location and documentation of the property, not simply the unit name that looks familiar.</p>
+    <p><strong>Pakistan:</strong> This calculator includes a traditional Marla based on 272.25 square feet and a modern Marla based on 225 square feet. Its Kanal entry is based on 20 traditional Marla. Housing schemes, revenue records and local practice may differ; do not assume that every advertised 5 Marla or 10 Marla plot uses the same square-foot basis.</p>
+    <p><strong>India and Bangladesh:</strong> Bigha and Katha values can vary between states, districts and local systems. The database includes selected variants, not every local definition. Before converting agricultural land, identify the exact state or district convention and check the land record or survey documentation.</p>
+    <p><strong>Middle East:</strong> The metric Dunam in this tool is 1,000 m². Historical Ottoman and other local definitions may differ. The Feddan entry uses the factor configured in the database for Egypt. Confirm the local legal or cadastral standard when dealing with a real parcel.</p>
+    <p><strong>Other regions:</strong> Units such as Tsubo, Pyeong, Mu, Rai, Sotka, Morgen and Jerib are tied to particular national or historical systems. Similar names can have different meanings across borders or time periods. The location in the unit label is a guide to the selected database entry, not a guarantee that it applies to every locality.</p>
+
+    <h3>Rounding, Precision and Why Your Document May Show a Different Figure</h3>
+    <p>Area conversions often produce repeating decimal values. A calculator may show 0.4047 Hectare for an Acre, while another reference may show 0.404686 Hectare. These can represent the same conversion at different display precision. Rounding becomes important when many plots or large agricultural areas are added together, because small differences can accumulate.</p>
+    <p>For comparisons, retain the most precise dimensions and conversion values available, and round only the final figure to the precision required by the report or local authority. Do not round every side length before calculating the area unless the measurement specification requires it. For legal records, use the value and rounding convention stated by the competent land authority or licensed surveyor.</p>
+
+    <h3>Land Area and Property Price Calculations</h3>
+    <p>Once the area is expressed in a common unit, a basic unit-price comparison can be made by dividing the total asking price by the area. For example, if a property is offered for a total price of 12,000,000 and its verified area is 2,400 ft², the simple asking price is 5,000 per square foot. This calculation does not include taxes, transfer fees, brokerage, development charges, financing costs, legal expenses or the cost of correcting boundary or title issues.</p>
+    <p>When comparing two properties, use the same currency, the same area basis and the same treatment of additional charges. A low price per square foot does not automatically mean a better purchase if access, location, title, utilities, shape, permitted use or development obligations differ. This land calculator converts area only; it does not value property or verify ownership.</p>
+
+    <h3>Common Land Measurement Mistakes to Avoid</h3>
+    <ul>
+      <li><strong>Assuming every Marla is identical:</strong> Confirm whether the local convention is 225 ft², 272.25 ft² or another documented value.</li>
+      <li><strong>Mixing linear and area units:</strong> Feet measure length; square feet measure area. A 40 ft boundary is not 40 ft².</li>
+      <li><strong>Mixing units in a dimension formula:</strong> Convert length and width into the same unit before multiplying.</li>
+      <li><strong>Confusing land area with covered floor area:</strong> A building's floor area and the land parcel beneath it are different measurements.</li>
+      <li><strong>Using a generic Bigha or Dunam:</strong> Choose the correct regional definition and verify it against local records.</li>
+      <li><strong>Relying only on rounded display values:</strong> Keep original dimensions and unrounded calculations for detailed work.</li>
+      <li><strong>Treating an estimate as a boundary survey:</strong> A conversion tool cannot locate boundary markers, resolve encroachments or establish legal ownership.</li>
+    </ul>
+
+    <h3>How to Use the Calculator and Save a Useful Record</h3>
+    <ol>
+      <li>Enter the area as a number. Zero and positive decimal values are accepted; negative areas are not meaningful for this conversion.</li>
+      <li>Choose the exact source unit, including its regional label where one is shown.</li>
+      <li>Use a quick-conversion chip for a common example, or select any unit from the grouped list.</li>
+      <li>Read the result banner for the equivalent area in square metres and square feet.</li>
+      <li>Review the regional result groups and check that the source unit is highlighted.</li>
+      <li>Use Copy Conversion for a text record, or enter a plot reference and create an A4 PDF or image report.</li>
+      <li>Keep the conversion report with the original survey, sale document or measurement notes. The report is a calculation aid, not an official land certificate.</li>
+    </ol>
+
+    <h3>Frequently Asked Questions: More Practical Answers</h3>
+    <p><strong>Q: Why does the calculator show several versions of the same unit?</strong><br>A: Because some traditional units vary by region. Separate entries help you select a documented local definition instead of applying one assumed value everywhere.</p>
+    <p><strong>Q: Which Marla should I use in Pakistan?</strong><br>A: Use the definition stated in the property documents or confirmed by the relevant housing society or land authority. This tool offers a traditional 272.25 ft² Marla and a modern 225 ft² Marla as separate choices.</p>
+    <p><strong>Q: Why is one Acre equal to 8 Kanal in this calculator?</strong><br>A: The calculator uses 43,560 ft² per Acre and 5,445 ft² per Kanal. Dividing 43,560 by 5,445 gives 8. This relationship follows the traditional Kanal definition used in the unit database.</p>
+    <p><strong>Q: Can I convert a plot measured in metres and feet?</strong><br>A: Convert both dimensions to the same linear unit first, multiply them to obtain area, and then select the matching square-area unit in the calculator.</p>
+    <p><strong>Q: Can this tool calculate an irregular plot from a map?</strong><br>A: No. It converts a known area. You can estimate an irregular shape by dividing it into measured geometric sections, but an official boundary or area should come from a qualified survey and the relevant land records.</p>
+    <p><strong>Q: Does the calculator confirm the actual size or ownership of a property?</strong><br>A: No. It performs mathematical unit conversions using the factors listed in its database. It cannot inspect a site, authenticate a title, identify encroachments or confirm legal boundaries.</p>
+    <p><strong>Q: Why might my deed, surveyor and online calculator show slightly different numbers?</strong><br>A: They may use different regional unit definitions, measurement precision, rounding rules or survey methods. Compare the original dimensions and the stated local standard before deciding that one figure is wrong.</p>
+    <p><strong>Q: Is the report suitable for legal submission?</strong><br>A: It is a convenient conversion summary for personal reference. Whether any calculation is accepted for an official purpose depends on the receiving authority. Use certified survey documents and the authority's required format for legal or registry submissions.</p>
+
+    <h3>Scope and Limitations of This Land Area Tool</h3>
+    <p>This tool converts an entered area between the units and regional factors listed in its database. It does not provide geospatial measurement, GPS boundary tracing, cadastral mapping, title verification, zoning advice, valuation, tax assessment or legal opinion. Some historical and customary units have more than one definition, and the list here represents selected conventions rather than every variation used worldwide. If the unit for your location is not listed, do not substitute a similarly named unit without checking its exact area definition.</p>
+    <p>For a purchase, sale, inheritance, subdivision, construction layout or boundary dispute, use the official land record and a qualified local surveyor or legal professional. Confirm the local unit, the measured parcel, the date of the survey and the authority responsible for the record. Use this calculator to understand and compare area values—not as a replacement for those checks.</p>
 
     <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ A complete global land conversion tool — from inches to acres, from Marla to Tsubo. Built for property buyers, farmers, surveyors, and anyone working with land across borders.</p>
   </div>
@@ -626,6 +744,7 @@ const GROUP_LABELS = {
   // ============================================
   function populateUnits(){
     const sel = document.getElementById('fromUnit');
+    const targetSel = document.getElementById('toUnit');
     const groups = {};
     Object.keys(UNITS).forEach(k => {
       const g = UNITS[k].group;
@@ -643,7 +762,9 @@ const GROUP_LABELS = {
       html += `</optgroup>`;
     });
     sel.innerHTML = html;
+    targetSel.innerHTML = html;
     sel.value = 'marla_pk';
+    targetSel.value = 'sq_ft';
   }
 
   // ============================================
@@ -651,7 +772,7 @@ const GROUP_LABELS = {
   // ============================================
   function formatValue(v){
     if (v === 0) return '0';
-    if (!isFinite(v)) return '—';
+    if (!Number.isFinite(v)) return '—';
     const a = Math.abs(v);
     if (a < 0.00001) return v.toExponential(3);
     if (a < 0.001) return v.toFixed(7);
@@ -678,6 +799,8 @@ const GROUP_LABELS = {
   function resetCalc(){
     document.getElementById('amountInput').value = 1;
     document.getElementById('fromUnit').value = 'marla_pk';
+    document.getElementById('toUnit').value = 'sq_ft';
+    document.getElementById('landReportReference').value = '';
     convert();
   }
 
@@ -687,26 +810,47 @@ const GROUP_LABELS = {
   let lastResult = null;
 
   function convert(){
-    const amount = parseFloat(document.getElementById('amountInput').value) || 0;
+    const input = document.getElementById('amountInput');
+    const raw = input.value.trim();
+    const error = document.getElementById('landInputError');
+    const reportCard = document.getElementById('landReportCard');
+    const amount = Number(raw);
     const fromKey = document.getElementById('fromUnit').value;
+    const toKey = document.getElementById('toUnit').value;
     const fromUnit = UNITS[fromKey];
-    if (!fromUnit) return;
+    const toUnit = UNITS[toKey];
 
+    if (!raw || !Number.isFinite(amount) || amount < 0 || amount > 1e15) {
+      error.textContent = !raw ? 'Enter a land area to convert.' :
+        amount < 0 ? 'Please enter zero or a positive land area.' :
+        'Enter a valid amount up to 1,000,000,000,000,000.';
+      document.getElementById('resultBannerTitle').textContent = 'Enter a valid land area';
+      document.getElementById('resultBannerSub').textContent = 'Use zero or a positive number to see conversions.';
+      document.getElementById('resultsContainer').innerHTML = '';
+      reportCard.hidden = true;
+      lastResult = null;
+      return;
+    }
+    error.textContent = '';
+    if (!fromUnit || !toUnit) return;
     const m2 = amount * fromUnit.factor;
-
-    // Update banner
+    if (!Number.isFinite(m2)) {
+      error.textContent = 'This amount is too large to convert safely.';
+      reportCard.hidden = true;
+      lastResult = null;
+      return;
+    }
     document.getElementById('resultBannerTitle').textContent =
       `${formatValue(amount)} ${fromUnit.label}`;
+    const targetValue = m2 / toUnit.factor;
     document.getElementById('resultBannerSub').textContent =
-      `= ${formatValue(m2)} m²  ·  ${formatValue(m2 / UNITS.sq_ft.factor)} ft²  ·  Showing all units below`;
-
-    // Render
-    renderResults(m2, fromKey);
-
-    lastResult = { amount, fromKey, m2 };
+      `= ${formatValue(targetValue)} ${toUnit.symbol} (${toUnit.label})  ·  ${formatValue(m2)} m²  ·  Full global comparison below`;
+    renderResults(m2, fromKey, toKey);
+    lastResult = { amount, fromKey, toKey, m2, targetValue };
+    reportCard.hidden = false;
   }
 
-  function renderResults(m2, sourceKey){
+  function renderResults(m2, sourceKey, targetKey){
     const container = document.getElementById('resultsContainer');
     const groups = {};
     Object.keys(UNITS).forEach(k => {
@@ -725,7 +869,8 @@ const GROUP_LABELS = {
         const u = UNITS[k];
         const val = m2 / u.factor;
         const isSource = (k === sourceKey);
-        html += `<div class="result-item${isSource ? ' is-source' : ''}">
+        const isTarget = (k === targetKey);
+        html += `<div class="result-item${isSource ? ' is-source' : ''}${isTarget ? ' is-target' : ''}">
           <span class="ri-label">${u.label}</span>
           <span class="ri-value">${formatValue(val)} <small>${u.symbol}</small></span>
         </div>`;
@@ -733,6 +878,83 @@ const GROUP_LABELS = {
       html += `</div></div>`;
     });
     container.innerHTML = html;
+  }
+
+  // ============================================
+  // A4 / IMAGE REPORT EXPORTS
+  // ============================================
+  function escapeReportText(value){
+    return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function buildLandReport(){
+    if(!lastResult) throw new Error('Please enter a land area before creating a report.');
+    const source=UNITS[lastResult.fromKey];
+    const reference=(document.getElementById('landReportReference').value||'').trim();
+    const groups={};
+    Object.keys(UNITS).forEach(key=>{const unit=UNITS[key];(groups[unit.group] ||= []).push({label:unit.label,symbol:unit.symbol,value:formatValue(lastResult.m2/unit.factor)});});
+    const sections=Object.keys(GROUP_LABELS).filter(group=>groups[group]).map(group=>`
+      <section class="report-group"><h3>${escapeReportText(GROUP_LABELS[group])}</h3>
+      <table><tbody>${groups[group].map(item=>`<tr><td>${escapeReportText(item.label)}</td><td>${escapeReportText(item.value)} <small>${escapeReportText(item.symbol)}</small></td></tr>`).join('')}</tbody></table></section>`).join('');
+    const node=document.createElement('div');
+    node.className='land-a4-report';
+    node.innerHTML=`
+      <div class="report-brand"><span class="report-mark">CM</span><div><strong>ColdMatrix Tools</strong><small>Global Land Area Conversion</small></div></div>
+      <div class="report-rule"></div><p class="report-eyebrow">LAND AREA CONVERSION REPORT</p>
+      <h1>${escapeReportText(formatValue(lastResult.amount))} ${escapeReportText(source.label)}</h1>
+      <p class="report-summary">Selected conversion: <strong>${escapeReportText(formatValue(lastResult.targetValue))} ${escapeReportText(UNITS[lastResult.toKey].symbol)}</strong> (${escapeReportText(UNITS[lastResult.toKey].label)})<br>Equivalent to ${escapeReportText(formatValue(lastResult.m2))} m² · ${escapeReportText(formatValue(lastResult.m2/UNITS.sq_ft.factor))} ft²</p>
+      ${reference?`<p class="report-reference"><strong>Reference:</strong> ${escapeReportText(reference)}</p>`:''}
+      <p class="report-meta">Original amount: ${escapeReportText(formatValue(lastResult.amount))} ${escapeReportText(source.symbol)}<br>Target unit: ${escapeReportText(UNITS[lastResult.toKey].label)}<br>Conversion basis: square metres (m²) · Generated ${escapeReportText(new Date().toLocaleString())}</p>
+      ${sections}
+      <div class="report-disclaimer">Land units can vary by country, region and local authority. Confirm the applicable local standard and official survey before using conversions for legal or property transactions.</div>
+      <div class="report-footer">ColdMatrix Tools · coldmatrixtools.com</div>`;
+    document.body.appendChild(node);return node;
+  }
+  async function createLandReportCanvas(){
+    if(typeof html2canvas!=='function') throw new Error('The report image library could not be loaded. Check your internet connection and try again.');
+    const node=buildLandReport();
+    try{return await html2canvas(node,{scale:2,backgroundColor:'#FFFFFF',useCORS:true,logging:false,windowWidth:900});}
+    finally{node.remove();}
+  }
+  function saveLandCanvas(canvas,format){
+    const mime=format==='jpeg'?'image/jpeg':'image/png',ext=format==='jpeg'?'jpg':'png';
+    const link=document.createElement('a');link.download=`ColdMatrix_Land_Conversion_A4.${ext}`;link.href=canvas.toDataURL(mime,0.94);link.click();
+  }
+  async function downloadLandImage(format){
+    try{saveLandCanvas(await createLandReportCanvas(),format);}
+    catch(error){alert(error.message||'Unable to create the image report. Please try again.');}
+  }
+  async function downloadLandPDF(){
+    try{
+      const canvas=await createLandReportCanvas();
+      if(!window.jspdf||!window.jspdf.jsPDF)throw new Error('The PDF library could not be loaded. Check your internet connection and try again.');
+      const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+      const pageW=210,pageH=297,margin=8,ratio=Math.min((pageW-margin*2)/canvas.width,(pageH-margin*2)/canvas.height);
+      const width=canvas.width*ratio,height=canvas.height*ratio;
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',(pageW-width)/2,margin,width,height,undefined,'FAST');
+      pdf.save('ColdMatrix_Land_Conversion_A4.pdf');
+    }catch(error){alert(error.message||'Unable to create the PDF report. Please try again.');}
+  }
+  async function shareLandReport(){
+    try{
+      const canvas=await createLandReportCanvas();
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob)throw new Error('Could not prepare the report image.');
+      const file=new File([blob],'ColdMatrix_Land_Conversion.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+        await navigator.share({title:'ColdMatrix Land Conversion Report',text:'My land area conversion report.',files:[file]});
+      }else{
+        const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=file.name;link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        window.open('https://wa.me/?text='+encodeURIComponent('My land area conversion report from ColdMatrix Tools. I have downloaded the report image; please attach it to this WhatsApp message.'),'_blank','noopener');
+      }
+    }catch(error){if(error&&error.name==='AbortError')return;alert(error.message||'Unable to share the report. Please try again.');}
+  }
+  async function copyLandResult(){
+    if(!lastResult){alert('Please enter a land area first.');return;}
+    const source=UNITS[lastResult.fromKey],target=UNITS[lastResult.toKey],lines=['ColdMatrix Land Area Conversion',`Input: ${formatValue(lastResult.amount)} ${source.label}`,`Result: ${formatValue(lastResult.targetValue)} ${target.label}`,`Square metres: ${formatValue(lastResult.m2)} m²`,`Square feet: ${formatValue(lastResult.m2/UNITS.sq_ft.factor)} ft²`];
+    Object.keys(GROUP_LABELS).forEach(group=>{const entries=Object.keys(UNITS).filter(key=>UNITS[key].group===group);if(entries.length){lines.push('',GROUP_LABELS[group]);entries.forEach(key=>lines.push(`${UNITS[key].label}: ${formatValue(lastResult.m2/UNITS[key].factor)} ${UNITS[key].symbol}`));}});
+    try{await navigator.clipboard.writeText(lines.join('\n'));alert('Conversion copied.');}
+    catch(e){window.prompt('Copy your land conversion:',lines.join('\n'));}
   }
 
   // ============================================
@@ -906,5 +1128,170 @@ document.addEventListener("DOMContentLoaded", function() {
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
+<style id="cm-land-final-polish">
+.land-input-error{min-height:1.25em;margin-top:5px;color:#9B1C2C;font-size:.8rem;font-weight:700}
+.result-banner{position:relative}
+.land-copy-result{margin-top:12px;padding:8px 13px;border:1px solid #C8A342;border-radius:8px;background:linear-gradient(135deg,#17344D,#294E68);color:#fff;font:700 .75rem 'Inter',sans-serif;cursor:pointer}
+.land-report-card{margin:20px 0 26px;padding:20px;background:linear-gradient(150deg,#0B1724,#142D43 58%,#0B1724);border:1.5px solid #D4AF37;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.34);color:#F5F7FA}
+.land-report-card[hidden]{display:none!important}
+.land-report-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.land-report-kicker{margin:0 0 4px;color:#E4BD57;font-size:.67rem;font-weight:800;letter-spacing:1.1px}
+.land-report-heading h2{margin:0;color:#fff;font:700 1.2rem 'Oswald',sans-serif}
+.land-report-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#FFE18A);color:#15283A;font-size:1.35rem;font-weight:900}
+.land-report-prompt{margin:14px 0;padding:13px 15px;border:1px solid rgba(224,190,98,.45);border-radius:11px;background:rgba(255,255,255,.07);color:#F2E8CE;font-size:.9rem;line-height:1.6;text-align:center}
+.land-report-label{display:block;margin:10px 0 6px;color:#F3E5BF;font-size:.8rem;font-weight:700}
+.land-report-reference{width:100%;padding:12px 13px;border:1px solid #C9A64B;border-radius:9px;background:#fff;color:#15283A;font:500 .9rem 'Inter',sans-serif}
+.land-report-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.land-report-btn{min-width:0;min-height:54px;padding:11px 8px;border:1px solid rgba(255,255,255,.42);border-radius:10px;color:#fff;font:800 .78rem 'Oswald',sans-serif;letter-spacing:.35px;text-align:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.land-report-btn i{margin-right:5px}
+.land-wa{background:linear-gradient(120deg,#087D45,#12B968)}
+.land-pdf{background:linear-gradient(120deg,#A91F35,#E13D50)}
+.land-jpg{background:linear-gradient(120deg,#5141A8,#8066E8)}
+.land-png{background:linear-gradient(120deg,#B47A00,#E7B936);color:#15283A}
+.land-report-footnote{margin:12px 0 0;color:#C7D1DB;font-size:.73rem;line-height:1.5;text-align:center}
+.land-a4-report{position:fixed;left:-10000px;top:0;width:794px;padding:42px 46px;background:#fff;color:#172A40;font-family:Arial,sans-serif;z-index:-1;box-sizing:border-box}
+.land-a4-report .report-brand{display:flex;align-items:center;gap:12px;color:#142B43}
+.land-a4-report .report-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#D4AF37;color:#142B43;font-size:19px;font-weight:900}
+.land-a4-report .report-brand strong{display:block;font-size:20px;letter-spacing:.3px}
+.land-a4-report .report-brand small{display:block;margin-top:3px;color:#65758A;font-size:11px}
+.land-a4-report .report-rule{height:3px;margin:22px 0;background:linear-gradient(90deg,#D4AF37,#E8EDF2)}
+.land-a4-report .report-eyebrow{margin:0 0 8px;color:#9A741D;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.land-a4-report h1{margin:0;color:#142B43;font-size:26px;line-height:1.25}
+.land-a4-report .report-summary{margin:9px 0 14px;color:#41566D;font-size:14px}
+.land-a4-report .report-summary strong{color:#087A55}
+.land-a4-report .report-reference{margin:12px 0;padding:9px 12px;background:#F3F6F9;border-left:3px solid #D4AF37;font-size:12px}
+.land-a4-report .report-meta{margin:12px 0 18px;color:#64748B;font-size:10px;line-height:1.6}
+.land-a4-report .report-group{margin:0 0 15px;break-inside:avoid}
+.land-a4-report .report-group h3{margin:0 0 6px;padding:7px 9px;background:#142B43;color:#F4D77F;font-size:12px}
+.land-a4-report table{width:100%;border-collapse:collapse;font-size:10px}
+.land-a4-report td{padding:5px 8px;border-bottom:1px solid #E5EAF0;color:#26394F}
+.land-a4-report td:last-child{text-align:right;font-weight:700;color:#142B43}
+.land-a4-report td small{color:#65758A}
+.land-a4-report .report-disclaimer{margin-top:18px;padding:10px 12px;background:#FFF8E5;border:1px solid #E7D49A;color:#66501B;font-size:9px;line-height:1.5}
+.land-a4-report .report-footer{margin-top:16px;padding-top:8px;border-top:1px solid #DCE3EA;color:#8491A0;font-size:9px;text-align:center}
+@media(max-width:600px){
+.land-report-card{padding:15px}.land-report-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.land-report-btn{min-height:56px;font-size:.72rem;padding:9px 5px}.land-report-heading h2{font-size:1.08rem}
+.result-grid{grid-template-columns:1fr}.ri-value{white-space:normal;overflow-wrap:anywhere}
+}
+</style>
+
+
+<!-- COLDMATRIX LAND CALCULATOR: PREMIUM INTERFACE REFINEMENT -->
+<style id="land-calculator-premium-ui">
+/* Compact, elegant install prompt — keep the existing install action intact. */
+#cmInstallBar.install-bar{width:max-content!important;max-width:100%!important;min-height:44px!important;margin:14px auto 18px!important;padding:7px 12px 7px 16px!important;border-radius:999px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:12px!important;box-sizing:border-box!important;font-size:.82rem!important;line-height:1.25!important;box-shadow:0 5px 18px rgba(212,175,55,.18)!important}
+#cmInstallBar.install-bar button{margin:0!important;padding:7px 15px!important;min-height:32px!important;border-radius:999px!important;background:#08111d!important;color:#ffd700!important;border:1px solid #08111d!important;font-size:.78rem!important;font-weight:800!important;letter-spacing:.2px!important}
+
+/* Calculator surface */
+.card{position:relative!important;overflow:hidden!important;padding:clamp(18px,3.5vw,30px)!important;border:1px solid rgba(255,215,0,.85)!important;border-radius:22px!important;background:linear-gradient(145deg,#f4f6f9 0%,#e4e8ef 48%,#d9dee7 100%)!important;box-shadow:0 18px 42px rgba(0,0,0,.34),inset 0 1px 0 #fff!important;color:#101827!important}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#c99520,#ffe16a,#c99520)}
+.card h2{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 22px!important;padding:0 0 14px!important;border-bottom:1px solid rgba(174,132,29,.45)!important;font-size:clamp(1.12rem,3vw,1.45rem)!important;letter-spacing:.35px!important;color:#101827!important}
+.card label{display:block!important;margin:0 0 8px!important;color:#263449!important;font-size:.9rem!important;font-weight:800!important;letter-spacing:.15px!important}
+#amountInput,#fromUnit,.land-report-reference{width:100%!important;min-height:54px!important;padding:13px 16px!important;border:1.5px solid #c5a13c!important;border-radius:13px!important;background:#fff!important;color:#101827!important;font-family:inherit!important;font-size:1rem!important;font-weight:700!important;box-shadow:0 3px 10px rgba(16,24,39,.06),inset 0 1px 2px rgba(16,24,39,.04)!important;outline:none!important;transition:border-color .2s,box-shadow .2s!important}
+#amountInput:focus,#fromUnit:focus,.land-report-reference:focus{border-color:#d5a51d!important;box-shadow:0 0 0 4px rgba(235,190,45,.2)!important}
+.quick-chips{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin:13px 0 22px!important}
+.quick-chip{min-width:44px!important;min-height:40px!important;padding:8px 15px!important;border:1px solid #d1b04c!important;border-radius:999px!important;background:linear-gradient(180deg,#fff,#f7f8fa)!important;color:#172337!important;font-family:inherit!important;font-size:.85rem!important;font-weight:800!important;box-shadow:0 3px 8px rgba(16,24,39,.07)!important}
+.quick-chip:hover,.pair-chip:hover{background:#fff3c4!important;border-color:#c59617!important;transform:translateY(-1px)!important}
+.btn-convert{width:100%!important;min-height:60px!important;margin:7px 0 0!important;padding:15px 20px!important;border:1px solid #d5a51d!important;border-radius:14px!important;background:linear-gradient(135deg,#f4c62f 0%,#ffdf59 48%,#e9b91f 100%)!important;color:#101827!important;font-family:inherit!important;font-size:1.05rem!important;font-weight:900!important;letter-spacing:.85px!important;text-transform:uppercase!important;box-shadow:0 7px 18px rgba(174,132,29,.28),inset 0 1px 0 rgba(255,255,255,.7)!important;transition:transform .18s,box-shadow .18s!important}
+.btn-convert:hover{transform:translateY(-2px)!important;box-shadow:0 10px 22px rgba(174,132,29,.34)!important}
+.btn-convert:active{transform:translateY(0)!important}
+.btn-reset-full{width:100%!important;min-height:48px!important;margin:10px 0 0!important;padding:11px 18px!important;border:1px solid #aeb8c7!important;border-radius:13px!important;background:linear-gradient(180deg,#fff,#e9edf3)!important;color:#263449!important;font-family:inherit!important;font-size:.9rem!important;font-weight:850!important;letter-spacing:.65px!important;box-shadow:0 3px 9px rgba(16,24,39,.08)!important}
+.btn-reset-full:hover{background:#fff!important;border-color:#8b98a5!important;transform:translateY(-1px)!important}
+.popular-pairs{display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:20px!important;padding:16px!important;border:1px solid rgba(191,151,48,.48)!important;border-radius:15px!important;background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(245,239,220,.72))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
+.popular-label{width:100%!important;margin:0 0 3px!important;color:#8a6514!important;font-size:.8rem!important;letter-spacing:.8px!important}
+.pair-chip{min-height:38px!important;padding:8px 13px!important;border:1px solid #d0ad43!important;border-radius:999px!important;background:#fff!important;color:#172337!important;font-family:inherit!important;font-size:.82rem!important;font-weight:800!important;box-shadow:0 2px 7px rgba(16,24,39,.06)!important}
+
+/* Conversion summary and individual result rows */
+.result-banner{padding:20px!important;border:1px solid rgba(232,190,54,.8)!important;border-radius:18px!important;background:linear-gradient(135deg,#111b2b,#18283d 60%,#101a29)!important;box-shadow:0 12px 28px rgba(0,0,0,.22)!important}
+.result-banner-title{color:#ffda55!important;font-size:clamp(1rem,3vw,1.2rem)!important;line-height:1.4!important}
+.result-banner-sub{color:#e3e9f1!important;font-size:.9rem!important;line-height:1.6!important}
+.land-copy-result{margin-top:12px!important;padding:9px 16px!important;border:1px solid rgba(255,215,0,.65)!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:#fff!important;font-weight:800!important}
+.result-group{margin:22px 0 26px!important}
+.result-group-title{padding:0 0 10px!important;margin-bottom:12px!important;color:#ffda55!important;border-bottom:1px solid rgba(255,215,0,.38)!important;font-size:1rem!important;letter-spacing:.7px!important}
+.result-item{min-height:58px!important;padding:13px 16px!important;margin-bottom:9px!important;border:1px solid rgba(216,179,66,.85)!important;border-radius:13px!important;background:linear-gradient(110deg,#f7f8fa,#e5e9ef)!important;box-shadow:0 5px 14px rgba(0,0,0,.18),inset 0 1px 0 #fff!important}
+.result-item .ri-label{color:#28364a!important;font-weight:800!important;letter-spacing:.2px!important}
+.result-item .ri-value{color:#101827!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+.result-item.is-source{border:2px solid #e6b92d!important;background:linear-gradient(110deg,#fff8dc,#f4e6b8)!important;box-shadow:0 5px 16px rgba(212,175,55,.18)!important}
+
+/* Report panel: visually distinct, easy to understand and use */
+.land-report-card{margin:24px 0!important;padding:clamp(18px,3vw,26px)!important;border:1px solid rgba(255,215,0,.8)!important;border-radius:20px!important;background:linear-gradient(145deg,#f7f8fb,#e4e9f0)!important;color:#172337!important;box-shadow:0 14px 32px rgba(0,0,0,.24)!important}
+.land-report-heading h2{color:#142238!important}
+.land-report-kicker{color:#987019!important;font-weight:900!important;letter-spacing:1px!important}
+.land-report-prompt,.land-report-footnote{color:#4b5a6d!important;line-height:1.65!important}
+.land-report-label{display:block!important;margin:16px 0 8px!important;color:#263449!important;font-weight:800!important}
+.land-report-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:16px!important}
+.land-report-btn{min-height:48px!important;padding:11px 12px!important;border-radius:12px!important;font-weight:850!important;letter-spacing:.15px!important;box-shadow:0 4px 10px rgba(16,24,39,.09)!important}
+.land-report-btn.land-wa{background:#087b52!important;color:#fff!important;border:1px solid #087b52!important}
+.land-report-btn.land-pdf{background:linear-gradient(135deg,#f4c62f,#ffe16a)!important;color:#172337!important;border:1px solid #d6a91f!important}
+.land-report-btn.land-jpg,.land-report-btn.land-png{background:#fff!important;color:#263449!important;border:1px solid #c5a13c!important}
+
+/* Educational guide: fresh, readable, editorial treatment without changing its text. */
+.detail-section{padding:clamp(20px,4vw,34px)!important;border:1px solid rgba(255,215,0,.72)!important;border-radius:22px!important;background:linear-gradient(145deg,#f7f9fc 0%,#e9eef5 55%,#e2e9f1 100%)!important;color:#172337!important;box-shadow:0 16px 38px rgba(0,0,0,.26),inset 0 1px 0 #fff!important;line-height:1.82!important}
+.detail-section h2{padding-bottom:14px!important;border-bottom:2px solid #d9b344!important;color:#142238!important;font-size:clamp(1.25rem,3.4vw,1.65rem)!important}
+.detail-section h3{margin:26px 0 11px!important;padding:10px 13px!important;border-left:4px solid #d5a51d!important;border-radius:0 10px 10px 0!important;background:linear-gradient(90deg,rgba(241,202,83,.22),rgba(255,255,255,.45))!important;color:#20334b!important;font-size:1.08rem!important}
+.detail-section p,.detail-section ul,.detail-section ol{color:#334257!important}
+.detail-section li{margin-bottom:9px!important;padding-left:2px!important}
+.detail-section strong{color:#172b43!important}
+.detail-section table{border:1px solid #d8bd6b!important;border-radius:12px!important;box-shadow:0 4px 12px rgba(16,24,39,.06)!important}
+.detail-section th{background:#17283d!important;color:#ffdc67!important}
+.detail-section tr:nth-child(even) td{background:#f2f5f9!important}
+.detail-section tr:nth-child(odd) td{background:#fff!important}
+
+/* Explicit source-to-target workflow */
+.land-unit-field{margin:0 0 16px!important}
+.land-unit-field label{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;justify-content:space-between!important;gap:5px!important;margin:0 0 9px!important;color:#263449!important;font-size:.96rem!important;font-weight:900!important}
+.land-unit-field label span{color:#718096!important;font-size:.72rem!important;font-weight:650!important;letter-spacing:.1px!important}
+#toUnit{width:100%!important;min-height:58px!important;padding:13px 48px 13px 16px!important;border:1.5px solid #c5a13c!important;border-radius:13px!important;background-color:#fff!important;color:#101827!important;font-family:inherit!important;font-size:1rem!important;font-weight:750!important;box-shadow:0 3px 10px rgba(16,24,39,.06)!important;outline:none!important;appearance:auto!important}
+#toUnit:focus{border-color:#d5a51d!important;box-shadow:0 0 0 4px rgba(235,190,45,.2)!important}
+#toUnit option,#fromUnit option{color:#101827!important;background:#fff!important}
+.btn-convert{display:flex!important;align-items:center!important;justify-content:center!important;gap:13px!important;min-height:64px!important;font-size:1.08rem!important;letter-spacing:1px!important}
+.btn-convert i{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:31px!important;height:31px!important;border-radius:9px!important;background:rgba(16,24,39,.10)!important;font-size:1rem!important}
+.btn-reset-full{border:1.5px solid #8795a8!important;box-shadow:0 4px 12px rgba(16,24,39,.11),inset 0 1px 0 #fff!important}
+.result-item.is-target{outline:2px solid #087b52!important;outline-offset:1px!important;background:linear-gradient(110deg,#e6f7ef,#d4eee2)!important}
+.pakistani-block,.related-tools-section,.lead-capture{margin:24px 0!important;padding:clamp(20px,4vw,34px)!important;border:1px solid rgba(255,215,0,.72)!important;border-radius:22px!important;background:linear-gradient(145deg,#f7f9fc 0%,#e9eef5 55%,#e2e9f1 100%)!important;color:#172337!important;box-shadow:0 16px 38px rgba(0,0,0,.26),inset 0 1px 0 #fff!important;text-align:left!important;line-height:1.82!important}
+.pakistani-block h2,.related-tools-section h3,.lead-capture h3{margin:0 0 14px!important;padding:0 0 13px!important;border-bottom:2px solid #d9b344!important;color:#142238!important;font-size:clamp(1.12rem,3vw,1.4rem)!important;font-weight:900!important;letter-spacing:.15px!important}
+.pakistani-block p,.related-tools-section p,.lead-capture p{color:#334257!important}
+.pakistani-block strong,.lead-capture strong{color:#172b43!important}
+.related-tools-section a{border:1px solid #d8bd6b!important;background:linear-gradient(180deg,#fff,#f1f4f8)!important;color:#1c4567!important;box-shadow:0 3px 9px rgba(16,24,39,.06)!important}
+.lead-capture input[type="email"],.lead-capture input[type="text"]{border:1px solid #c5a13c!important;border-radius:12px!important;background:#fff!important;color:#172337!important}
+@media(max-width:600px){
+ #cmInstallBar.install-bar{width:max-content!important;max-width:calc(100% - 20px)!important;padding:7px 9px 7px 12px!important;gap:8px!important;font-size:.74rem!important}
+ #cmInstallBar.install-bar button{padding:6px 12px!important;font-size:.74rem!important}
+ .card{padding:18px 15px!important;border-radius:18px!important}
+ .card h2{font-size:1.08rem!important;margin-bottom:18px!important}
+ #amountInput,#fromUnit,#toUnit{min-height:52px!important;font-size:16px!important}
+ .quick-chips{gap:7px!important}
+ .quick-chip{min-width:42px!important;padding:7px 12px!important}
+ .btn-convert{min-height:58px!important;font-size:1rem!important}
+ .popular-pairs{padding:13px!important;gap:8px!important}
+ .pair-chip{font-size:.78rem!important;padding:8px 11px!important}
+ .result-item{padding:12px 11px!important;gap:8px!important}
+ .land-report-actions{grid-template-columns:1fr!important}
+ .detail-section{padding:20px 16px!important}
+ .detail-section h3{font-size:1rem!important}
+}
+
+/* Visible, consistent dropdown indicators on both global unit selectors */
+#fromUnit,#toUnit{
+  -webkit-appearance:none!important;
+  -moz-appearance:none!important;
+  appearance:none!important;
+  background-color:#fff!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cpath d='M3 4l9 9 9-9' fill='none' stroke='%23B78B16' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 17px center!important;
+  background-size:20px 14px!important;
+  padding-right:54px!important;
+  cursor:pointer!important;
+}
+#fromUnit:focus,#toUnit:focus{
+  border-color:#d5a51d!important;
+  box-shadow:0 0 0 4px rgba(235,190,45,.2)!important;
+}
+</style>
+<!-- END PREMIUM INTERFACE REFINEMENT -->
+
 </body>
 </html>
