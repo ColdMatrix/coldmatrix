@@ -19,8 +19,8 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quotation &amp; Invoice Generator | ColdMatrix</title>
-  <meta name="description" content="Create professional quotations and GST invoices with automatic totals, tax and discounts. Download documents or share them on WhatsApp.">
+  <title>Quotation & Invoice Maker — Instant Quote and GST Invoice Generator | ColdMatrix</title>
+  <meta name="description" content="Create professional quotations, sales invoices, service invoices and proforma invoices with automatic totals, tax estimates, discounts and multi-currency support. Download as PDF, JPG, PNG or share on WhatsApp.">
   <meta name="keywords" content="quotation maker, invoice maker, quote generator, invoice generator, GST invoice, VAT invoice, tax invoice maker, professional quotation, free quote maker, instant invoice creator, business invoice generator">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
@@ -431,7 +431,14 @@
     #docPreview .q-head { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid var(--gold); padding-bottom:16px; margin-bottom:22px; flex-wrap:wrap; gap:12px; }
     #docPreview .q-brand { font-size:1.5rem; font-weight:800; color:#0A0F14; }
     #docPreview .q-meta { text-align:right; font-size:0.85rem; color:#555; min-width:160px; }
-    #docPreview .q-title { font-size:1.3rem; font-weight:800; letter-spacing:2px; color:#D4AF37; margin-bottom:6px; text-transform:uppercase; }
+    #docPreview .q-title {
+      display:inline-block; min-width:170px; text-align:center;
+      font-size:1.22rem; font-weight:900; letter-spacing:2.2px;
+      color:#9A7100; margin:0 0 10px; padding:9px 16px;
+      text-transform:uppercase; background:linear-gradient(135deg,#FFF9E7,#F5E7B8);
+      border:1px solid #D4AF37; border-left:5px solid #D4AF37;
+      border-radius:5px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+    }
     #docPreview .q-parties { margin-bottom:20px; font-size:0.9rem; }
     #docPreview .q-parties strong { display:block; color:#888; font-size:0.75rem; text-transform:uppercase; margin-bottom:4px; }
     #docPreview table { width:100%; border-collapse:collapse; margin-bottom:20px; table-layout:fixed; }
@@ -442,7 +449,12 @@
     #docPreview .q-totals div { display:flex; justify-content:space-between; padding:6px 0; font-size:0.9rem; }
     #docPreview .q-totals .grand { font-weight:800; font-size:1.2rem; border-top:2px solid #0A0F14; margin-top:6px; padding-top:10px; color:#D4AF37; }
     #docPreview .q-notes { margin-top:20px; font-size:0.8rem; color:#666; border-top:1px solid #eee; padding-top:14px; }
-    #docPreview .q-footer { text-align:center; margin-top:24px; font-size:0.75rem; color:#999; }
+    #docPreview .q-footer {
+      display:block; text-align:center; margin-top:48px; padding:22px 12px 8px;
+      border-top:2px solid #D4AF37; color:#343B43; font-size:.92rem;
+      line-height:1.6; font-weight:700; letter-spacing:.15px;
+      background:linear-gradient(180deg,rgba(255,249,231,.72),rgba(255,255,255,0));
+    }
 
     .share-bar { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px auto; max-width:500px; }
     .share-btn {
@@ -527,6 +539,7 @@
       #docPreview { padding: 20px 16px; }
       #docPreview .q-head { flex-direction:column; gap:5px; }
       #docPreview .q-meta { text-align:left; }
+      #docPreview .q-title { min-width:0; font-size:1.08rem; padding:8px 12px; }
       #docPreview .q-totals { width:100%; }
       .edu-content { padding: 20px 16px; font-size: 0.9rem; }
       .edu-content h2 { font-size: 1.15rem; }
@@ -539,6 +552,81 @@
       .nav-links { gap:10px; }
       .nav-links a { font-size:0.78rem; }
     }
+
+    /* Quotation / invoice improvements: template and saved-library controls */
+    .template-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    #savedDocumentsPanel { background:rgba(255,255,255,.04); }
+    #docPreview #pvPaymentSummary { page-break-inside:avoid; }
+    @media (max-width:600px) { .template-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+    /* Focused mobile and document-preview corrections */
+    .btn-calc {
+      background: linear-gradient(135deg,#D4AF37 0%,#FFD700 52%,#E8B923 100%);
+      color:#0A0F14;
+      border:2px solid #FFE36A;
+      box-shadow:0 5px 16px rgba(212,175,55,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .btn-calc:hover { background:linear-gradient(135deg,#E2BC45,#FFE34D); color:#0A0F14; }
+
+    .share-bar { max-width:560px; gap:12px; margin:18px auto 24px; }
+    .share-bar-title {
+      grid-column:1 / -1;
+      color:#FFD34A;
+      text-align:center;
+      font-family:'Oswald',sans-serif;
+      font-size:1rem;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      padding:4px 0 2px;
+    }
+    .share-btn {
+      min-height:54px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 4px 12px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
+      font-size:.92rem;
+    }
+    .share-whatsapp { background:linear-gradient(135deg,#16B95A,#25D366); }
+    .share-pdf { background:linear-gradient(135deg,#D92735,#F04452); }
+    .share-jpg, .share-png {
+      background:linear-gradient(145deg,#F5F6F8,#D7DCE3);
+      color:#111820;
+      border:1px solid #D4AF37;
+    }
+    .share-btn:active, .btn-calc:active { transform:translateY(1px); }
+
+    /* Force readable dark text in the white exported-document preview.
+       The table header and intentional gold/grey accents are restored below. */
+    #docPreview, #docPreview p, #docPreview span, #docPreview div,
+    #docPreview td, #docPreview th, #docPreview strong, #docPreview small,
+    #docPreview label, #docPreview address {
+      color:#111820 !important;
+    }
+    #docPreview th { color:#FFFFFF !important; background:#0A0F14 !important; }
+    #docPreview .q-title, #docPreview .q-totals .grand { color:#A77B00 !important; }
+    #docPreview .q-parties strong { color:#666666 !important; }
+    #docPreview .q-footer { color:#666666 !important; }
+
+    @media (max-width:600px) {
+      /* Recover a little usable width without changing the header or install bar. */
+      #docPreview { padding:16px 10px; }
+      #docPreview table { table-layout:fixed; width:100%; }
+      #docPreview th { padding:8px 4px; font-size:.66rem; letter-spacing:0; }
+      #docPreview th:nth-child(1) { width:39%; }
+      #docPreview th:nth-child(2) { width:10%; }
+      #docPreview th:nth-child(3) { width:24%; }
+      #docPreview th:nth-child(4) { width:27%; }
+      #docPreview td { padding:9px 4px; font-size:.72rem; }
+      #docPreview td:nth-child(2), #docPreview td:nth-child(3), #docPreview td:nth-child(4) {
+        white-space:normal;
+        overflow-wrap:anywhere;
+      }
+      .share-bar { gap:9px; margin:16px auto 22px; }
+      .share-btn { min-height:50px; padding:11px 6px; font-size:.82rem; gap:6px; }
+      .share-bar-title { font-size:.92rem; }
+      .btn-calc { min-height:58px; padding:13px 12px; font-size:1.02rem; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -547,7 +635,7 @@
     "name": "ColdMatrix Quotation & Invoice Maker",
     "url": "https://coldmatrixtools.com/quotation-generator.html",
     "applicationCategory": "BusinessApplication",
-    "description": "Create professional quotations and GST invoices with automatic calculations, tax, discount, and multi-currency support.",
+    "description": "Create professional quotations, invoices and proforma invoices with automatic totals, tax estimates, discounts and multi-currency support.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -658,12 +746,18 @@ h3 { margin-bottom: 16px !important; }
     <div class="template-section">
       <div class="template-title">⚡ 1. Pick a Template (or start blank)</div>
       <div class="template-grid">
-  <button class="template-btn" onclick="loadTemplate('general')"><span class="tpl-icon">🧾</span>General</button>
-  <button class="template-btn" onclick="loadTemplate('cold-storage')"><span class="tpl-icon">❄️</span>Cold Storage</button>
-  <button class="template-btn" onclick="loadTemplate('peb')"><span class="tpl-icon">🏗️</span>PEB</button>
-  <button class="template-btn" onclick="loadTemplate('sandwich')"><span class="tpl-icon">🧱</span>Sandwich</button>
-  <button class="template-btn" onclick="loadTemplate('electrical')"><span class="tpl-icon">⚡</span>Electrical</button>
-  <button class="template-btn" onclick="loadTemplate('blank')"><span class="tpl-icon">✏️</span>Blank</button>
+  <button class="template-btn" onclick="loadTemplate('general',this)"><span class="tpl-icon">🧾</span>General</button>
+  <button class="template-btn" onclick="loadTemplate('sales',this)"><span class="tpl-icon">🛍️</span>Sales Invoice</button>
+  <button class="template-btn" onclick="loadTemplate('service',this)"><span class="tpl-icon">🧰</span>Service Invoice</button>
+  <button class="template-btn" onclick="loadTemplate('proforma',this)"><span class="tpl-icon">📑</span>Proforma Invoice</button>
+  <button class="template-btn" onclick="loadTemplate('commercial',this)"><span class="tpl-icon">📋</span>Commercial Quote</button>
+  <button class="template-btn" onclick="loadTemplate('cold-storage',this)"><span class="tpl-icon">❄️</span>Cold Storage</button>
+  <button class="template-btn" onclick="loadTemplate('peb',this)"><span class="tpl-icon">🏗️</span>PEB</button>
+  <button class="template-btn" onclick="loadTemplate('sandwich',this)"><span class="tpl-icon">🧱</span>Sandwich Panels</button>
+  <button class="template-btn" onclick="loadTemplate('electrical',this)"><span class="tpl-icon">⚡</span>Electrical</button>
+  <button class="template-btn" onclick="loadTemplate('construction',this)"><span class="tpl-icon">🏢</span>Construction</button>
+  <button class="template-btn" onclick="loadTemplate('consulting',this)"><span class="tpl-icon">💼</span>Consulting</button>
+  <button class="template-btn" onclick="loadTemplate('blank',this)"><span class="tpl-icon">✏️</span>Blank</button>
 </div>
 
     <div class="mode-tabs">
@@ -674,10 +768,14 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>🏢 Your Business Details</h2>
       <div class="grid2">
-        <div class="field"><label>Business Name</label><input id="bizName" placeholder="Your Company Name" value="ColdMatrix Contracting" oninput="renderPreview()"></div>
-        <div class="field"><label>Business Contact</label><input id="bizContact" placeholder="+92 333 3228470 / you@email.com" value="+92 333 3228470" oninput="renderPreview()"></div>
+        <div class="field"><label>Business Name</label><input id="bizName" placeholder="Your Company / Business Name" value="" oninput="renderPreview()"></div>
+        <div class="field"><label>Business Contact</label><input id="bizContact" placeholder="Your phone / email" value="" oninput="renderPreview()"></div>
       </div>
-      <div class="field"><label>Business Address (optional)</label><input id="bizAddress" placeholder="City, Country" value="Karachi, Pakistan" oninput="renderPreview()"></div>
+      <div class="field"><label>Business Address (optional)</label><input id="bizAddress" placeholder="Your business address" value="" oninput="renderPreview()"></div>
+      <div class="grid2">
+        <div class="field"><label>Tax Registration / NTN (optional)</label><input id="bizTaxId" placeholder="NTN / GST / VAT registration" oninput="renderPreview()"></div>
+        <div class="field"><label>Business Email / Website (optional)</label><input id="bizEmail" placeholder="accounts@company.com" oninput="renderPreview()"></div>
+      </div>
     </div>
 
     <div class="card">
@@ -691,9 +789,25 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label>Client Email (optional)</label><input id="clientEmail" type="email" placeholder="client@email.com" oninput="renderPreview()"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label>Date</label><input id="docDate" type="date"></div>
-        <div class="field" id="validField"><label>Valid Until</label><input id="docValid" type="date"></div>
+        <div class="field"><label>Date</label><input id="docDate" type="date" oninput="renderPreview()"></div>
+        <div class="field" id="validField"><label>Quotation Valid Until</label><input id="docValid" type="date" oninput="renderPreview()"></div>
       </div>
+      <div class="grid2" id="invoiceDateFields" style="display:none;">
+        <div class="field"><label>Payment Due Date</label><input id="dueDate" type="date" oninput="renderPreview()"></div>
+        <div class="field"><label>Purchase Order / Reference (optional)</label><input id="purchaseRef" placeholder="PO / Work Order / Reference" oninput="renderPreview()"></div>
+      </div>
+    </div>
+
+    <div class="card" id="paymentCard" style="display:none;">
+      <h2>💳 Invoice Payment Details</h2>
+      <div class="grid2">
+        <div class="field"><label>Invoice Type</label><select id="invoiceType" onchange="updateAutoDocumentNumber();renderPreview()"><option value="Standard Invoice">Standard Invoice</option><option value="Sales Invoice">Sales Invoice</option><option value="Service Invoice">Service Invoice</option><option value="Proforma Invoice">Proforma Invoice</option></select></div>
+        <div class="field"><label>Payment Status (automatic)</label><input id="paymentStatus" value="Unpaid" readonly></div>
+        <div class="field"><label>Amount Paid</label><input id="amountPaid" type="number" min="0" step="0.01" value="0" oninput="renderPreview()"></div>
+        <div class="field"><label>Payment Method</label><select id="paymentMethod" onchange="renderPreview()"><option value="Not specified">Not specified</option><option>Cash</option><option>Bank Transfer</option><option>Cheque</option><option>Card</option><option>Mobile Wallet</option><option>Other</option></select></div>
+      </div>
+      <div class="field"><label>Payment Instructions / Bank Details (optional)</label><textarea id="paymentInstructions" rows="2" placeholder="Bank name, account title, IBAN or payment instructions" oninput="renderPreview()"></textarea></div>
+      <p style="font-size:.82rem;color:var(--muted);margin:0;">Balance due is calculated automatically. Confirm payment independently before marking an invoice as paid.</p>
     </div>
 
     <div class="instructions">
@@ -709,8 +823,8 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>💰 Totals & Tax</h2>
       <div class="grid3">
-        <div class="field"><label>Tax / GST / VAT (%)</label><input id="taxPct" type="number" value="0" oninput="renderPreview()"></div>
-        <div class="field"><label>Discount (%)</label><input id="discountPct" type="number" value="0" oninput="renderPreview()"></div>
+        <div class="field"><label>Tax / GST / VAT (%)</label><input id="taxPct" type="number" min="0" max="100" step="0.01" value="0" oninput="renderPreview()"></div>
+        <div class="field"><label>Discount (%)</label><input id="discountPct" type="number" min="0" max="100" step="0.01" value="0" oninput="renderPreview()"></div>
         <div class="field"><label>Currency</label><select id="currencySym" onchange="renderPreview()">
           <option value="PKR" selected>🇵🇰 PKR (Rs)</option>
           <option value="USD">🇺🇸 USD ($)</option>
@@ -729,41 +843,61 @@ h3 { margin-bottom: 16px !important; }
     <div class="btn-stack">
       <button class="btn-calc" onclick="generateDocument()">📄 Generate & Preview Document</button>
       <div class="btn-row-2">
-        <button class="btn-reset" onclick="saveProject()">💾 Save</button>
-        <button class="btn-reset" onclick="loadProject()">📂 Load</button>
+        <button class="btn-reset" onclick="saveProject()">💾 Save Document</button>
+        <button class="btn-reset" onclick="openSavedDocuments()">📂 Saved Documents</button>
       </div>
-      <button class="btn-reset" onclick="resetQuotation()">↺ Reset Everything</button>
+      <div class="btn-row-2">
+        <button class="btn-reset" onclick="exportDocumentBackup()">⬇️ Backup Library</button>
+        <button class="btn-reset" onclick="document.getElementById('importBackupFile').click()">⬆️ Restore Backup</button>
+      </div>
+      <input id="importBackupFile" type="file" accept="application/json,.json" style="display:none" onchange="importDocumentBackup(event)">
+      <div id="savedDocumentsPanel" class="card" style="display:none;margin-top:12px;">
+        <h3>📚 Your Saved Documents</h3>
+        <div class="field"><label>Select a saved quotation or invoice</label><select id="savedDocumentSelect"><option value="">Choose a document…</option></select></div>
+        <div class="btn-row-2"><button class="btn-reset" onclick="loadSelectedDocument()">Load Selected</button><button class="btn-reset" onclick="deleteSelectedDocument()">Delete Selected</button></div>
+        <p style="font-size:.8rem;color:var(--muted);">Saved documents stay in this browser on this device. Export a backup regularly before clearing browser data or changing devices.</p>
+      </div>
+      <button class="btn-reset" onclick="resetQuotation()">↺ Reset Current Document</button>
     </div>
 
 <!-- ⬇️⬇️⬇️ CONTINUE WITH PART 2 IN NEXT MESSAGE ⬇️⬇️⬇️ -->
     <div id="docPreview">
       <div class="q-head">
         <div>
-          <div class="q-brand" id="pvBizName">ColdMatrix Contracting</div>
+          <div class="q-brand" id="pvBizName">Your Business</div>
           <div style="font-size:0.8rem;color:#666;margin-top:4px;" id="pvBizContact"></div>
           <div style="font-size:0.8rem;color:#666;" id="pvBizAddress"></div>
+          <div style="font-size:0.8rem;color:#666;" id="pvBizTaxId"></div>
+          <div style="font-size:0.8rem;color:#666;" id="pvBizEmail"></div>
         </div>
         <div class="q-meta">
           <div class="q-title" id="pvDocTitle">QUOTATION</div>
           <div id="pvDocNo"></div>
           <div id="pvDocDate"></div>
           <div id="pvDocValid"></div>
+          <div id="pvDueDate"></div>
+          <div id="pvPurchaseRef"></div>
+          <div id="pvPaymentStatus"></div>
         </div>
       </div>
       <div class="q-parties">
         <strong id="pvPartyLabel">Quotation For</strong>
         <span id="pvClientName"></span>
+        <span id="pvClientContact" style="display:block;font-size:.85rem;color:#666;"></span>
       </div>
       <table>
         <thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
         <tbody id="pvItemsBody"></tbody>
       </table>
       <div class="q-totals" id="pvTotals"></div>
+      <div id="pvPaymentSummary" style="display:none;margin-top:14px;padding:12px;border:1px solid #ddd;border-radius:8px;color:#222;"></div>
+      <div id="pvPaymentInstructions" style="display:none;margin-top:10px;color:#444;font-size:.85rem;"></div>
       <div class="q-notes" id="pvNotes"></div>
-      <div class="q-footer">Generated free with ColdMatrix Tools — coldmatrixtools.com</div>
+      <div class="q-footer">Thank you for your business. We appreciate the opportunity to serve you.</div>
     </div>
 
     <div class="share-bar" id="shareBarWrap" style="display:none;">
+      <div class="share-bar-title">SHARE / DOWNLOAD DOCUMENT</div>
       <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
       <button class="share-btn share-pdf" onclick="downloadResult('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
       <button class="share-btn share-jpg" onclick="downloadResult('jpg')"><i class="fa-solid fa-image"></i> JPG</button>
@@ -788,22 +922,22 @@ h3 { margin-bottom: 16px !important; }
       <ul>
         <li><strong>Timing:</strong> Quotation = before sale. Invoice = after sale.</li>
         <li><strong>Purpose:</strong> Quotation = propose price. Invoice = request payment.</li>
-        <li><strong>Binding:</strong> Quotation = not binding until accepted. Invoice = legally binding on both parties.</li>
+        <li><strong>Effect:</strong> A quotation may become part of an agreement when accepted; an invoice records a payment claim. Legal effect depends on the contract and applicable law.</li>
         <li><strong>Validity:</strong> Quotations expire. Invoices do not (but may have payment due dates).</li>
       </ul>
 
       <h3>Key Features of This Tool</h3>
       <ul>
         <li><strong>Dual Functionality:</strong> Switch between Quotation and Invoice modes instantly.</li>
-        <li><strong>Quick-Start Templates:</strong> Cold Storage, PEB, Sandwich Panel, Electrical — instant pre-filled items.</li>
+        <li><strong>Quick-Start Templates:</strong> General, Sales Invoice, Service Invoice, Proforma Invoice, Commercial Quotation, Cold Storage, PEB, Sandwich Panels, Electrical, Construction, Consulting and Blank.</li>
         <li><strong>Automatic Calculations:</strong> Amounts update as you type quantity and rate.</li>
-        <li><strong>Tax / GST / VAT:</strong> Add percentage tax for GST-compliant invoices.</li>
+        <li><strong>Tax / GST / VAT:</strong> Enter a percentage for an estimate of tax. The tool does not verify registration, tax category, exemptions or legal compliance.</li>
         <li><strong>Discount Support:</strong> Apply percentage discount before tax.</li>
         <li><strong>Multi-Currency:</strong> 9 currencies — PKR, USD, EUR, GBP, AED, SAR, INR, CNY, AUD.</li>
         <li><strong>Unlimited Items:</strong> Add as many items as needed.</li>
-        <li><strong>Save &amp; Load:</strong> Store documents locally in your browser (survives page refresh).</li>
+        <li><strong>Document Library:</strong> Save multiple documents locally, reopen or delete them, and export/import a JSON backup.</li>
         <li><strong>Export:</strong> Download as PDF, JPG, or PNG.</li>
-        <li><strong>WhatsApp Sharing:</strong> Send documents directly to clients.</li>
+        <li><strong>WhatsApp Sharing:</strong> Share the generated PNG through supported device file sharing. If unavailable, download the image and attach it manually.</li>
         <li><strong>Client Contact Fields:</strong> Capture phone and email for easy follow-up.</li>
       </ul>
 
@@ -825,14 +959,35 @@ h3 { margin-bottom: 16px !important; }
         <li>Save a copy of every document you send — our Save button stores it locally.</li>
       </ul>
 
+      <h3>Sales Invoice, Service Invoice and Proforma Invoice</h3>
+      <p>A sales invoice itemises goods supplied, while a service invoice describes labour, professional time, maintenance or other services performed. A proforma invoice is generally a preliminary document issued before a final sale or shipment; it is not automatically proof that payment is due or that a sale has been completed. Confirm the required document type with the customer, bank, customs authority or accountant.</p>
+
+      <h3>Payment Status, Amount Paid and Balance Due</h3>
+      <p>For an invoice, enter the due date, payment status, payment method and amount already received. The balance is calculated as the invoice total less the amount paid, with the displayed balance prevented from becoming negative. Keep separate receipts or bank records: the tool does not verify that a payment actually reached your account.</p>
+
+      <h3>Document Numbering and Audit Trail</h3>
+      <p>The tool generates a date-based sequence for quotations and invoices separately. The sequence is stored in the current browser and device. If you manually change a document number, ensure it remains unique in your own accounting records. Browser storage is not a central accounting database and does not synchronize across devices.</p>
+
+      <h3>Saving, Restoring and Protecting Documents</h3>
+      <p>Save stores multiple documents in the browser's local storage. Saved records can be reopened or deleted from the document library. Use Backup Library to download a JSON copy and Restore Backup to import it later. Clearing site data, using private browsing, changing browsers or changing devices can make local records unavailable. Keep secure backups and avoid storing unnecessary sensitive personal or banking information on shared devices.</p>
+
+      <h3>How Discounts and Tax Are Calculated</h3>
+      <p>Each line amount is quantity multiplied by unit rate. The subtotal is the sum of line amounts. The discount percentage is applied to the subtotal, and the tax percentage is then applied to the amount remaining after discount. This is a general calculation sequence; local tax rules may require a different taxable base, tax-inclusive pricing, item-specific rates, withholding or other adjustments.</p>
+
+      <h3>PDF, JPG, PNG and WhatsApp Output</h3>
+      <p>PDF export uses A4 portrait pages and splits long captured documents across pages. PNG is suitable for clear digital sharing; JPG may produce smaller files. On supported devices, WhatsApp sharing can pass the PNG file to the share sheet. If direct file sharing is unavailable, download the image and attach it manually in WhatsApp. Always open the exported file before sending it to confirm that the details are readable and complete.</p>
+
+      <h3>Important Accounting and Tax Limitations</h3>
+      <p>This is a general-purpose document preparation tool. It does not determine whether a transaction is taxable, calculate jurisdiction-specific tax obligations, validate a tax registration number, issue an official fiscal invoice, apply withholding rules, or replace accounting software. Verify the document format and tax treatment with a qualified local professional before relying on it for statutory reporting.</p>
+
       <h3>Frequently Asked Questions</h3>
-      <p><strong>Q: Is this tool free?</strong><br>A: Yes, 100% free with no registration, no watermarks, and no hidden fees.</p>
-      <p><strong>Q: Can I create a GST invoice?</strong><br>A: Yes, switch to Invoice mode and use the Tax/GST field to add the required percentage.</p>
+      <p><strong>Q: Is this tool free?</strong><br>A: Yes, the tool is free to use. Features that depend on your browser or device may vary.</p>
+      <p><strong>Q: Can I create a GST invoice?</strong><br>A: You can enter a tax percentage, but the tool does not certify GST/VAT compliance. Verify the applicable rules with an accountant.</p>
       <p><strong>Q: Does it auto-calculate?</strong><br>A: Yes, totals update automatically as you type quantities and rates.</p>
       <p><strong>Q: Can I add a discount?</strong><br>A: Yes, there's a dedicated Discount % field applied before tax.</p>
-      <p><strong>Q: Can I save my work?</strong><br>A: Yes, click Save to store the document in your browser's local storage. Load retrieves it anytime.</p>
+      <p><strong>Q: Can I save my work?</strong><br>A: Yes. Save stores multiple documents in this browser. Use the document library to load them and export a JSON backup for safekeeping.</p>
       <p><strong>Q: What currencies are supported?</strong><br>A: PKR, USD, EUR, GBP, AED, SAR, INR, CNY, and AUD.</p>
-      <p><strong>Q: Can I send the document on WhatsApp?</strong><br>A: Yes, the WhatsApp share button creates an image and opens WhatsApp with your caption ready to send.</p>
+      <p><strong>Q: Can I send the document on WhatsApp?</strong><br>A: On supported devices, the share sheet can attach the PNG. Otherwise the PNG downloads and you must attach it manually in WhatsApp.</p>
 
       <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free tool, gives you a complete professional quotation and invoice system — no MS Word, no Composer, no signup needed.</p>
     </div>
@@ -920,13 +1075,35 @@ h3 { margin-bottom: 16px !important; }
     // TEMPLATE PRESETS — the "60-second quote" magic
     // ============================================
     const TEMPLATES = {
-    'general': [
-  { desc: 'Professional Services — Consulting Fee', qty: 1, rate: 50000 },
-  { desc: 'Material / Product Supply', qty: 1, rate: 25000 },
-  { desc: 'Labour / Skilled Workforce Charges', qty: 1, rate: 15000 },
-  { desc: 'Transportation & Delivery', qty: 1, rate: 5000 },
-  { desc: 'Miscellaneous / Other Charges', qty: 1, rate: 3000 }
-],
+      'general': [
+        { desc: 'Professional Services — Consulting Fee', qty: 1, rate: 50000 },
+        { desc: 'Material / Product Supply', qty: 1, rate: 25000 },
+        { desc: 'Labour / Skilled Workforce Charges', qty: 1, rate: 15000 },
+        { desc: 'Transportation & Delivery', qty: 1, rate: 5000 },
+        { desc: 'Miscellaneous / Other Charges', qty: 1, rate: 3000 }
+      ],
+      'sales': [
+        { desc: 'Product / Goods Supplied', qty: 1, rate: 0 },
+        { desc: 'Packing / Handling Charges', qty: 1, rate: 0 },
+        { desc: 'Delivery / Freight Charges', qty: 1, rate: 0 }
+      ],
+      'service': [
+        { desc: 'Professional / Technical Service', qty: 1, rate: 0 },
+        { desc: 'Labour / Technician Hours', qty: 1, rate: 0 },
+        { desc: 'Travel / Site Visit Charges', qty: 1, rate: 0 },
+        { desc: 'Materials / Consumables', qty: 1, rate: 0 }
+      ],
+      'proforma': [
+        { desc: 'Goods / Equipment Description', qty: 1, rate: 0 },
+        { desc: 'Packing & Documentation', qty: 1, rate: 0 },
+        { desc: 'Freight / Insurance (if applicable)', qty: 1, rate: 0 }
+      ],
+      'commercial': [
+        { desc: 'Supply / Scope of Work', qty: 1, rate: 0 },
+        { desc: 'Installation / Execution', qty: 1, rate: 0 },
+        { desc: 'Accessories / Consumables', qty: 1, rate: 0 },
+        { desc: 'Transportation / Logistics', qty: 1, rate: 0 }
+      ],
       'cold-storage': [
         { desc: 'Cold Room PU Sandwich Panel (100mm)', qty: 200, rate: 3200 },
         { desc: 'Cold Room Door with Heater (Heavy Duty)', qty: 2, rate: 185000 },
@@ -954,21 +1131,32 @@ h3 { margin-bottom: 16px !important; }
         { desc: 'DC/AC Cabling & Mounting Structure', qty: 1, rate: 185000 },
         { desc: 'Installation & Net-Metering Documentation', qty: 1, rate: 95000 }
       ],
-      'blank': [
-        { desc: '', qty: 1, rate: 0 }
-      ]
+      'construction': [
+        { desc: 'Construction Materials', qty: 1, rate: 0 },
+        { desc: 'Civil / Structural Labour', qty: 1, rate: 0 },
+        { desc: 'Equipment / Machinery', qty: 1, rate: 0 },
+        { desc: 'Site Logistics & Transportation', qty: 1, rate: 0 }
+      ],
+      'consulting': [
+        { desc: 'Consultancy / Professional Fee', qty: 1, rate: 0 },
+        { desc: 'Design / Engineering Documentation', qty: 1, rate: 0 },
+        { desc: 'Meetings / Site Visits', qty: 1, rate: 0 }
+      ],
+      'blank': [{ desc: '', qty: 1, rate: 0 }]
     };
 
-    function loadTemplate(key) {
+    function loadTemplate(key, button) {
       document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
-      event.target.closest('.template-btn').classList.add('active');
+      if (button) button.classList.add('active');
+      const invoiceTypes = {sales:'Sales Invoice',service:'Service Invoice',proforma:'Proforma Invoice'};
+      if (invoiceTypes[key]) { switchMode('invoice'); document.getElementById('invoiceType').value = invoiceTypes[key]; updateAutoDocumentNumber(); }
+      else if (key === 'commercial') switchMode('quote');
       const tpl = TEMPLATES[key];
       if (!tpl) return;
       document.getElementById('itemsContainer').innerHTML = '';
       itemId = 0;
       tpl.forEach(it => addItem(it.desc, it.qty, it.rate));
       renderPreview();
-      // scroll to items area so user sees the magic
       document.getElementById('itemsArea').scrollIntoView({behavior:'smooth', block:'start'});
     }
 
@@ -976,11 +1164,18 @@ h3 { margin-bottom: 16px !important; }
     // MODE SWITCH
     // ============================================
     function switchMode(mode) {
+      if (!['quote','invoice'].includes(mode)) return;
+      const changed = currentMode !== mode;
       currentMode = mode;
       document.getElementById('tabQuote').classList.toggle('active', mode === 'quote');
       document.getElementById('tabInvoice').classList.toggle('active', mode === 'invoice');
       document.getElementById('docNoLabel').textContent = mode === 'quote' ? 'Quotation No.' : 'Invoice No.';
       document.getElementById('validField').style.display = mode === 'quote' ? 'block' : 'none';
+      document.getElementById('invoiceDateFields').style.display = mode === 'invoice' ? 'grid' : 'none';
+      document.getElementById('paymentCard').style.display = mode === 'invoice' ? 'block' : 'none';
+      if (changed && !document.getElementById('docNo').dataset.userEdited) {
+        document.getElementById('docNo').value = generateDocNumber();
+      }
       renderPreview();
     }
 
@@ -999,7 +1194,7 @@ h3 { margin-bottom: 16px !important; }
           <button class="item-delete" onclick="deleteItem('item${itemId}')" title="Delete item">✕</button>
         </div>
         <div class="item-desc-row">
-          <input type="text" placeholder="Type product or service description..." value="${desc||''}" oninput="renderPreview()">
+          <input type="text" placeholder="Type product or service description..." oninput="renderPreview()">
         </div>
         <div class="item-qty-rate-row">
           <div>
@@ -1012,6 +1207,8 @@ h3 { margin-bottom: 16px !important; }
           </div>
         </div>
         <div class="item-amount-row" id="amt${itemId}">Total: 0.00</div>`;
+      const descriptionInput = block.querySelector('.item-desc-row input');
+      if (descriptionInput) descriptionInput.value = desc || '';
       container.appendChild(block);
       renumberItems();
       renderPreview();
@@ -1035,53 +1232,86 @@ h3 { margin-bottom: 16px !important; }
     // ============================================
     // LIVE PREVIEW
     // ============================================
-    function renderPreview() {
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function getDocumentTotals() {
       const symCode = document.getElementById('currencySym').value;
-      const currencySymbols = { 'PKR':'Rs', 'USD':'$', 'EUR':'€', 'GBP':'£', 'AED':'د.إ', 'SAR':'ر.س', 'INR':'₹', 'CNY':'¥', 'AUD':'$' };
+      const currencySymbols = { PKR:'Rs', USD:'$', EUR:'€', GBP:'£', AED:'د.إ', SAR:'ر.س', INR:'₹', CNY:'¥', AUD:'$' };
       const sym = currencySymbols[symCode] || symCode;
-      const taxPct = parseFloat(document.getElementById('taxPct').value) || 0;
-      const discountPct = parseFloat(document.getElementById('discountPct').value) || 0;
-      let subtotal = 0;
-      let pvRows = '';
-
-      document.querySelectorAll('.item-block').forEach((block, index) => {
+      const items = [...document.querySelectorAll('.item-block')].map(block => {
         const inputs = block.querySelectorAll('input');
-        const desc = inputs[0] ? inputs[0].value : '';
-        const qty = inputs[1] ? parseFloat(inputs[1].value) || 0 : 0;
-        const rate = inputs[2] ? parseFloat(inputs[2].value) || 0 : 0;
-        const amt = qty * rate;
-        subtotal += amt;
-        const amtEl = block.querySelector('.item-amount-row');
-        if (amtEl) amtEl.textContent = 'Total: ' + sym + ' ' + amt.toLocaleString(undefined,{maximumFractionDigits:2});
-        if (desc || qty || rate) {
-          pvRows += `<tr><td>${desc || '—'}</td><td style="text-align:center;">${qty}</td><td style="text-align:right;">${sym} ${rate.toLocaleString(undefined,{maximumFractionDigits:2})}</td><td style="text-align:right;font-weight:600;">${sym} ${amt.toLocaleString(undefined,{maximumFractionDigits:2})}</td></tr>`;
-        }
+        const qty = Math.max(0, Number(inputs[1]?.value) || 0);
+        const rate = Math.max(0, Number(inputs[2]?.value) || 0);
+        return { desc: inputs[0]?.value || '', qty, rate, amount: qty * rate };
       });
+      const subtotal = items.reduce((sum, item) => sum + item.amount, 0);
+      const discountPct = Math.min(100, Math.max(0, Number(document.getElementById('discountPct').value) || 0));
+      const taxPct = Math.min(100, Math.max(0, Number(document.getElementById('taxPct').value) || 0));
+      const discount = subtotal * discountPct / 100;
+      const taxable = Math.max(0, subtotal - discount);
+      const tax = taxable * taxPct / 100;
+      return { sym, symCode, items, subtotal, discountPct, taxPct, discount, taxable, tax, grand: taxable + tax };
+    }
 
-      const discount = subtotal * (discountPct/100);
-      const afterDiscount = subtotal - discount;
-      const tax = afterDiscount * (taxPct/100);
-      const grand = afterDiscount + tax;
-
-      document.getElementById('pvBizName').textContent = document.getElementById('bizName').value || 'Your Business';
-      document.getElementById('pvBizContact').textContent = document.getElementById('bizContact').value;
-      document.getElementById('pvBizAddress').textContent = document.getElementById('bizAddress').value;
-      document.getElementById('pvClientName').textContent = document.getElementById('clientName').value || '—';
-      document.getElementById('pvDocTitle').textContent = currentMode === 'quote' ? 'QUOTATION' : 'INVOICE';
-      document.getElementById('pvPartyLabel').textContent = currentMode === 'quote' ? 'Quotation For' : 'Invoice To';
-      document.getElementById('pvDocNo').textContent = (currentMode === 'quote' ? 'No: ' : 'Invoice No: ') + (document.getElementById('docNo').value || '—');
-      document.getElementById('pvDocDate').textContent = 'Date: ' + (document.getElementById('docDate').value || '—');
-      document.getElementById('pvDocValid').textContent = (currentMode === 'quote' && document.getElementById('docValid').value) ? ('Valid until: ' + document.getElementById('docValid').value) : '';
-      document.getElementById('pvItemsBody').innerHTML = pvRows || '<tr><td colspan="4" style="color:#999;text-align:center;">No items added yet</td></tr>';
-      document.getElementById('pvTotals').innerHTML =
-        `<div><span>Subtotal</span><span>${sym} ${subtotal.toLocaleString(undefined,{maximumFractionDigits:2})}</span></div>` +
-        (discountPct ? `<div><span>Discount (${discountPct}%)</span><span>-${sym} ${discount.toLocaleString(undefined,{maximumFractionDigits:2})}</span></div>` : '') +
-        (taxPct ? `<div><span>Tax/GST (${taxPct}%)</span><span>${sym} ${tax.toLocaleString(undefined,{maximumFractionDigits:2})}</span></div>` : '') +
-        `<div class="grand"><span>Total</span><span>${sym} ${grand.toLocaleString(undefined,{maximumFractionDigits:2})}</span></div>`;
-      document.getElementById('pvNotes').textContent = document.getElementById('docNotes').value;
+    function renderPreview() {
+      const t = getDocumentTotals();
+      const fmt = n => Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+      const byId = id => document.getElementById(id);
+      const val = id => byId(id)?.value || '';
+      const put = (id, value) => { if (byId(id)) byId(id).textContent = value; };
+      document.querySelectorAll('.item-block').forEach((block, index) => {
+        const amountEl = block.querySelector('.item-amount-row');
+        if (amountEl) amountEl.textContent = 'Total: ' + t.sym + ' ' + fmt(t.items[index]?.amount || 0);
+      });
+      put('pvBizName', val('bizName') || 'Your Business');
+      put('pvBizContact', val('bizContact'));
+      put('pvBizAddress', val('bizAddress'));
+      put('pvBizTaxId', val('bizTaxId') ? 'Tax ID: ' + val('bizTaxId') : '');
+      put('pvBizEmail', val('bizEmail'));
+      put('pvClientName', val('clientName') || '—');
+      put('pvClientContact', [val('clientPhone'),val('clientEmail')].filter(Boolean).join(' | '));
+      put('pvDocTitle', currentMode === 'quote' ? 'QUOTATION' : (val('invoiceType') || 'INVOICE').toUpperCase());
+      put('pvPartyLabel', currentMode === 'quote' ? 'Quotation For' : 'Bill To');
+      put('pvDocNo', (currentMode === 'quote' ? 'Quotation No: ' : 'Invoice No: ') + (val('docNo') || '—'));
+      put('pvDocDate', 'Issue Date: ' + (val('docDate') || '—'));
+      put('pvDocValid', currentMode === 'quote' && val('docValid') ? 'Valid Until: ' + val('docValid') : '');
+      put('pvDueDate', currentMode === 'invoice' && val('dueDate') ? 'Due Date: ' + val('dueDate') : '');
+      put('pvPurchaseRef', currentMode === 'invoice' && val('purchaseRef') ? 'Reference: ' + val('purchaseRef') : '');
+      put('pvPaymentStatus', currentMode === 'invoice' ? 'Status: ' + val('paymentStatus') : '');
+      byId('pvItemsBody').innerHTML = t.items.map(it => `<tr><td>${escapeHTML(it.desc || '—')}</td><td style="text-align:center;">${fmt(it.qty).replace(/\.00$/,'')}</td><td style="text-align:right;">${escapeHTML(t.sym)} ${fmt(it.rate)}</td><td style="text-align:right;font-weight:600;">${escapeHTML(t.sym)} ${fmt(it.amount)}</td></tr>`).join('') || '<tr><td colspan="4" style="color:#999;text-align:center;">No items added yet</td></tr>';
+      byId('pvTotals').innerHTML = `<div><span>Subtotal</span><span>${escapeHTML(t.sym)} ${fmt(t.subtotal)}</span></div>` +
+        (t.discountPct ? `<div><span>Discount (${fmt(t.discountPct)}%)</span><span>-${escapeHTML(t.sym)} ${fmt(t.discount)}</span></div>` : '') +
+        (t.taxPct ? `<div><span>Tax (${fmt(t.taxPct)}%)</span><span>${escapeHTML(t.sym)} ${fmt(t.tax)}</span></div>` : '') +
+        `<div class="grand"><span>Grand Total</span><span>${escapeHTML(t.sym)} ${fmt(t.grand)}</span></div>`;
+      const paid = Math.max(0, Number(val('amountPaid')) || 0);
+      const balance = Math.max(0, t.grand - paid);
+      const overpayment = Math.max(0, paid - t.grand);
+      const paymentStatus = paid <= 0 ? 'Unpaid' : paid + 0.000001 >= t.grand ? 'Paid' : 'Partially Paid';
+      if (byId('paymentStatus')) byId('paymentStatus').value = paymentStatus;
+      const paymentSummary = byId('pvPaymentSummary');
+      if (currentMode === 'invoice') {
+        paymentSummary.style.display = 'block';
+        paymentSummary.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;"><strong>Amount Paid</strong><span>${escapeHTML(t.sym)} ${fmt(paid)}</span></div><div style="display:flex;justify-content:space-between;gap:12px;"><strong>Balance Due</strong><strong>${escapeHTML(t.sym)} ${fmt(balance)}</strong></div>${overpayment ? `<div style="display:flex;justify-content:space-between;gap:12px;"><strong>Credit / Overpayment</strong><span>${escapeHTML(t.sym)} ${fmt(overpayment)}</span></div>` : ''}<div style="margin-top:5px;font-size:.82rem;">Payment method: ${escapeHTML(val('paymentMethod') || 'Not specified')}</div>`;
+      } else paymentSummary.style.display = 'none';
+      const pi = byId('pvPaymentInstructions');
+      pi.style.display = currentMode === 'invoice' && val('paymentInstructions') ? 'block' : 'none';
+      pi.textContent = val('paymentInstructions') ? 'Payment Instructions: ' + val('paymentInstructions') : '';
+      put('pvNotes', val('docNotes'));
     }
 
     function generateDocument() {
+      const t = getDocumentTotals();
+      if (Number(document.getElementById('discountPct').value) < 0 || Number(document.getElementById('discountPct').value) > 100 || Number(document.getElementById('taxPct').value) < 0 || Number(document.getElementById('taxPct').value) > 100) {
+        alert('Tax and discount percentages must be between 0 and 100.'); return;
+      }
+      if (currentMode === 'invoice' && Number(document.getElementById('amountPaid').value) > t.grand) {
+        if (!confirm('The amount paid exceeds the invoice total. Continue and show a zero balance?')) return;
+      }
+      if (!document.getElementById('clientName').value.trim()) {
+        if (!confirm('Customer name is blank. Generate this document anyway?')) return;
+      }
       // scroll preview into view
       const preview = document.getElementById('docPreview');
       preview.style.display = 'block';
@@ -1095,68 +1325,151 @@ h3 { margin-bottom: 16px !important; }
     // ============================================
     function generateDocNumber() {
       const now = new Date();
-      const y = String(now.getFullYear()).slice(2);
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const rand = String(Math.floor(Math.random() * 999) + 1).padStart(3, '0');
-      const prefix = currentMode === 'quote' ? 'Q' : 'INV';
-      return `${prefix}-${y}${m}${d}-${rand}`;
+      const ymd = String(now.getFullYear()).slice(2) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+      const type = document.getElementById('invoiceType')?.value || 'Standard Invoice';
+      const prefix = currentMode === 'quote' ? 'Q' : (type === 'Sales Invoice' ? 'SI' : type === 'Service Invoice' ? 'SVI' : type === 'Proforma Invoice' ? 'PI' : 'INV');
+      const key = 'cm_doc_sequence_' + prefix + '_' + ymd;
+      let seq = 0;
+      try { seq = Number(localStorage.getItem(key)) || 0; } catch(e) {}
+      seq += 1;
+      try { localStorage.setItem(key, String(seq)); } catch(e) {}
+      return `${prefix}-${ymd}-${String(seq).padStart(3,'0')}`;
+    }
+
+    function updateAutoDocumentNumber() {
+      const field = document.getElementById('docNo');
+      if (field && !field.dataset.userEdited) field.value = generateDocNumber();
     }
 
     // ============================================
-    // SAVE / LOAD
+    // DOCUMENT LIBRARY — versioned, multiple records, backup/restore
     // ============================================
-    function saveProject() {
+    const DOCUMENT_LIBRARY_KEY = 'coldmatrix_document_library_v2';
+    function readDocumentLibrary() {
+      try { const data = JSON.parse(localStorage.getItem(DOCUMENT_LIBRARY_KEY) || '[]'); return Array.isArray(data) ? data : []; }
+      catch(e) { return []; }
+    }
+    function collectDocument() {
       const data = {};
-      document.querySelectorAll('input, select, textarea').forEach(el => { if (el.id) data[el.id] = el.value; });
-      const items = [];
-      document.querySelectorAll('.item-block').forEach(block => {
-        const ins = block.querySelectorAll('input');
-        items.push({ desc: ins[0].value, qty: ins[1].value, rate: ins[2].value });
+      document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => { if (el.type !== 'file') data[el.id] = el.value; });
+      data.items = [...document.querySelectorAll('.item-block')].map(block => {
+        const ins = block.querySelectorAll('input'); return {desc:ins[0]?.value || '',qty:ins[1]?.value || '1',rate:ins[2]?.value || '0'};
       });
-      data['items'] = JSON.stringify(items);
-      data['mode'] = currentMode;
-      localStorage.setItem('coldmatrix_quotation', JSON.stringify(data));
-      alert('✅ Document saved! Click Load anytime to restore it.');
+      data.mode = currentMode;
+      return data;
     }
-
-    function loadProject() {
-      const raw = localStorage.getItem('coldmatrix_quotation');
-      if (!raw) {
-        alert('No saved document found. Save one first!');
-        return;
+    function saveProject() {
+      const data = collectDocument();
+      if (!data.clientName && !data.items.some(x => x.desc || Number(x.rate))) {
+        if (!confirm('This document has very little information. Save it anyway?')) return;
       }
-      const data = JSON.parse(raw);
+      const library = readDocumentLibrary();
+      const id = document.getElementById('docNo').value.trim() || generateDocNumber();
+      const record = {id, mode:currentMode, title:(currentMode === 'quote' ? 'Quotation' : (data.invoiceType || 'Invoice')) + ' — ' + (data.clientName || 'Unnamed Client'), updatedAt:new Date().toISOString(), data};
+      const index = library.findIndex(x => x.id === id);
+      if (index >= 0 && !confirm('A saved document already uses this number. Replace that saved copy?')) return;
+      if (index >= 0) library[index] = record; else library.unshift(record);
+      try { localStorage.setItem(DOCUMENT_LIBRARY_KEY, JSON.stringify(library)); alert('Document saved in this browser. Export a backup to protect it.'); }
+      catch(e) { alert('Unable to save. Browser storage may be full or unavailable. Export or remove older documents.'); }
+    }
+    function openSavedDocuments() {
+      const panel = document.getElementById('savedDocumentsPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+      refreshSavedDocuments();
+    }
+    function refreshSavedDocuments() {
+      const select = document.getElementById('savedDocumentSelect');
+      if (!select) return;
+      const current = select.value;
+      const library = readDocumentLibrary();
+      select.innerHTML = '<option value="">Choose a document…</option>' + library.map(r => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.title || r.id)} — ${escapeHTML(new Date(r.updatedAt).toLocaleDateString())}</option>`).join('');
+      if (library.some(r => r.id === current)) select.value = current;
+    }
+    function applyDocumentData(data) {
+      if (!data || typeof data !== 'object') throw new Error('Invalid document data');
+      document.getElementById('docNo').dataset.userEdited = '1';
       Object.keys(data).forEach(k => {
         if (k === 'items' || k === 'mode') return;
-        const el = document.getElementById(k);
-        if (el) el.value = data[k];
+        const el = document.getElementById(k); if (el && el.type !== 'file') el.value = data[k] ?? '';
       });
-      if (data.mode) switchMode(data.mode);
-      const items = JSON.parse(data.items || '[]');
-      document.getElementById('itemsContainer').innerHTML = '';
-      itemId = 0;
-      items.forEach(it => addItem(it.desc, it.qty, it.rate));
+      switchMode(data.mode === 'invoice' ? 'invoice' : 'quote');
+      document.getElementById('itemsContainer').innerHTML = ''; itemId = 0;
+      (Array.isArray(data.items) ? data.items : []).forEach(it => addItem(it.desc, it.qty, it.rate));
       renderPreview();
       document.getElementById('docPreview').style.display = 'block';
       document.getElementById('shareBarWrap').style.display = 'grid';
-      window.scrollTo({top:0, behavior:'smooth'});
-      alert('✅ Document loaded!');
     }
+    function loadSelectedDocument() {
+      const id = document.getElementById('savedDocumentSelect').value;
+      const record = readDocumentLibrary().find(x => x.id === id);
+      if (!record) { alert('Select a saved document first.'); return; }
+      try { applyDocumentData(record.data); window.scrollTo({top:0,behavior:'smooth'}); }
+      catch(e) { alert('This saved document could not be loaded. Its stored data may be damaged.'); }
+    }
+    function deleteSelectedDocument() {
+      const id = document.getElementById('savedDocumentSelect').value;
+      if (!id) { alert('Select a saved document first.'); return; }
+      if (!confirm('Permanently delete this saved document from this browser?')) return;
+      localStorage.setItem(DOCUMENT_LIBRARY_KEY, JSON.stringify(readDocumentLibrary().filter(x => x.id !== id)));
+      refreshSavedDocuments();
+    }
+    function exportDocumentBackup() {
+      const payload = {app:'ColdMatrix Quotation & Invoice Maker',version:2,exportedAt:new Date().toISOString(),documents:readDocumentLibrary()};
+      const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = 'coldmatrix-document-backup-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(url);
+    }
+    function importDocumentBackup(event) {
+      const file = event.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const payload = JSON.parse(reader.result);
+          if (!payload || payload.app !== 'ColdMatrix Quotation & Invoice Maker' || !Array.isArray(payload.documents)) throw new Error('Unsupported backup');
+          const map = new Map(readDocumentLibrary().map(x => [x.id,x]));
+          payload.documents.forEach(r => { if (r && typeof r.id === 'string' && r.data && Array.isArray(r.data.items)) map.set(r.id,r); });
+          localStorage.setItem(DOCUMENT_LIBRARY_KEY,JSON.stringify([...map.values()])); refreshSavedDocuments();
+          alert('Backup restored. Existing documents with matching numbers were updated.');
+        } catch(e) { alert('Backup could not be restored. Please select a valid ColdMatrix JSON backup.'); }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+    // Backward compatibility: migrate the previous single-document save once.
+    (function migrateLegacySave(){
+      if (localStorage.getItem(DOCUMENT_LIBRARY_KEY)) return;
+      try {
+        const old = JSON.parse(localStorage.getItem('coldmatrix_quotation') || 'null');
+        if (old && old.items) {
+          old.items = JSON.parse(old.items);
+          const id = old.docNo || 'LEGACY-' + Date.now();
+          localStorage.setItem(DOCUMENT_LIBRARY_KEY,JSON.stringify([{id,mode:old.mode || 'quote',title:'Migrated document — ' + (old.clientName || 'Unnamed Client'),updatedAt:new Date().toISOString(),data:old}]));
+        }
+      } catch(e) {}
+    })();
 
     // ============================================
     // RESET
     // ============================================
     function resetQuotation() {
       if (!confirm('Reset the entire form? Any unsaved changes will be lost.')) return;
-      document.getElementById('bizName').value = 'ColdMatrix Contracting';
-      document.getElementById('bizContact').value = '+92 333 3228470';
-      document.getElementById('bizAddress').value = 'Karachi, Pakistan';
+      document.getElementById('bizName').value = '';
+      document.getElementById('bizContact').value = '';
+      document.getElementById('bizAddress').value = '';
       document.getElementById('clientName').value = '';
       document.getElementById('clientPhone').value = '';
       document.getElementById('clientEmail').value = '';
-      document.getElementById('docNo').value = generateDocNumber();
+      ['bizTaxId','bizEmail','purchaseRef','paymentInstructions'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+      document.getElementById('dueDate').value = '';
+      document.getElementById('paymentStatus').value = 'Unpaid';
+      document.getElementById('amountPaid').value = 0;
+      document.getElementById('paymentMethod').value = 'Not specified';
+      document.getElementById('docNo').dataset.userEdited = '';
+      if (currentMode !== 'quote') switchMode('quote');
+      else document.getElementById('docNo').value = generateDocNumber();
       document.getElementById('docDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('dueDate').value = '';
+    document.getElementById('docNo').addEventListener('input', function(){ this.dataset.userEdited = '1'; });
       const validDate = new Date();
       validDate.setDate(validDate.getDate() + 15);
       document.getElementById('docValid').value = validDate.toISOString().split('T')[0];
@@ -1164,6 +1477,7 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('discountPct').value = 0;
       document.getElementById('currencySym').value = 'PKR';
       document.getElementById('docNotes').value = 'Prices are valid for 15 days. 50% advance required to confirm order.';
+      switchMode('quote');
       document.getElementById('itemsContainer').innerHTML = '';
       itemId = 0;
       addItem('PU Sandwich Panel Supply & Install', 100, 2500);
@@ -1180,45 +1494,63 @@ h3 { margin-bottom: 16px !important; }
     // ============================================
     async function captureCanvas(){
       const el = document.getElementById('docPreview');
-      el.style.display = 'block';
-      return await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
+      const wasHidden = getComputedStyle(el).display === 'none';
+      if (wasHidden) el.style.display = 'block';
+      renderPreview();
+      try {
+        if (typeof html2canvas !== 'function') throw new Error('Document image library is unavailable.');
+        return await html2canvas(el, {backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
+      } finally { if (wasHidden) el.style.display = 'none'; }
     }
-
     async function downloadResult(type){
-      const canvas = await captureCanvas();
-      const docNo = document.getElementById('docNo').value || 'ColdMatrix-Document';
-      if(type === 'pdf'){
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l':'p', unit:'px', format:[canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save(docNo + '.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = docNo + '.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
-      }
-    }
-
-    async function shareWhatsApp(){
-      const canvas = await captureCanvas();
-      const client = document.getElementById('clientName').value || 'Customer';
-      const docNo = document.getElementById('docNo').value || 'Document';
-      canvas.toBlob(async (blob)=>{
-        const file = new File([blob], docNo + '.png', {type:'image/png'});
-        const caption = `Hi ${client},\n\nPlease find attached our ${currentMode === 'quote' ? 'Quotation' : 'Invoice'} (${docNo}).\n\nRegards,\nColdMatrix Team`;
-        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-          try{ await navigator.share({ files:[file], title: docNo, text: caption }); }catch(e){}
+      try {
+        const canvas = await captureCanvas();
+        const docNo = (document.getElementById('docNo').value || 'ColdMatrix-Document').replace(/[^a-z0-9_-]/gi,'_');
+        if(type === 'pdf'){
+          const { jsPDF } = window.jspdf || {};
+          if (!jsPDF) throw new Error('PDF library is unavailable.');
+          const pdf = new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+          const pageW = 210, pageH = 297, margin = 10, usableW = pageW - margin*2, usableH = pageH - margin*2;
+          const sliceHeight = Math.floor(canvas.width * usableH / usableW);
+          let y = 0, page = 0;
+          while (y < canvas.height) {
+            const h = Math.min(sliceHeight, canvas.height-y);
+            const part = document.createElement('canvas'); part.width = canvas.width; part.height = h;
+            part.getContext('2d').drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+            if (page++) pdf.addPage('a4','p');
+            const img = part.toDataURL('image/jpeg',0.94);
+            const drawH = h * usableW / canvas.width;
+            pdf.addImage(img,'JPEG',margin,margin,usableW,drawH);
+            y += h;
+          }
+          pdf.save(docNo + '.pdf');
         } else {
-          const link = document.createElement('a');
-          link.download = docNo + '.png';
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
+          const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
+          const blob = await new Promise(resolve => canvas.toBlob(resolve,mime,0.94));
+          if (!blob) throw new Error('Could not create the image file.');
+          const url = URL.createObjectURL(blob); const link = document.createElement('a');
+          link.download = docNo + '.' + type; link.href = url; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
         }
-      });
+      } catch(e) { alert(e.message || 'The document could not be exported.'); }
+    }
+    async function shareWhatsApp(){
+      try {
+        const canvas = await captureCanvas();
+        const client = document.getElementById('clientName').value || 'Customer';
+        const docNo = (document.getElementById('docNo').value || 'Document').replace(/[^a-z0-9_-]/gi,'_');
+        const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+        if (!blob) throw new Error('Could not create the document image.');
+        const file = new File([blob],docNo+'.png',{type:'image/png'});
+        const caption = `Hi ${client},\n\nPlease find attached our ${currentMode === 'quote' ? 'Quotation' : (document.getElementById('invoiceType').value || 'Invoice')} (${docNo}).\n\nRegards,\nColdMatrix Team`;
+        if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+          await navigator.share({files:[file],title:docNo,text:caption});
+        } else {
+          const url = URL.createObjectURL(blob); const a = document.createElement('a');
+          a.href=url; a.download=docNo+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+          const wa = 'https://wa.me/?text=' + encodeURIComponent(caption + '\n\nThe document image has been downloaded. Please attach it to this chat.');
+          window.open(wa,'_blank','noopener');
+        }
+      } catch(e) { if (e.name !== 'AbortError') alert(e.message || 'WhatsApp sharing was not completed.'); }
     }
 
     // ============================================
@@ -1254,6 +1586,7 @@ window.cmInstallApp = function(){
     addItem('Cold Room Door with Heater', 2, 185000);
     addItem('Split Refrigeration Unit — 5 TR', 2, 425000);
     addItem('Installation & Commissioning', 1, 150000);
+    switchMode('quote');
   </script>
 <!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
 <style>
@@ -1282,14 +1615,219 @@ window.cmInstallApp = function(){
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
   /* 3. Fix Sleek Install Button */
+  /* Compact install bar: preserve its content and install action; correct only its oversized mobile presentation. */
   .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
+    width: calc(100% - 28px) !important; max-width: 620px !important;
+    margin: 14px auto !important; padding: 8px 14px !important;
+    border-radius: 999px !important; display: flex !important;
     flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
+    gap: 9px !important; box-sizing: border-box !important; height: auto !important;
+    line-height: 1.25 !important; min-height: 0 !important;
   }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  .install-bar { font-size: 0.82rem !important; font-weight: 800 !important; }
+  .install-bar button, #cmInstallBar button {
+    padding: 5px 14px !important; font-size: 0.8rem !important; border-radius: 7px !important;
+    white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Wider working canvas: leave the site header/navigation width untouched. */
+  .container { width:100%; max-width:1180px; padding-left:18px; padding-right:18px; }
+  .template-section, .card, .items-area, .instructions, .btn-stack, #docPreview, .edu-content,
+  .pakistani-block, .related-tools-section, .disclaimer-box { width:100%; max-width:none; }
+
+  /* Clear, premium document-mode selectors. */
+  .mode-tabs { gap:14px; margin-top:24px; margin-bottom:22px; }
+  .mode-tab {
+    min-height:72px; padding:18px 14px; border:2px solid #D4AF37;
+    border-radius:14px; color:#111820;
+    background:linear-gradient(145deg,#F9D95A 0%,#E8B923 48%,#D4AF37 100%);
+    box-shadow:0 6px 18px rgba(212,175,55,.22), inset 0 1px 0 rgba(255,255,255,.55);
+    font-size:1.08rem; letter-spacing:.7px;
+  }
+  .mode-tab.active {
+    color:#090D12; border-color:#FFF0A6;
+    background:linear-gradient(145deg,#FFE978 0%,#FFD700 55%,#E8B923 100%);
+    box-shadow:0 0 0 2px rgba(255,215,0,.16),0 8px 22px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,255,255,.7);
+  }
+.btn-add {
+    min-height:56px; border-style:solid; border-radius:12px;
+    background:linear-gradient(145deg,#FFFDF4,#F4E8BC); box-shadow:0 4px 12px rgba(0,0,0,.12);
+  }
+  .template-btn {
+    border-radius:13px; border-width:1.5px;
+    background:linear-gradient(145deg,#F7F9FC,#D8DEE6);
+    box-shadow:0 4px 12px rgba(0,0,0,.2),inset 0 1px 0 #fff;
+  }
+  .template-btn.active {
+    background:linear-gradient(145deg,#FFE978,#FFD700 55%,#E4B51A);
+    box-shadow:0 0 0 2px rgba(255,215,0,.18),0 7px 18px rgba(212,175,55,.3);
+  }
+
+  /* Brighter, cleaner educational presentation. */
+  .edu-content {
+    background:#F4F7FB;
+    background-image:linear-gradient(145deg,#FFFFFF 0%,#F4F7FB 52%,#E9EEF5 100%);
+    color:#101820; border:2px solid #E0B72F;
+    box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.98);
+  }
+  .edu-content h2 { color:#101820; border-bottom-color:#D4AF37; }
+  .edu-content h3 { color:#172536; }
+  .edu-content p, .edu-content li, .edu-content strong { color:#182330; }
+
+  @media (max-width:600px) {
+    .container { width:100%; max-width:none; padding-left:10px; padding-right:10px; }
+    .template-section, .card, .items-area, .instructions, .edu-content,
+    .pakistani-block, .related-tools-section, .disclaimer-box { padding-left:14px; padding-right:14px; }
+    .mode-tabs { gap:9px; margin-top:20px; }
+    .mode-tab { min-height:68px; padding:14px 8px; font-size:.98rem; }
+    .btn-row-2 { gap:9px; }
+    .edu-content { padding:24px 16px; font-size:.94rem; }
+    .install-bar, #cmInstallBar { width:calc(100% - 24px) !important; max-width:620px !important; padding:8px 12px !important; gap:8px !important; margin:12px auto !important; }
+    .install-bar { font-size:.78rem !important; }
+  }
+
+  /* Consolidated workspace and action styling — one maintained override section. */
+  #cookie-notice[style*="display: none"] { display: none !important; }
+
+  @media (max-width: 600px) {
+    body > .container {
+      width: 100% !important;
+      max-width: none !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 5px !important;
+      padding-right: 5px !important;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    body > .container::before,
+    body > .container::after {
+      content: none !important;
+      display: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    body > .container > .template-section,
+    body > .container > .card,
+    body > .container > .items-area,
+    body > .container > .instructions,
+    body > .container > .btn-stack,
+    body > .container > #docPreview,
+    body > .container > .edu-content,
+    body > .container > .pakistani-block,
+    body > .container > .related-tools-section,
+    body > .container > .disclaimer-box {
+      width: 100% !important;
+      max-width: none !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+    body > .container > .items-area {
+      padding: 14px 12px !important;
+      border: 2px solid #D4AF37 !important;
+      border-radius: 15px !important;
+      background: linear-gradient(145deg,#E5E9EF 0%,#CDD3DC 100%) !important;
+      box-shadow: 0 8px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.85) !important;
+    }
+    #itemsContainer,
+    #itemsContainer .item-block {
+      width: 100% !important;
+      max-width: none !important;
+      box-sizing: border-box !important;
+    }
+    #itemsContainer .item-block {
+      padding: 13px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    body > .container > .btn-stack {
+      position: relative;
+      margin-top: 17px !important;
+      padding-top: 15px !important;
+      gap: 12px !important;
+    }
+    body > .container > .btn-stack::before {
+      content: "READY TO PREPARE YOUR DOCUMENT";
+      display: block;
+      width: 100%;
+      padding: 0 4px 10px;
+      margin: 0 0 1px;
+      color: #E8C65A;
+      border-bottom: 1px solid rgba(212,175,55,.48);
+      font-family: 'Inter', sans-serif;
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: 1.35px;
+      line-height: 1.4;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    body > .container > .btn-stack .btn-calc {
+      margin-top: 0 !important;
+      min-height: 74px;
+      border-radius: 14px;
+    }
+    .container { padding-left: 10px; padding-right: 10px; }
+    .template-section, .card, .items-area, .instructions, .edu-content,
+    .pakistani-block, .related-tools-section, .disclaimer-box {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    .mode-tabs { gap: 9px; margin-top: 20px; }
+    .mode-tab { min-height: 68px; padding: 14px 8px; font-size: .98rem; }
+    .btn-row-2 { gap: 9px; }
+    .edu-content { padding: 24px 16px; font-size: .94rem; }
+    .install-bar, #cmInstallBar {
+      width: calc(100% - 24px) !important;
+      max-width: 620px !important;
+      padding: 8px 12px !important;
+      gap: 8px !important;
+      margin: 12px auto !important;
+    }
+    .install-bar { font-size: .78rem !important; }
+  }
+
+  /* Primary action: refined metallic gold, consolidated from later overrides. */
+  .btn-calc,
+  .btn-calc:hover,
+  .btn-calc:focus-visible {
+    min-height: 76px;
+    border-radius: 15px;
+    font-size: 1.18rem;
+    letter-spacing: .8px;
+    background: linear-gradient(135deg,#F8E7A0 0%,#DDBB52 27%,#B8871B 58%,#E6C45D 82%,#F7E7A1 100%) !important;
+    color: #17130A !important;
+    border: 1px solid #F6E5A0 !important;
+    box-shadow: 0 9px 24px rgba(168,121,22,.32), inset 0 1px 0 rgba(255,255,255,.78), inset 0 -2px 0 rgba(104,70,9,.18) !important;
+  }
+
+  /* Reset control: silver surface with gold lettering and trim. */
+  .btn-stack > .btn-reset[onclick="resetQuotation()"] {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 66px !important;
+    box-sizing: border-box !important;
+    padding: 16px 24px !important;
+    background: linear-gradient(145deg,#FFFFFF 0%,#E8EDF3 48%,#D4DCE6 100%) !important;
+    color: #A77A12 !important;
+    border: 2px solid #D4AF37 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(148,160,174,.22) !important;
+    letter-spacing: 1px !important;
+    font-size: 1rem !important;
+  }
+  .btn-stack > .btn-reset[onclick="resetQuotation()"]:hover,
+  .btn-stack > .btn-reset[onclick="resetQuotation()"]:focus-visible {
+    background: linear-gradient(145deg,#FFFFFF 0%,#F2E8C9 100%) !important;
+    border-color: #C69A2B !important;
+    color: #8E650B !important;
+    box-shadow: 0 7px 18px rgba(0,0,0,.22), 0 0 12px rgba(212,175,55,.18), inset 0 1px 0 #FFFFFF !important;
+  }
+
 </style>
 
 <div id="cookie-notice">
@@ -1324,8 +1862,12 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
 <!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
+
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
 </body>
 </html>
+
+<!-- FINAL MOBILE WORKSPACE WIDTH + PREMIUM ACTION FINISH -->
+
+<!-- END FINAL MOBILE WORKSPACE WIDTH + PREMIUM ACTION FINISH -->

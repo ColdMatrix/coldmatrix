@@ -59,7 +59,7 @@
                   var(--bg);
       color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh;
     }
-    .container{max-width:880px;margin:0 auto;padding:0 20px}
+    .container{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
 
     /* GOLDEN NAVBAR */
     .navbar { position:sticky; top:0; z-index:100; background:rgba(10,15,20,0.94); backdrop-filter:blur(14px); border-bottom:2px solid #D4AF37; }
@@ -70,21 +70,27 @@
     .nav-links a:hover, .nav-links a.active { color:#FFD700; }
     .back-link{display:inline-block;margin:14px 0 4px;color:var(--gold);text-decoration:none;font-weight:600;font-size:0.85rem}
 
-    /* GOLDEN INSTALL BAR */
-    .install-bar{
-      display:block;
-      background:linear-gradient(135deg, #D4AF37, #FFD700);
-      color:#0A0F14;text-align:center;
-      padding:10px 16px;border-radius:10px;margin:14px 0;
-      font-weight:700;font-size:0.85rem;
-      border:1px solid #FFD700;
-      box-shadow:0 3px 10px rgba(212,175,55,0.35);
+    /* ColdMatrix install capsule — compact, centered and consistent */
+    .install-bar#cmInstallBar {
+      display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:center;
+      gap:8px; width:min(100%,540px); min-height:42px; height:42px; margin:12px auto;
+      padding:4px 7px 4px 14px; border:1px solid #FFD700; border-radius:999px;
+      box-sizing:border-box; white-space:nowrap; line-height:1.1;
+      font-size:clamp(.66rem,2.2vw,.82rem);
+      background:linear-gradient(135deg,#D4AF37,#FFD700); color:#0A0F14; text-align:center;
+      font-weight:700; box-shadow:0 3px 12px rgba(212,175,55,.28);
     }
-    .install-bar button{
-      background:#0A0F14;color:#FFD700;border:2px solid #FFD700;
-      padding:5px 16px;border-radius:6px;margin-left:10px;
-      font-weight:800;cursor:pointer;font-size:0.8rem;
+    .install-bar#cmInstallBar button {
+      flex:0 0 auto; width:auto; min-width:0; min-height:30px; height:30px; margin:0;
+      padding:4px 13px; border:1.5px solid #FFD700; border-radius:999px;
+      background:#0A0F14; color:#FFD700; font-weight:800; cursor:pointer;
+      font-size:.76rem; line-height:1; white-space:nowrap;
     }
+    @media (max-width:600px) {
+      .install-bar#cmInstallBar { width:calc(100% - 8px); min-height:40px; height:40px; padding:4px 6px 4px 10px; gap:6px; font-size:clamp(.64rem,2.5vw,.78rem); }
+      .install-bar#cmInstallBar button { min-height:28px; height:28px; padding:4px 11px; font-size:.72rem; }
+    }
+
 
     h1{font-size:1.7rem;font-weight:800;margin-bottom:6px;font-family:'Oswald',sans-serif;line-height:1.25}
     h1 span{color:var(--gold-bright)}
@@ -143,14 +149,10 @@
 
     /* SILVER PREMIUM CARD */
     .card{
-      background:#C8CDD4;
-      background-image:linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      border:2px solid var(--gold);
-      border-radius:14px;
-      padding:22px 20px;
-      margin-bottom:18px;
-      position:relative;
-      box-shadow:0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
+      width:100%; background:linear-gradient(145deg,#F4F6F8 0%,#E5E9EE 48%,#D6DCE3 100%);
+      border:2px solid var(--gold); border-radius:16px; padding:24px 22px;
+      margin:0 0 18px; position:relative; color:#0A0F14;
+      box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.95);
     }
     .card h2{
       font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;
@@ -163,7 +165,7 @@
     /* MODE TABS */
     .mode-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:6px}
     .mode-tab{
-      background:#FFFFFF;
+      width:100%;background:#FFFFFF;appearance:none;-webkit-appearance:none;
       border:2px solid var(--gold);
       color:#0A0F14;
       border-radius:12px;padding:14px 6px;text-align:center;
@@ -188,19 +190,21 @@
     .field{margin-bottom:12px}
     .field label{display:block;font-size:0.85rem;color:#0A0F14;margin-bottom:5px;font-weight:700}
     .field input,.field select{
-      width:100%;
-      background:#FFFFFF;
-      border:2px solid var(--gold);
-      color:#0A0F14;
-      padding:12px 40px 12px 14px;
-      border-radius:10px;
-      font-size:0.95rem;
-      font-weight:600;
-      transition:all 0.25s;
+      width:100%; min-height:50px; background:#FFFFFF; border:2px solid #C6A43A;
+      color:#101820; padding:12px 14px; border-radius:11px; font-size:1rem;
+      font-weight:600; transition:border-color .2s,box-shadow .2s,background .2s;
       appearance:none;-webkit-appearance:none;-moz-appearance:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M2 3 L11 11 L20 3' fill='none' stroke='%23D4AF37' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    .field select{
+      padding-right:42px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M2 3 L11 11 L20 3' fill='none' stroke='%23B58B20' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat:no-repeat;background-position:right 14px center;background-size:22px 13px;
     }
+    .field input[type="date"]{padding-right:14px}
+    .field-help{display:block;margin-top:8px;color:#4A5562;font-size:.76rem;line-height:1.5;font-weight:500}
+    .card-sub{color:#4A5562;font-size:.82rem;margin:0 0 14px;font-weight:600}
+    .field input::placeholder{color:#74808C}
+    .field input:disabled,.field select:disabled{opacity:.65;cursor:not-allowed}
     .field input:focus,.field select:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 15px var(--gold-glow)}
     .field select option{background:#FFFFFF;color:#0A0F14;font-weight:600}
     .field input[type="range"]{
@@ -213,9 +217,9 @@
     .btn-stack{display:flex;flex-direction:column;gap:12px;margin-top:12px}
     .btn-calc{
       width:100%;
-      background:var(--silver-bg);
-      color:#0A0F14;
-      border:2px solid var(--gold);
+      background:linear-gradient(135deg,#F8E7A0 0%,#D9B443 24%,#F4D46D 52%,#B88918 100%);
+      color:#10151C;
+      border:2px solid #F6D76C;
       min-height:64px;
       padding:16px 20px;
       border-radius:12px;
@@ -225,30 +229,33 @@
       cursor:pointer;
       letter-spacing:1px;
       text-transform:uppercase;
-      box-shadow:0 4px 12px rgba(0,0,0,0.35), 0 0 15px var(--gold-glow);
-      transition:all 0.25s ease;
-      display:flex;align-items:center;justify-content:center;gap:8px;
+      box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 20px rgba(212,175,55,.32),inset 0 1px 0 rgba(255,255,255,.72);
+      transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+      display:flex;align-items:center;justify-content:center;gap:10px;
     }
-    .btn-calc:hover{background:var(--silver-bg-hover);border-color:var(--gold-bright);box-shadow:0 0 22px var(--gold-glow);transform:translateY(-2px)}
+    .btn-calc:hover{filter:saturate(1.08) brightness(1.04);border-color:#FFF0B3;box-shadow:0 12px 28px rgba(0,0,0,.42),0 0 26px rgba(212,175,55,.48);transform:translateY(-2px)}
     .btn-reset{
       width:100%;
-      background:var(--silver-bg);
-      color:#0A0F14;
-      border:2px solid var(--gold);
-      min-height:46px;
-      padding:10px 20px;
+      background:linear-gradient(145deg,#F8FAFC 0%,#E5E9EE 48%,#CDD4DC 100%);
+      color:#8A6815;
+      border:2px solid #D4AF37;
+      min-height:58px;
+      padding:13px 22px;
       border-radius:12px;
       font-family:'Oswald',sans-serif;
       font-weight:800;
-      font-size:0.95rem;
+      font-size:1rem;
       cursor:pointer;
-      letter-spacing:1px;
+      letter-spacing:1.1px;
       text-transform:uppercase;
-      box-shadow:0 3px 8px rgba(0,0,0,0.3);
-      transition:all 0.25s ease;
-      display:flex;align-items:center;justify-content:center;gap:6px;
+      text-shadow:0 1px 0 rgba(255,255,255,.75);
+      box-shadow:0 5px 14px rgba(0,0,0,.28),0 0 12px rgba(212,175,55,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 4px rgba(91,105,120,.12);
+      transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+      display:flex;align-items:center;justify-content:center;gap:8px;
     }
-    .btn-reset:hover{background:var(--silver-bg-hover);border-color:var(--gold-bright);transform:translateY(-2px)}
+    .btn-reset:hover{background:linear-gradient(145deg,#FFFFFF 0%,#F0E7C9 100%);border-color:#F2D36A;color:#75550B;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 18px rgba(212,175,55,.3),inset 0 1px 0 #FFFFFF}
+    .btn-calc:focus-visible,.btn-reset:focus-visible,.mode-tab:focus-visible,.share-btn:focus-visible{outline:3px solid #FFF0A6;outline-offset:3px}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 
     /* RESULTS */
     #resultsWrap{margin-top:20px}
@@ -286,7 +293,9 @@
     .breakdown-table th:first-child,.breakdown-table td:first-child{text-align:left}
     .breakdown-table th{background:#0A0F14;color:var(--gold-bright);text-transform:uppercase;font-size:0.7rem;font-weight:800;letter-spacing:0.3px}
     .breakdown-table tr:last-child td{border-bottom:none}
-    .table-scroll{max-height:340px;overflow-y:auto;border-radius:8px}
+    .table-scroll{max-height:420px;overflow:auto;border-radius:8px}
+    .breakdown-table{min-width:650px}
+    .result-note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:8px;background:rgba(212,175,55,.10);color:#25313D;font-size:.82rem;line-height:1.6}
 
     /* SHARE BAR — premium 4-button grid */
     .share-bar{
@@ -319,17 +328,16 @@
     .note{font-size:0.72rem;color:var(--muted);margin-top:12px;border-top:1px solid rgba(255,255,255,0.05);padding-top:10px}
     #shareCapture{display:none !important;position:absolute !important;left:-9999px !important}
 
-    /* SILVER EDUCATIONAL */
-    .detail-section{
-      margin:30px auto;
-      padding:30px 24px;
-      background:#C8CDD4;
-      background-image:linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      border:2px solid var(--gold);
-      border-radius:16px;
-      box-shadow:0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
-      line-height:1.85;font-size:0.95rem;color:#0A0F14;
+    /* SHARED BRIGHT CONTENT SURFACES — consistent width, colour and alignment */
+    .detail-section,.pakistani-block,.lead-capture,.disclaimer-box{
+      width:100%;max-width:100%;box-sizing:border-box;
+      margin:24px 0;padding:28px 26px;
+      background:linear-gradient(145deg,#FFFFFF 0%,#F3F6F9 56%,#E8EDF2 100%);
+      border:2px solid var(--gold);border-radius:16px;
+      box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.95);
+      color:#0A0F14;
     }
+    .detail-section{line-height:1.85;font-size:0.95rem}
     .detail-section h2{font-family:'Oswald',sans-serif;color:#0A0F14;font-size:1.35rem;margin-bottom:16px;border-bottom:2px solid var(--gold);padding-bottom:10px;font-weight:800}
     .detail-section h3{color:#0A0F14;font-size:1.1rem;margin:22px 0 10px;font-weight:800}
     .detail-section p, .detail-section ul, .detail-section ol{margin-bottom:14px;color:#0A0F14;font-weight:500}
@@ -342,15 +350,8 @@
     .detail-section tr:last-child td{border-bottom:none}
     .detail-section tr:nth-child(even){background:rgba(255,255,255,0.5)}
 
-    /* PAKISTANI BLOCK */
-    .pakistani-block{
-      margin:30px auto;padding:24px 20px;
-      background:#C8CDD4;
-      background-image:linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      border:2px solid var(--gold);border-radius:16px;
-      box-shadow:0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
-      line-height:1.8;font-size:0.95rem;color:#0A0F14;
-    }
+    /* GLOBAL / LOCAL CONTEXT PANEL TYPOGRAPHY */
+    .pakistani-block{line-height:1.8;font-size:0.95rem}
     .pakistani-block h2{color:#0A0F14;font-family:'Oswald',sans-serif;font-size:1.15rem;margin-bottom:12px;font-weight:800}
     .pakistani-block p{color:#0A0F14;font-weight:500;margin-top:10px}
     .pakistani-block strong{color:#0A0F14;font-weight:800}
@@ -361,21 +362,10 @@
     .related-tools-section a{color:#4FC3F7;text-decoration:none;background:rgba(79,195,247,0.1);padding:8px 16px;border-radius:20px;font-size:0.85rem;font-weight:600;display:inline-block;margin:4px 4px 4px 0}
 
     /* DISCLAIMER */
-    .disclaimer-box{
-      margin:20px auto;padding:16px 18px;
-      background:#C8CDD4;background-image:linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      border:2px solid var(--gold);border-radius:12px;
-      font-size:0.85rem;color:#0A0F14;line-height:1.7;font-weight:500;
-    }
+    .disclaimer-box{font-size:0.85rem;line-height:1.7;font-weight:500}
     .disclaimer-box strong{color:#0A0F14;font-weight:800}
 
     /* LEAD CAPTURE */
-    .lead-capture{
-      background:#C8CDD4;background-image:linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      border:2px solid var(--gold);border-radius:16px;
-      padding:28px 24px;margin:30px 0;
-      box-shadow:0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
-    }
     .lead-capture h3{font-family:'Oswald',sans-serif;color:#0A0F14;font-size:1.2rem;margin-bottom:12px;letter-spacing:0.5px;font-weight:800}
     .lead-capture p{color:#0A0F14;margin-bottom:18px;font-size:0.9rem;font-weight:500}
     .lead-capture form{display:flex;flex-direction:column;gap:12px}
@@ -389,14 +379,23 @@
     .whatsapp-float{position:fixed;bottom:20px;right:20px;z-index:999;width:48px;height:48px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.4);text-decoration:none;color:#fff;font-size:1.3rem}
 
     @media(max-width:600px){
+      .container{padding-left:12px;padding-right:12px}
+      .card{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;padding:19px 16px;border-radius:14px}
+      .btn-stack{margin-left:-12px;margin-right:-12px}
+      .result-hero{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px}
       .row2,.row3{grid-template-columns:1fr}
       .result-grid{grid-template-columns:1fr 1fr}
       .mode-tabs{grid-template-columns:1fr 1fr 1fr}
       .share-bar{grid-template-columns:1fr 1fr}
       h1{font-size:1.4rem}
-      .detail-section, .pakistani-block, .lead-capture{
-        margin-left:-6px !important;margin-right:-6px !important;padding:20px 16px !important;
-      }
+      .detail-section,.pakistani-block,.lead-capture,.disclaimer-box{width:100%;max-width:100%;margin:18px 0;padding:22px 17px}
+      .btn-calc{min-height:68px;font-size:1.12rem}
+      .btn-reset{min-height:54px;font-size:.95rem}
+      .result-hero{padding:22px 14px}
+      .result-hero .val{font-size:2rem}
+      .breakdown-table{font-size:.72rem}
+      .breakdown-table th,.breakdown-table td{padding:8px 6px}
+      .table-scroll{max-height:420px}
       .detail-section h2{font-size:1.15rem}
     }
   
@@ -406,7 +405,14 @@
       .nav-links { gap:10px; }
       .nav-links a { font-size:0.78rem; }
     }
-  </style>
+  
+    .formula-panel{margin:14px 0;padding:16px;background:linear-gradient(135deg,#FFF9E8,#F5E8C4);border:1px solid #D4AF37;border-radius:10px;text-align:center;color:#17212B;font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+    .guide-closing{margin-top:22px!important;padding:16px 18px;background:linear-gradient(135deg,#FFF9E8,#F2E5BF);border-left:4px solid #C49A2C;border-radius:8px;font-weight:700!important}
+    .mode-tab{font-family:'Oswald',sans-serif;line-height:1.35}
+    .mode-tab:active,.btn-calc:active,.btn-reset:active{transform:translateY(1px)}
+    .field input:focus-visible,.field select:focus-visible{outline:3px solid rgba(212,175,55,.35);outline-offset:2px}
+    [hidden]{display:none!important}
+</style>
 <link rel="stylesheet" href="global-fixes.css">
 </head>
 <body>
@@ -429,7 +435,7 @@
 
 <div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
 
-    <h1><span>ColdMatrix</span> Loan &amp; EMI Calculator</h1>
+    <h1><span>ColdMatrix</span> Global Loan &amp; EMI Calculator</h1>
 <!-- ========================================== -->
 <!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
 <!-- ========================================== -->
@@ -465,7 +471,7 @@ h2 { margin-bottom: 24px !important; }
 h3 { margin-bottom: 16px !important; }
 </style>
 
-    <p class="subtitle">Calculate EMI three ways: from a loan amount, from your monthly budget, or from your salary &amp; income ratio.</p>
+    <p class="subtitle">Estimate monthly repayments, borrowing capacity and affordability with global currency display, repayment schedules and prepayment scenarios.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share Loan &amp; EMI Calculator</div>
@@ -480,42 +486,72 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>How Do You Want To Calculate?</h2>
       <div class="mode-tabs">
-        <div class="mode-tab active" id="tabLoan" onclick="setMode('loan')"><i class="fa-solid fa-sack-dollar"></i>By Loan Amount</div>
-        <div class="mode-tab" id="tabBudget" onclick="setMode('budget')"><i class="fa-solid fa-wallet"></i>By EMI Budget</div>
-        <div class="mode-tab" id="tabSalary" onclick="setMode('salary')"><i class="fa-solid fa-scale-balanced"></i>By Salary Ratio</div>
+        <button type="button" class="mode-tab active" id="tabLoan" onclick="setMode('loan')" aria-pressed="true"><i class="fa-solid fa-sack-dollar"></i>By Loan Amount</button>
+        <button type="button" class="mode-tab" id="tabBudget" onclick="setMode('budget')" aria-pressed="false"><i class="fa-solid fa-wallet"></i>By EMI Budget</button>
+        <button type="button" class="mode-tab" id="tabSalary" onclick="setMode('salary')" aria-pressed="false"><i class="fa-solid fa-scale-balanced"></i>By Salary Ratio</button>
       </div>
       <div class="row2" style="margin-top:14px">
         <div class="field">
-          <label>Currency</label>
+          <label for="currency">Display Currency</label>
           <select id="currency">
-            <option value="PKR" selected>🇵🇰 PKR</option>
-            <option value="USD">🇺🇸 USD</option>
-            <option value="EUR">🇪🇺 EUR</option>
-            <option value="GBP">🇬🇧 GBP</option>
-            <option value="AED">🇦🇪 AED</option>
-            <option value="SAR">🇸🇦 SAR</option>
-            <option value="INR">🇮🇳 INR</option>
-            <option value="BDT">🇧🇩 BDT</option>
-            <option value="CNY">🇨🇳 CNY</option>
-            <option value="AUD">🇦🇺 AUD</option>
-            <option value="CAD">🇨🇦 CAD</option>
-            <option value="CHF">🇨🇭 CHF</option>
-            <option value="SGD">🇸🇬 SGD</option>
-            <option value="MYR">🇲🇾 MYR</option>
-            <option value="TRY">🇹🇷 TRY</option>
-            <option value="ZAR">🇿🇦 ZAR</option>
-            <option value="NGN">🇳?? NGN</option>
-            <option value="EGP">🇪🇬 EGP</option>
-            <option value="QAR">🇶🇦 QAR</option>
-            <option value="KWD">🇰🇼 KWD</option>
+            <option value="PKR" selected>🇵🇰 Pakistani Rupee (PKR)</option>
+            <option value="USD">🇺🇸 US Dollar (USD)</option>
+            <option value="EUR">🇪🇺 Euro (EUR)</option>
+            <option value="GBP">🇬🇧 British Pound (GBP)</option>
+            <option value="AED">🇦🇪 UAE Dirham (AED)</option>
+            <option value="SAR">🇸🇦 Saudi Riyal (SAR)</option>
+            <option value="INR">🇮🇳 Indian Rupee (INR)</option>
+            <option value="BDT">🇧🇩 Bangladeshi Taka (BDT)</option>
+            <option value="CNY">🇨🇳 Chinese Yuan (CNY)</option>
+            <option value="AUD">🇦🇺 Australian Dollar (AUD)</option>
+            <option value="CAD">🇨🇦 Canadian Dollar (CAD)</option>
+            <option value="CHF">🇨🇭 Swiss Franc (CHF)</option>
+            <option value="SGD">🇸🇬 Singapore Dollar (SGD)</option>
+            <option value="MYR">🇲🇾 Malaysian Ringgit (MYR)</option>
+            <option value="TRY">🇹🇷 Turkish Lira (TRY)</option>
+            <option value="ZAR">🇿🇦 South African Rand (ZAR)</option>
+            <option value="NGN">🇳🇬 Nigerian Naira (NGN)</option>
+            <option value="EGP">🇪🇬 Egyptian Pound (EGP)</option>
+            <option value="QAR">🇶🇦 Qatari Riyal (QAR)</option>
+            <option value="KWD">🇰🇼 Kuwaiti Dinar (KWD)</option>
+            <option value="JPY">🇯🇵 Japanese Yen (JPY)</option>
+            <option value="NZD">🇳🇿 New Zealand Dollar (NZD)</option>
+            <option value="HKD">🇭🇰 Hong Kong Dollar (HKD)</option>
+            <option value="SEK">🇸🇪 Swedish Krona (SEK)</option>
+            <option value="NOK">🇳🇴 Norwegian Krone (NOK)</option>
+            <option value="DKK">🇩🇰 Danish Krone (DKK)</option>
+            <option value="PLN">🇵🇱 Polish Zloty (PLN)</option>
+            <option value="THB">🇹🇭 Thai Baht (THB)</option>
+            <option value="IDR">🇮🇩 Indonesian Rupiah (IDR)</option>
+            <option value="PHP">🇵🇭 Philippine Peso (PHP)</option>
+            <option value="VND">🇻🇳 Vietnamese Dong (VND)</option>
+            <option value="KRW">🇰🇷 South Korean Won (KRW)</option>
+            <option value="MXN">🇲🇽 Mexican Peso (MXN)</option>
+            <option value="BRL">🇧🇷 Brazilian Real (BRL)</option>
+            <option value="KES">🇰🇪 Kenyan Shilling (KES)</option>
+            <option value="GHS">🇬🇭 Ghanaian Cedi (GHS)</option>
+            <option value="NPR">🇳🇵 Nepalese Rupee (NPR)</option>
+            <option value="LKR">🇱🇰 Sri Lankan Rupee (LKR)</option>
+            <option value="OMR">🇴🇲 Omani Rial (OMR)</option>
+            <option value="BHD">🇧🇭 Bahraini Dinar (BHD)</option>
+            <option value="JOD">🇯🇴 Jordanian Dinar (JOD)</option>
+            <option value="ILS">🇮🇱 Israeli New Shekel (ILS)</option>
+            <option value="CZK">🇨🇿 Czech Koruna (CZK)</option>
+            <option value="HUF">🇭🇺 Hungarian Forint (HUF)</option>
+            <option value="RON">🇷🇴 Romanian Leu (RON)</option>
+            <option value="ARS">🇦🇷 Argentine Peso (ARS)</option>
+            <option value="CLP">🇨🇱 Chilean Peso (CLP)</option>
+            <option value="COP">🇨🇴 Colombian Peso (COP)</option>
           </select>
+          <small class="field-help">Currency changes the display only. It does not convert the loan amount or exchange rates.</small>
         </div>
         <div class="field">
-          <label>Interest Method</label>
+          <label for="interestType">Interest Method</label>
           <select id="interestType">
             <option value="reducing" selected>Reducing Balance</option>
             <option value="flat">Flat Rate</option>
           </select>
+          <small class="field-help">Reducing balance calculates interest on the remaining principal. Flat rate calculates interest on the original principal.</small>
         </div>
       </div>
     </div>
@@ -523,34 +559,34 @@ h3 { margin-bottom: 16px !important; }
     <div class="card" id="cardLoanMode">
       <h2>Loan Details</h2>
       <div class="field">
-        <label>Loan Amount</label>
-        <input type="number" id="loanAmount" value="3000000" step="any">
+        <label for="loanAmount">Loan Amount</label>
+        <input type="number" id="loanAmount" value="3000000" min="0" step="any" inputmode="decimal">
       </div>
     </div>
 
-    <div class="card" id="cardBudgetMode" style="display:none">
+    <div class="card" id="cardBudgetMode" hidden>
       <h2>Your Monthly Budget</h2>
       <div class="field">
-        <label>Maximum EMI You Can Pay</label>
-        <input type="number" id="emiBudget" value="50000" step="any">
+        <label for="emiBudget">Maximum Monthly EMI Budget</label>
+        <input type="number" id="emiBudget" value="50000" min="0" step="any" inputmode="decimal">
       </div>
     </div>
 
-    <div class="card" id="cardSalaryMode" style="display:none">
+    <div class="card" id="cardSalaryMode" hidden>
       <h2>Salary &amp; Affordability</h2>
       <div class="row2">
         <div class="field">
-          <label>Monthly Salary</label>
-          <input type="number" id="monthlySalary" value="150000" step="any">
+          <label for="monthlySalary">Gross Monthly Income</label>
+          <input type="number" id="monthlySalary" value="150000" min="0" step="any" inputmode="decimal">
         </div>
         <div class="field">
-          <label>Existing Debt</label>
-          <input type="number" id="existingDebt" value="0" step="any">
+          <label for="existingDebt">Existing Monthly Debt Payments</label>
+          <input type="number" id="existingDebt" value="0" min="0" step="any" inputmode="decimal">
         </div>
       </div>
       <div class="field">
-        <label>DTI Ratio: <span id="ratioDisplay">35</span>%</label>
-        <input type="range" id="dtiRatio" min="10" max="60" value="35" oninput="document.getElementById('ratioDisplay').textContent=this.value">
+        <label for="dtiRatio">Target Debt-to-Income Ratio: <span id="ratioDisplay">35</span>%</label>
+        <input type="range" id="dtiRatio" min="1" max="100" value="35" oninput="document.getElementById('ratioDisplay').textContent=this.value">
       </div>
     </div>
 
@@ -558,26 +594,52 @@ h3 { margin-bottom: 16px !important; }
       <h2>Interest Rate &amp; Tenure</h2>
       <div class="row3">
         <div class="field">
-          <label>Annual Rate (%)</label>
-          <input type="number" id="interestRate" value="14" step="any">
+          <label for="interestRate">Annual Interest Rate (%)</label>
+          <input type="number" id="interestRate" value="14" min="0" max="1000" step="0.01" inputmode="decimal">
         </div>
         <div class="field">
-          <label>Years</label>
-          <input type="number" id="tenureYears" value="5" step="1">
+          <label for="tenureYears">Years</label>
+          <input type="number" id="tenureYears" value="5" min="0" max="50" step="1" inputmode="numeric">
         </div>
         <div class="field">
-          <label>Extra Months</label>
-          <input type="number" id="tenureMonths" value="0" step="1" max="11">
+          <label for="tenureMonths">Additional Months</label>
+          <input type="number" id="tenureMonths" value="0" min="0" max="11" step="1" inputmode="numeric">
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>Prepayment (Optional)</h2>
-      <div class="field">
-        <label>Extra Monthly Payment</label>
-        <input type="number" id="extraPayment" value="0" step="any">
+      <h2>Payment Timing & Schedule</h2>
+      <p class="card-sub">Choose the date of your first instalment and how much detail to show in the repayment schedule.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="firstPaymentDate">First Payment Date</label>
+          <input type="date" id="firstPaymentDate">
+        </div>
+        <div class="field">
+          <label for="scheduleView">Amortization Detail</label>
+          <select id="scheduleView" class="plain-select">
+            <option value="annual" selected>Annual Summary</option>
+            <option value="monthly">Monthly Detail</option>
+          </select>
+        </div>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Prepayment & Other Costs</h2>
+      <p class="card-sub">Optional amounts are estimates. Confirm fees and early-settlement rules with your lender.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="extraPayment">Extra Monthly Principal Payment</label>
+          <input type="number" id="extraPayment" value="0" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="monthlyCharges">Monthly Insurance / Charges</label>
+          <input type="number" id="monthlyCharges" value="0" min="0" step="any" inputmode="decimal">
+        </div>
+      </div>
+      <p class="field-help" id="prepaymentHelp">Extra payments are modelled as additional principal payments after each scheduled instalment. Flat-rate early-settlement rebates vary by lender and are not estimated.</p>
     </div>
 
     <div class="btn-stack">
@@ -585,7 +647,7 @@ h3 { margin-bottom: 16px !important; }
       <button class="btn-reset" onclick="resetAll()">↺ Reset All</button>
     </div>
 
-    <div id="resultsWrap" style="display:none">
+    <div id="resultsWrap" style="display:none" role="region" aria-label="Loan calculation results" aria-live="polite">
       <div class="result-hero">
         <div class="lbl" id="heroLabel1">Monthly EMI</div>
         <div class="val" id="heroVal1">—</div>
@@ -596,22 +658,26 @@ h3 { margin-bottom: 16px !important; }
         <h2>Loan Summary</h2>
         <div class="stackbar" id="stackbar"></div>
         <div class="result-grid">
-          <div class="result-item"><div class="val" id="resPrincipal">—</div><div class="lbl">Principal</div></div>
+          <div class="result-item"><div class="val" id="resPrincipal">—</div><div class="lbl">Loan Principal</div></div>
           <div class="result-item"><div class="val" id="resTotalInterest">—</div><div class="lbl">Total Interest</div></div>
-          <div class="result-item"><div class="val" id="resTotalPayment">—</div><div class="lbl">Total Payment</div></div>
-          <div class="result-item"><div class="val" id="resTenure">—</div><div class="lbl">Tenure</div></div>
+          <div class="result-item"><div class="val" id="resTotalPayment">—</div><div class="lbl">Total Loan Repayment</div></div>
+          <div class="result-item"><div class="val" id="resTenure">—</div><div class="lbl">Original Tenure</div></div>
+          <div class="result-item"><div class="val" id="resMonthlyCharges">—</div><div class="lbl">Monthly Charges</div></div>
+          <div class="result-item"><div class="val" id="resMonthlyOutflow">—</div><div class="lbl">Estimated Monthly Outflow</div></div>
         </div>
+        <p class="result-note" id="resultNote" aria-live="polite"></p>
       </div>
 
       <div class="card">
         <h2>Amortization Schedule</h2>
+        <p class="card-sub" id="scheduleCaption">Annual principal, interest and closing balance.</p>
         <div class="table-scroll">
           <table class="breakdown-table" id="amortTable"></table>
         </div>
       </div>
     </div>
 
-    <div class="share-bar" id="shareBarWrap" style="display:none">
+    <div class="share-bar" id="shareBarWrap" style="display:none" aria-label="Export and share loan report">
       <span>📋 Share your loan report:</span>
       <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
       <button class="share-btn share-pdf" onclick="downloadResult('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
@@ -624,61 +690,105 @@ h3 { margin-bottom: 16px !important; }
     <!-- EDUCATIONAL CONTENT — SILVER -->
     <!-- ============================================ -->
     <div class="detail-section">
-      <h2>📚 The Complete Loan &amp; EMI Guide</h2>
+      <h2>📘 The Global Loan &amp; EMI Planning Guide</h2>
+      <p>A loan payment is more than a monthly figure. Before borrowing, compare the principal, interest method, repayment period, lender fees, insurance, affordability and early-settlement rules. This guide explains the estimates produced by this calculator and the assumptions you should confirm with your lender.</p>
 
-      <p>Understanding how EMI works is crucial before taking any loan. This guide explains the formulas, the difference between reducing balance and flat rate interest, how DTI ratio affects affordability, and how prepayment can save you money.</p>
+      <h3>1. What Is EMI?</h3>
+      <p>EMI means Equated Monthly Instalment. It is the scheduled monthly payment used to repay a loan over an agreed term. For a standard reducing-balance loan, each instalment contains interest on the outstanding balance and a principal repayment. The interest portion normally falls as the balance is repaid.</p>
 
-      <h3>1. What Is EMI and How Is It Calculated?</h3>
-      <p>EMI stands for Equated Monthly Installment. It is the fixed amount you pay each month to repay a loan over a specific period. The formula for reducing balance EMI is:</p>
-      <p style="text-align:center;font-weight:800;background:rgba(0,0,0,0.05);padding:12px;border-radius:8px;">
-        EMI = P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1]
-      </p>
-      <p>Where <strong>P</strong> = Loan principal, <strong>r</strong> = monthly interest rate (annual ÷ 12 ÷ 100), and <strong>n</strong> = total number of months.</p>
-      <p><strong>Example:</strong> PKR 3,000,000 loan at 14% annual interest for 5 years (60 months) results in an EMI of approximately PKR 70,800.</p>
+      <h3>2. Reducing-Balance EMI Formula</h3>
+      <p>The calculator uses the standard monthly reducing-balance formula:</p>
+      <p class="formula-panel">EMI = P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1]</p>
+      <ul>
+        <li><strong>P:</strong> amount borrowed (principal).</li>
+        <li><strong>r:</strong> monthly interest rate, calculated as the annual percentage rate ÷ 12 ÷ 100.</li>
+        <li><strong>n:</strong> total number of monthly instalments.</li>
+      </ul>
+      <p>When the interest rate is zero, the payment is simply the principal divided by the number of months. The final instalment may differ slightly because lenders and calculators round currency amounts at different stages.</p>
 
-      <h3>2. Reducing Balance vs Flat Rate Interest</h3>
-      <p><strong>Reducing Balance Method:</strong> Interest is calculated only on the outstanding principal. As you repay, the principal reduces, so the interest portion decreases each month. This is the standard method for home, car, and personal loans.</p>
-      <p><strong>Flat Rate Method:</strong> Interest is calculated on the full original principal for the entire tenure, regardless of repayments. This results in higher total interest compared to reducing balance for the same stated rate. Flat rate is often used for vehicle loans and some personal loans, but the effective interest rate is higher.</p>
+      <h3>3. Reducing Balance vs Flat Rate</h3>
+      <p><strong>Reducing balance:</strong> interest is calculated each period on the remaining principal. As the balance declines, the interest charged normally declines too.</p>
+      <p><strong>Flat rate:</strong> interest is calculated on the original principal for the agreed term. The monthly instalment is the principal divided across the term plus the fixed monthly share of the flat-rate interest. A flat rate and a reducing-balance rate are not directly comparable at the same stated percentage; the effective borrowing cost of a flat-rate loan is generally higher.</p>
+      <p>Actual products may use daily interest, different compounding conventions, variable rates, payment holidays or lender-specific rounding. This calculator models monthly instalments and does not reproduce every lender contract.</p>
 
-      <h3>3. Understanding DTI (Debt-to-Income) Ratio</h3>
-      <p>DTI ratio measures the percentage of your monthly income that goes toward debt payments. Lenders use it to assess whether you can afford a new loan. A common guideline is to keep total debt payments below 35–40% of gross monthly income.</p>
-      <p><strong>Formula:</strong> DTI = (Total Monthly Debt Payments ÷ Gross Monthly Income) × 100</p>
-      <p><strong>Example:</strong> If your salary is PKR 150,000 and you have existing debt of PKR 20,000, a 35% DTI allows maximum new EMI of 150,000 × 0.35 − 20,000 = PKR 32,500.</p>
+      <h3>4. Three Ways to Calculate</h3>
+      <ul>
+        <li><strong>By Loan Amount:</strong> enter the principal to estimate the monthly instalment and repayment schedule.</li>
+        <li><strong>By EMI Budget:</strong> enter the maximum monthly loan instalment you want to pay to estimate the principal that fits the selected rate and term.</li>
+        <li><strong>By Salary Ratio:</strong> enter gross monthly income, existing monthly debt and a target debt-to-income ratio. The remaining allowance estimates the new loan instalment and principal.</li>
+      </ul>
 
-      <h3>4. How Prepayment Saves Money</h3>
-      <p>Making extra payments or a lump-sum prepayment reduces the outstanding principal faster. This lowers the interest you pay over the remaining tenure. Even small monthly extra payments can shorten your loan by several months and save significant interest.</p>
-      <p><strong>Example:</strong> On a PKR 3,000,000 loan at 14% for 5 years, an extra PKR 5,000 per month can reduce tenure by about 6 months and save around PKR 150,000 in interest.</p>
+      <h3>5. Understanding Debt-to-Income (DTI)</h3>
+      <p>DTI compares monthly debt obligations with gross monthly income. In this tool, the selected percentage sets a target allowance: gross monthly income × target DTI, less the existing monthly debt entered. The remainder is treated as the available instalment for the new loan.</p>
+      <p>There is no universal DTI limit for every country, lender or product. Lenders may assess net income, household expenses, credit history, dependants, other commitments and local affordability rules. Treat the slider as a planning assumption, not an approval threshold.</p>
 
-      <h3>5. Common Loan Types Worldwide</h3>
-      <table>
-        <tr><th>Loan Type</th><th>Typical Tenure</th><th>Typical Rate Range</th></tr>
-        <tr><td>Home / Mortgage</td><td>15–30 years</td><td>4–15%</td></tr>
-        <tr><td>Car / Auto</td><td>3–7 years</td><td>6–18%</td></tr>
-        <tr><td>Personal</td><td>1–5 years</td><td>10–25%</td></tr>
-        <tr><td>Business</td><td>3–10 years</td><td>8–20%</td></tr>
-        <tr><td>Student</td><td>5–15 years</td><td>4–12%</td></tr>
-      </table>
+      <h3>6. Extra Monthly Principal Payments</h3>
+      <p>For reducing-balance loans, the calculator models the extra amount as principal paid after the regular instalment. It estimates the shorter payoff period and interest difference against the standard schedule, assuming the interest rate remains unchanged and there is no prepayment penalty.</p>
+      <p>For flat-rate loans, early-settlement rebates and prepayment charges depend on the lender and contract. The calculator therefore does not invent a flat-rate interest saving. Ask the lender for an official settlement quotation before making an early payment.</p>
 
-      <h3>6. Frequently Asked Questions</h3>
-      <p><strong>Q: What is the difference between EMI and principal?</strong><br>A: EMI includes both principal and interest. Principal is the amount you borrowed; interest is the cost of borrowing.</p>
-      <p><strong>Q: Can I change my EMI amount?</strong><br>A: Usually, you can make prepayments or refinance. Some lenders allow you to increase EMI to shorten tenure.</p>
-      <p><strong>Q: Is a lower EMI always better?</strong><br>A: A lower EMI means a longer tenure, which increases total interest. Choose the shortest tenure you can comfortably afford.</p>
-      <p><strong>Q: Does this calculator work for any currency?</strong><br>A: Yes — 20+ currencies supported including PKR, USD, EUR, GBP, AED, SAR, INR, and more.</p>
-      <p><strong>Q: Are the results accurate?</strong><br>A: Yes — they use the standard EMI formulas used by banks worldwide.</p>
-      <p><strong>Q: Is my data private?</strong><br>A: Yes — all calculations run in your browser. Nothing is uploaded.</p>
+      <h3>7. Monthly Insurance and Other Charges</h3>
+      <p>Some loans include monthly insurance, account fees, service charges or other recurring costs outside the principal-and-interest instalment. Enter an estimate in Monthly Insurance / Charges to see an indicative monthly cash outflow. These charges are shown separately; they are not treated as loan principal or included in the amortization interest calculation.</p>
+      <p>One-time arrangement fees, taxes, legal costs, valuation fees, broker charges and mandatory insurance may also affect the total cost of borrowing. They are not automatically included unless represented by the recurring monthly charge field.</p>
 
-      <p style="margin-top:18px;font-weight:800;color:#0A0F14;">✅ This guide, combined with our free calculator, gives you a complete understanding of loan EMIs and financial planning — anywhere in the world.</p>
+      <h3>8. Reading the Amortization Schedule</h3>
+      <p>The annual summary groups instalments by year. Monthly detail shows each payment date, payment amount, principal portion, interest portion and remaining balance. The first payment date is a planning date; real lenders may use different due dates, day-count rules or first-period interest adjustments.</p>
+
+      <h3>9. Currency and International Use</h3>
+      <p>You can display results in a wide selection of currencies. Selecting a currency changes the labels and number formatting only. It does <strong>not</strong> convert the amount using a foreign-exchange rate. Enter the loan amount in the currency selected, and confirm the currency and minor-unit rounding used by the lender.</p>
+
+      <h3>10. Comparing Loan Offers</h3>
+      <p>When comparing offers, use the same principal, term, payment frequency and interest basis. Compare the total amount repayable, effective annual cost or APR where available, required fees, insurance, variable-rate conditions, prepayment rules and any final balloon payment. A lower monthly instalment can cost more overall if it extends the term.</p>
+
+      <h3>11. Example: What Changes the Payment?</h3>
+      <p>A larger principal or higher interest rate generally increases the monthly instalment. A longer term generally reduces the scheduled instalment but increases the total interest paid on a typical interest-bearing loan. A shorter term generally increases the monthly payment while reducing the time over which interest accrues.</p>
+
+      <h3>12. Nominal Interest Rate, Effective Rate and APR</h3>
+      <p>The advertised annual interest rate does not always show the full cost of borrowing. A nominal rate is the stated rate before considering how interest is compounded. An effective annual rate reflects the effect of compounding over a year. An Annual Percentage Rate (APR), where defined by local law, may also include certain mandatory fees and charges. The exact APR calculation and disclosure rules differ by country and product.</p>
+      <p>When comparing lenders, do not compare a flat rate directly with a reducing-balance rate simply because the percentages look similar. Ask each lender for its effective annual cost or legally required APR, the total amount repayable and a written payment schedule. This calculator's monthly model is an estimate, not an official APR engine.</p>
+
+      <h3>13. Fixed, Variable and Promotional Interest Rates</h3>
+      <p>A fixed rate generally remains unchanged for the agreed fixed period. A variable or floating rate can move when a reference rate, lender benchmark or contract condition changes. Some products begin with a promotional rate that later resets. A payment calculated using today's variable rate is only a snapshot; it cannot guarantee the instalment that will apply after a future rate change.</p>
+      <p>For a variable-rate offer, ask how often the rate can change, which benchmark is used, whether a margin or floor applies, whether payments or the loan term adjust, and whether a cap limits increases. Consider testing a higher rate in the calculator to understand whether the payment would remain affordable.</p>
+
+      <h3>14. Fees, Taxes and the Total Cost of Borrowing</h3>
+      <p>The scheduled principal-and-interest instalment is only one part of the cost. Depending on the country and loan, there may be application or arrangement fees, valuation and legal costs, taxes, broker charges, account fees, mandatory insurance, late-payment charges or early-settlement fees. Some are paid upfront; others recur or are added to the amount financed.</p>
+      <p>List each charge and identify whether it is paid upfront, financed into the principal, or collected monthly. Avoid counting the same charge twice. The monthly insurance and charges field in this calculator is intended for recurring amounts only; it does not automatically add one-time fees to the principal or calculate a statutory APR. Use the lender's formal cost disclosure for the complete comparison.</p>
+
+      <h3>15. Balloon Payments, Residual Values and Secured Loans</h3>
+      <p>Some vehicle, equipment and business loans have a balloon or residual payment due at the end. This is a larger final amount that is not fully repaid through the regular instalments. A low monthly payment can therefore hide a substantial final obligation. Confirm the balloon amount, its due date and whether refinancing or a sale is assumed.</p>
+      <p>This calculator's standard amortization model assumes the balance is repaid through the scheduled instalments; it does not model every balloon, residual-value, lease or secured-credit structure. If your offer includes a final lump sum, do not treat the displayed standard schedule as the lender's contractual schedule. Obtain and review the lender's full repayment illustration.</p>
+
+      <h3>16. Affordability Stress Testing and Responsible Borrowing</h3>
+      <p>Affordability is more than passing a debt-to-income calculation. Before committing, allow for essential living costs, housing, utilities, transport, dependants, savings, emergency expenses and changes in income. A payment that fits today's budget may become difficult if rates rise, work hours fall, exchange rates change or an unexpected expense occurs.</p>
+      <p>Try several scenarios: a higher interest rate, a lower monthly income, a larger recurring charge and a shorter or longer term. Check both the monthly cash outflow and the total amount repayable. Borrow only after considering a realistic emergency buffer, and avoid treating the calculator's salary-ratio result as a lender approval or a recommendation to borrow the maximum amount.</p>
+
+      <h3>17. Payment Frequency, First Due Date and Rounding</h3>
+      <p>This tool models regular monthly instalments. Some lenders collect weekly, fortnightly, biweekly or quarterly payments, use daily interest, or calculate a different amount for the first partial period. Payment frequency can affect the timing of interest and the total cost, so a monthly estimate may not match a non-monthly contract.</p>
+      <p>Confirm the first due date, payment frequency, day-count convention, rounding method and treatment of the final instalment with the lender. The schedule generated here is a planning illustration based on monthly periods and the assumptions entered.</p>
+
+      <h3>18. Frequently Asked Questions</h3>
+      <p><strong>Does choosing a currency convert my money?</strong><br>No. It changes the display currency only. The entered amount is interpreted in the currency you select.</p>
+      <p><strong>Does the calculator guarantee loan approval?</strong><br>No. It provides mathematical estimates. Lenders apply their own credit, income, collateral and regulatory checks.</p>
+      <p><strong>Why can my bank's EMI differ?</strong><br>Your lender may use daily interest, a different compounding or day-count basis, fees, insurance, rounding, a variable rate or a different first-payment period.</p>
+      <p><strong>Are extra-payment savings guaranteed?</strong><br>No. Reducing-balance savings are estimates based on the assumptions shown. Penalties, rate changes and lender allocation rules can change the outcome. Flat-rate rebates are not estimated.</p>
+      <p><strong>Does the tool send my financial inputs to a server?</strong><br>The calculations run in your browser. Sharing or exporting a report is an action you initiate. Standard website analytics, hosting and third-party services may have their own privacy policies.</p>
+
+      <p><strong>What is APR, and is it the same as the interest rate?</strong><br>A: No. APR may include certain fees as well as interest, depending on local rules. Ask the lender how it is calculated and what costs are included.</p>
+      <p><strong>Can this calculator model a variable rate or a balloon payment?</strong><br>A: It can show a scenario using a rate you enter, but it does not forecast future rate changes or reproduce a contractual balloon or residual-value schedule.</p>
+      <p><strong>Does it include all taxes and lender fees?</strong><br>A: No. Enter recurring monthly charges separately. One-time fees and local taxes must be checked against the lender's formal disclosure.</p>
+      <p><strong>Can I use the result for a weekly or biweekly loan?</strong><br>A: Use it as a monthly estimate only. Different payment frequencies and daily-interest methods can produce different results.</p>
+      <p><strong>Should I borrow the maximum amount shown?</strong><br>A: Not automatically. Stress-test your budget and leave room for essential expenses, savings and unexpected changes.</p>
+      <p class="guide-closing">Use the results to understand scenarios and prepare better questions. Before signing, obtain a written repayment schedule and complete cost disclosure from the lender in your country.</p>
     </div>
 
     <!-- ============================================ -->
     <!-- PAKISTANI / GLOBAL BLOCK -->
     <!-- ============================================ -->
     <div class="pakistani-block">
-      <h2>🌐 ColdMatrix Advanced Solutions — Financial Tools for a Global Community</h2>
-      <p>Our Loan &amp; EMI Calculator is used daily by home buyers, car buyers, students, and business owners across the <strong>United States, Canada, United Kingdom, Europe, Middle East, South Asia, and Australia</strong>. The universal EMI formula works with any currency and any loan type.</p>
-      <p>Beyond digital tools, <strong>ColdMatrix Advanced Solutions</strong> delivers engineering and construction projects from its base in Karachi, Pakistan — serving clients worldwide with <strong>PEB warehouses, cold storage facilities, sandwich panel buildings, and turnkey industrial construction</strong>. If you're financing a construction project, we can help with the engineering side.</p>
-      <p>Need a custom finance tool, business plan calculator, or project quote? Our team responds within 24 hours.</p>
-      <p style="margin-top:14px;font-weight:800;">📞 Call / WhatsApp: +92 333 3228470 &nbsp;|&nbsp; 📧 contact@coldmatrixtools.com</p>
+      <h2>🌍 ColdMatrix Tools — Practical Digital Tools for Worldwide Use</h2>
+      <p>ColdMatrix Loan &amp; EMI Calculator is designed for users comparing borrowing scenarios across markets. It supports multiple display currencies, common monthly repayment methods, affordability planning and repayment schedules. Currency selection is for display and does not provide live foreign-exchange conversion.</p>
+      <p>Loan products, consumer-credit rules, taxes, disclosures and lender affordability standards differ by country. Always use the rate and fee information supplied by the lender in your own market and verify the complete repayment terms before accepting an offer.</p>
+      <p>ColdMatrix Tools is developed by <strong>Cold Matrix Advanced Solutions</strong>. Explore the related calculators below for additional planning and comparison tasks.</p>
     </div>
 
     <!-- ============================================ -->
@@ -731,7 +841,10 @@ h3 { margin-bottom: 16px !important; }
         <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Tenure</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvTenure"></td></tr>
         <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Monthly EMI</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:800;color:#D4AF37;font-size:1.1rem;" id="pvEMI"></td></tr>
         <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Interest</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#C62828;" id="pvInterest"></td></tr>
-        <tr><td style="padding:8px 0;">Total Payment</td><td style="padding:8px 0;text-align:right;font-weight:800;" id="pvTotal"></td></tr>
+        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Total Loan Repayment</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:800;" id="pvTotal"></td></tr>
+        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Extra Monthly Principal</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvExtra"></td></tr>
+        <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Monthly Charges</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvCharges"></td></tr>
+        <tr><td style="padding:8px 0;">Estimated Monthly Outflow</td><td style="padding:8px 0;text-align:right;font-weight:800;" id="pvOutflow"></td></tr>
       </table>
       <div style="font-size:0.7rem;color:#888;margin-top:14px;border-top:1px solid #eee;padding-top:10px;">🙏 Thank you for using ColdMatrix Tools<br>📧 contact@coldmatrixtools.com &nbsp;|&nbsp; 💬 +92 333 3228470</div>
     </div>
@@ -776,220 +889,416 @@ h3 { margin-bottom: 16px !important; }
 </footer>
 
 <script>
-  const CUR_SYMBOL = {PKR:'PKR',USD:'USD',EUR:'EUR',GBP:'GBP',AED:'AED',SAR:'SAR',INR:'INR',BDT:'BDT',CNY:'CNY',AUD:'AUD',CAD:'CAD',CHF:'CHF',SGD:'SGD',MYR:'MYR',TRY:'TRY',ZAR:'ZAR',NGN:'NGN',EGP:'EGP',QAR:'QAR',KWD:'KWD'};
+  const CURRENCIES = ["PKR", "USD", "EUR", "GBP", "AED", "SAR", "INR", "BDT", "CNY", "AUD", "CAD", "CHF", "SGD", "MYR", "TRY", "ZAR", "NGN", "EGP", "QAR", "KWD", "JPY", "NZD", "HKD", "SEK", "NOK", "DKK", "PLN", "THB", "IDR", "PHP", "VND", "KRW", "MXN", "BRL", "KES", "GHS", "NPR", "LKR", "OMR", "BHD", "JOD", "ILS", "CZK", "HUF", "RON", "ARS", "CLP", "COP"];
   let currentMode = 'loan';
   let lastCalc = null;
 
-  function fmt(n){ return Math.round(n).toLocaleString(); }
-  function money(n){ return CUR_SYMBOL[document.getElementById('currency').value] + ' ' + fmt(n); }
+  const $ = id => document.getElementById(id);
+  const numberValue = id => {
+    const raw = $(id).value.trim();
+    return raw === '' ? NaN : Number(raw);
+  };
+  const selectedCurrency = () => $('currency').value || 'USD';
 
-  function setMode(m){
-    currentMode = m;
-    document.getElementById('tabLoan').classList.toggle('active', m==='loan');
-    document.getElementById('tabBudget').classList.toggle('active', m==='budget');
-    document.getElementById('tabSalary').classList.toggle('active', m==='salary');
-    document.getElementById('cardLoanMode').style.display = m==='loan' ? 'block' : 'none';
-    document.getElementById('cardBudgetMode').style.display = m==='budget' ? 'block' : 'none';
-    document.getElementById('cardSalaryMode').style.display = m==='salary' ? 'block' : 'none';
+  function money(value) {
+    const amount = Number.isFinite(value) ? value : 0;
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: 'currency', currency: selectedCurrency(), currencyDisplay: 'code',
+        
+      }).format(amount);
+    } catch (_) {
+      return selectedCurrency() + ' ' + amount.toLocaleString(undefined, {maximumFractionDigits:2});
+    }
+  }
+  function plainNumber(value, digits=2) {
+    return Number(value).toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:digits});
+  }
+  function localDateValue(date=new Date()) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+  function fmtDate(date) {
+    return date.toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+  }
+  function paymentDate(index) {
+    const raw = $('firstPaymentDate').value;
+    const base = raw ? new Date(raw + 'T12:00:00') : new Date();
+    const day = base.getDate();
+    const target = new Date(base.getFullYear(), base.getMonth() + index, 1, 12);
+    const lastDay = new Date(target.getFullYear(), target.getMonth()+1, 0).getDate();
+    target.setDate(Math.min(day, lastDay));
+    return target;
+  }
+  function setMode(mode) {
+    if (!['loan','budget','salary'].includes(mode)) return;
+    currentMode = mode;
+    $('tabLoan').classList.toggle('active', mode==='loan');
+    $('tabBudget').classList.toggle('active', mode==='budget');
+    $('tabSalary').classList.toggle('active', mode==='salary');
+    $('tabLoan').setAttribute('aria-pressed', String(mode==='loan'));
+    $('tabBudget').setAttribute('aria-pressed', String(mode==='budget'));
+    $('tabSalary').setAttribute('aria-pressed', String(mode==='salary'));
+    $('cardLoanMode').hidden = mode !== 'loan';
+    $('cardBudgetMode').hidden = mode !== 'budget';
+    $('cardSalaryMode').hidden = mode !== 'salary';
   }
 
-  function emiReducing(P, r, n){ if(r===0) return P/n; return P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1); }
-  function emiFlat(P, ap, y, n){ return (P + P*ap/100*y)/n; }
-  function loanFromEmiReducing(EMI, r, n){ if(r===0) return EMI*n; return EMI*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n)); }
-  function loanFromEmiFlat(EMI, ap, y, n){ return EMI*n/(1+ap/100*y); }
+  function emiReducing(principal, monthlyRate, months) {
+    if (monthlyRate === 0) return principal / months;
+    const factor = Math.pow(1 + monthlyRate, months);
+    return principal * monthlyRate * factor / (factor - 1);
+  }
+  function principalFromEmiReducing(payment, monthlyRate, months) {
+    if (monthlyRate === 0) return payment * months;
+    const factor = Math.pow(1 + monthlyRate, months);
+    return payment * (factor - 1) / (monthlyRate * factor);
+  }
+  function emiFlat(principal, annualRate, months) {
+    const termYears = months / 12;
+    return principal * (1 + annualRate / 100 * termYears) / months;
+  }
+  function principalFromEmiFlat(payment, annualRate, months) {
+    const termYears = months / 12;
+    return payment * months / (1 + annualRate / 100 * termYears);
+  }
 
-  function calculateLoan(){
-    const ap = parseFloat(document.getElementById('interestRate').value) || 0;
-    const y = parseFloat(document.getElementById('tenureYears').value) || 0;
-    const m = parseFloat(document.getElementById('tenureMonths').value) || 0;
-    const n = Math.round(y*12 + m);
-    const r = ap/12/100;
-    const it = document.getElementById('interestType').value;
-    const extra = parseFloat(document.getElementById('extraPayment').value) || 0;
+  function buildReducingSchedule(principal, monthlyRate, baseEmi, extra=0) {
+    let balance = principal, totalInterest = 0, totalPaid = 0, month = 0;
+    const rows = [];
+    while (balance > 0.005 && month < 600) {
+      month++;
+      const opening = balance;
+      const interest = opening * monthlyRate;
+      const scheduledPrincipal = Math.min(Math.max(0, baseEmi - interest), opening);
+      let principalPaid = scheduledPrincipal;
+      let payment = interest + scheduledPrincipal;
+      balance = Math.max(0, opening - scheduledPrincipal);
+      if (extra > 0 && balance > 0.005) {
+        const extraPrincipal = Math.min(extra, balance);
+        principalPaid += extraPrincipal;
+        payment += extraPrincipal;
+        balance = Math.max(0, balance - extraPrincipal);
+      }
+      totalInterest += interest;
+      totalPaid += payment;
+      rows.push({month, opening, payment, principal:principalPaid, interest, balance});
+      if (scheduledPrincipal <= 0 && extra <= 0) throw new Error('The payment does not reduce the principal. Increase the payment or check the rate.');
+    }
+    if (balance > 0.005) throw new Error('The repayment period exceeds the supported 600-month limit.');
+    return {rows, months:month, totalInterest, totalPaid};
+  }
 
-    if(n <= 0){ alert('Please enter a valid tenure.'); return; }
+  function buildFlatSchedule(principal, annualRate, months) {
+    const monthlyPrincipal = principal / months;
+    const monthlyInterest = principal * annualRate / 100 / 12;
+    let balance = principal, totalInterest = 0, totalPaid = 0;
+    const rows = [];
+    for (let month=1; month<=months; month++) {
+      const opening = balance;
+      const principalPaid = month === months ? balance : Math.min(monthlyPrincipal, balance);
+      const interest = monthlyInterest;
+      const payment = principalPaid + interest;
+      balance = Math.max(0, balance - principalPaid);
+      totalInterest += interest;
+      totalPaid += payment;
+      rows.push({month, opening, payment, principal:principalPaid, interest, balance});
+    }
+    return {rows, months, totalInterest, totalPaid};
+  }
 
-    let P = 0, EMI = 0;
-    if(currentMode === 'loan'){
-      P = parseFloat(document.getElementById('loanAmount').value) || 0;
-      if(P <= 0){ alert('Please enter a valid loan amount.'); return; }
-      EMI = it === 'reducing' ? emiReducing(P, r, n) : emiFlat(P, ap, y, n);
-    } else if(currentMode === 'budget'){
-      EMI = parseFloat(document.getElementById('emiBudget').value) || 0;
-      if(EMI <= 0){ alert('Please enter your monthly EMI budget.'); return; }
-      P = it === 'reducing' ? loanFromEmiReducing(EMI, r, n) : loanFromEmiFlat(EMI, ap, y, n);
+  function groupAnnual(rows) {
+    const grouped = [];
+    rows.forEach(row => {
+      const year = Math.ceil(row.month / 12);
+      if (!grouped[year-1]) grouped[year-1] = {year, from:row.month, to:row.month, payment:0, principal:0, interest:0, balance:row.balance};
+      const item = grouped[year-1];
+      item.to = row.month;
+      item.payment += row.payment;
+      item.principal += row.principal;
+      item.interest += row.interest;
+      item.balance = row.balance;
+    });
+    return grouped;
+  }
+
+  function renderSchedule(rows, view) {
+    const table = $('amortTable');
+    let html = '';
+    if (view === 'monthly') {
+      html = '<thead><tr><th>Month</th><th>Due Date</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>';
+      rows.forEach(row => {
+        html += `<tr><td>${row.month}</td><td>${fmtDate(paymentDate(row.month-1))}</td><td>${money(row.payment)}</td><td>${money(row.principal)}</td><td>${money(row.interest)}</td><td>${money(row.balance)}</td></tr>`;
+      });
     } else {
-      const s = parseFloat(document.getElementById('monthlySalary').value) || 0;
-      const ed = parseFloat(document.getElementById('existingDebt').value) || 0;
-      const rt = parseFloat(document.getElementById('dtiRatio').value) || 0;
-      if(s <= 0){ alert('Please enter your monthly salary.'); return; }
-      EMI = Math.max(s*rt/100 - ed, 0);
-      P = it === 'reducing' ? loanFromEmiReducing(EMI, r, n) : loanFromEmiFlat(EMI, ap, y, n);
+      html = '<thead><tr><th>Period</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Closing Balance</th></tr></thead><tbody>';
+      groupAnnual(rows).forEach(row => {
+        html += `<tr><td>Year ${row.year}</td><td>${money(row.payment)}</td><td>${money(row.principal)}</td><td>${money(row.interest)}</td><td>${money(row.balance)}</td></tr>`;
+      });
     }
-
-    const tp = EMI * n;
-    const ti = tp - P;
-
-    // Extra payment calculation
-    let tenureWithExtra = n;
-    let savedInterest = 0;
-    if(extra > 0){
-      let bal = P;
-      let months = 0;
-      let totalPaid = 0;
-      while(bal > 0 && months < 600){
-        const ip = bal * r;
-        let pp = (EMI + extra) - ip;
-        if(pp > bal) pp = bal;
-        bal -= pp;
-        totalPaid += EMI + extra;
-        months++;
-      }
-      tenureWithExtra = months;
-      savedInterest = tp - totalPaid;
-    }
-
-    lastCalc = { P, EMI, ap, y, m, n, tp, ti, it, tenureWithExtra, savedInterest, extra };
-
-    document.getElementById('heroVal1').textContent = money(EMI);
-    document.getElementById('heroSub').textContent = y + 'y ' + m + 'm at ' + ap + '% (' + (it === 'reducing' ? 'Reducing' : 'Flat') + ')';
-
-    const pPct = (P/tp*100).toFixed(1);
-    const iPct = (ti/tp*100).toFixed(1);
-    document.getElementById('stackbar').innerHTML =
-      '<div class="principal" style="width:'+pPct+'%">Principal '+pPct+'%</div>' +
-      '<div class="interest" style="width:'+iPct+'%">Interest '+iPct+'%</div>';
-
-    document.getElementById('resPrincipal').textContent = money(P);
-    document.getElementById('resTotalInterest').textContent = money(ti);
-    document.getElementById('resTotalPayment').textContent = money(tp);
-    document.getElementById('resTenure').textContent = y + 'y ' + m + 'm';
-
-    // Amortization
-    let bal = P;
-    let rows = '<tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>';
-    const fullYears = Math.floor(n/12);
-    const remMonths = n % 12;
-    for(let yr = 1; yr <= fullYears; yr++){
-      let yp = 0, yi = 0;
-      for(let mo = 0; mo < 12; mo++){
-        const ip = bal * r;
-        let pp = EMI - ip;
-        if(pp > bal) pp = bal;
-        bal -= pp;
-        yp += pp; yi += ip;
-      }
-      rows += '<tr><td>Year ' + yr + '</td><td>' + money(yp) + '</td><td>' + money(yi) + '</td><td>' + money(bal) + '</td></tr>';
-    }
-    if(remMonths > 0){
-      let yp = 0, yi = 0;
-      for(let mo = 0; mo < remMonths; mo++){
-        const ip = bal * r;
-        let pp = EMI - ip;
-        if(pp > bal) pp = bal;
-        bal -= pp;
-        yp += pp; yi += ip;
-      }
-      rows += '<tr><td>Year ' + (fullYears+1) + '</td><td>' + money(yp) + '</td><td>' + money(yi) + '</td><td>' + money(bal) + '</td></tr>';
-    }
-    if(extra > 0){
-      const saved = Math.max(0, n - tenureWithExtra);
-      rows += '<tr style="background:rgba(212,175,55,0.15);font-weight:800;"><td colspan="4" style="text-align:center;color:#B8952B;">💡 With extra ' + money(extra) + '/month: loan closes ' + saved + ' months earlier, saving ' + money(Math.max(0, savedInterest)) + ' in interest.</td></tr>';
-    }
-    document.getElementById('amortTable').innerHTML = rows;
-
-    document.getElementById('resultsWrap').style.display = 'block';
-    document.getElementById('shareBarWrap').style.display = 'grid';
-    document.getElementById('resultsWrap').scrollIntoView({behavior: 'smooth'});
+    html += '</tbody>';
+    table.innerHTML = html;
+    $('scheduleCaption').textContent = view === 'monthly'
+      ? 'Month-by-month repayment with due dates, principal, interest and remaining balance.'
+      : 'Annual totals with principal, interest and closing balance. Select Monthly Detail for every instalment.';
   }
 
-  function resetAll(){
-    if(!confirm('Reset all fields to defaults?')) return;
-    document.getElementById('loanAmount').value = 3000000;
-    document.getElementById('emiBudget').value = 50000;
-    document.getElementById('monthlySalary').value = 150000;
-    document.getElementById('existingDebt').value = 0;
-    document.getElementById('dtiRatio').value = 35;
-    document.getElementById('ratioDisplay').textContent = '35';
-    document.getElementById('interestRate').value = 14;
-    document.getElementById('tenureYears').value = 5;
-    document.getElementById('tenureMonths').value = 0;
-    document.getElementById('extraPayment').value = 0;
-    document.getElementById('currency').value = 'PKR';
-    document.getElementById('interestType').value = 'reducing';
-    document.getElementById('resultsWrap').style.display = 'none';
-    document.getElementById('shareBarWrap').style.display = 'none';
+  function calculateLoan() {
+    const annualRate = numberValue('interestRate');
+    const years = numberValue('tenureYears');
+    const extraMonths = numberValue('tenureMonths');
+    const months = Math.round(years * 12 + extraMonths);
+    const extra = numberValue('extraPayment');
+    const monthlyCharges = numberValue('monthlyCharges');
+    const interestType = $('interestType').value;
+    const currency = selectedCurrency();
+
+    if (!Number.isFinite(annualRate) || annualRate < 0 || annualRate > 1000) return alert('Enter an annual interest rate from 0% to 1,000%.');
+    if (!Number.isInteger(years) || !Number.isInteger(extraMonths) || years < 0 || extraMonths < 0 || extraMonths > 11 || months < 1 || months > 600) return alert('Enter a valid loan term from 1 to 600 months. Use 0–11 in Extra Months.');
+    if (!Number.isFinite(extra) || extra < 0 || !Number.isFinite(monthlyCharges) || monthlyCharges < 0) return alert('Extra payments and monthly charges cannot be negative.');
+    if (!CURRENCIES.includes(currency)) return alert('Please select a supported currency.');
+    const monthlyRate = annualRate / 1200;
+
+    let principal=0, emi=0, affordability=null;
+    if (currentMode === 'loan') {
+      principal = numberValue('loanAmount');
+      if (!Number.isFinite(principal) || principal <= 0 || principal > 1e15) return alert('Enter a valid positive loan amount.');
+      emi = interestType === 'reducing' ? emiReducing(principal, monthlyRate, months) : emiFlat(principal, annualRate, months);
+    } else if (currentMode === 'budget') {
+      emi = numberValue('emiBudget');
+      if (!Number.isFinite(emi) || emi <= 0) return alert('Enter a valid monthly EMI budget.');
+      principal = interestType === 'reducing' ? principalFromEmiReducing(emi, monthlyRate, months) : principalFromEmiFlat(emi, annualRate, months);
+    } else {
+      const salary = numberValue('monthlySalary');
+      const existingDebt = numberValue('existingDebt');
+      const ratio = numberValue('dtiRatio');
+      if (!Number.isFinite(salary) || salary <= 0) return alert('Enter a valid gross monthly income.');
+      if (!Number.isFinite(existingDebt) || existingDebt < 0) return alert('Existing monthly debt cannot be negative.');
+      if (!Number.isFinite(ratio) || ratio < 1 || ratio > 100) return alert('Choose a debt-to-income target between 1% and 100%.');
+      emi = Math.max(0, salary * ratio / 100 - existingDebt);
+      if (emi <= 0) return alert('Your existing debt equals or exceeds the selected debt-to-income allowance. There is no remaining EMI capacity.');
+      principal = interestType === 'reducing' ? principalFromEmiReducing(emi, monthlyRate, months) : principalFromEmiFlat(emi, annualRate, months);
+      affordability = {salary, existingDebt, ratio};
+    }
+    if (!Number.isFinite(principal) || principal <= 0 || principal > 1e15 || !Number.isFinite(emi) || emi <= 0) return alert('These inputs produce an invalid or impractically large loan. Please review the amount, rate and term.');
+
+    let baseSchedule, extraSchedule=null;
+    try {
+      baseSchedule = interestType === 'reducing'
+        ? buildReducingSchedule(principal, monthlyRate, emi, 0)
+        : buildFlatSchedule(principal, annualRate, months);
+      if (extra > 0 && interestType === 'reducing') extraSchedule = buildReducingSchedule(principal, monthlyRate, emi, extra);
+    } catch (error) {
+      return alert(error.message || 'Unable to calculate this repayment schedule.');
+    }
+
+    const baseTotalInterest = baseSchedule.totalInterest;
+    const totalInterest = extraSchedule ? extraSchedule.totalInterest : baseTotalInterest;
+    const totalRepayment = extraSchedule ? extraSchedule.totalPaid : baseSchedule.totalPaid;
+    const monthlyOutflow = emi + monthlyCharges + (interestType === 'reducing' ? extra : 0);
+    const interestPct = totalRepayment > 0 ? totalInterest / totalRepayment * 100 : 0;
+    const principalPct = Math.max(0, 100 - interestPct);
+    const savings = extraSchedule ? Math.max(0, baseTotalInterest - extraSchedule.totalInterest) : 0;
+    const monthsSaved = extraSchedule ? Math.max(0, baseSchedule.months - extraSchedule.months) : 0;
+
+    lastCalc = {
+      principal, emi, annualRate, years, extraMonths, months, interestType, currency,
+      totalInterest, baseTotalInterest, totalRepayment, monthlyCharges, monthlyOutflow, extra,
+      baseSchedule, extraSchedule, savings, monthsSaved, affordability,
+      scheduleRows: extraSchedule ? extraSchedule.rows : baseSchedule.rows,
+      firstPaymentDate: $('firstPaymentDate').value || ''
+    };
+
+    $('heroLabel1').textContent = currentMode === 'budget' ? 'Estimated Loan Amount' : currentMode === 'salary' ? 'Affordable Loan Amount' : 'Estimated Monthly EMI';
+    $('heroVal1').textContent = money(currentMode === 'loan' ? emi : principal);
+    $('heroSub').textContent = currentMode === 'loan'
+      ? `${months} monthly instalments · ${plainNumber(annualRate,3)}% annual ${interestType === 'reducing' ? 'reducing-balance' : 'flat'} rate`
+      : `Based on ${money(emi)} monthly EMI · ${months} months · ${plainNumber(annualRate,3)}% annual rate`;
+
+    $('resPrincipal').textContent = money(principal);
+    $('resTotalInterest').textContent = money(totalInterest);
+    $('resTotalPayment').textContent = money(totalRepayment);
+    $('resTenure').textContent = `${months} months`;
+    $('resMonthlyCharges').textContent = money(monthlyCharges);
+    $('resMonthlyOutflow').textContent = money(monthlyOutflow);
+    $('stackbar').innerHTML =
+      `<div class="principal" style="width:${principalPct.toFixed(2)}%">Principal ${principalPct.toFixed(1)}%</div>` +
+      `<div class="interest" style="width:${interestPct.toFixed(2)}%">Interest ${interestPct.toFixed(1)}%</div>`;
+
+    let note = `The EMI is principal and interest only. Estimated monthly outflow includes the monthly charges and extra payment entered. One-time lender fees and taxes are not included.`;
+    if (extra > 0 && interestType === 'reducing') {
+      note += ` With the extra principal payment, the estimated loan closes ${monthsSaved} month(s) earlier. Estimated interest becomes ${money(totalInterest)}, saving approximately ${money(savings)} versus the standard schedule, assuming no prepayment penalty and an unchanged rate.`;
+    } else if (extra > 0 && interestType === 'flat') {
+      note += ` Flat-rate prepayment savings are not estimated because early-settlement rebates depend on lender rules.`;
+    }
+    if (affordability) note += ` Your selected ${affordability.ratio}% debt-to-income target includes existing monthly debt of ${money(affordability.existingDebt)}.`;
+    $('resultNote').textContent = note;
+
+    const view = $('scheduleView').value;
+    renderSchedule(lastCalc.scheduleRows, view);
+    $('resultsWrap').style.display = 'block';
+    $('shareBarWrap').style.display = 'grid';
+    $('resultsWrap').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function resetAll() {
+    if (!confirm('Reset all calculator inputs to their default values?')) return;
+    $('loanAmount').value = 3000000;
+    $('emiBudget').value = 50000;
+    $('monthlySalary').value = 150000;
+    $('existingDebt').value = 0;
+    $('dtiRatio').value = 35;
+    $('ratioDisplay').textContent = '35';
+    $('interestRate').value = 14;
+    $('tenureYears').value = 5;
+    $('tenureMonths').value = 0;
+    $('extraPayment').value = 0;
+    $('monthlyCharges').value = 0;
+    $('currency').value = 'PKR';
+    $('interestType').value = 'reducing';
+    $('firstPaymentDate').value = localDateValue();
+    $('scheduleView').value = 'annual';
+    $('resultsWrap').style.display = 'none';
+    $('shareBarWrap').style.display = 'none';
     lastCalc = null;
     setMode('loan');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    window.scrollTo({top:0, behavior:'smooth'});
   }
 
-  // ============================================
-  // EXPORT — REAL WORKING
-  // ============================================
-  async function captureCanvas(){
-    if(!lastCalc) return null;
+  function refreshScheduleView() {
+    if (lastCalc) renderSchedule(lastCalc.scheduleRows, $('scheduleView').value);
+  }
+
+  async function captureCanvas() {
+    if (!lastCalc) return null;
     const c = lastCalc;
-    document.getElementById('pvHeader').textContent = c.it === 'reducing' ? 'Reducing Balance Loan' : 'Flat Rate Loan';
-    document.getElementById('pvPrincipal').textContent = money(c.P);
-    document.getElementById('pvRate').textContent = c.ap + '%';
-    document.getElementById('pvTenure').textContent = c.y + 'y ' + c.m + 'm';
-    document.getElementById('pvEMI').textContent = money(c.EMI);
-    document.getElementById('pvInterest').textContent = money(c.ti);
-    document.getElementById('pvTotal').textContent = money(c.tp);
-
-    const el = document.getElementById('shareCapture');
-    el.style.display = 'block';
-    const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2 });
-    el.style.display = 'none';
-    return canvas;
-  }
-
-  async function downloadResult(type){
-    if(!lastCalc){ alert('Please calculate first.'); return; }
-    const canvas = await captureCanvas();
-    if(!canvas) return;
-    if(type === 'pdf'){
-      const { jsPDF } = window.jspdf;
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l' : 'p', unit: 'px', format: [canvas.width, canvas.height] });
-      pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-      pdf.save('ColdMatrix-Loan-EMI.pdf');
-    } else {
-      const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-      const link = document.createElement('a');
-      link.download = 'ColdMatrix-Loan-EMI.' + type;
-      link.href = canvas.toDataURL(mime, 0.95);
-      link.click();
+    $('pvHeader').textContent = `${c.interestType === 'reducing' ? 'Reducing Balance' : 'Flat Rate'} Loan · ${c.currency}`;
+    $('pvPrincipal').textContent = money(c.principal);
+    $('pvRate').textContent = c.annualRate + '%';
+    $('pvTenure').textContent = c.months + ' months';
+    $('pvEMI').textContent = money(c.emi);
+    $('pvInterest').textContent = money(c.totalInterest);
+    $('pvTotal').textContent = money(c.totalRepayment);
+    $('pvExtra').textContent = money(c.interestType === 'reducing' ? c.extra : 0);
+    $('pvCharges').textContent = money(c.monthlyCharges);
+    $('pvOutflow').textContent = money(c.monthlyOutflow);
+    const el = $('shareCapture');
+    const oldDisplay = el.style.display;
+    el.style.setProperty('display','block','important');
+    try {
+      const canvas = await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
+      return canvas;
+    } finally {
+      el.style.setProperty('display',oldDisplay || 'none','important');
     }
   }
 
-  async function shareWhatsApp(){
-    if(!lastCalc){ alert('Please calculate first.'); return; }
-    const canvas = await captureCanvas();
-    if(!canvas) return;
-    const c = lastCalc;
-    canvas.toBlob(async (blob) => {
-      const file = new File([blob], 'ColdMatrix-Loan-EMI.png', { type: 'image/png' });
-      const caption = `🏦 Loan & EMI Summary\n\nLoan Amount: ${money(c.P)}\nInterest: ${c.ap}% (${c.it})\nTenure: ${c.y}y ${c.m}m\n\nMonthly EMI: ${money(c.EMI)}\nTotal Interest: ${money(c.ti)}\nTotal Payment: ${money(c.tp)}\n\n🔗 coldmatrixtools.com/loan-emi-calculator.html`;
-      if(navigator.share && navigator.canShare && navigator.canShare({files: [file]})){
-        try { await navigator.share({ files: [file], title: 'Loan EMI', text: caption }); } catch(e){}
+  async function downloadResult(type) {
+    if (!lastCalc) return alert('Please calculate your loan first.');
+    try {
+      const canvas = await captureCanvas();
+      if (!canvas) return;
+      if (type === 'pdf') {
+        if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('PDF library is unavailable.');
+        const {jsPDF} = window.jspdf;
+        const pdf = new jsPDF({orientation:'p', unit:'mm', format:'a4'});
+        const margin=10, pageWidth=210, pageHeight=297;
+        const usableWidth=pageWidth-margin*2, usableHeight=pageHeight-margin*2;
+        const imageData=canvas.toDataURL('image/jpeg',0.94);
+        const imageHeight=canvas.height*usableWidth/canvas.width;
+        let remaining=imageHeight, position=margin;
+        let sourceY=0;
+        while (remaining > 0.5) {
+          const sliceHeight=Math.min(usableHeight, remaining);
+          const sliceCanvas=document.createElement('canvas');
+          sliceCanvas.width=canvas.width;
+          sliceCanvas.height=Math.max(1,Math.round(sliceHeight*canvas.width/usableWidth));
+          const ctx=sliceCanvas.getContext('2d');
+          const sourceHeight=Math.min(sliceCanvas.height,canvas.height-sourceY);
+          ctx.drawImage(canvas,0,sourceY,canvas.width,sourceHeight,0,0,canvas.width,sourceHeight);
+          if (pdf.getNumberOfPages()>1) pdf.addPage();
+          pdf.addImage(sliceCanvas.toDataURL('image/jpeg',0.94),'JPEG',margin,margin,usableWidth,Math.min(usableHeight,sourceHeight*usableWidth/canvas.width));
+          sourceY+=sourceHeight;
+          remaining-=sliceHeight;
+        }
+        pdf.save('Loan-EMI-Report.pdf');
       } else {
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Loan-EMI.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
+        const mime=type==='jpg'?'image/jpeg':'image/png';
+        canvas.toBlob(blob=>{
+          if (!blob) return alert('Unable to create the image. Please try again.');
+          const url=URL.createObjectURL(blob);
+          const link=document.createElement('a');
+          link.download=`Loan-EMI-Report.${type}`;
+          link.href=url;
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1500);
+        },mime,0.94);
       }
-    });
+    } catch (error) {
+      alert('Export failed. Please try again or use another format.');
+    }
   }
 
-  function shareToolWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent('Check out this Loan & EMI Calculator from ColdMatrix Tools! ' + window.location.href), '_blank'); }
-  function copyToolLink(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>alert(window.location.href)); }
+  async function shareWhatsApp() {
+    if (!lastCalc) return alert('Please calculate your loan first.');
+    const c=lastCalc;
+    const caption=`Loan & EMI Summary\nCurrency: ${c.currency}\nLoan amount: ${money(c.principal)}\nAnnual rate: ${c.annualRate}% (${c.interestType})\nTenure: ${c.months} months\nMonthly EMI: ${money(c.emi)}\nTotal interest: ${money(c.totalInterest)}\nTotal repayment: ${money(c.totalRepayment)}\nMonthly charges: ${money(c.monthlyCharges)}\nEstimated monthly outflow: ${money(c.monthlyOutflow)}\n\nCalculator: ${location.href}`;
+    let canvas=null;
+    try {
+      canvas=await captureCanvas();
+      if (canvas && navigator.share && navigator.canShare) {
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if (blob) {
+          const file=new File([blob],'Loan-EMI-Report.png',{type:'image/png'});
+          if (navigator.canShare({files:[file]})) {
+            try { return await navigator.share({files:[file],title:'Loan & EMI Report',text:caption}); }
+            catch (error) { if (error && error.name==='AbortError') return; }
+          }
+        }
+      }
+    } catch (_) {}
+    if (canvas) {
+      try {
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if (blob) {
+          const url=URL.createObjectURL(blob);
+          const download=document.createElement('a');
+          download.href=url; download.download='Loan-EMI-Report.png'; download.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1500);
+        }
+      } catch (_) {}
+    }
+    window.open('https://wa.me/?text='+encodeURIComponent(caption+'\\n\\nIf the report image did not attach automatically, attach the downloaded Loan-EMI-Report.png.'),'_blank','noopener');
+  }
 
-  // ============================================
-  // PWA INSTALL
-  // ============================================
+  function shareToolWhatsApp() {
+    window.open('https://wa.me/?text='+encodeURIComponent('Explore this free Loan & EMI Calculator: '+window.location.href),'_blank','noopener');
+  }
+  async function copyToolLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      alert('Calculator link copied.');
+    } catch (_) {
+      prompt('Copy this calculator link:',window.location.href);
+    }
+  }
+
+  $('dtiRatio').addEventListener('input',()=>{$('ratioDisplay').textContent=$('dtiRatio').value;});
+  $('scheduleView').addEventListener('change',refreshScheduleView);
+  function updatePrepaymentAvailability() {
+    const flat = $('interestType').value === 'flat';
+    $('extraPayment').disabled = flat;
+    if (flat) {
+      $('extraPayment').value = 0;
+      $('prepaymentHelp').textContent = 'Extra principal-payment modelling is available for reducing-balance loans only. Flat-rate early-settlement rebates depend on lender rules and are not estimated here.';
+    } else {
+      $('prepaymentHelp').textContent = 'Extra payments are modelled as additional principal payments after each scheduled instalment. Estimates assume no prepayment penalty and an unchanged rate.';
+    }
+  }
+  $('interestType').addEventListener('change', updatePrepaymentAvailability);
+  $('currency').addEventListener('change',()=>{ if(lastCalc) calculateLoan(); });
+  $('firstPaymentDate').addEventListener('change',refreshScheduleView);
+  updatePrepaymentAvailability();
+  $('firstPaymentDate').value=localDateValue();
+  setMode('loan');
+
 let d; const bar = document.getElementById('cmInstallBar');
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); d = e; });
 window.cmInstallApp = function(){
@@ -1002,10 +1311,10 @@ window.cmInstallApp = function(){
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "ColdMatrix Loan & EMI Calculator",
+  "name": "ColdMatrix Global Loan & EMI Calculator",
   "url": "https://coldmatrixtools.com/loan-emi-calculator.html",
   "applicationCategory": "FinanceApplication",
-  "description": "Free loan & EMI calculator with three modes, multi-currency support, amortization schedule, and prepayment savings.",
+  "description": "Global loan and EMI calculator with loan amount, budget and salary affordability modes, reducing-balance and flat-rate estimates, multi-currency display and amortization schedules.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
@@ -1028,7 +1337,7 @@ window.cmInstallApp = function(){
       "name": "What is the difference between reducing balance and flat rate interest?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Reducing balance calculates interest on outstanding principal, so total interest is lower. Flat rate calculates interest on the original principal for the entire tenure, resulting in higher total interest."
+        "text": "Reducing balance calculates interest on the outstanding principal. Flat rate calculates interest on the original principal for the agreed term; the same stated percentage is not directly comparable between methods."
       }
     },
     {
@@ -1036,7 +1345,7 @@ window.cmInstallApp = function(){
       "name": "How does prepayment save money on a loan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Extra monthly payments or lump-sum prepayments reduce the outstanding principal faster, lowering total interest and shortening the loan tenure."
+        "text": "For reducing-balance loans, extra monthly principal payments can shorten the term and reduce estimated interest, subject to lender rules, fees and prepayment penalties. Flat-rate rebates depend on the lender."
       }
     }
   ]
@@ -1069,15 +1378,7 @@ window.cmInstallApp = function(){
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+  #cookie-notice[style*="display: none"] { display: none !important; }
 </style>
 
 <div id="cookie-notice">
@@ -1111,9 +1412,9 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
-<!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
+
+
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
-<!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
 </body>
 </html>
