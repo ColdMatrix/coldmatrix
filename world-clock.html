@@ -20,7 +20,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ColdMatrix World Clock & Time Zone Converter — Free Global Time Tool</title>
-  <meta name="description" content="Check the current time in cities worldwide and convert times between time zones for teams, remote work, calls and travel planning.">
+  <meta name="description" content="View live city times and convert dates and times between global time zones using your device clock and browser time-zone rules. Free tool for global teams, remote work and travel planning.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="ColdMatrix World Clock & Time Zone Converter — Free">
@@ -68,22 +68,6 @@
     .nav-links a { color:#8B98A5; text-decoration:none; font-weight:600; font-size:0.85rem; transition:color 0.2s; white-space:nowrap; }
     .nav-links a:hover, .nav-links a.active { color:#FFD700; }
     .back-link { display:inline-block; margin:14px 0 4px; color:var(--gold); text-decoration:none; font-weight:600; font-size:0.85rem; }
-
-    /* Golden install bar */
-    .install-bar {
-      display: block;
-      background: linear-gradient(135deg, #D4AF37, #FFD700);
-      color: #0A0F14; text-align: center;
-      padding: 10px 16px; border-radius: 10px; margin: 14px 0;
-      font-weight: 700; font-size: 0.85rem;
-      border: 1px solid #FFD700;
-      box-shadow: 0 3px 10px rgba(212,175,55,0.35);
-    }
-    .install-bar button {
-      background: #0A0F14; color: #FFD700; border: 2px solid #FFD700;
-      padding: 5px 16px; border-radius: 6px; margin-left: 10px;
-      font-weight: 800; cursor: pointer; font-size: 0.8rem;
-    }
 
     h1 { font-family:'Oswald',sans-serif; font-size:1.9rem; font-weight:700; margin-bottom:6px; color:#fff; line-height:1.25; }
     h1 span { color:var(--gold-bright); }
@@ -711,7 +695,7 @@
     "name": "ColdMatrix World Clock & Time Zone Converter",
     "url": "https://coldmatrixtools.com/world-clock.html",
     "applicationCategory": "UtilityApplication",
-    "description": "See live time in any city worldwide, and convert time between time zones instantly. Free, accurate, and built for global teams, calls, and travel planning.",
+    "description": "View live city times and convert dates and times between global time zones using your device clock and browser time-zone rules.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -725,7 +709,7 @@
         "name": "Does the World Clock work offline?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, after the initial page load, the clock grid and converter work entirely offline using your browser's time zone data."
+          "text": "The tool may work offline after the page and required assets have been cached. Availability depends on browser caching and service-worker installation."
         }
       },
       {
@@ -733,7 +717,7 @@
         "name": "Is my city list private?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. Your selected cities are stored only in your browser's local storage. No information is sent to any server."
+          "text": "Your saved city list is stored in browser local storage. Clock calculations do not send the selected city list to a server; separate website analytics and cookie services are covered by the site's privacy and cookie notices."
         }
       },
       {
@@ -741,33 +725,181 @@
         "name": "How accurate is the time?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The times are calculated using the Intl API of your browser, which is highly accurate and updates every second."
+          "text": "The browser applies its available time-zone rules to the device clock. The display updates every second, but the tool does not independently verify or synchronize the device clock against an atomic time source."
         }
       }
     ]
   }
   </script>
 <link rel="stylesheet" href="global-fixes.css">
+
+<style id="cm-world-clock-master-redesign">
+:root{
+ --cm-bg:#0B1120;--cm-bg2:#0E1728;--cm-panel:rgba(17,29,48,.72);--cm-panel2:rgba(13,24,41,.88);
+ --cm-line:rgba(148,190,218,.18);--cm-line-hot:rgba(34,211,238,.38);
+ --cm-cyan:#06B6D4;--cm-cyan2:#22D3EE;--cm-blue:#3B82F6;--cm-gold:#D6A84B;
+ --cm-text:#F4F8FC;--cm-soft:#D2DCE8;--cm-muted:#9AABC0;
+ --cm-shadow:0 18px 50px rgba(0,0,0,.28);--cm-radius:20px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(18,75,110,.35),transparent 42%),radial-gradient(ellipse at 95% 38%,rgba(20,55,92,.18),transparent 38%),var(--cm-bg)!important;color:var(--cm-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.container{max-width:1440px!important;width:min(100% - 40px,1440px)!important;padding:22px 0 38px!important}
+.navbar{background:rgba(7,14,26,.88)!important;border-bottom:1px solid rgba(34,211,238,.18)!important;backdrop-filter:blur(16px)}
+.nav-inner{max-width:1440px!important;padding:10px 24px!important;min-height:64px}
+.logo{font-size:1.08rem!important;letter-spacing:.02em}
+.nav-links{gap:20px!important}
+.nav-links a{display:inline-flex;align-items:center;gap:7px;color:#B7C7D8!important;font-size:.82rem!important}
+.nav-links a svg,.mobile-menu-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-links a:hover,.nav-links a.active{color:var(--cm-cyan2)!important}
+.mobile-menu-toggle{display:none;background:transparent;border:1px solid var(--cm-line);color:var(--cm-soft);border-radius:10px;padding:8px}
+.back-link{color:var(--cm-cyan2)!important;margin:6px 0 14px!important}
+h1{font-size:clamp(2rem,4vw,3.15rem)!important;letter-spacing:-.045em!important;line-height:1.08!important;margin:6px 0 8px!important}
+h1 span{color:var(--cm-cyan2)!important}
+.subtitle{color:#AFC1D4!important;font-size:1rem!important;margin-bottom:18px!important}
+.share-tool-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px!important;margin:14px 0 22px!important;border:1px solid var(--cm-line)!important;border-radius:15px!important;background:linear-gradient(110deg,rgba(17,34,56,.88),rgba(10,22,39,.75))!important;box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
+.share-tool-title{margin:0!important;text-align:left!important;color:#D5E7F5!important;font-size:.76rem!important}
+.share-tool-buttons{width:auto!important;gap:8px!important}
+.share-tool-btn{padding:9px 13px!important;font-size:.78rem!important;background:rgba(255,255,255,.045)!important;border:1px solid var(--cm-line)!important;border-radius:10px!important}
+.share-tool-btn:hover{transform:translateY(-1px)!important;box-shadow:0 6px 20px rgba(6,182,212,.12)!important}
+.section-heading{margin:28px 0 14px!important}
+.section-heading h2{font-size:1.08rem!important;letter-spacing:-.02em;color:#EAF4FC!important}
+.live-badge{font-size:.63rem!important;padding:4px 10px!important;background:rgba(6,182,212,.1)!important;border-color:rgba(34,211,238,.34)!important;color:#7DEBFA!important}
+.live-dot{background:#22D3EE!important}
+.local-time-panel{position:relative;overflow:hidden;display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:6px 22px;padding:24px 28px!important;margin:18px 0 26px!important;border:1px solid rgba(34,211,238,.3)!important;border-radius:22px!important;background:radial-gradient(ellipse at 88% 50%,rgba(6,182,212,.15),transparent 42%),linear-gradient(125deg,rgba(19,40,65,.96),rgba(10,22,39,.96))!important;box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)!important}
+.local-time-panel:after{content:"";position:absolute;left:0;top:16%;bottom:16%;width:3px;background:linear-gradient(180deg,transparent,var(--cm-cyan2),transparent)}
+.local-time-panel .eyebrow,.eyebrow{color:#71DFF0!important;letter-spacing:.13em!important;font-size:.64rem!important;font-weight:800}
+.local-time-panel strong{display:block;color:#F3F8FC!important;font-size:1.05rem!important;margin-top:5px}
+.local-zone-meta{display:block;color:#9FB5C9;font-size:.72rem;margin-top:4px}
+.local-time-value{grid-column:2;grid-row:1/3;font-size:clamp(2.3rem,5vw,4.2rem)!important;line-height:1!important;font-weight:750!important;letter-spacing:-.055em!important;color:#E9FBFF!important;text-shadow:0 0 22px rgba(6,182,212,.28)!important;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.local-time-date{grid-column:1;color:#B9CADB!important;font-size:.82rem!important}
+.world-clock-intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 14px!important}
+.world-clock-intro h3,.travel-heading h3,.working-hours-panel h3,.map-heading h3{color:#F0F6FC!important;font-size:1.15rem!important;letter-spacing:-.025em}
+.world-clock-intro p,.working-hours-panel p,.map-heading p{color:#9FB2C7!important;font-size:.82rem}
+.world-clock-status{color:#91A9BE!important;font-size:.72rem!important}
+.clock-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin:0 0 22px!important}
+.clock-card{position:relative!important;min-width:0!important;padding:20px 17px 16px!important;border-radius:17px!important;border:1px solid rgba(166,205,228,.17)!important;background:linear-gradient(145deg,rgba(24,44,68,.84),rgba(12,24,41,.91))!important;box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.055)!important;color:#F4F8FC!important;text-align:left!important;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s!important;user-select:none;-webkit-user-select:none}
+.clock-card:before{height:1px!important;background:linear-gradient(90deg,transparent,rgba(34,211,238,.6),transparent)!important}
+.clock-card:hover,.clock-card:focus-visible{transform:translateY(-3px)!important;border-color:rgba(34,211,238,.5)!important;box-shadow:0 16px 34px rgba(0,0,0,.3),0 0 0 3px rgba(6,182,212,.08)!important;outline:none}
+.clock-card .city-name{display:flex;align-items:center;gap:8px;color:#F1F7FC!important;font-family:Inter,system-ui,sans-serif!important;font-size:1rem!important;font-weight:700!important;letter-spacing:-.02em!important;text-shadow:none!important;text-transform:none!important}
+.clock-card .city-flag{font-family:system-ui,sans-serif;font-size:1.05rem;line-height:1;filter:saturate(.9)}.clock-card .city-country{color:#9FB5C9!important;font-size:.67rem!important;letter-spacing:.06em!important;border-color:rgba(148,190,218,.15)!important}
+.clock-card .time-display{font-size:clamp(1.65rem,2.2vw,2.1rem)!important;font-family:Inter,system-ui,sans-serif!important;font-weight:750!important;letter-spacing:-.045em!important;color:#DFFAFF!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:0 0 16px rgba(6,182,212,.25)!important;filter:none!important;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.clock-card .date-display{color:#B8C9D9!important;font-size:.72rem!important}
+.clock-card .remove-btn,.clock-card .favorite-btn{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.1)!important;color:#BFD2E2!important}
+.clock-card .favorite-btn[aria-pressed=true]{color:#FBBF24!important}
+.day-badge,.day-night{font-size:.59rem!important;letter-spacing:.03em!important}
+.day-badge{background:rgba(255,255,255,.06)!important;color:#C9D8E6!important;border-color:rgba(255,255,255,.12)!important}
+.day-night.day{background:rgba(6,182,212,.12)!important;color:#7DEBFA!important;border-color:rgba(34,211,238,.22)!important}
+.day-night.night{background:rgba(245,158,11,.11)!important;color:#FCD58A!important;border-color:rgba(245,158,11,.2)!important}
+.working-hours{color:#AFC3D6!important;font-size:.61rem!important}
+.working-hours b{font-weight:700}
+.add-city-panel,.premium-card,.card.premium-card{background:linear-gradient(145deg,rgba(20,39,62,.96),rgba(11,23,40,.96))!important;border:1px solid var(--cm-line)!important;border-radius:17px!important;color:#EAF4FC!important;box-shadow:var(--cm-shadow)!important}
+.add-city-panel{padding:18px!important}
+.field label,.add-city-field label{color:#C5D6E5!important;font-size:.78rem!important}
+.field input,.field select,.add-city-panel input,.add-city-panel select,.lead-capture input[type=email]{background:rgba(5,14,27,.78)!important;color:#F3F8FC!important;border:1px solid rgba(148,190,218,.28)!important;border-radius:10px!important;min-height:44px}
+.field input:focus,.field select:focus,.add-city-panel input:focus,.add-city-panel select:focus{outline:2px solid rgba(34,211,238,.35)!important;border-color:var(--cm-cyan2)!important;box-shadow:0 0 0 4px rgba(6,182,212,.1)!important}
+.btn-calc,.add-city-btn,.now-btn,.btn-reset-full{background:linear-gradient(110deg,#0E7490,#2563EB)!important;color:#F8FCFF!important;border:1px solid rgba(103,232,249,.34)!important;border-radius:11px!important;box-shadow:0 8px 20px rgba(6,182,212,.12)!important}
+.btn-calc{padding:13px 16px!important;font-size:.9rem!important}
+.add-city-btn,.now-btn{padding:10px 14px!important;font-size:.75rem!important}
+.btn-reset-full{background:rgba(255,255,255,.06)!important;color:#D5E2EE!important}
+.convert-result{background:rgba(6,182,212,.08)!important;border:1px solid rgba(34,211,238,.25)!important;color:#EAFBFF!important}
+.convert-result .result-time{color:#EAFBFF!important}.convert-result .result-sub{color:#B9CBDC!important}
+.time-travel-panel,.working-hours-panel,.global-map-panel{background:linear-gradient(140deg,rgba(17,32,52,.88),rgba(10,22,38,.92))!important;border:1px solid var(--cm-line)!important;border-radius:18px!important;padding:20px 22px!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important}
+.travel-heading p{color:#9FB2C7!important}
+.time-travel-slider{accent-color:#22D3EE!important}
+.travel-live-btn{border:1px solid rgba(34,211,238,.32)!important;background:rgba(6,182,212,.1)!important;color:#A5F3FC!important;border-radius:9px!important}
+.travel-scale{color:#91A8BE!important}
+.global-map-panel{margin:24px 0!important;overflow:hidden}
+.map-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.map-live{font-size:.62rem;letter-spacing:.1em;color:#8CEAF6;white-space:nowrap}
+.map-live i,.status-pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22D3EE;box-shadow:0 0 10px rgba(34,211,238,.6);margin-right:6px}
+.map-art{position:relative;margin-top:12px;border:1px solid rgba(34,211,238,.12);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at center,rgba(11,76,105,.24),rgba(5,14,26,.45))}
+.map-art svg{display:block;width:100%;height:auto;max-height:260px}
+.map-caption{position:absolute;right:12px;bottom:9px;color:#8199AF;font-size:.59rem}
+.city-copy-backdrop{background:rgba(2,8,18,.64)!important;backdrop-filter:blur(5px)!important}
+.city-copy-drawer{background:linear-gradient(145deg,rgba(19,39,63,.98),rgba(7,17,31,.98))!important;border-left:1px solid rgba(34,211,238,.3)!important;box-shadow:-24px 0 70px rgba(0,0,0,.5)!important;color:#F3F8FC!important}
+.copy-preview{background:rgba(2,10,22,.65)!important;color:#E4F7FC!important;border:1px solid rgba(34,211,238,.2)!important}
+.copy-city-action{background:linear-gradient(110deg,#0891B2,#2563EB)!important;color:white!important}
+.detail-section,.pakistani-block,.disclaimer-box,.lead-capture{background:linear-gradient(145deg,rgba(19,38,60,.96),rgba(11,23,40,.98))!important;color:#E3EDF7!important;border:1px solid rgba(148,190,218,.2)!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important}
+.detail-section h2,.detail-section h3,.detail-section p,.detail-section li,.detail-section strong,.pakistani-block h2,.pakistani-block p,.pakistani-block strong,.disclaimer-box,.disclaimer-box strong,.lead-capture h3,.lead-capture p{color:#DCE8F3!important;text-shadow:none!important}
+.detail-section h2{border-color:rgba(34,211,238,.35)!important}
+.detail-section a,.related-tools-section a{color:#7DEBFA!important}
+.related-tools-section{background:rgba(17,32,52,.72)!important;border:1px solid var(--cm-line)!important}
+.related-tools-section h3{color:#BDEFF7!important}
+footer{border-color:rgba(34,211,238,.2)!important;color:#91A6BB!important}
+.cm-byline-standard{max-width:620px!important;width:fit-content!important;min-height:0!important;margin:18px auto 14px!important;padding:6px 12px!important;border:1px solid rgba(148,190,218,.18)!important;border-radius:999px!important;background:rgba(10,21,37,.72)!important;color:#AFC1D2!important;font-size:.68rem!important;box-shadow:none!important}
+.cm-byline-standard span[aria-hidden=true]:first-child{width:22px!important;height:22px!important;flex-basis:22px!important;font-size:.62rem!important}
+.cm-byline-standard a{color:#75E4F2!important}
+.whatsapp-float{width:44px!important;height:44px!important;right:18px!important;bottom:18px!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}
+.mobile-dock{background:rgba(7,15,28,.94)!important;border-top:1px solid rgba(34,211,238,.18)!important;backdrop-filter:blur(16px)!important}
+.dock-link{color:#9FB3C8!important}.dock-link.active{color:#67E8F9!important}
+.clock-card,.clock-card *{user-select:none;-webkit-user-select:none}
+.time-display,.local-time-value{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:2px solid #67E8F9!important;outline-offset:3px}
+@media(max-width:1100px){.clock-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.container{width:min(100% - 32px,1440px)!important}}
+@media(max-width:760px){
+ .container{width:calc(100% - 28px)!important;padding:12px 0 94px!important}
+ .nav-inner{padding:9px 14px!important;min-height:56px}
+ .mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+ .nav-links{display:none!important;position:absolute;top:100%;left:12px;right:12px;padding:12px!important;background:rgba(8,18,32,.98);border:1px solid var(--cm-line);border-radius:14px;box-shadow:var(--cm-shadow);flex-direction:column;align-items:stretch!important;gap:4px!important}
+ .nav-links.mobile-open{display:flex!important}
+ .nav-links a{padding:10px 12px;border-radius:8px}
+ h1{font-size:1.9rem!important;margin-top:5px!important}
+ .subtitle{font-size:.84rem!important;line-height:1.5;margin-bottom:14px!important}
+ .share-tool-card{padding:10px 12px!important;gap:8px;flex-wrap:wrap}
+ .share-tool-title{font-size:.68rem!important}
+ .share-tool-btn{padding:8px 10px!important;font-size:.7rem!important}
+ .local-time-panel{position:sticky;top:4px;z-index:20;grid-template-columns:1fr;gap:7px;padding:16px 18px!important;margin:14px 0 22px!important;border-radius:17px!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important}
+ .local-time-value{grid-column:1;grid-row:auto;font-size:clamp(2.15rem,10vw,3.15rem)!important}
+ .local-time-date{grid-column:1;font-size:.73rem!important}
+ .local-time-panel strong{font-size:.9rem!important}
+ .world-clock-intro{align-items:start;flex-direction:column;margin:22px 0 12px!important;gap:6px}
+ .clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .clock-card{padding:16px 12px 13px!important;border-radius:14px!important}
+ .clock-card .city-name{font-size:.87rem!important}
+ .clock-card .city-country{font-size:.59rem!important;margin-bottom:10px!important;padding-bottom:8px!important}
+ .clock-card .time-display{font-size:clamp(1.28rem,6.3vw,1.75rem)!important;letter-spacing:-.055em!important}
+ .clock-card .date-display{font-size:.63rem!important}
+ .card-actions{top:7px!important;right:7px!important}
+ .clock-card .remove-btn,.clock-card .favorite-btn{width:24px!important;height:24px!important}
+ .badges{gap:4px!important;justify-content:flex-start!important}
+ .day-badge,.day-night{font-size:.52rem!important;padding:3px 7px!important}
+ .working-hours{font-size:.54rem!important}
+ .time-travel-panel,.working-hours-panel,.global-map-panel{padding:16px!important;border-radius:15px!important}
+ .travel-heading{align-items:flex-start!important;gap:10px}
+ .travel-heading h3{font-size:1rem!important}
+ .travel-live-btn{font-size:.66rem!important;padding:7px 9px!important}
+ .map-heading{align-items:flex-start}
+ .map-art svg{min-height:130px}
+ .detail-section,.pakistani-block,.lead-capture{padding:20px 16px!important;margin:22px 0!important}
+ .cm-byline-standard{width:calc(100% - 12px)!important;border-radius:13px!important;justify-content:center!important;padding:7px 10px!important}
+ .whatsapp-float{width:40px!important;height:40px!important;right:12px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ .mobile-dock{padding-bottom:env(safe-area-inset-bottom)!important}
+}
+@media(max-width:390px){.clock-grid{grid-template-columns:1fr!important}.clock-card{display:grid;grid-template-columns:1fr auto;align-items:center}.clock-card .time-display{grid-column:1/-1}.clock-card .date-display{grid-column:1/-1}.clock-card .badges{grid-column:1/-1}.clock-card .working-hours{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 <body>
 <nav class="navbar">
   <div class="nav-inner">
     <a href="index.html" class="logo">❄️ ColdMatrix</a>
     <ul class="nav-links">
-      <li><a href="index.html">🏠 Home</a></li>
-      <li><a href="index.html#tools">🛠️ Tools</a></li>
-      <li><a href="blog.html">📝 Blog</a></li>
-      <li><a href="about.html">ℹ️ About</a></li>
-      <li><a href="contact.html">📞 Contact</a></li>
+      <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a></li>
+      <li><a href="index.html#tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tools</a></li>
+      <li><a href="blog.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Blog</a></li>
+      <li><a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>About</a></li>
+      <li><a href="contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/></svg>Contact</a></li>
     </ul>
+    <button class="header-install-btn" id="cmHeaderInstall" type="button" onclick="cmInstallApp()" aria-label="Install ColdMatrix" title="Install ColdMatrix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg><span class="install-btn-label">Install</span></button>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
 <div class="container">
   <a href="index.html#tools" class="back-link">← Back to Tools</a>
-<div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
 
-  <h1>🌍 ColdMatrix <span>World Clock</span></h1>
+  <h1>ColdMatrix <span>World Clock</span></h1>
 <style>
   .cm-byline-wrapper { display: flex; align-items: center; gap: 14px; margin: 16px 0 24px 0; padding: 10px 14px; background: #11151C; border: 2px solid #D4AF37; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; }
   .cm-byline-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #D4AF37); color: #0A0F14; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Oswald', sans-serif; font-size: 1.2rem; flex-shrink: 0; border: 2px solid #FFF; }
@@ -816,6 +948,10 @@ h3 { margin-bottom: 16px !important; }
 }
 </script>
   <p class="subtitle">Live global times. Add cities. Convert time zones instantly.</p>
+  <section class="world-hero" aria-label="Global time overview">
+    <div class="world-hero-copy"><span class="eyebrow">ONE WORLD · EVERY TIME ZONE</span><h2>Time, everywhere.<br><span>In perfect sync.</span></h2><p>Track your key cities, compare working hours and share a city's exact local time in one tap.</p></div>
+    <div class="globe-stage" aria-hidden="true"><div class="globe-orbit orbit-one"></div><div class="globe-orbit orbit-two"></div><div class="globe-core"><svg viewBox="0 0 320 320" role="presentation"><defs><radialGradient id="earthFill" cx="34%" cy="28%"><stop offset="0" stop-color="#164E73"/><stop offset=".62" stop-color="#0C2944"/><stop offset="1" stop-color="#071626"/></radialGradient><pattern id="earthDots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#22D3EE" opacity=".72"/></pattern><clipPath id="earthClip"><circle cx="160" cy="160" r="135"/></clipPath></defs><circle cx="160" cy="160" r="139" fill="url(#earthFill)" stroke="#22D3EE" stroke-opacity=".7" stroke-width="2"/><g clip-path="url(#earthClip)" fill="url(#earthDots)"><path d="M38 85l28-20 28 4 18 22-8 20-22 5-8 25-21 4-17-22-17-5zM118 42l28-12 30 13 8 21-17 14-31-6-17-15zM145 124l30-13 28 12 7 27-15 24-7 39-21 32-16-24-1-34-17-25zM203 67l35-14 35 17 19 26-14 22-33-2-12 19-26-14-17-24zM230 184l28-8 27 19-7 31-27 13-20-23zM83 208l27-10 21 17-4 28-21 20-18-21z"/></g><g stroke="#22D3EE" stroke-opacity=".2" fill="none"><ellipse cx="160" cy="160" rx="135" ry="54"/><ellipse cx="160" cy="160" rx="65" ry="135"/><path d="M25 160h270M160 25v270"/></g><circle cx="104" cy="111" r="5" fill="#F59E0B"/><circle cx="104" cy="111" r="12" fill="none" stroke="#F59E0B" stroke-opacity=".55"/><circle cx="220" cy="143" r="5" fill="#22D3EE"/><circle cx="220" cy="143" r="12" fill="none" stroke="#22D3EE" stroke-opacity=".55"/><circle cx="188" cy="220" r="5" fill="#22D3EE"/></svg></div><span class="globe-label label-ny">NEW YORK</span><span class="globe-label label-lon">LONDON</span><span class="globe-label label-tok">TOKYO</span></div>
+  </section>
 
   <!-- GET QUOTE / LEAD STRIP -->
   <div class="share-tool-card">
@@ -829,37 +965,93 @@ h3 { margin-bottom: 16px !important; }
 
  
 
+<section class="local-time-panel" aria-label="Your device local time">
+    <div><span class="eyebrow">YOUR LOCAL TIME</span><strong id="localZoneName">Detecting your time zone…</strong><span class="local-zone-meta" id="localZoneMeta">Browser-detected location</span></div>
+    <div class="local-time-value" id="localTimeDisplay" aria-live="off">--:--:--</div>
+    <div class="local-time-date" id="localDateDisplay"> </div>
+  </section>
 <div class="section-heading">
-  <h2>🕐 Live World Clock <span class="live-badge"><span class="live-dot"></span> LIVE</span></h2>
+  <h2>Live World Clock <span class="live-badge"><span class="live-dot"></span> LIVE</span></h2>
   <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <button class="add-city-btn" onclick="toggleClockFormat()" id="formatBtn">🕐 12h</button>
+    <button class="add-city-btn" onclick="toggleClockFormat()" id="formatBtn" type="button" aria-label="Toggle 12-hour or 24-hour clock format">12h</button>
     <button class="add-city-btn" onclick="togglePanel()">+ Add City</button>
   </div>
 </div>
 
   <div class="add-city-panel premium-card" id="addCityPanel">
-    <input type="text" id="cityFilter" placeholder="🔍 Type to filter cities..." oninput="filterCityOptions()">
-    <select id="citySelect"></select>
-    <button class="btn-calc" onclick="addCity()">Add to My Clocks</button>
+    <div class="add-city-field">
+      <label for="cityFilter">Search cities</label>
+      <input type="search" id="cityFilter" placeholder="Search city, country or region…" autocomplete="off" oninput="filterCityOptions()">
+    </div>
+    <div class="add-city-field">
+      <label for="citySelect">Choose a time zone</label>
+      <select id="citySelect"></select>
+    </div>
+    <button class="btn-calc" type="button" onclick="addCity()">Add to My Clocks</button>
   </div>
 
-  <div class="clock-grid" id="clockGrid"></div>
+  
+  <div class="world-clock-intro">
+    <div class="world-clock-intro-copy">
+      <span class="eyebrow">GLOBAL TIME DASHBOARD</span>
+      <h3>Your world, synchronized at a glance</h3>
+      <p>Monitor international locations, compare dates and check UTC offsets in one live view.</p>
+    </div>
+    <div class="world-clock-status"><span class="status-pulse"></span><span>Updating every second</span></div>
+  </div>
+  <div class="clock-grid" id="clockGrid" aria-live="polite" aria-label="Live clocks for selected cities"></div>
+  <section class="time-travel-panel" aria-label="Time travel controls">
+    <div class="travel-heading"><div><span class="eyebrow">EXPLORE ANOTHER MOMENT</span><h3>Time Travel</h3><p id="travelReadout">Live time · All city clocks synchronized</p></div><button type="button" class="travel-live-btn" id="returnLiveBtn">● Return to Live</button></div>
+    <input id="timeTravelSlider" class="time-travel-slider" type="range" min="-720" max="720" step="15" value="0" aria-label="Shift all city clocks from 12 hours ago to 12 hours ahead">
+    <div class="travel-scale"><span>−12 hours</span><span>NOW</span><span>+12 hours</span></div>
+  </section>
+  <section class="working-hours-panel" id="planner" aria-label="Global working hours guide"><div><span class="eyebrow">GLOBAL COORDINATION</span><h3>Working Hours Planner</h3><p>Each city card marks its local business-hour band: core hours, early/late hours, or overnight.</p></div><div class="work-legend"><span class="work-key core">9 AM–5 PM · Core</span><span class="work-key edge">7–9 AM / 5–10 PM · Extended</span><span class="work-key off">10 PM–7 AM · Outside</span></div></section>
+  <section class="global-map-panel" aria-label="Global time zone overview">
+    <div class="map-heading"><div><span class="eyebrow">GLOBAL OVERVIEW</span><h3>Time, without borders</h3><p>Explore your saved locations across the world's time zones.</p></div><span class="map-live"><i></i> LIVE NETWORK</span></div>
+    <div class="map-art" role="img" aria-label="Stylized world map with global time-zone markers">
+      <svg viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1E5574"/><stop offset="1" stop-color="#142B48"/></linearGradient><radialGradient id="mapGlow"><stop stop-color="#22D3EE" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs>
+        <g fill="none" stroke="#1D4965" stroke-width="1" opacity=".55"><path d="M0 90H1000M0 180H1000M0 270H1000M125 0V360M250 0V360M375 0V360M500 0V360M625 0V360M750 0V360M875 0V360"/></g>
+        <g fill="url(#mapLand)" stroke="#2C7894" stroke-width="1.2" opacity=".95">
+          <path d="m82 87 42-34 75-8 41 22 20 35-18 22-32 3-16 27-34 4-16 35-33-6-17-33-31-13-12-27zM210 190l35 12 26 38-9 50-27 39-20-26-13-49-15-31zM414 77l52-23 72 10 35 24-20 24-47 5-16 26-39-4-23-27-31 1zM470 157l46-18 45 21 19 52-20 68-34 40-28-30-9-56-27-39zM557 83l73-30 115 11 70 33 65 7 30 37-29 23-69-11-42 26-58-9-30 25-54-19-45-38-40-6-25-26zM772 235l47-16 53 18 22 35-30 26-61-9-34-25z"/>
+        </g>
+        <g fill="url(#mapGlow)"><circle cx="185" cy="125" r="65"/><circle cx="485" cy="105" r="65"/><circle cx="610" cy="155" r="65"/><circle cx="825" cy="265" r="65"/></g>
+        <g fill="#22D3EE" stroke="#B9F5FF" stroke-width="2"><circle cx="185" cy="125" r="5"/><circle cx="485" cy="105" r="5"/><circle cx="610" cy="155" r="5"/><circle cx="825" cy="265" r="5"/></g>
+        <g fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="4 7" opacity=".55"><path d="M185 125Q330 12 485 105T610 155Q710 230 825 265"/></g>
+      </svg>
+      <span class="map-caption">Illustrative global map · City clocks use browser time-zone data</span>
+    </div>
+  </section>
+  <div class="city-copy-backdrop" id="cityCopyBackdrop" hidden></div>
+  <aside class="city-copy-drawer" id="cityCopyDrawer" aria-labelledby="copyCityTitle" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="drawer-top"><div><span class="eyebrow">CITY QUICK ACTION</span><h2 id="copyCityTitle">City details</h2></div><button class="drawer-close" id="closeCityDrawer" type="button" aria-label="Close city details">×</button></div>
+    <p class="drawer-hint">Copy the current local time and date, including the time-zone abbreviation.</p>
+    <div class="copy-preview" id="cityCopyText" aria-live="polite">Choose a city card to view its details.</div>
+    <button class="copy-city-action" id="copyCityAction" type="button"><span>⧉</span> Copy to Clipboard</button>
+    <p class="copy-status" id="copyCityStatus" role="status" aria-live="polite">Ready to copy</p>
+  </aside>
+  <nav class="mobile-dock" aria-label="Quick navigation"><a href="#clockGrid" class="dock-link active"><span>◷</span>Clock</a><a href="#converterHeading" class="dock-link"><span>⇄</span>Convert</a><a href="#planner" class="dock-link"><span>▥</span>Planner</a><button type="button" class="dock-link" id="openClockSettings"><span>⚙</span>Settings</button></nav>
+  <section class="settings-panel" id="clockSettings" hidden><div class="settings-head"><strong>Clock settings</strong><button type="button" id="closeClockSettings" aria-label="Close settings">×</button></div><p>Choose how every city clock displays its time.</p><button type="button" class="settings-format" id="settingsFormatBtn">Switch to 24-hour time</button><p class="settings-note">Your preference is saved on this device.</p></section>
 
-  <div class="section-heading"><h2>🕛 Convert a Time</h2></div>
+  <div class="section-heading" id="converterHeading"><h2>🕛 Convert a Time</h2></div>
   <div class="card premium-card">
     <div class="field">
-      <label>From Time Zone</label>
+      <label for="fromZone">From Time Zone</label>
       <select id="fromZone"></select>
     </div>
     <div class="field">
-      <label>Time</label>
-      <div style="display:flex; align-items:center; flex-wrap:wrap;">
-        <input type="time" id="convertTime" style="flex:1; min-width:150px;">
+      <label for="convertDate">Date in source time zone</label>
+      <input type="date" id="convertDate" required>
+    </div>
+    <div class="field">
+      <label for="convertTime">Local time in source zone</label>
+      <div class="time-input-row">
+        <input type="time" id="convertTime" required>
         <button type="button" class="now-btn" onclick="setCurrentTime()"><i class="fa-solid fa-clock"></i> Now</button>
       </div>
     </div>
     <div class="field">
-      <label>To Time Zone</label>
+      <label for="toZone">To Time Zone</label>
       <select id="toZone"></select>
     </div>
     <button class="btn-calc" onclick="convertTime()"><i class="fa-solid fa-right-left"></i> Convert Now</button>
@@ -914,12 +1106,55 @@ h3 { margin-bottom: 16px !important; }
       <li><strong>Travel planning:</strong> Check the jet lag impact before booking flights.</li>
     </ul>
 
+    <h3>UTC, GMT and Time-Zone Offsets</h3>
+    <p><strong>UTC (Coordinated Universal Time)</strong> is the primary global reference for civil time. A time-zone offset describes how far a location's local clock is ahead of or behind UTC at a particular instant. For example, Pakistan Standard Time is UTC+05:00. The offset shown on a city card is calculated for the current date, not hard-coded, because some regions change their offset seasonally.</p>
+    <p>GMT is a historical time standard and is often used informally as a synonym for UTC in everyday scheduling. For precise software and international coordination, UTC is the clearer reference. A city’s IANA time-zone identifier (such as <strong>America/New_York</strong>) is more useful than a fixed offset because it includes the region’s daylight-saving rules and historical changes.</p>
+
+    <h3>Why Daylight-Saving Time Changes the Difference</h3>
+    <p>Some countries move clocks forward in spring and backward in autumn; others never change their clocks. The dates and rules differ by jurisdiction and can be changed by governments. This is why a fixed statement such as “Karachi is always nine hours ahead of New York” can be wrong during part of the year. This tool uses the time-zone rules supplied by your browser through the JavaScript Internationalization API. For critical future meetings, recheck after any government announcement or time-zone database update.</p>
+    <p>When clocks move forward, some local times do not occur. When clocks move backward, some local times occur twice. The converter detects a nonexistent local time and asks you to choose another. If a local time occurs twice, it selects the earlier occurrence and labels that choice in the result.</p>
+
+    <h3>How to Convert a Meeting Time Correctly</h3>
+    <ol>
+      <li>Choose the city or time zone where the meeting time is being proposed.</li>
+      <li>Select the calendar date in that source location. Do not assume the date is the same in every country.</li>
+      <li>Enter the local wall-clock time, or use <strong>Now</strong> to fill the current date and time in the selected source zone.</li>
+      <li>Choose the destination location and select <strong>Convert Now</strong>.</li>
+      <li>Read both the destination time and destination date. Confirm the UTC offset before sending a calendar invitation.</li>
+    </ol>
+    <p>For recurring meetings, do not rely on one conversion forever. If either location observes daylight-saving time, the difference can change during the year. Schedule recurring events using named time zones in your calendar application rather than a permanent numeric offset.</p>
+
+    <h3>Choosing a Fair Meeting Window Across Countries</h3>
+    <p>A useful international meeting time should consider working hours in every location, not just the organizer’s location. A morning meeting in one country may fall late at night for a colleague elsewhere. Keep a small set of frequently used cities on the dashboard, compare their dates as well as their times, and rotate inconvenient meeting hours when teams span several continents.</p>
+    <ul>
+      <li>Check the earliest and latest local working hours before proposing a time.</li>
+      <li>Include the date and time zone in invitations, for example “10:00 Asia/Karachi”.</li>
+      <li>Use UTC for technical logs, system events and cross-region incident timelines.</li>
+      <li>Recheck dates near midnight, when one location may already be on the next calendar day.</li>
+    </ul>
+
+    <h3>Accuracy, Device Time and Offline Use</h3>
+    <p>The World Clock calculates each city’s display from the current time reported by your device and the time-zone database available in your browser. It does not contact an atomic clock or independently synchronize your device with an internet time server. If your phone or computer clock is incorrect, the displayed times will also be incorrect. Enable automatic date, time and time-zone settings on your device for the best results.</p>
+    <p>The clock calculations run locally in your browser. Once the page and its required assets have loaded and been cached by the browser or service worker, the tool may continue to work without a network connection. Offline availability depends on the browser cache, service-worker installation and whether required assets have already been downloaded.</p>
+
+    <h3>Privacy and Saved Cities</h3>
+    <p>Your selected city list and 12/24-hour display preference are saved in your browser’s local storage so they can be restored on a later visit. The clock calculations themselves do not require an account or send your selected city list to a server. The website may separately use analytics or other site services according to the choices shown in its cookie notice and the published privacy policy.</p>
+
+    <h3>Common World-Clock Mistakes</h3>
+    <ul>
+      <li><strong>Using a fixed UTC offset:</strong> Prefer a named city time zone for locations that observe daylight-saving changes.</li>
+      <li><strong>Ignoring the date:</strong> A converted time can fall on the previous or following day.</li>
+      <li><strong>Assuming every country changes clocks:</strong> Many countries do not observe daylight saving time.</li>
+      <li><strong>Trusting an incorrect device clock:</strong> Browser time-zone conversion cannot repair a device clock that is set incorrectly.</li>
+      <li><strong>Forgetting future rule changes:</strong> Governments can change time-zone rules, so verify important future appointments.</li>
+    </ul>
+
     <h3>Frequently Asked Questions</h3>
-    <p><strong>Q: Does this tool work offline?</strong><br>A: Yes. After the first load, both the clock grid and converter work entirely offline.</p>
-    <p><strong>Q: Is my city list private?</strong><br>A: Absolutely. It's stored only in your browser's local storage. No data ever leaves your device.</p>
+    <p><strong>Q: Does this tool work offline?</strong><br>A: It may work offline after the page and required assets have been cached. Availability depends on the browser cache and service-worker installation.</p>
+    <p><strong>Q: Is my city list private?</strong><br>A: Your saved city list and clock-format preference are stored in browser local storage. The clock calculations do not send that list to a server. Separate website analytics and cookie services are governed by the site's cookie notice and privacy policy.</p>
     <p><strong>Q: Can I convert between any two time zones?</strong><br>A: Yes — the dropdown covers all major cities and UTC.</p>
     <p><strong>Q: Why do some cities show the same time?</strong><br>A: They may be in the same zone or currently aligned due to DST.</p>
-    <p><strong>Q: How accurate is the time?</strong><br>A: Very — it uses your browser's Intl API, which is highly accurate and updates every second.</p>
+    <p><strong>Q: How accurate is the time?</strong><br>A: The browser applies its available time-zone rules to your device clock. The tool updates the display every second, but it does not independently synchronize or verify your device clock against an atomic time source.</p>
 
     <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ Whether you're running global operations or simply keeping in touch with family overseas — this tool keeps you on time, everywhere.</p>
   </div>
@@ -984,7 +1219,7 @@ h3 { margin-bottom: 16px !important; }
 
 
 <!-- ColdMatrix standard author capsule -->
-<div class="cm-byline-standard" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;background:rgba(15,22,30,.92);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:8px 16px;margin:24px auto 18px;width:calc(100% - 24px);max-width:700px;box-sizing:border-box;font-family:Inter,Arial,sans-serif;font-size:.76rem;line-height:1.45;color:#C8CDD4;text-align:center;">
+<div class="cm-byline-standard">
 <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#FFD700,#D4AF37);color:#10151C;font-weight:800;font-size:.72rem;flex:0 0 26px;">WA</span>
 <span>By <a href="https://coldmatrixtools.com/author.html" style="color:#FFD700;font-weight:800;text-decoration:none;">Waseem Akhtar</a></span> <span aria-hidden="true" style="color:#8B98A5;">•</span> <span>Founder &amp; CEO, <strong style="color:#FFFFFF;font-weight:650;">Cold Matrix Advanced Solutions</strong></span> <span aria-hidden="true" style="color:#8B98A5;">•</span> <span>Reviewed &amp; Updated: <time class="cm-byline-date" datetime=""></time></span>
 </div>
@@ -1018,6 +1253,7 @@ h3 { margin-bottom: 16px !important; }
 </footer>
 
 <script>
+
   const CITIES = [
     { name: 'New York', country: 'USA', tz: 'America/New_York' },
     { name: 'Los Angeles', country: 'USA', tz: 'America/Los_Angeles' },
@@ -1099,203 +1335,320 @@ h3 { margin-bottom: 16px !important; }
     { name: 'Algiers', country: 'Algeria', tz: 'Africa/Algiers' },
     { name: 'UTC', country: 'Universal', tz: 'UTC' }
   ].sort((a,b) => a.name.localeCompare(b.name));
+  const DEFAULT_CITIES = ['America/New_York','Europe/London','Europe/Paris','Asia/Dubai','Asia/Karachi','Asia/Kolkata','Asia/Singapore','Asia/Tokyo','Australia/Sydney'];
+  const $ = id => document.getElementById(id);
+  let myCities = loadCities();
+  let clockFormat = (function(){ try { return localStorage.getItem('cm_clock_format') || '12'; } catch(e) { return '12'; } })();
+  let lastRenderSecond = -1;
+  let favoriteCities = loadFavorites();
+  let travelMinutes = 0;
+  let selectedCopyCity = null;
+  let copyCloseTimer = null;
+  let drawerCloseTimer = null;
+  let drawerReturnFocus = null;
+  let drawerReturnFocusTz = null;
 
-const DEFAULT_CITIES = ['America/New_York', 'Asia/Shanghai', 'Asia/Tokyo', 'Europe/London', 'Europe/Paris', 'Asia/Dubai', 'Asia/Karachi', 'Asia/Kolkata', 'America/Toronto', 'Australia/Sydney'];
-
-  function getSavedCities() {
+  function loadCities() {
     try {
-      const saved = localStorage.getItem('cm_world_clock_cities');
-      return saved ? JSON.parse(saved) : DEFAULT_CITIES.slice();
-    } catch (e) { return DEFAULT_CITIES.slice(); }
+      const saved = JSON.parse(localStorage.getItem('cm_world_clock_cities') || 'null');
+      if (Array.isArray(saved)) {
+        const valid = [...new Set(saved)].filter(tz => CITIES.some(c => c.tz === tz));
+        return valid.length ? valid : DEFAULT_CITIES.slice();
+      }
+    } catch(e) {}
+    return DEFAULT_CITIES.slice();
   }
-  function saveCities(list) {
-    try { localStorage.setItem('cm_world_clock_cities', JSON.stringify(list)); } catch (e) {}
+  function saveCities() { try { localStorage.setItem('cm_world_clock_cities', JSON.stringify(myCities)); } catch(e) {} }
+  function loadFavorites() { try { const v=JSON.parse(localStorage.getItem('cm_world_clock_favorites')||'[]'); return Array.isArray(v)?v:[]; } catch(e) { return []; } }
+  function saveFavorites() { try { localStorage.setItem('cm_world_clock_favorites',JSON.stringify(favoriteCities)); } catch(e) {} }
+  function uniqueZones() {
+    const seen = new Set();
+    return CITIES.filter(c => { if (seen.has(c.tz)) return false; seen.add(c.tz); return true; });
   }
-
-  let myCities = getSavedCities();
-
+  const ZONES = uniqueZones();
   function cityInfoFor(tz) {
-    return CITIES.find(c => c.tz === tz) || { name: tz.split('/').pop().replace(/_/g,' '), country: '', tz: tz };
+    const preferred = {'Asia/Karachi':'Karachi','America/New_York':'New York','Europe/London':'London','Asia/Tokyo':'Tokyo','Asia/Dubai':'Dubai','Australia/Sydney':'Sydney','Asia/Shanghai':'Beijing','Asia/Kolkata':'Delhi'};
+    return CITIES.find(c => c.tz === tz && c.name === preferred[tz]) || CITIES.find(c => c.tz === tz) || {name: tz.split('/').pop().replace(/_/g,' '), country:'', tz};
   }
-
-  function getTzOffsetMinutes(tz, date) {
-    const dtf = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' });
-    const parts = dtf.formatToParts(date);
-    const map = {};
-    parts.forEach(p => { if (p.type !== 'literal') map[p.type] = p.value; });
-    const asUTC = Date.UTC(map.year, map.month - 1, map.day, map.hour === '24' ? 0 : map.hour, map.minute, map.second);
-    return Math.round((asUTC - date.getTime()) / 60000);
+  function flagForCountry(country) {
+    const codes={'USA':'US','UK':'GB','Pakistan':'PK','UAE':'AE','Canada':'CA','France':'FR','Germany':'DE','Japan':'JP','China':'CN','Singapore':'SG','Australia':'AU','India':'IN','Brazil':'BR','Mexico':'MX','Argentina':'AR','South Africa':'ZA','Egypt':'EG','New Zealand':'NZ','South Korea':'KR','Saudi Arabia':'SA','Turkey':'TR','Netherlands':'NL','Spain':'ES','Italy':'IT','Russia':'RU','Nigeria':'NG','Kenya':'KE','Ghana':'GH','Morocco':'MA','Bangladesh':'BD','Sri Lanka':'LK','Nepal':'NP','Malaysia':'MY','Thailand':'TH','Indonesia':'ID','Philippines':'PH','Taiwan':'TW','Denmark':'DK','Finland':'FI','Sweden':'SE','Norway':'NO','Ireland':'IE','Portugal':'PT','Poland':'PL','Ukraine':'UA','Greece':'GR','Romania':'RO','Hungary':'HU','Czechia':'CZ','Austria':'AT','Switzerland':'CH','Belgium':'BE','Colombia':'CO','Peru':'PE','Chile':'CL','Qatar':'QA','Kuwait':'KW','Bahrain':'BH','Oman':'OM','Saudi Arabia':'SA','Universal':'UN'};
+    const code=codes[country]||'UN';
+    return code==='UN'?'🌐':String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0)));
   }
-
+  function countryCodeFor(country) {
+    const codes = {'USA':'US','United States':'US','UK':'GB','United Kingdom':'GB','France':'FR','UAE':'AE','Pakistan':'PK','India':'IN','Japan':'JP','China':'CN','Singapore':'SG','Australia':'AU','Canada':'CA','Germany':'DE','Netherlands':'NL','Spain':'ES','Italy':'IT','Turkey':'TR','Saudi Arabia':'SA','South Korea':'KR','New Zealand':'NZ','South Africa':'ZA','Egypt':'EG','Bangladesh':'BD','Sri Lanka':'LK','Nepal':'NP','Malaysia':'MY','Thailand':'TH','Indonesia':'ID','Philippines':'PH','Taiwan':'TW','Russia':'RU','Brazil':'BR','Mexico':'MX','Argentina':'AR','Nigeria':'NG','Kenya':'KE','Ghana':'GH','Morocco':'MA','Universal':'UTC'};
+    return codes[country] || country;
+  }
+  function partsAt(date, tz, options={}) {
+    return new Intl.DateTimeFormat('en-CA', {timeZone:tz, year:'numeric', month:'2-digit', day:'2-digit', ...options}).formatToParts(date)
+      .reduce((o,p) => { if (p.type !== 'literal') o[p.type]=p.value; return o; }, {});
+  }
+  function dateKeyAt(date, tz) {
+    const p=partsAt(date,tz); return `${p.year}-${p.month}-${p.day}`;
+  }
+  function offsetMinutes(tz, date) {
+    const p=partsAt(date,tz,{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+    const asUtc=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+    return Math.round((asUtc - Math.floor(date.getTime()/1000)*1000)/60000);
+  }
   function formatOffset(mins) {
-    const sign = mins >= 0 ? '+' : '-';
-    const abs = Math.abs(mins);
-    const h = Math.floor(abs / 60);
-    const m = abs % 60;
-    return `GMT${sign}${h}${m ? ':' + String(m).padStart(2,'0') : ''}`;
+    const sign=mins>=0?'+':'−', abs=Math.abs(mins), h=Math.floor(abs/60), m=abs%60;
+    return `UTC${sign}${String(h).padStart(2,'0')}${m?':'+String(m).padStart(2,'0'):''}`;
   }
-
+  function formatClock(date,tz,withSeconds=true) {
+    return new Intl.DateTimeFormat(undefined,{timeZone:tz,hour:'2-digit',minute:'2-digit',...(withSeconds?{second:'2-digit'}:{}),hour12:clockFormat==='12'}).format(date);
+  }
   function renderClocks() {
-    const grid = document.getElementById('clockGrid');
-    grid.innerHTML = '';
-    const now = new Date();
-    const localDay = now.getDate();
-
-    myCities.forEach(tz => {
-      const info = cityInfoFor(tz);
-      const card = document.createElement('div');
-      card.className = 'clock-card premium-card';
-
-      const timeStr = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
-      const dateStr = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' }).format(now);
-      const zoneDay = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: tz, day: 'numeric' }).format(now), 10);
-      const hour24 = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false }).format(now), 10);
-      const offset = formatOffset(getTzOffsetMinutes(tz, now));
-      const isDay = hour24 >= 6 && hour24 < 18;
-
-      let badge = '';
-      if (zoneDay === localDay) badge = '<span class="day-badge today">Today</span>';
-      else if (zoneDay > localDay || (localDay > 25 && zoneDay < 5)) badge = '<span class="day-badge tomorrow">Tomorrow</span>';
-      else badge = '<span class="day-badge yesterday">Yesterday</span>';
-
-      card.innerHTML = `
-        <button class="remove-btn" onclick="removeCity('${tz}')" title="Remove"><i class="fa-solid fa-xmark"></i></button>
-        <div class="city-name">${info.name}</div>
-        <div class="city-country">${info.country} · ${offset}</div>
-        <div class="time-display">${timeStr}</div>
-        <div class="date-display">${dateStr}</div>
-        <div class="badges">${badge}<span class="day-night ${isDay?'day':'night'}">${isDay?'☀️ Day':'🌙 Night'}</span></div>
-      `;
+    const grid=$('clockGrid'); if(!grid) return;
+    const activeElement=document.activeElement;
+    const activeCard=activeElement && activeElement.closest ? activeElement.closest('.clock-card') : null;
+    const activeCityTz=activeCard ? activeCard.dataset.tz : null;
+    const activeControl=activeElement && activeElement.classList ?
+      (activeElement.classList.contains('favorite-btn')?'favorite-btn':activeElement.classList.contains('remove-btn')?'remove-btn':null) : null;
+    const liveNow=new Date(), now=new Date(liveNow.getTime()+travelMinutes*60000), localTz=Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const localKey=dateKeyAt(now,localTz);
+    const localInfo=cityInfoFor(localTz);
+    if($('localZoneName')) $('localZoneName').textContent=[localInfo.name,localInfo.country].filter(Boolean).join(', ');
+    if($('localZoneMeta')) { const raw=formatOffset(offsetMinutes(localTz,liveNow)); $('localZoneMeta').textContent=raw.includes(':')?raw:raw+':00'; }
+    if($('localTimeDisplay')) $('localTimeDisplay').textContent=formatClock(liveNow,localTz,true);
+    if($('localDateDisplay')) $('localDateDisplay').textContent=new Intl.DateTimeFormat(undefined,{timeZone:localTz,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(liveNow);
+    grid.innerHTML='';
+    myCities.forEach(tz=>{
+      if(!CITIES.some(c=>c.tz===tz)) return;
+      const info=cityInfoFor(tz), p=partsAt(now,tz,{hour:'2-digit',hourCycle:'h23'});
+      const hour=Number(p.hour), cityKey=dateKeyAt(now,tz);
+      const dayDelta=Math.round((Date.parse(cityKey+'T00:00:00Z')-Date.parse(localKey+'T00:00:00Z'))/86400000);
+      const dayLabel=dayDelta===0?'Today':dayDelta===1?'Tomorrow':dayDelta===-1?'Yesterday':dayDelta>1?`+${dayDelta} days`:`${dayDelta} days`;
+      const isDay=hour>=6&&hour<18, offset=formatOffset(offsetMinutes(tz,now));
+      const card=document.createElement('article'); card.className='clock-card glass-card'+(favoriteCities.includes(tz)?' is-favorite':''); card.tabIndex=0; card.setAttribute('role','group'); card.setAttribute('aria-label',`${info.name} city time card. Press Enter or Space to open copy details.`); card.dataset.tz=tz;
+      const actions=document.createElement('div'); actions.className='card-actions';
+      const favorite=document.createElement('button'); favorite.className='favorite-btn'; favorite.type='button'; favorite.textContent=favoriteCities.includes(tz)?'★':'☆'; favorite.setAttribute('aria-label',(favoriteCities.includes(tz)?'Unfavorite ':'Favorite ')+info.name); favorite.setAttribute('aria-pressed',String(favoriteCities.includes(tz))); favorite.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(tz);});
+      const remove=document.createElement('button'); remove.className='remove-btn'; remove.type='button'; remove.setAttribute('aria-label',`Remove ${info.name}`); remove.title=`Remove ${info.name}`; remove.textContent='×'; remove.addEventListener('click',e=>{e.stopPropagation();removeCity(tz);});
+      actions.append(favorite,remove);
+      const name=document.createElement('div'); name.className='city-name'; name.title=info.name;
+      const nameText=document.createElement('span'); nameText.className='city-name-text'; nameText.textContent=info.name; name.appendChild(nameText);
+      const flag=document.createElement('span'); flag.className='city-flag'; flag.textContent=flagForCountry(info.country); flag.setAttribute('aria-hidden','true'); name.prepend(flag);
+      const country=document.createElement('div'); country.className='city-country'; country.textContent=[countryCodeFor(info.country),offset].filter(Boolean).join(' · '); country.title=country.textContent;
+      const time=document.createElement('div'); time.className='time-display'; time.textContent=formatClock(now,tz,true);
+      const date=document.createElement('div'); date.className='date-display'; date.textContent=new Intl.DateTimeFormat(undefined,{timeZone:tz,weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(now);
+      const badges=document.createElement('div'); badges.className='badges';
+      const day=document.createElement('span'); day.className='day-badge '+(dayDelta===0?'today':dayDelta>0?'tomorrow':'yesterday'); day.textContent=dayLabel;
+      const light=document.createElement('span'); light.className='day-night '+(isDay?'day':'night'); light.innerHTML=isDay?'<span aria-hidden="true">☀</span> Day':'<span aria-hidden="true">☾</span> Night';
+      const workState=hour>=9&&hour<17?'core':(hour>=7&&hour<9)||(hour>=17&&hour<22)?'edge':'off';
+      card.dataset.workState=workState;
+      const workLed=document.createElement('div'); workLed.className='working-hours-led '+workState;
+      workLed.setAttribute('role','img');
+      workLed.setAttribute('aria-label',workState==='core'?'Core working hours':workState==='edge'?'Extended working hours':'Outside working hours');
+      workLed.title=workLed.getAttribute('aria-label');
+      badges.append(day,light);
+      const bottomRow=document.createElement('div'); bottomRow.className='card-bottom-row';
+      bottomRow.append(badges,actions);
+      card.append(name,country,time,date,bottomRow,workLed);
+      card.addEventListener('click',()=>openCityDrawer(tz,now));
+      card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ') && e.target===card){e.preventDefault();openCityDrawer(tz,now);}});
       grid.appendChild(card);
     });
-  }
-
-  function togglePanel() {
-    document.getElementById('addCityPanel').classList.toggle('open');
-  }
-
-  function populateCitySelect() {
-    const sel = document.getElementById('citySelect');
-    sel.innerHTML = CITIES.map(c => `<option value="${c.tz}">${c.name}, ${c.country}</option>`).join('');
-  }
-
-  function filterCityOptions() {
-    const filter = document.getElementById('cityFilter').value.toLowerCase().trim();
-    const sel = document.getElementById('citySelect');
-    [...sel.options].forEach(opt => {
-      opt.style.display = opt.text.toLowerCase().includes(filter) ? '' : 'none';
-    });
-  }
-
-  function addCity() {
-    const sel = document.getElementById('citySelect');
-    const selectedOption = [...sel.options].find(opt => opt.style.display !== 'none' && opt.value);
-    const tz = selectedOption ? selectedOption.value : sel.value;
-    if (tz && !myCities.includes(tz)) {
-      myCities.push(tz);
-      saveCities(myCities);
-      renderClocks();
+    if(activeCityTz && !$('cityCopyDrawer').classList.contains('open')) {
+      const refreshedCard=[...grid.querySelectorAll('.clock-card')].find(card=>card.dataset.tz===activeCityTz);
+      const focusTarget=refreshedCard && activeControl ? refreshedCard.querySelector('.'+activeControl) : refreshedCard;
+      if(focusTarget) focusTarget.focus({preventScroll:true});
+      else if(!refreshedCard) { const fallbackCard=grid.querySelector('.clock-card'); if(fallbackCard) fallbackCard.focus({preventScroll:true}); }
     }
-    document.getElementById('addCityPanel').classList.remove('open');
-    document.getElementById('cityFilter').value = '';
-    filterCityOptions();
+    if(!myCities.length) grid.innerHTML='<div class="empty-clocks">No cities added yet. Use “Add City” to build your world clock.</div>';
+    if($('travelReadout')) $('travelReadout').textContent=travelMinutes===0?'Live time · All city clocks synchronized':`${travelMinutes>0?'+':''}${Math.floor(Math.abs(travelMinutes)/60)}h${Math.abs(travelMinutes)%60?` ${Math.abs(travelMinutes)%60}m`:''} ${travelMinutes>0?'ahead':'ago'} · City cards preview this moment`;
   }
-
-function removeCity(tz) {
-  myCities = myCities.filter(c => c !== tz);
-  saveCities(myCities);
-  renderClocks();
-}
-
-// 12h / 24h format toggle — remembers your choice
-let clockFormat = (function(){
-  try { return localStorage.getItem('cm_clock_format') || '12'; } catch(e) { return '12'; }
-})();
-
-function toggleClockFormat(){
-  clockFormat = clockFormat === '12' ? '24' : '12';
-  try { localStorage.setItem('cm_clock_format', clockFormat); } catch(e) {}
-  const btn = document.getElementById('formatBtn');
-  if (btn) btn.textContent = '🕐 ' + clockFormat + 'h';
-  renderClocks();
-}
+  function toggleFavorite(tz) { favoriteCities=favoriteCities.includes(tz)?favoriteCities.filter(x=>x!==tz):[...favoriteCities,tz]; saveFavorites(); renderClocks(); }
+  function zoneAbbreviation(date,tz) { return new Intl.DateTimeFormat('en-US',{timeZone:tz,timeZoneName:'short'}).formatToParts(date).find(p=>p.type==='timeZoneName')?.value || formatOffset(offsetMinutes(tz,date)); }
+  function openCityDrawer(tz,date=new Date(Date.now()+travelMinutes*60000)) {
+    const info=cityInfoFor(tz); selectedCopyCity={tz,date:new Date(date.getTime())};
+    drawerReturnFocus=document.activeElement;
+    drawerReturnFocusTz=tz;
+    const time=formatClock(date,tz,true), dateText=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(date);
+    const abbreviation=zoneAbbreviation(date,tz), offset=formatOffset(offsetMinutes(tz,date));
+    const country=info.country||'';
+    const formatted=`${info.name}${country?', '+country:''} · ${time} · ${dateText} · ${abbreviation} · ${offset}`;
+    $('copyCityTitle').textContent=info.name;
+    $('cityCopyText').textContent=formatted;
+    $('copyCityStatus').textContent='Ready to copy';
+    $('copyCityAction').innerHTML='<span aria-hidden="true">⧉</span> Copy Time';
+    $('copyCityAction').classList.remove('copied');
+    clearTimeout(copyCloseTimer); clearTimeout(drawerCloseTimer);
+    $('cityCopyBackdrop').hidden=false;
+    document.body.classList.add('city-drawer-open');
+    requestAnimationFrame(()=>{$('cityCopyBackdrop').classList.add('visible');$('cityCopyDrawer').classList.add('open');$('cityCopyDrawer').setAttribute('aria-hidden','false');$('copyCityAction').focus();});
+  }
+  function closeCityDrawer() {
+    const drawer=$('cityCopyDrawer');
+    if(!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+    $('cityCopyBackdrop').classList.remove('visible'); document.body.classList.remove('city-drawer-open');
+    clearTimeout(drawerCloseTimer);
+    drawerCloseTimer=setTimeout(()=>{if(!drawer.classList.contains('open')) $('cityCopyBackdrop').hidden=true;},340);
+    const focusCard=drawerReturnFocusTz ? [...document.querySelectorAll('.clock-card')].find(card=>card.dataset.tz===drawerReturnFocusTz) : null;
+    if(focusCard) focusCard.focus();
+    else if(drawerReturnFocus && drawerReturnFocus.isConnected && typeof drawerReturnFocus.focus==='function') drawerReturnFocus.focus();
+    drawerReturnFocusTz=null;
+  }
+  async function copyCityDetails() {
+    if(!selectedCopyCity) return;
+    const text=$('cityCopyText').textContent;
+    const legacyCopy=()=>{
+      const field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');
+      field.setAttribute('aria-hidden','true');field.style.position='fixed';field.style.left='-9999px';field.style.top='0';
+      document.body.appendChild(field);field.select();field.setSelectionRange(0,field.value.length);
+      let ok=false;try{ok=document.execCommand('copy');}finally{field.remove();}
+      if(!ok) throw new Error('Legacy clipboard command was rejected');
+    };
+    try {
+      if(navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); }
+        catch(clipboardError) { legacyCopy(); }
+      } else legacyCopy();
+      $('copyCityAction').classList.add('copied');$('copyCityAction').textContent='✓ Copied!';$('copyCityStatus').textContent='City time copied to clipboard';
+      clearTimeout(copyCloseTimer);
+      copyCloseTimer=setTimeout(()=>{$('copyCityAction').classList.remove('copied');$('copyCityAction').innerHTML='<span aria-hidden="true">⧉</span> Copy Time';$('copyCityStatus').textContent='Ready to copy';},2200);
+    } catch(err) {
+      $('copyCityAction').classList.remove('copied');$('copyCityStatus').textContent='Copy failed. Select the city details above and copy them manually.';
+    }
+  }
+  function togglePanel() {
+    const panel=$('addCityPanel'); panel.classList.toggle('open');
+    if(panel.classList.contains('open')) { $('cityFilter').focus(); }
+  }
+  function populateCitySelect() {
+    $('citySelect').innerHTML=ZONES.map(c=>`<option value="${c.tz}">${c.name}, ${c.country}</option>`).join('');
+  }
+  function filterCityOptions() {
+    const query=$('cityFilter').value.toLowerCase().trim(), sel=$('citySelect');
+    [...sel.options].forEach(opt=>{ opt.hidden=!opt.text.toLowerCase().includes(query) || myCities.includes(opt.value); });
+    const first=[...sel.options].find(o=>!o.hidden); if(first && (sel.selectedOptions.length===0 || sel.selectedOptions[0].hidden)) sel.value=first.value;
+  }
+  function addCity() {
+    const tz=$('citySelect').value;
+    if(!tz || myCities.includes(tz)) return;
+    myCities.push(tz); saveCities(); renderClocks(); $('cityFilter').value=''; filterCityOptions(); $('addCityPanel').classList.remove('open');
+  }
+  function removeCity(tz) { myCities=myCities.filter(c=>c!==tz); saveCities(); renderClocks(); filterCityOptions(); }
+  function toggleClockFormat() {
+    clockFormat=clockFormat==='12'?'24':'12';
+    try { localStorage.setItem('cm_clock_format',clockFormat); } catch(e) {}
+    $('formatBtn').textContent='🕐 '+clockFormat+'h'; renderClocks();
+    if($('convertResult').style.display!=='none' && $('convertResult').dataset.utc) showConversion(new Date(Number($('convertResult').dataset.utc)));
+  }
   function populateZoneSelects() {
-    const options = CITIES.map(c => `<option value="${c.tz}">${c.name}, ${c.country}</option>`).join('');
-    document.getElementById('fromZone').innerHTML = options;
-    document.getElementById('toZone').innerHTML = options;
-    document.getElementById('fromZone').value = 'Asia/Karachi';
-    document.getElementById('toZone').value = 'America/New_York';
+    const options=ZONES.map(c=>`<option value="${c.tz}">${c.name}, ${c.country}</option>`).join('');
+    $('fromZone').innerHTML=options; $('toZone').innerHTML=options;
+    $('fromZone').value='Asia/Karachi'; $('toZone').value='America/New_York';
+    setCurrentTime();
   }
-
   function setCurrentTime() {
-    const fromTz = document.getElementById('fromZone').value;
-    const now = new Date();
-const timeStr = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: clockFormat === '12' }).format(now);
-    document.getElementById('convertTime').value = timeStr;
+    const tz=$('fromZone').value || 'Asia/Karachi', now=new Date();
+    const p=partsAt(now,tz,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    $('convertTime').value=`${p.hour}:${p.minute}`;
+    $('convertDate').value=dateKeyAt(now,tz);
+    $('convertResult').style.display='none';
   }
-
+  function wallPartsMatch(date,tz,target) {
+    const p=partsAt(date,tz,{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+    return +p.year===target.y && +p.month===target.mo && +p.day===target.d && +p.hour===target.h && +p.minute===target.mi;
+  }
+  function wallTimeToUtc(dateText,timeText,tz) {
+    const [y,mo,d]=dateText.split('-').map(Number), [h,mi]=timeText.split(':').map(Number);
+    const target={y,mo,d,h,mi}, wallUtc=Date.UTC(y,mo-1,d,h,mi,0);
+    const offsets=new Set([offsetMinutes(tz,new Date(wallUtc-86400000)),offsetMinutes(tz,new Date(wallUtc)),offsetMinutes(tz,new Date(wallUtc+86400000))]);
+    const matches=[];
+    offsets.forEach(offset=>{ const candidate=new Date(wallUtc-offset*60000); if(wallPartsMatch(candidate,tz,target)) matches.push(candidate); });
+    matches.sort((a,b)=>a-b);
+    if(!matches.length) return {date:null,reason:'gap'};
+    return {date:matches[0],ambiguous:matches.length>1};
+  }
+  function showConversion(utcDate,fromTz,tzAmbiguous=false) {
+    const toTz=$('toZone').value, fromInfo=cityInfoFor(fromTz || $('fromZone').value), toInfo=cityInfoFor(toTz);
+    const time=new Intl.DateTimeFormat(undefined,{timeZone:toTz,hour:'2-digit',minute:'2-digit',hour12:clockFormat==='12'}).format(utcDate);
+    const date=new Intl.DateTimeFormat(undefined,{timeZone:toTz,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(utcDate);
+    const off=formatOffset(offsetMinutes(toTz,utcDate));
+    $('resultTime').textContent=time+' · '+toInfo.name;
+    $('resultSub').textContent=`${date} · ${off} · Converted from ${fromInfo.name}${tzAmbiguous?' · Repeated daylight-saving time; earlier occurrence selected.':''}`;
+    $('convertResult').dataset.utc=String(utcDate.getTime()); $('convertResult').style.display='block';
+  }
   function convertTime() {
-    const fromTz = document.getElementById('fromZone').value;
-    const toTz = document.getElementById('toZone').value;
-    const timeVal = document.getElementById('convertTime').value;
-    if (!timeVal) { alert('Please pick a time first.'); return; }
-
-    const [hh, mm] = timeVal.split(':').map(Number);
-    const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
-    const naiveLocal = new Date(`${todayStr}T${timeVal}:00`);
-
-    const fromOffset = getTzOffsetMinutes(fromTz, naiveLocal);
-    const utcMillis = naiveLocal.getTime() - (naiveLocal.getTimezoneOffset() * 60000) - (fromOffset * 60000);
-    const utcDate = new Date(utcMillis);
-
-    const resultTimeStr = new Intl.DateTimeFormat('en-US', { timeZone: toTz, hour: '2-digit', minute: '2-digit', hour12: true }).format(utcDate);
-    const resultDateStr = new Intl.DateTimeFormat('en-US', { timeZone: toTz, weekday: 'long', month: 'short', day: 'numeric' }).format(utcDate);
-    const fromInfo = cityInfoFor(fromTz);
-    const toInfo = cityInfoFor(toTz);
-
-    document.getElementById('resultTime').textContent = resultTimeStr + ' in ' + toInfo.name;
-    document.getElementById('resultSub').textContent = resultDateStr + ' — converted from ' + timeVal + ' ' + fromInfo.name + ' time';
-    document.getElementById('convertResult').style.display = 'block';
+    const fromTz=$('fromZone').value, dateText=$('convertDate').value, timeText=$('convertTime').value;
+    if(!dateText || !timeText) { $('convertResult').style.display='block'; $('resultTime').textContent='Date and time required'; $('resultSub').textContent='Choose a source-zone date and local time before converting.'; return; }
+    const result=wallTimeToUtc(dateText,timeText,fromTz);
+    if(!result.date) {
+      $('convertResult').style.display='block'; $('resultTime').textContent='Time does not exist in this time zone';
+      $('resultSub').textContent='This local time falls inside a daylight-saving clock-change gap. Choose another time.'; return;
+    }
+    showConversion(result.date,fromTz,result.ambiguous);
   }
-
   function resetConverter() {
-    document.getElementById('fromZone').value = 'Asia/Karachi';
-    document.getElementById('toZone').value = 'America/New_York';
-    document.getElementById('convertTime').value = '';
-    document.getElementById('convertResult').style.display = 'none';
+    $('fromZone').value='Asia/Karachi'; $('toZone').value='America/New_York'; setCurrentTime();
+    $('convertResult').style.display='none'; delete $('convertResult').dataset.utc;
   }
-
-window.addEventListener('DOMContentLoaded', function() {
-  populateCitySelect();
-  populateZoneSelects();
-  filterCityOptions();
-  const btn = document.getElementById('formatBtn');
-  if (btn) btn.textContent = '🕐 ' + clockFormat + 'h';
-  renderClocks();
-  setInterval(renderClocks, 1000);
-});
-
-window.deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', function(e) {
-  e.preventDefault();
-  window.deferredPrompt = e;
-});
-window.cmInstallApp = function() {
-  if (window.deferredPrompt) {
-    window.deferredPrompt.prompt();
-    window.deferredPrompt.userChoice.then(function() {
-      window.deferredPrompt = null;
+  window.addEventListener('DOMContentLoaded',function() {
+    populateCitySelect(); populateZoneSelects(); filterCityOptions();
+    $('formatBtn').textContent='🕐 '+clockFormat+'h';
+    $('settingsFormatBtn').textContent=clockFormat==='12'?'Switch to 24-hour time':'Switch to 12-hour time';
+    $('fromZone').addEventListener('change',setCurrentTime);
+    renderClocks(); setInterval(renderClocks,1000);
+    $('cityFilter').addEventListener('keydown',e=>{ if(e.key==='Enter') { e.preventDefault(); addCity(); } });
+    $('timeTravelSlider').addEventListener('input',e=>{travelMinutes=Number(e.target.value);renderClocks();});
+    $('returnLiveBtn').addEventListener('click',()=>{$('timeTravelSlider').value=0;travelMinutes=0;renderClocks();});
+    $('closeCityDrawer').addEventListener('click',closeCityDrawer); $('cityCopyBackdrop').addEventListener('click',closeCityDrawer); $('copyCityAction').addEventListener('click',copyCityDetails);
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape') { if($('cityCopyDrawer').classList.contains('open')) closeCityDrawer(); $('clockSettings').hidden=true; }
+      if(e.key==='Tab' && $('cityCopyDrawer').classList.contains('open')) {
+        const focusable=[...$('cityCopyDrawer').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+        if(!focusable.length) return;
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+      }
     });
-  } else {
-    alert('📱 To install ColdMatrix:\n\n• Android: Menu (⋮) → "Install app"\n• iPhone: Share → "Add to Home Screen"\n• Desktop Chrome/Edge: Click install icon in address bar\n• Desktop Firefox/Safari: Use Chrome or Edge');
+    $('openClockSettings').addEventListener('click',()=>{$('clockSettings').hidden=false;}); $('closeClockSettings').addEventListener('click',()=>{$('clockSettings').hidden=true;});
+    $('settingsFormatBtn').addEventListener('click',()=>{toggleClockFormat();$('settingsFormatBtn').textContent=clockFormat==='12'?'Switch to 24-hour time':'Switch to 12-hour time';});
+    document.querySelectorAll('.dock-link[href^="#"]').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.dock-link').forEach(x=>x.classList.remove('active'));link.classList.add('active');}));
+  });
+  window.deferredPrompt=null;
+  function cmIsInstalled(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
   }
-};
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js').catch(function() {});
-}
-  function shareToolWhatsApp(){ window.open('https://wa.me/?text=' + encodeURIComponent('Check out this World Clock from ColdMatrix Tools! ' + window.location.href), '_blank'); }
-  function copyToolLink(){ navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!')).catch(() => alert(window.location.href)); }
+  function cmSetInstallControlVisible(visible){
+    const control=document.getElementById('cmHeaderInstall');
+    if(control){control.hidden=!visible;control.setAttribute('aria-hidden',String(!visible));}
+  }
+  cmSetInstallControlVisible(!cmIsInstalled());
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();window.deferredPrompt=e;
+    if(!cmIsInstalled()) cmSetInstallControlVisible(true);
+  });
+  window.addEventListener('appinstalled',function(){
+    window.deferredPrompt=null;cmSetInstallControlVisible(false);
+    showToolToast('ColdMatrix has been installed successfully.');
+  });
+  window.cmInstallApp=async function(){
+    if(cmIsInstalled()){cmSetInstallControlVisible(false);return;}
+    if(window.deferredPrompt){
+      const promptEvent=window.deferredPrompt;window.deferredPrompt=null;
+      try{
+        await promptEvent.prompt();
+        const choice=await promptEvent.userChoice;
+        if(choice && choice.outcome==='accepted') showToolToast('Installation accepted. Finishing setup…');
+        else showToolToast('Installation was cancelled.');
+      }catch(error){showToolToast('Installation is unavailable right now. Use your browser menu to install ColdMatrix.');}
+    }else{
+      showToolToast('To install ColdMatrix, open your browser menu and choose “Install app” or “Add to Home Screen”.');
+    }
+  };
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('/service-worker.js').catch(()=>{});
+  function shareToolWhatsApp() { window.open('https://wa.me/?text='+encodeURIComponent('Check out this World Clock from ColdMatrix Tools! '+window.location.href),'_blank','noopener'); }
+  function copyToolLink() {
+    const url=window.location.href;
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(()=>showToolToast('World Clock link copied')).catch(()=>showToolToast('Clipboard unavailable on this preview'));
+    else showToolToast('Open the live HTTPS page to copy its link');
+  }
+  function showToolToast(message) { let toast=document.getElementById('cmToolToast'); if(!toast){toast=document.createElement('div');toast.id='cmToolToast';toast.className='cm-tool-toast';document.body.appendChild(toast);} toast.textContent=message;toast.classList.add('show');clearTimeout(toast._timer);toast._timer=setTimeout(()=>toast.classList.remove('show'),2600); }
+
 </script>
 
 <style id="world-clock-visual-refresh">
@@ -1528,16 +1881,6 @@ if ('serviceWorker' in navigator) {
     width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
-
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
 </style>
 
 <div id="cookie-notice">
@@ -1575,5 +1918,713 @@ document.addEventListener("DOMContentLoaded", function() {
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
+<style id="cm-world-clock-premium-responsive">
+:root {
+  --cm-silver-1:#FFFFFF;
+  --cm-silver-2:#F4F6F9;
+  --cm-silver-3:#E3E8EF;
+  --cm-silver-4:#CBD3DE;
+  --cm-ink:#111B2A;
+  --cm-gold:#D4AF37;
+}
+html { scroll-behavior:smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(33,76,117,.30), transparent 34%),
+    radial-gradient(ellipse at 92% 30%, rgba(20,51,79,.22), transparent 36%),
+    linear-gradient(145deg,#07111D 0%,#0A1421 52%,#07101A 100%) !important;
+}
+.container { width:min(100% - 40px, 1480px) !important; max-width:1480px !important; padding:22px 0 30px !important; }
+.nav-inner { max-width:1480px !important; }
+h1 { font-size:clamp(2rem,3.3vw,3.15rem) !important; letter-spacing:-.025em !important; }
+.subtitle { max-width:780px; font-size:1.03rem !important; color:#D5DFEB !important; }
+.section-heading { margin-top:30px !important; align-items:center; }
+.section-heading h2 { font-size:clamp(1.2rem,1.7vw,1.55rem) !important; }
+.world-clock-intro {
+  display:flex; justify-content:space-between; align-items:center; gap:22px;
+  padding:22px 26px; margin:18px 0 18px;
+  border:1px solid rgba(232,201,106,.68); border-radius:18px;
+  background:linear-gradient(125deg,rgba(255,255,255,.12),rgba(192,208,228,.055) 52%,rgba(212,175,55,.08));
+  box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.world-clock-intro-copy h3 { color:#F7F9FC; font:700 clamp(1.25rem,2vw,1.75rem)/1.25 'Inter',sans-serif; margin:5px 0 6px; }
+.world-clock-intro-copy p { color:#B9C7D7; margin:0; font-size:.92rem; }
+.eyebrow { display:block; color:#F1D77D; font-size:.68rem; font-weight:800; letter-spacing:1.65px; }
+.world-clock-status { display:flex; align-items:center; gap:9px; color:#DCE5EF; font-size:.8rem; font-weight:700; white-space:nowrap; }
+.status-pulse { width:9px; height:9px; border-radius:50%; background:#37D69A; box-shadow:0 0 0 5px rgba(55,214,154,.12),0 0 14px rgba(55,214,154,.65); }
+.local-time-panel {
+  display:grid; grid-template-columns:minmax(180px,1fr) auto minmax(190px,1fr); align-items:center; gap:20px;
+  padding:18px 24px; margin:20px 0 24px;
+  color:#101B2B; border:1px solid #F5D978; border-radius:17px;
+  background:linear-gradient(120deg,#FFFFFF 0%,#F3F6FA 27%,#DCE3EB 57%,#FFFFFF 100%);
+  box-shadow:0 14px 32px rgba(0,0,0,.30),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -2px 5px rgba(24,39,58,.08);
+}
+.local-time-panel .eyebrow { color:#98751B; }
+.local-time-panel strong { display:block; margin-top:4px; color:#172438; font-size:.88rem; overflow-wrap:anywhere; }
+.local-time-value { color:#172438; font:700 clamp(1.8rem,3.6vw,2.65rem)/1 'Oswald',sans-serif; letter-spacing:1.5px; font-variant-numeric:tabular-nums; white-space:nowrap; text-shadow:0 1px 0 #fff; }
+.local-time-date { text-align:right; color:#536174; font-size:.82rem; font-weight:650; }
+.clock-grid {
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:18px !important; margin:0 0 30px !important;
+}
+.clock-card {
+  min-width:0; min-height:190px; padding:23px 14px 19px !important;
+  color:#142033 !important; text-align:center !important;
+  border:1.5px solid #D4AF37 !important; border-radius:17px !important;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.98) 0%,rgba(246,248,251,.98) 26%,rgba(218,225,234,.98) 55%,rgba(255,255,255,.98) 100%) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.34),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -3px 8px rgba(44,61,82,.09) !important;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease !important;
+}
+.clock-card::before { height:3px !important; background:linear-gradient(90deg,transparent,#FFF0B1 18%,#C89B2C 50%,#FFF0B1 82%,transparent) !important; }
+.clock-card::after { content:"";position:absolute;right:-42px;bottom:-65px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.48);filter:blur(12px);pointer-events:none;z-index:0; }
+.clock-card > * { position:relative; z-index:1; }
+.clock-card:hover { transform:translateY(-4px) !important; border-color:#F9DC78 !important; box-shadow:0 18px 36px rgba(0,0,0,.38),0 0 20px rgba(212,175,55,.22),inset 0 2px 0 #fff !important; }
+.clock-card .city-name { color:#152238 !important; font-size:1.2rem !important; letter-spacing:.6px !important; text-shadow:0 1px 0 #fff !important; }
+.clock-card .city-country { color:#536174 !important; border-color:rgba(169,130,36,.34) !important; font-size:.68rem !important; }
+.clock-card .time-display {
+  display:block; color:#172438 !important; background:none !important;
+  -webkit-text-fill-color:#172438 !important; font-size:clamp(1.7rem,2.1vw,2.25rem) !important;
+  letter-spacing:1px !important; font-weight:700 !important; filter:none !important;
+  text-shadow:0 1px 0 #fff,0 2px 4px rgba(20,35,54,.12) !important;
+}
+.clock-card .date-display { color:#4D5B6D !important; font-weight:650 !important; }
+.clock-card .day-badge,.clock-card .day-night { font-size:.61rem !important; font-weight:800 !important; }
+.clock-card .remove-btn { z-index:3; color:#5A6675 !important; background:rgba(255,255,255,.75) !important; border:1px solid rgba(70,85,105,.18) !important; }
+.clock-card .remove-btn:hover { color:#A21D2A !important; background:#FFE8E8 !important; }
+.empty-clocks { grid-column:1/-1; padding:30px; text-align:center; border:1px dashed #D4AF37; border-radius:15px; color:#DCE5EF; }
+.add-city-panel, .card.premium-card {
+  background:linear-gradient(125deg,#FFFFFF 0%,#F1F4F8 36%,#DCE3EB 70%,#FFFFFF 100%) !important;
+  color:#152238 !important; border:1.5px solid #D4AF37 !important;
+  box-shadow:0 14px 32px rgba(0,0,0,.30),inset 0 2px 0 rgba(255,255,255,.95) !important;
+}
+.add-city-panel { display:none; }
+.add-city-panel.open { display:grid; grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) auto; align-items:end; gap:12px; }
+.add-city-field { min-width:0; }
+.add-city-field label { display:block; color:#152238; font-weight:750; margin-bottom:6px; }
+.add-city-panel input,.add-city-panel select,.field input,.field select {
+  min-height:48px; width:100%; padding:11px 13px !important; border:1.5px solid #B5C0CD !important;
+  border-radius:10px !important; background:#fff !important; color:#152238 !important;
+  font:600 .94rem 'Inter',sans-serif !important; box-shadow:inset 0 1px 3px rgba(20,35,54,.07);
+}
+.field { margin-bottom:13px; }
+.field label { color:#1B2A3E !important; font-weight:750 !important; }
+.card.premium-card { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding:24px !important; }
+.card.premium-card .field { min-width:0; margin:0; }
+.card.premium-card > .btn-calc,.card.premium-card > .btn-reset-full,.card.premium-card > .convert-result { grid-column:1/-1; }
+.card.premium-card .field:nth-child(1),.card.premium-card .field:nth-child(2),.card.premium-card .field:nth-child(3) { display:block; }
+.time-input-row { display:flex; gap:10px; align-items:center; }
+.time-input-row input { flex:1; min-width:0; }
+.now-btn { margin:0 !important; min-height:48px; padding:10px 18px !important; }
+.btn-calc { background:linear-gradient(135deg,#FFD83D,#E6B91F 48%,#C99517) !important; color:#101827 !important; border-color:#FFE58A !important; box-shadow:0 7px 18px rgba(171,125,13,.28),inset 0 1px 0 rgba(255,255,255,.65) !important; }
+.btn-reset-full,.add-city-btn,.now-btn { background:linear-gradient(145deg,#FFFFFF,#DCE3EB 55%,#F8FAFC) !important; color:#172438 !important; }
+.convert-result { background:linear-gradient(130deg,#fff,#edf2f7) !important; }
+.convert-result .result-time { color:#152238 !important; font-size:clamp(1.4rem,2.5vw,2rem) !important; }
+.detail-section,.pakistani-block,.disclaimer-box,.lead-capture {
+  background:linear-gradient(125deg,#FFFFFF 0%,#F5F7FA 27%,#E2E7EE 58%,#FFFFFF 100%) !important;
+  color:#142033 !important; border:1.5px solid #D4AF37 !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -2px 5px rgba(36,52,72,.06) !important;
+}
+.detail-section h2,.detail-section h3,.detail-section p,.detail-section li,.detail-section strong,
+.pakistani-block h2,.pakistani-block p,.pakistani-block strong,.disclaimer-box,.disclaimer-box strong,
+.lead-capture h3,.lead-capture p { color:#172438 !important; }
+.detail-section h2 { border-color:#C59A2C !important; }
+.detail-section h3 { margin-top:25px !important; }
+.related-tools-section { background:rgba(255,255,255,.045) !important; }
+.related-tools-section a { border:1px solid rgba(212,175,55,.35); }
+.share-tool-card { max-width:920px; margin:18px auto 26px; }
+.share-tool-buttons { max-width:640px; margin:auto; }
+.sr-only { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #FFE27A !important; outline-offset:3px !important; }
+@media (min-width:1500px) {
+  .clock-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; }
+}
+@media (max-width:1150px) {
+  .clock-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .container { width:min(100% - 32px,1100px) !important; }
+}
+@media (max-width:760px) {
+  .container { width:calc(100% - 28px) !important; padding-top:15px !important; }
+  .clock-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important; }
+  .world-clock-intro { align-items:flex-start; flex-direction:column; padding:18px; gap:12px; }
+  .local-time-panel { grid-template-columns:1fr auto; gap:7px 14px; padding:16px; }
+  .local-time-value { grid-column:2; grid-row:1 / span 2; }
+  .local-time-date { text-align:left; }
+  .add-city-panel.open { grid-template-columns:1fr; }
+  .card.premium-card { grid-template-columns:1fr; padding:18px !important; }
+  .card.premium-card > .btn-calc,.card.premium-card > .btn-reset-full,.card.premium-card > .convert-result { grid-column:1; }
+  .detail-section { padding:23px 18px !important; }
+}
+@media (max-width:430px) {
+  .clock-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+  .clock-card { min-height:178px; padding:19px 7px 15px !important; border-radius:14px !important; }
+  .clock-card .city-name { font-size:.98rem !important; }
+  .clock-card .city-country { font-size:.56rem !important; letter-spacing:0 !important; }
+  .clock-card .time-display { font-size:clamp(1.3rem,6vw,1.65rem) !important; letter-spacing:.2px !important; }
+  .clock-card .date-display { font-size:.62rem !important; }
+  .clock-card .day-badge,.clock-card .day-night { font-size:.49rem !important; padding:3px 6px !important; }
+  .local-time-value { font-size:1.55rem; }
+  .time-input-row { flex-wrap:wrap; }
+  .time-input-row .now-btn { width:100%; }
+  .share-tool-buttons { flex-direction:column; }
+}
+@media (max-width:350px) {
+  .clock-grid { grid-template-columns:1fr !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+/* =========================================================
+   COLDMATRIX WORLD CLOCK — DEEP SPACE / GLASS SYSTEM
+   ========================================================= */
+:root {
+  --space-950:#070D18; --space-900:#0B1120; --space-850:#101A2B; --space-800:#111827;
+  --glass:rgba(17,29,48,.66); --glass-strong:rgba(13,24,41,.88);
+  --glass-border:rgba(255,255,255,.12); --glass-highlight:rgba(255,255,255,.08);
+  --cyan:#06B6D4; --cyan-bright:#22D3EE; --cyan-glow:rgba(6,182,212,.34);
+  --amber:#F59E0B; --amber-bright:#FBBF24; --amber-glow:rgba(245,158,11,.3);
+  --ink:#F4F8FC; --ink-soft:#D2DCE8; --muted:#9AABC0; --line:rgba(255,255,255,.1);
+  --success:#22C58B; --danger:#F87171;
+}
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { background:radial-gradient(ellipse at 12% 8%,rgba(6,182,212,.12),transparent 34%),radial-gradient(ellipse at 88% 28%,rgba(37,99,235,.11),transparent 32%),linear-gradient(145deg,var(--space-950),var(--space-900) 48%,#081522) !important; color:var(--ink) !important; }
+.container { width:min(100% - 48px,1480px) !important; max-width:1480px !important; padding:22px 24px 110px !important; }
+.nav-inner { max-width:1480px !important; }
+h1 { color:#F8FBFF !important; font-size:clamp(2rem,4vw,3.25rem) !important; letter-spacing:-.035em !important; }
+h1 span { color:var(--cyan-bright) !important; }
+.subtitle { color:var(--ink-soft) !important; font-size:clamp(1rem,1.5vw,1.2rem) !important; }
+.eyebrow { color:var(--cyan-bright) !important; letter-spacing:.16em !important; font-size:.68rem !important; }
+.world-hero { display:grid; grid-template-columns:minmax(300px,.9fr) minmax(320px,1.1fr); align-items:center; gap:30px; min-height:300px; margin:20px 0 24px; padding:28px clamp(20px,4vw,52px); border:1px solid var(--glass-border); border-radius:24px; background:linear-gradient(120deg,rgba(12,25,43,.92),rgba(12,32,52,.68) 55%,rgba(13,22,40,.8)); box-shadow:0 22px 60px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08); overflow:hidden; }
+.world-hero-copy h2 { margin:10px 0 12px !important; font-size:clamp(2rem,4vw,3.5rem) !important; line-height:1.06 !important; letter-spacing:-.04em; color:#F8FBFF; }
+.world-hero-copy h2 span { color:var(--cyan-bright); text-shadow:0 0 24px rgba(6,182,212,.22); }
+.world-hero-copy p { max-width:520px; color:var(--ink-soft); font-size:1rem; }
+.globe-stage { position:relative; min-height:260px; display:grid; place-items:center; isolation:isolate; }
+.globe-core { width:min(100%,290px); filter:drop-shadow(0 0 24px rgba(6,182,212,.24)); animation:globeFloat 7s ease-in-out infinite; }
+.globe-core svg { width:100%; display:block; }
+.globe-orbit { position:absolute; width:310px; height:110px; border:1px solid rgba(34,211,238,.22); border-radius:50%; transform:rotate(-24deg); }
+.orbit-two { width:340px; height:150px; transform:rotate(42deg); border-color:rgba(245,158,11,.18); }
+.globe-label { position:absolute; font-size:.58rem; letter-spacing:.13em; font-weight:800; color:#C8F7FF; text-shadow:0 0 12px var(--cyan-glow); }
+.label-ny { left:8%; top:35%; }.label-lon { right:5%; top:24%; }.label-tok { right:8%; bottom:23%; }
+@keyframes globeFloat { 0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)} }
+.share-tool-card { background:rgba(9,19,34,.72) !important; border:1px solid rgba(6,182,212,.35) !important; border-radius:18px !important; box-shadow:0 16px 36px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06) !important; }
+.share-tool-title { color:var(--cyan-bright) !important; }
+.share-tool-btn { background:rgba(255,255,255,.035) !important; border-color:var(--glass-border) !important; color:#EAF5FF !important; }
+.section-heading h2 { color:#F4F8FC !important; }
+.live-badge { color:#8DF4FF !important; background:rgba(6,182,212,.1) !important; border-color:rgba(6,182,212,.5) !important; text-shadow:none !important; }
+.live-dot { background:var(--cyan-bright) !important; }
+.local-time-panel { position:relative; grid-template-columns:minmax(190px,1fr) auto minmax(190px,1fr); border:1px solid rgba(255,255,255,.16) !important; border-radius:20px !important; color:#F8FBFF !important; background:linear-gradient(125deg,rgba(19,42,65,.92),rgba(15,31,51,.78)) !important; box-shadow:0 18px 44px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.1) !important; }
+.local-time-panel .eyebrow { color:var(--cyan-bright) !important; }.local-time-panel strong,.local-time-value { color:#F7FCFF !important; text-shadow:0 0 15px rgba(6,182,212,.42) !important; font-variant-numeric:tabular-nums; }.local-time-date { color:#C5D5E5 !important; }
+.world-clock-intro { border:1px solid var(--glass-border) !important; background:linear-gradient(130deg,rgba(17,29,48,.76),rgba(10,26,43,.65)) !important; border-radius:18px !important; box-shadow:0 15px 36px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.07) !important; }
+.world-clock-intro-copy h3 { color:#F4F8FC !important; }.world-clock-intro-copy p,.world-clock-status { color:#B9C9DA !important; }
+.clock-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:18px !important; }
+.clock-card,.clock-card.premium-card { position:relative; min-height:218px; padding:23px 18px 18px !important; color:#F3F8FD !important; text-align:left !important; border:1px solid rgba(255,255,255,.13) !important; border-radius:19px !important; background:linear-gradient(145deg,rgba(23,43,65,.78),rgba(11,23,40,.72)) !important; backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px); box-shadow:0 16px 34px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.075) !important; cursor:pointer; transition:transform .22s,border-color .22s,box-shadow .22s !important; user-select:none;-webkit-user-select:none; }
+.clock-card::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),rgba(245,158,11,.85),transparent) !important; }
+.clock-card::after { content:none !important; }
+.clock-card:hover,.clock-card:focus-visible { transform:translateY(-4px) !important; border-color:rgba(34,211,238,.55) !important; box-shadow:0 20px 42px rgba(0,0,0,.34),0 0 24px rgba(6,182,212,.12) !important; outline:none; }
+.clock-card.is-favorite { border-color:rgba(245,158,11,.48) !important; }
+.card-actions { position:absolute; top:12px; right:12px; display:flex; gap:6px; z-index:3; }
+.favorite-btn,.clock-card .remove-btn { position:static !important; width:29px !important; height:29px !important; display:grid !important; place-items:center !important; border-radius:9px !important; background:rgba(255,255,255,.07) !important; border:1px solid rgba(255,255,255,.12) !important; color:#C5D5E5 !important; font-size:1rem !important; cursor:pointer; }
+.favorite-btn[aria-pressed="true"] { color:var(--amber-bright) !important; background:rgba(245,158,11,.12) !important; }
+.clock-card .remove-btn:hover { color:#fff !important; background:rgba(248,113,113,.2) !important; }
+.clock-card .city-name { color:#F6FBFF !important; font:750 1.08rem/1.2 'Inter',sans-serif !important; letter-spacing:.04em !important; text-shadow:none !important; text-transform:uppercase; padding-right:66px; }
+.clock-card .city-country { color:#9FB4C9 !important; font-size:.68rem !important; font-weight:700 !important; letter-spacing:.08em; border-bottom:1px solid rgba(255,255,255,.1) !important; padding:7px 0 12px !important; margin-bottom:14px !important; }
+.clock-card .time-display { display:block; color:#D8FBFF !important; -webkit-text-fill-color:#D8FBFF !important; background:none !important; font:800 clamp(1.7rem,2.15vw,2.35rem)/1.05 'Inter',sans-serif !important; letter-spacing:-.035em !important; font-variant-numeric:tabular-nums !important; white-space:nowrap; filter:none !important; text-shadow:0 0 15px rgba(6,182,212,.5) !important; margin:12px 0 8px !important; }
+.clock-card .date-display { color:#C2D0DE !important; font-size:.74rem !important; font-weight:600 !important; }
+.clock-card .badges { justify-content:flex-start !important; gap:7px !important; margin-top:13px !important; }
+.clock-card .day-badge,.clock-card .day-night { display:inline-flex;align-items:center;gap:5px;border-radius:999px !important;padding:5px 9px !important;font-size:.61rem !important;font-weight:800 !important;letter-spacing:.06em;border:1px solid rgba(255,255,255,.1) !important;background:rgba(255,255,255,.055) !important;color:#D8E5F1 !important; }
+.clock-card .day-badge.today,.clock-card .day-night.day { color:#8DF4FF !important;background:rgba(6,182,212,.12) !important;border-color:rgba(6,182,212,.25) !important; }
+.clock-card .day-badge.tomorrow,.clock-card .day-night.night { color:#FFD18A !important;background:rgba(245,158,11,.11) !important;border-color:rgba(245,158,11,.22) !important; }
+.clock-card .day-badge.yesterday { color:#FCA5A5 !important;background:rgba(248,113,113,.1) !important; }
+.working-hours { display:flex;align-items:center;gap:7px;margin-top:13px;color:#AFC1D4;font-size:.59rem;font-weight:800;letter-spacing:.1em; }
+.working-hours span { width:7px;height:7px;border-radius:50%;background:#F87171;box-shadow:0 0 9px currentColor; }
+.working-hours.core span { background:#22C58B; }.working-hours.edge span { background:#FBBF24; }.working-hours.off span { background:#F87171; }
+.add-city-btn,.now-btn,.btn-reset-full { background:linear-gradient(135deg,rgba(28,48,70,.96),rgba(13,27,45,.96)) !important; color:#EAF8FF !important; border:1px solid rgba(6,182,212,.38) !important; box-shadow:0 8px 20px rgba(0,0,0,.22) !important; }
+.btn-calc { background:linear-gradient(110deg,#F59E0B,#FBBF24 55%,#D97706) !important; color:#111827 !important; border:1px solid rgba(255,255,255,.3) !important; box-shadow:0 9px 22px rgba(245,158,11,.22) !important; }
+.add-city-panel,.card.premium-card { background:rgba(15,29,48,.84) !important; border:1px solid var(--glass-border) !important; color:#EAF4FC !important; backdrop-filter:blur(12px); }
+.add-city-panel label,.field label { color:#D9E7F4 !important; }.add-city-panel input,.add-city-panel select,.field input,.field select { background:#101D30 !important;color:#F2F8FD !important;border:1px solid rgba(255,255,255,.17) !important; }
+.field select,.add-city-panel select { appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'%3E%3Cpath d='M2 2l7 7 7-7' fill='none' stroke='%2306B6D4' stroke-width='2'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-position:right 14px center !important;background-size:16px !important; }
+.convert-result { background:rgba(6,182,212,.09) !important;color:#EAF8FF !important;border:1px solid rgba(6,182,212,.3) !important; }.convert-result .result-time { color:#8DF4FF !important; }.convert-result .result-sub { color:#C5D5E5 !important; }
+.detail-section,.pakistani-block,.disclaimer-box,.lead-capture { background:linear-gradient(145deg,rgba(19,35,55,.96),rgba(11,23,39,.96)) !important;color:#EAF3FC !important;border:1px solid rgba(255,255,255,.13) !important;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07) !important; }
+.detail-section h2,.detail-section h3,.detail-section p,.detail-section li,.detail-section strong,.pakistani-block h2,.pakistani-block p,.pakistani-block strong,.disclaimer-box,.disclaimer-box strong,.lead-capture h3,.lead-capture p { color:#EAF3FC !important;text-shadow:none !important; }
+.detail-section h2 { border-color:rgba(6,182,212,.55) !important; }.detail-section h3 { color:#8DEBFA !important; }
+.related-tools-section { background:rgba(16,30,48,.72) !important;border-color:rgba(255,255,255,.12) !important; }.related-tools-section h3 { color:#8DEBFA !important; }
+.cm-byline-standard { display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 9px;background:rgba(13,24,40,.72);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:7px 12px;margin:18px auto 12px;width:calc(100% - 24px);max-width:760px;box-sizing:border-box;font:500 .7rem/1.4 'Inter',Arial,sans-serif;color:#AFC1D4;text-align:center; }
+.cm-byline-standard > span:first-child { width:22px !important;height:22px !important;flex-basis:22px !important;font-size:.62rem !important; }.cm-byline-standard a { color:#FBBF24 !important; }.cm-byline-standard strong { color:#EAF3FC !important; }
+footer { border-color:rgba(255,255,255,.12) !important;color:#9FB2C7 !important; }footer p { text-shadow:none !important; }
+.time-travel-panel,.working-hours-panel { margin:18px 0 28px;padding:20px 22px;border:1px solid var(--glass-border);border-radius:18px;background:linear-gradient(135deg,rgba(16,31,51,.84),rgba(11,23,39,.76));box-shadow:0 14px 32px rgba(0,0,0,.2); }
+.travel-heading { display:flex;align-items:center;justify-content:space-between;gap:16px; }.travel-heading h3,.working-hours-panel h3 { color:#F4F8FC;font-size:1.1rem;margin:3px 0 !important; }.travel-heading p,.working-hours-panel p { color:#AFC1D4;font-size:.8rem;margin:0; }
+.travel-live-btn { border:1px solid rgba(6,182,212,.4);border-radius:999px;padding:9px 14px;background:rgba(6,182,212,.1);color:#8DF4FF;font-weight:800;font-size:.72rem;cursor:pointer;white-space:nowrap; }
+.time-travel-slider { width:100%;margin:22px 0 5px;accent-color:var(--cyan);cursor:ew-resize; }.travel-scale { display:flex;justify-content:space-between;color:#9FB2C7;font-size:.68rem;font-weight:700; }
+.work-legend { display:flex;flex-wrap:wrap;gap:8px;margin-top:12px; }.work-key { padding:7px 10px;border-radius:999px;font-size:.66rem;font-weight:800;border:1px solid rgba(255,255,255,.1); }.work-key.core { color:#86E9BE;background:rgba(34,197,139,.1); }.work-key.edge { color:#FCD38D;background:rgba(245,158,11,.1); }.work-key.off { color:#FCA5A5;background:rgba(248,113,113,.1); }
+.city-copy-backdrop { position:fixed;inset:0;z-index:1200;background:rgba(2,8,18,.62);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s; }.city-copy-backdrop.visible { opacity:1; }
+.city-copy-drawer { position:fixed;z-index:1201;top:0;right:0;width:min(430px,92vw);height:100dvh;padding:28px 24px;background:linear-gradient(155deg,rgba(18,39,62,.97),rgba(7,17,31,.98));border-left:1px solid rgba(6,182,212,.38);box-shadow:-24px 0 65px rgba(0,0,0,.48),inset 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(18px);transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column; }
+.city-copy-drawer.open { transform:translateX(0); }.drawer-top { display:flex;align-items:flex-start;justify-content:space-between;gap:16px; }.drawer-top h2 { margin:5px 0 0 !important;color:#F5FBFF;font-size:1.65rem !important; }.drawer-close,.settings-head button { width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#EAF5FF;font-size:1.5rem;cursor:pointer; }.drawer-hint { color:#AFC1D4;margin:22px 0 14px;font-size:.9rem; }.copy-preview { padding:18px;border:1px solid rgba(6,182,212,.3);border-radius:14px;background:rgba(6,182,212,.07);color:#E9F8FF;font-size:1rem;line-height:1.7;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text; }.copy-city-action { margin-top:18px;min-height:54px;border:1px solid rgba(34,211,238,.65);border-radius:13px;background:linear-gradient(110deg,#0891B2,#06B6D4);color:#03131D;font-size:.98rem;font-weight:900;letter-spacing:.01em;box-shadow:0 0 24px rgba(6,182,212,.28);cursor:pointer;transition:transform .2s,background .2s; }.copy-city-action:hover { transform:translateY(-2px); }.copy-city-action.copied { background:linear-gradient(110deg,#059669,#22C58B);border-color:#6EE7B7;color:#03271B;box-shadow:0 0 25px rgba(34,197,139,.35); }.copy-status { margin-top:10px;color:#9FB2C7;font-size:.76rem;text-align:center; }
+.mobile-dock { display:none; }.settings-panel { position:fixed;z-index:1100;right:16px;bottom:20px;width:min(320px,calc(100vw - 32px));padding:18px;border:1px solid var(--glass-border);border-radius:17px;background:rgba(12,25,42,.97);box-shadow:0 18px 48px rgba(0,0,0,.45);color:#EAF5FF; }.settings-panel[hidden] { display:none; }.settings-head { display:flex;justify-content:space-between;align-items:center; }.settings-head button { width:30px;height:30px;font-size:1.2rem; }.settings-panel p { color:#AFC1D4;font-size:.78rem;margin:10px 0; }.settings-format { width:100%;padding:11px;border-radius:10px;border:1px solid rgba(6,182,212,.4);background:rgba(6,182,212,.1);color:#8DF4FF;font-weight:800;cursor:pointer; }.settings-note { font-size:.68rem !important; }
+.cm-tool-toast { position:fixed;left:50%;bottom:28px;z-index:1300;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:999px;background:#102A40;border:1px solid rgba(6,182,212,.45);color:#EAFBFF;font-size:.8rem;font-weight:700;transition:all .22s; }.cm-tool-toast.show { opacity:1;transform:translate(-50%,0); }
+/* Prevent accidental selection on all live clock content; drawer text remains selectable. */
+.clock-card,.clock-card *,.time-display,.local-time-value { user-select:none;-webkit-user-select:none;-ms-user-select:none; }
+@media (min-width:1500px) { .clock-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; } }
+@media (max-width:1100px) { .clock-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; } }
+@media (max-width:760px) {
+ .container { width:100% !important;padding:14px 14px 105px !important; }
+ .world-hero { grid-template-columns:1fr;min-height:unset;padding:22px 18px;gap:0; }.world-hero-copy { text-align:center; }.world-hero-copy p { margin-inline:auto; }.globe-stage { min-height:220px;margin-top:4px; }.globe-core { width:210px; }.globe-orbit { width:245px;height:88px; }.orbit-two { width:270px;height:115px; }
+ .clock-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:11px !important; }.clock-card { min-height:205px;padding:20px 11px 15px !important; }.clock-card .city-name { font-size:.88rem !important;padding-right:48px; }.clock-card .city-country { font-size:.57rem !important;letter-spacing:.025em; }.clock-card .time-display { font-size:clamp(1.28rem,5.7vw,1.8rem) !important;letter-spacing:-.04em !important; }.clock-card .date-display { font-size:.64rem !important; }.clock-card .day-badge,.clock-card .day-night { font-size:.52rem !important;padding:4px 6px !important; }.favorite-btn,.clock-card .remove-btn { width:25px !important;height:25px !important; }.card-actions { top:9px;right:8px;gap:4px; }
+ .local-time-panel { position:sticky;top:66px;z-index:80;grid-template-columns:1fr auto;gap:6px 10px;padding:13px 14px;margin:14px 0 18px; }.local-time-value { grid-column:2;grid-row:1/span 2;font-size:clamp(1.35rem,6vw,1.85rem) !important; }.local-time-date { text-align:left;font-size:.68rem; }
+ .travel-heading { align-items:flex-start;flex-direction:column; }.travel-live-btn { align-self:flex-start; }.working-hours-panel { padding:16px; }.mobile-dock { display:flex;position:fixed;z-index:900;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));justify-content:space-around;gap:4px;padding:8px 6px;border:1px solid rgba(255,255,255,.14);border-radius:17px;background:rgba(8,18,32,.92);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.45); }.dock-link { display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:#9FB2C7;text-decoration:none;font:700 .62rem 'Inter',sans-serif;padding:4px 2px;cursor:pointer; }.dock-link span { font-size:1.15rem;line-height:1.2; }.dock-link.active,.dock-link:focus-visible { color:var(--cyan-bright); }.share-tool-buttons { flex-direction:row !important; }.share-tool-btn { font-size:.8rem !important;padding:12px 8px !important; }.cm-byline-standard { border-radius:12px;padding:8px 10px;font-size:.66rem; }
+}
+@media (max-width:390px) { .clock-grid { grid-template-columns:1fr !important; }.clock-card { min-height:185px;padding:20px 16px 16px !important; }.clock-card .time-display { font-size:2rem !important; }.local-time-panel { grid-template-columns:1fr; }.local-time-value { grid-column:1;grid-row:auto; }.local-time-date { text-align:left; } }
+@media (prefers-reduced-motion:reduce) { .globe-core { animation:none; }.city-copy-drawer,.city-copy-backdrop,.cm-tool-toast { transition:none; } }
+
+
+/* Consolidated city drawer, LED, slider and final responsive refinements. */
+
+/* Targeted 2.1 refinement: converter, LED status, local clock, slider, cards and drawer. */
+.card.premium-card {
+  background:linear-gradient(145deg,rgba(18,34,55,.97),rgba(9,21,37,.97)) !important;
+  color:#EAF4FC !important;border:1px solid rgba(148,190,218,.22) !important;
+  box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055) !important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:22px !important;gap:13px !important;
+}
+.card.premium-card .field label {color:#DCE8F4 !important;font-size:.78rem !important;margin-bottom:7px !important;}
+.card.premium-card .field input,.card.premium-card .field select {
+  min-height:46px !important;background:#0B192B !important;color:#F4F8FC !important;
+  border:1px solid rgba(159,190,216,.27) !important;border-radius:10px !important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.22) !important;color-scheme:dark;
+  font:600 .9rem 'Inter',sans-serif !important;
+}
+.card.premium-card .field select option,.add-city-panel select option {background:#0B192B;color:#F4F8FC;}
+.card.premium-card input[type="date"],.card.premium-card input[type="time"] {accent-color:#22D3EE;color-scheme:dark;}
+.card.premium-card input[type="date"]::-webkit-calendar-picker-indicator,
+.card.premium-card input[type="time"]::-webkit-calendar-picker-indicator {filter:invert(.85) sepia(.2) saturate(1.4);opacity:.9;cursor:pointer;}
+.card.premium-card .field input:focus,.card.premium-card .field select:focus {
+  outline:2px solid rgba(34,211,238,.45) !important;outline-offset:1px !important;
+  border-color:#22D3EE !important;box-shadow:0 0 0 3px rgba(6,182,212,.10) !important;
+}
+.card.premium-card .btn-calc {
+  width:auto !important;min-width:180px;justify-self:start;min-height:44px !important;
+  padding:10px 24px !important;border-radius:999px !important;
+  background:linear-gradient(120deg,#F8D66D,#D9A92F 55%,#B98219) !important;
+  color:#172033 !important;border:1px solid rgba(255,231,160,.72) !important;
+  box-shadow:0 6px 16px rgba(198,145,35,.22),inset 0 1px rgba(255,255,255,.5) !important;
+  font-size:.84rem !important;letter-spacing:.025em !important;
+}
+.card.premium-card .btn-calc:hover {transform:translateY(-1px);box-shadow:0 9px 20px rgba(198,145,35,.28) !important;}
+.card.premium-card .btn-reset-full {
+  width:auto !important;justify-self:start;min-height:34px !important;margin-top:-5px !important;
+  padding:5px 12px !important;background:transparent !important;color:#AFC1D4 !important;
+  border:1px solid rgba(159,190,216,.22) !important;border-radius:8px !important;
+  box-shadow:none !important;font:650 .72rem 'Inter',sans-serif !important;letter-spacing:0 !important;
+}
+.card.premium-card .btn-reset-full:hover {color:#EAF8FF !important;border-color:rgba(34,211,238,.4) !important;background:rgba(34,211,238,.06) !important;}
+.card.premium-card .now-btn {min-height:46px !important;padding:9px 13px !important;border-radius:10px !important;font-size:.72rem !important;}
+.card.premium-card .convert-result {background:rgba(6,182,212,.075) !important;border:1px solid rgba(34,211,238,.24) !important;border-radius:12px !important;color:#EAF8FF !important;}
+.card.premium-card .convert-result .result-time {color:#DDFBFF !important;}
+.card.premium-card .convert-result .result-sub {color:#B8CADB !important;}
+/* LED strip replaces the former working-hours label and dot; status comes from the existing hour calculation. */
+.clock-card {padding-bottom:25px !important;}
+.clock-card .working-hours {display:none !important;}
+.clock-card .working-hours-led {
+  position:absolute;left:0;right:0;bottom:0;height:4px;z-index:4;
+  border-radius:0 0 17px 17px;pointer-events:none;
+}
+.clock-card .working-hours-led.core {background:#22C58B;box-shadow:0 0 8px rgba(34,197,139,.52),0 0 16px rgba(34,197,139,.18);}
+.clock-card .working-hours-led.edge {background:#FBBF24;box-shadow:0 0 8px rgba(251,191,36,.5),0 0 16px rgba(251,191,36,.16);}
+.clock-card .working-hours-led.off {background:#F87171;box-shadow:0 0 8px rgba(248,113,113,.48),0 0 16px rgba(248,113,113,.14);}
+/* Local panel shows a human city/country label and one UTC offset only. */
+.local-time-panel {grid-template-columns:minmax(0,1fr) auto !important;gap:8px 24px !important;}
+.local-time-panel > div:first-child {min-width:0;}
+.local-time-panel .local-zone-meta {display:block !important;color:#9FB9CC !important;font-size:.75rem !important;font-weight:700;letter-spacing:.035em;margin-top:5px;}
+.local-time-panel strong {font-size:1rem !important;overflow-wrap:anywhere;}
+.local-time-value {grid-column:2 !important;grid-row:1 / span 2 !important;font-size:clamp(2rem,4.2vw,3.25rem) !important;}
+.local-time-date {grid-column:1 !important;text-align:left !important;font-size:.8rem !important;}
+/* Custom range control, preserving native keyboard, pointer and touch semantics. */
+.time-travel-slider {--range-progress:50%;appearance:none;-webkit-appearance:none;width:100%;height:8px;margin:23px 0 8px;border:1px solid rgba(148,190,218,.16);border-radius:999px;background:linear-gradient(90deg,#0891B2 0%,#22D3EE var(--range-progress),rgba(3,12,24,.95) var(--range-progress),rgba(3,12,24,.95) 100%);box-shadow:inset 0 2px 5px rgba(0,0,0,.55),0 1px rgba(255,255,255,.04);cursor:pointer;touch-action:pan-y;}
+.time-travel-slider::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:50%;border:3px solid #C9FBFF;background:linear-gradient(145deg,#67E8F9,#0891B2);box-shadow:0 0 0 3px rgba(34,211,238,.12),0 0 14px rgba(34,211,238,.42),0 3px 8px rgba(0,0,0,.42);}
+.time-travel-slider::-moz-range-thumb {width:17px;height:17px;border-radius:50%;border:3px solid #C9FBFF;background:linear-gradient(145deg,#67E8F9,#0891B2);box-shadow:0 0 0 3px rgba(34,211,238,.12),0 0 14px rgba(34,211,238,.42),0 3px 8px rgba(0,0,0,.42);}
+.time-travel-slider:focus-visible {outline:2px solid #67E8F9 !important;outline-offset:6px !important;}
+/* More breathing room while keeping the two-column mobile dashboard compact. */
+@media(max-width:760px){
+ .card.premium-card {padding:17px !important;gap:12px !important;}
+ .card.premium-card .btn-calc {width:100% !important;justify-self:stretch;}
+ .local-time-panel {grid-template-columns:minmax(0,1fr) auto !important;gap:6px 10px !important;padding:14px !important;}
+ .local-time-value {grid-column:2 !important;grid-row:1 / span 2 !important;font-size:clamp(1.65rem,7vw,2.35rem) !important;}
+ .local-time-panel strong {font-size:.9rem !important;}
+ .local-time-date {font-size:.7rem !important;}
+ .clock-card {min-height:196px !important;padding:20px 12px 25px !important;border-radius:15px !important;}
+ .clock-card .city-name {font-size:.92rem !important;line-height:1.25 !important;padding-right:48px;overflow-wrap:anywhere;}
+ .clock-card .city-country {margin-top:5px !important;margin-bottom:12px !important;padding-bottom:9px !important;line-height:1.35;overflow-wrap:anywhere;}
+ .clock-card .time-display {margin:13px 0 9px !important;font-size:clamp(1.25rem,5.7vw,1.75rem) !important;letter-spacing:-.035em !important;}
+ .clock-card .date-display {margin-top:9px !important;font-size:.66rem !important;line-height:1.4;}
+ .clock-card .badges {margin-top:12px !important;gap:5px !important;}
+ .clock-card .working-hours-led {height:4px;border-radius:0 0 14px 14px;}
+ .city-copy-drawer {width:min(430px,94vw);padding:22px 18px;padding-bottom:calc(22px + env(safe-area-inset-bottom));}
+}
+@media(max-width:390px){
+ .clock-grid {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+ .clock-card {min-height:190px !important;padding:18px 9px 24px !important;}
+ .clock-card .city-name {font-size:.82rem !important;padding-right:43px;}
+ .clock-card .time-display {font-size:clamp(1.15rem,5.5vw,1.45rem) !important;letter-spacing:-.045em !important;}
+ .clock-card .date-display {font-size:.6rem !important;}
+ .local-time-panel {grid-template-columns:1fr !important;}
+ .local-time-value {grid-column:1 !important;grid-row:auto !important;font-size:clamp(1.9rem,9vw,2.5rem) !important;}
+}
+body.city-drawer-open {overflow:hidden;}
+.city-copy-drawer {overscroll-behavior:contain;}
+.city-copy-drawer:focus {outline:none;}
+.city-copy-backdrop {cursor:pointer;}
+@media(prefers-reduced-motion:reduce){.clock-card,.copy-city-action,.city-copy-drawer,.city-copy-backdrop {transition:none !important;}}
+
+
+/* 3.0 — restrained header installation control; no standalone install row. */
+.header-install-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
+  min-height:36px;padding:7px 12px;border:1px solid rgba(103,232,249,.27);border-radius:10px;
+  background:linear-gradient(145deg,rgba(19,39,62,.82),rgba(8,20,35,.88));
+  color:#BFEFF6;font:700 .76rem/1 'Inter',sans-serif;letter-spacing:.015em;cursor:pointer;
+  box-shadow:inset 0 1px rgba(255,255,255,.05);transition:border-color .18s,background .18s,color .18s;
+}
+.header-install-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.header-install-btn:hover{border-color:rgba(34,211,238,.55);background:rgba(6,182,212,.1);color:#E5FCFF}
+.header-install-btn:focus-visible{outline:2px solid #67E8F9;outline-offset:3px}
+.header-install-btn[hidden]{display:none!important}
+/* Reserve a predictable two-line title block so long city names cannot push times down. */
+.clock-card .city-name{
+  height:2.48em;min-height:2.48em;line-height:1.22!important;align-items:flex-start!important;
+  overflow-wrap:anywhere;word-break:normal;padding-right:68px!important;
+}
+.clock-card .city-flag{flex:0 0 auto;margin-top:.08em}
+.clock-card .city-name-text{display:-webkit-box;min-width:0;flex:1;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.clock-card .city-country{height:2.25em;min-height:2.25em;display:flex;align-items:flex-start;line-height:1.3!important;overflow:hidden;overflow-wrap:anywhere}
+/* Keep action buttons clear of the card edge and separated on touch screens. */
+.clock-card{padding-right:18px!important}
+.card-actions{right:14px!important;gap:8px!important}
+.clock-card .favorite-btn,.clock-card .remove-btn{width:32px!important;height:32px!important;min-width:32px;flex:0 0 32px}
+/* Mobile-only final card layout. Desktop card positioning remains unchanged. */
+@media(max-width:760px){
+  .nav-inner{display:flex;flex-wrap:nowrap;gap:9px!important}
+  .nav-inner .logo{margin-right:auto;min-width:0}
+  .header-install-btn{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border-radius:11px}
+  .header-install-btn svg{width:18px;height:18px}
+  .install-btn-label{display:none}
+  .mobile-menu-toggle{width:42px;height:42px;min-width:42px;min-height:42px;padding:0!important;border-radius:11px!important}
+
+  .world-clock-intro-copy>p{display:none!important}
+  .world-clock-intro{gap:8px!important}
+  .world-clock-intro-copy h3{
+    font-size:clamp(1rem,4.6vw,1.125rem)!important;
+    line-height:1.25!important;max-width:100%;
+    white-space:normal;overflow-wrap:normal;word-break:normal;
+  }
+
+  .clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+  .clock-card{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    min-width:0!important;min-height:212px!important;height:100%;
+    padding:15px 11px 22px!important;
+  }
+  .clock-card .city-name{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    width:100%;min-width:0;height:1.55em!important;min-height:1.55em!important;
+    margin:0!important;padding:0!important;gap:5px!important;
+    font-size:clamp(.66rem,2.85vw,.78rem)!important;line-height:1.2!important;
+    white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+    overflow:visible!important;
+  }
+  .clock-card .city-flag{flex:0 0 auto!important;font-size:.9rem!important}
+  .clock-card .city-name-text{
+    display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;
+    white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;
+    overflow:visible!important;text-overflow:clip!important;
+  }
+  .clock-card .city-country{
+    display:flex!important;align-items:center!important;min-width:0!important;
+    height:2.1em!important;min-height:2.1em!important;margin:4px 0 7px!important;
+    padding:2px 0 5px!important;line-height:1.2!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  .clock-card .time-display{margin:7px 0 6px!important;font-size:clamp(1.12rem,5.1vw,1.52rem)!important;letter-spacing:-.045em!important;white-space:nowrap!important}
+  .clock-card .date-display{min-height:1.45em;margin:5px 0 7px!important;font-size:clamp(.56rem,2.15vw,.66rem)!important;line-height:1.35!important;white-space:nowrap!important}
+
+  .clock-card .card-bottom-row{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:8px!important;width:100%;min-width:0;margin-top:auto!important;
+  }
+  .clock-card .badges{
+    display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:flex-start!important;
+    flex-wrap:nowrap!important;gap:3px!important;width:auto!important;min-width:0!important;
+    margin:0!important;overflow:visible!important;white-space:nowrap!important;
+  }
+  .clock-card .day-badge,.clock-card .day-night{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-width:0!important;max-width:none!important;
+    padding:2px 3px!important;font-size:clamp(.39rem,1.55vw,.48rem)!important;
+    line-height:1.25!important;letter-spacing:0!important;white-space:nowrap!important;
+    word-break:normal!important;overflow:visible!important;text-overflow:clip!important;
+  }
+  .clock-card .card-actions{
+    position:static!important;inset:auto!important;display:flex!important;align-items:center!important;
+    justify-content:flex-end!important;flex:0 0 auto!important;gap:4px!important;margin:0!important;
+  }
+  .clock-card .favorite-btn,.clock-card .remove-btn{
+    display:grid!important;place-items:center!important;flex:0 0 24px!important;
+    width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;
+    padding:0!important;font-size:.82rem!important;line-height:1!important;
+  }
+  .clock-card .working-hours-led{flex:0 0 auto!important;width:100%!important;height:4px!important;margin-top:9px!important}
+  .clock-card:last-child:nth-child(odd){grid-column:1/-1!important}
+
+  /* Keep WhatsApp visible without covering scrollable page content or the mobile dock. */
+  .whatsapp-float{
+    position:relative!important;display:flex!important;inset:auto!important;float:none!important;
+    width:44px!important;height:44px!important;margin:18px 14px 92px auto!important;
+    z-index:1!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
+  }
+}
+@media(max-width:390px){
+  .clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .clock-card{padding-left:9px!important;padding-right:9px!important;min-height:212px!important}
+  .clock-card .city-name{font-size:clamp(.64rem,2.75vw,.72rem)!important;gap:4px!important}
+  .clock-card .city-flag{font-size:.82rem!important}
+  .clock-card .time-display{font-size:clamp(1.05rem,4.9vw,1.34rem)!important;letter-spacing:-.05em!important}
+  .clock-card .date-display{font-size:clamp(.53rem,2vw,.6rem)!important}
+  .clock-card .card-bottom-row{gap:8px!important}
+  .clock-card .badges{gap:2px!important}
+  .clock-card .day-badge,.clock-card .day-night{padding:2px 2px!important;font-size:clamp(.37rem,1.45vw,.43rem)!important}
+  .clock-card .favorite-btn,.clock-card .remove-btn{flex-basis:22px!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
+  .clock-card .card-actions{gap:3px!important}
+}
+@media(min-width:761px){.header-install-btn{margin-left:4px}.nav-inner{flex-wrap:nowrap}.clock-card .card-bottom-row{display:contents}}
+@media(prefers-reduced-motion:reduce){.header-install-btn{transition:none!important}}
+
+/* Interactive controls retain normal text-selection behaviour. */
+.clock-card button,.clock-card a,.clock-card input,.clock-card select,.clock-card textarea{user-select:auto;-webkit-user-select:auto}
+
+
+/* CONVERTER CONTROL SYSTEM — shared glass finish and desktop layout; no unrelated components. */
+#converterHeading + .card.premium-card .btn-calc,
+#converterHeading + .card.premium-card .now-btn {
+  position:relative !important;
+  overflow:hidden !important;
+  isolation:isolate;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.10) 24%,rgba(255,255,255,0) 58%),
+    linear-gradient(118deg,rgba(34,211,238,.38) 0%,rgba(8,145,178,.76) 42%,rgba(37,99,235,.72) 100%) !important;
+  color:#F2FDFF !important;
+  border:1px solid rgba(165,243,252,.72) !important;
+  box-shadow:
+    0 8px 22px rgba(6,182,212,.22),
+    0 2px 8px rgba(37,99,235,.18),
+    inset 0 1px 0 rgba(255,255,255,.72),
+    inset 0 -1px 0 rgba(8,47,73,.38) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(170%) !important;
+  backdrop-filter:blur(14px) saturate(170%) !important;
+  text-shadow:0 1px 2px rgba(3,20,38,.35);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,border-color .18s ease !important;
+}
+#converterHeading + .card.premium-card .btn-calc:hover,
+#converterHeading + .card.premium-card .now-btn:hover {
+  filter:brightness(1.08) saturate(1.08);
+  border-color:rgba(207,250,254,.92) !important;
+  box-shadow:
+    0 10px 26px rgba(6,182,212,.28),
+    0 3px 10px rgba(37,99,235,.22),
+    inset 0 1px 0 rgba(255,255,255,.82),
+    inset 0 -1px 0 rgba(8,47,73,.34) !important;
+}
+#converterHeading + .card.premium-card .btn-calc:active,
+#converterHeading + .card.premium-card .now-btn:active {
+  transform:translateY(1px) scale(.995) !important;
+  box-shadow:0 4px 12px rgba(6,182,212,.2),inset 0 1px 3px rgba(3,20,38,.24) !important;
+}
+#converterHeading + .card.premium-card .btn-calc:focus-visible,
+#converterHeading + .card.premium-card .now-btn:focus-visible {
+  outline:2px solid rgba(165,243,252,.95) !important;
+  outline-offset:3px !important;
+}
+
+@media (min-width:761px) {
+  #converterHeading + .card.premium-card {
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) !important;
+    align-items:stretch;
+  }
+  #converterHeading + .card.premium-card > .btn-calc,
+  #converterHeading + .card.premium-card > .btn-reset-full {
+    grid-column:auto !important;
+    width:100% !important;
+    min-width:0;
+    min-height:50px;
+    justify-self:stretch;
+    align-self:stretch;
+    margin-top:0 !important;
+  }
+  #converterHeading + .card.premium-card > .btn-calc {
+    padding:12px 18px !important;
+    font-size:1rem !important;
+    letter-spacing:.7px !important;
+  }
+  #converterHeading + .card.premium-card > .btn-reset-full {
+    padding:12px 16px !important;
+  }
+  #converterHeading + .card.premium-card > .convert-result {
+    grid-column:1/-1 !important;
+    width:100%;
+    margin-top:4px !important;
+    padding:22px 26px !important;
+  }
+  #converterHeading + .card.premium-card > .convert-result .result-time {
+    font-size:clamp(1.65rem,2.2vw,2.15rem) !important;
+    line-height:1.25;
+  }
+  #converterHeading + .card.premium-card > .convert-result .result-sub {
+    font-size:.9rem !important;
+    line-height:1.5;
+  }
+}
+
+/* FINAL RELEASE POLISH — mobile-only corrections; desktop rules remain untouched. */
+@media (max-width:760px) {
+  /* Keep the full document scrollable clear of the fixed dock and Android safe area. */
+  .container {
+    padding-bottom:calc(160px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html {
+    scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Shorten the hero vertically without changing the globe's aspect ratio. */
+  .world-hero {
+    padding:16px 16px !important;
+    row-gap:0 !important;
+  }
+  .world-hero-copy h2 {
+    margin:6px 0 8px !important;
+  }
+  .world-hero-copy p {
+    margin:0 auto !important;
+    line-height:1.45 !important;
+  }
+  .globe-stage {
+    min-height:204px !important;
+    margin-top:0 !important;
+  }
+  .globe-core {
+    width:min(100%,200px) !important;
+  }
+  .globe-orbit {
+    width:240px !important;
+    height:86px !important;
+  }
+  .orbit-two {
+    width:265px !important;
+    height:112px !important;
+  }
+
+  /* Equal share controls; labels and icons stay on one aligned line. */
+  .share-tool-card {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+  }
+  .share-tool-title {
+    text-align:left !important;
+  }
+  .share-tool-buttons {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    align-items:stretch !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    gap:8px !important;
+  }
+  .share-tool-btn {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:7px !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:42px !important;
+    padding:9px 6px !important;
+    font-size:.78rem !important;
+    line-height:1.15 !important;
+    white-space:nowrap !important;
+    flex-wrap:nowrap !important;
+  }
+  .share-tool-btn i {
+    flex:0 0 auto !important;
+    line-height:1 !important;
+  }
+
+}
+
+@media (max-width:430px) {
+  .world-hero { padding:14px 12px !important; }
+  .globe-stage { min-height:200px !important; }
+  .globe-core { width:min(100%,200px) !important; }
+  .share-tool-card { padding:10px !important; }
+  .share-tool-buttons { gap:7px !important; }
+  .share-tool-btn { gap:5px !important; padding-inline:4px !important; font-size:.75rem !important; }
+}
+</style>
+
+
+<script id="cm-master-responsive-enhancements">
+document.addEventListener('DOMContentLoaded',function(){
+  const menu=document.getElementById('mobileMenuToggle');
+  const links=document.querySelector('.nav-links');
+  if(menu&&links){
+    menu.addEventListener('click',function(){
+      const open=links.classList.toggle('mobile-open');
+      menu.setAttribute('aria-expanded',String(open));
+      menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    });
+    links.addEventListener('click',function(e){
+      if(e.target.closest('a')){links.classList.remove('mobile-open');menu.setAttribute('aria-expanded','false');}
+    });
+  }
+  function updateLocalMeta(){
+    const el=document.getElementById('localZoneMeta');
+    if(!el)return;
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+    const now=new Date();
+    const offset=typeof offsetMinutes==='function' ? offsetMinutes(tz,now) : -now.getTimezoneOffset();
+    const sign=offset>=0?'+':'−',abs=Math.abs(offset);
+    const utc='UTC'+sign+String(Math.floor(abs/60)).padStart(2,'0')+':'+String(abs%60).padStart(2,'0');
+    const localName=document.getElementById('localZoneName');
+    if(localName && typeof cityInfoFor==='function') { const info=cityInfoFor(tz); localName.textContent=[info.name,info.country].filter(Boolean).join(', '); }
+    el.textContent=utc;
+  }
+  updateLocalMeta();
+  const formatBtn=document.getElementById('formatBtn');
+  if(formatBtn){formatBtn.setAttribute('aria-label','Switch between 12-hour and 24-hour time');}
+});
+</script>
+
+
+
+<script id="cm-world-clock-refinement-interactions">
+/* Small interaction safeguards for the existing city details drawer. */
+document.addEventListener('DOMContentLoaded',function(){
+  const drawer=document.getElementById('cityCopyDrawer');
+  if(!drawer)return;
+  drawer.setAttribute('aria-label','Selected city time details');
+  drawer.setAttribute('tabindex','-1');
+  const backdrop=document.getElementById('cityCopyBackdrop');
+  if(backdrop) backdrop.setAttribute('aria-hidden','true');
+  const slider=document.getElementById('timeTravelSlider');
+  if(slider){
+    const paint=()=>{const min=Number(slider.min),max=Number(slider.max),value=Number(slider.value);slider.style.setProperty('--range-progress',((value-min)/(max-min)*100)+'%');};
+    slider.addEventListener('input',paint);const liveButton=document.getElementById('returnLiveBtn');if(liveButton)liveButton.addEventListener('click',()=>requestAnimationFrame(paint));paint();
+  }
+});
+</script>
 </body>
 </html> 

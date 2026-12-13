@@ -557,6 +557,63 @@
     }
   </style>
 <link rel="stylesheet" href="global-fixes.css">
+
+<style id="cm-smart-scanner-enhancements">
+/* Smart Scanner enhancements — scoped; install bar intentionally excluded */
+.cm-ss-extra{margin:18px 0;background:linear-gradient(145deg,#D5D9DE,#C8CDD4);border:2px solid #D4AF37;border-radius:14px;padding:18px;color:#0A0F14;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.cm-ss-extra h2,.cm-ss-extra h3{color:#0A0F14;font-family:'Oswald',sans-serif;margin:0 0 12px}
+.cm-ss-extra p,.cm-ss-extra li,.cm-ss-extra label{color:#17212B}
+.cm-ss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cm-ss-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cm-ss-field input,.cm-ss-field textarea,.cm-ss-field select{width:100%;border:1.5px solid #B8952B;border-radius:9px;padding:10px;background:#fff;color:#101820;font:600 .9rem Inter,sans-serif;box-sizing:border-box}
+.cm-ss-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cm-ss-btn{border:1px solid #A07828;border-radius:9px;padding:10px 13px;background:#111923;color:#FFD700;font-weight:800;cursor:pointer}
+.cm-ss-btn.primary{background:linear-gradient(135deg,#D4AF37,#FFD700);color:#101820}
+.cm-ss-btn:disabled{opacity:.45;cursor:not-allowed}
+.cm-ss-muted{font-size:.8rem;color:#394653!important;line-height:1.5}
+.cm-ss-history{display:grid;gap:8px;margin-top:12px}
+.cm-ss-history-item{background:#F7F8FA;border:1px solid #B9A15D;border-radius:9px;padding:10px;color:#101820;overflow-wrap:anywhere}
+.cm-ss-history-item strong{display:block;color:#805F12;margin-bottom:3px}
+.cm-ss-empty{padding:12px;border:1px dashed #9A8A5C;border-radius:9px;color:#48535E;text-align:center}
+.cm-ss-result-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cm-ss-result-tools button{border:1px solid #B8952B;border-radius:7px;background:#fff;color:#17212B;padding:7px 10px;font-weight:700;cursor:pointer}
+#cmSsReportCanvas{display:none}
+@media(max-width:600px){.cm-ss-grid{grid-template-columns:1fr}.cm-ss-extra{padding:15px;margin-left:0;margin-right:0}.cm-ss-actions .cm-ss-btn{flex:1 1 42%}}
+@media print{.cm-ss-no-print{display:none!important}}
+</style>
+
+
+<style id="cm-smart-scanner-mobile-panel-alignment-v2">
+/* Applied to the actual page stylesheet (not the print-window document). */
+.cm-ss-extra,
+.detail-section {
+  background-color: #E8ECF1 !important;
+  background-image: linear-gradient(145deg, #F7F8FA 0%, #E9EDF2 52%, #DDE3EA 100%) !important;
+  border: 2px solid #E3B82F !important;
+  box-shadow: 0 0 0 1px rgba(255, 215, 0, .32),
+              0 0 14px rgba(255, 215, 0, .38),
+              0 8px 24px rgba(0, 0, 0, .38),
+              inset 0 1px 0 rgba(255, 255, 255, .98) !important;
+}
+@media (max-width: 600px) {
+  .container > #cmSsReportStudio,
+  .container > .detail-section {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .container > #cmSsReportStudio { margin-top: 18px !important; margin-bottom: 18px !important; }
+  .container > .detail-section {
+    margin-top: 18px !important;
+    margin-bottom: 18px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+</style>
 </head>
 <body>
 <nav class="navbar">
@@ -653,6 +710,8 @@ h3 { margin-bottom: 16px !important; }
   <div class="tab-content active" id="tab1">
     <div class="card">
       <h2>📷 Scan Live with Camera</h2>
+      <div class="cm-ss-actions cm-ss-no-print"><button type="button" class="cm-ss-btn primary" id="cmSsStartCamera">Start camera scan</button><button type="button" class="cm-ss-btn" id="cmSsStopCamera">Stop camera</button></div>
+      <p class="cm-ss-muted">Tap Start camera scan when you are ready. Your browser will ask for camera permission if it has not been granted.</p>
       <div id="reader"></div>
       <div class="result-box" id="liveResult" style="display:none"></div>
     </div>
@@ -663,7 +722,7 @@ h3 { margin-bottom: 16px !important; }
       <h2>🖼️ Upload Image to Scan</h2>
       <div class="field"><label>Upload image (JPG, PNG, etc.)</label><input type="file" id="uploadInput" accept="image/*"></div>
       <div class="result-box" id="uploadResult" style="display:none"></div>
-      <img id="uploadPreview" alt="Uploaded image preview" style="max-width:100%;margin-top:12px;border-radius:8px;display:none">
+      <img id="uploadPreviewImage" alt="Uploaded image preview" style="max-width:100%;margin-top:12px;border-radius:8px;display:none"><div id="uploadPreview" style="display:none" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -671,8 +730,14 @@ h3 { margin-bottom: 16px !important; }
     <div class="card">
       <h2>🔳 QR Code Generator</h2>
       <div class="field"><label>Text or URL</label><input type="text" id="qrText" placeholder="https://yourdomain.com" value="https://yourdomain.com"></div>
+
+      <div class="cm-ss-grid cm-ss-no-print" style="margin-top:12px">
+        <div class="cm-ss-field"><label for="cmSsQrSize">QR output size</label><select id="cmSsQrSize"><option value="200">200 × 200 px</option><option value="300" selected>300 × 300 px</option><option value="500">500 × 500 px</option><option value="800">800 × 800 px</option></select></div>
+        <div class="cm-ss-field"><label for="cmSsQrColor">QR foreground</label><input id="cmSsQrColor" type="color" value="#0B0F14"></div>
+      </div>
+
       <button class="btn-calc" onclick="generateQR()">🔳 Generate QR Code</button>
-      <div id="qrcode"></div>
+      <div id="qrcode"></div><div class="cm-ss-actions cm-ss-no-print"><button type="button" class="cm-ss-btn" id="cmSsDownloadQr" disabled>Download QR PNG</button></div>
     </div>
   </div>
 
@@ -690,7 +755,7 @@ h3 { margin-bottom: 16px !important; }
         </select>
       </div>
       <button class="btn-calc" onclick="generateBarcode()">📦 Generate Barcode</button>
-      <svg id="barcodeSvg"></svg>
+      <svg id="barcodeSvg"></svg><div class="cm-ss-actions cm-ss-no-print"><button type="button" class="cm-ss-btn" id="cmSsDownloadBarcodeSvg" disabled>Download barcode SVG</button><button type="button" class="cm-ss-btn" id="cmSsDownloadBarcodePng" disabled>Download barcode PNG</button></div>
     </div>
   </div>
 
@@ -699,6 +764,16 @@ h3 { margin-bottom: 16px !important; }
       <h2>📝 Text Scanner (OCR)</h2>
       <p style="color:#0A0F14;font-weight:600;margin-bottom:16px;">Upload an image and extract text instantly — completely in your browser.</p>
       <div class="field"><label>Upload image (JPG, PNG)</label><input type="file" id="ocrInput" accept="image/*"></div>
+
+      <div class="field"><label for="cmSsOcrLang">OCR language</label>
+        <select id="cmSsOcrLang">
+          <option value="eng">English</option><option value="urd">Urdu</option><option value="ara">Arabic</option>
+          <option value="hin">Hindi</option><option value="fra">French</option><option value="spa">Spanish</option>
+          <option value="deu">German</option><option value="chi_sim">Chinese (Simplified)</option>
+        </select>
+        <p class="cm-ss-muted">The selected language data may need to download the first time it is used. Availability depends on the OCR service and browser connection.</p>
+      </div>
+
       <div class="ocr-status" id="ocrStatus">
         <div class="ocr-phase">
           <div class="ocr-spinner"></div>
@@ -710,17 +785,43 @@ h3 { margin-bottom: 16px !important; }
     </div>
   </div>
 
+
+<section class="cm-ss-extra cm-ss-no-print" id="cmSsReportStudio" aria-labelledby="cmSsReportTitle">
+  <h2 id="cmSsReportTitle">📑 Scan History &amp; Report Studio</h2>
+  <p>Keep a working record of scans and generated codes during this browser session. Add notes, copy individual results, or export a clean report for records and sharing.</p>
+  <div class="cm-ss-grid">
+    <div class="cm-ss-field">
+      <label for="cmSsReportTitleInput">Report title</label>
+      <input id="cmSsReportTitleInput" type="text" maxlength="100" value="ColdMatrix Smart Scanner Report">
+    </div>
+    <div class="cm-ss-field">
+      <label for="cmSsReportNotes">Your notes / reference</label>
+      <textarea id="cmSsReportNotes" rows="3" maxlength="1500" placeholder="Add a stock reference, document name, follow-up note, or other context..."></textarea>
+    </div>
+  </div>
+  <div class="cm-ss-actions">
+    <button type="button" class="cm-ss-btn" id="cmSsCopyAll">Copy report text</button>
+    <button type="button" class="cm-ss-btn" id="cmSsClearHistory">Clear history</button>
+    <button type="button" class="cm-ss-btn primary" id="cmSsPdf">Print / Save A4 PDF</button>
+    <button type="button" class="cm-ss-btn" id="cmSsJpg">Export JPG</button>
+    <button type="button" class="cm-ss-btn" id="cmSsPng">Export PNG</button>
+    <button type="button" class="cm-ss-btn" id="cmSsWhatsApp">Share report image</button>
+  </div>
+  <p class="cm-ss-muted" id="cmSsReportStatus" role="status" aria-live="polite">No scan or generation results recorded yet. Reports are created on your device.</p>
+  <div class="cm-ss-history" id="cmSsHistory"><div class="cm-ss-empty">Your scan and generation history will appear here.</div></div>
+</section>
+
   <!-- ============================================ -->
   <!-- EDUCATIONAL CONTENT — SILVER -->
   <!-- ============================================ -->
   <div class="detail-section">
     <h2>📖 Complete Guide to Smart Scanner</h2>
 
-    <p>The ColdMatrix Smart Scanner is a powerful, all-in-one tool that lets you scan QR codes, barcodes, and extract text from images using your device's camera or uploaded files. It also includes built-in generators for QR codes and barcodes, making it a complete scanning and generation toolkit. The tool runs entirely in your browser — no uploads, no registration, and no tracking. Your data stays private on your device.</p>
+    <p>The ColdMatrix Smart Scanner is a powerful, all-in-one tool that lets you scan QR codes, barcodes, and extract text from images using your device's camera or uploaded files. It also includes built-in generators for QR codes and barcodes, making it a complete scanning and generation toolkit. Scanning, code generation and OCR are processed in your browser. No account is required, and the selected image or decoded content is not sent to a ColdMatrix application server by these features. The page does load third-party JavaScript libraries and may use site analytics according to your cookie choice; review the site's privacy and cookie policies before using the page for sensitive work.</p>
 
     <h3>What Exactly Is a Smart Scanner?</h3>
     <p>A smart scanner is a digital utility that uses your camera or image files to detect and decode machine-readable codes such as QR codes and barcodes. It can also perform Optical Character Recognition (OCR) to extract printed or handwritten text from images. The ColdMatrix Smart Scanner goes a step further by integrating code generators, allowing you to create your own QR codes and barcodes on the fly.</p>
-    <p>This makes it ideal for a wide range of tasks — from quickly sharing a website link to tracking inventory, scanning product information, or digitising documents. Because all processing happens locally, it's safe to use even with sensitive business or personal data.</p>
+    <p>This makes it ideal for a wide range of tasks — from quickly sharing a website link to tracking inventory, scanning product information, or digitising documents. Local processing reduces the need to send scan images to an application server, but it does not make every device or browsing environment secure. Use a trusted, updated device and avoid processing highly confidential material on shared devices.</p>
 
     <h3>Key Features of ColdMatrix Smart Scanner</h3>
     <ul>
@@ -750,7 +851,7 @@ h3 { margin-bottom: 16px !important; }
       <li><strong>Loading language data…</strong> — pulling the English language pack</li>
       <li><strong>Reading text… X%</strong> — analysing your image</li>
     </ul>
-    <p>On slow connections this may take 10–20 seconds. Once downloaded, the engine is cached by your browser, so future uses are much faster. Nothing is ever uploaded — all processing happens on your device.</p>
+    <p>On slow connections this may take 10–20 seconds. The browser processes the selected image locally. The OCR engine and language data are retrieved from the configured third-party content delivery network and may be cached by the browser; your image is not sent to a ColdMatrix application server by this OCR workflow.</p>
 
     <h3>Tips for Best Results</h3>
     <ul>
@@ -762,7 +863,7 @@ h3 { margin-bottom: 16px !important; }
     </ul>
 
     <h3>Frequently Asked Questions</h3>
-    <p><strong>Is my data uploaded to a server?</strong><br>A: No. All scanning, generation, and OCR processing is done locally in your browser using JavaScript libraries. Nothing is uploaded or stored externally.</p>
+    <p><strong>Is my data uploaded to a server?</strong><br>A: The scanning and OCR features process the selected image in your browser and do not send it to a ColdMatrix application server. The page still loads third-party libraries and may use site analytics according to your cookie choice. Avoid shared devices for confidential material.</p>
     <p><strong>Does the camera scan work on mobile?</strong><br>A: Yes. The live scan uses the HTML5 QR Code library, which works on Android and iOS browsers. You must grant camera permission when prompted.</p>
     <p><strong>Can I scan barcodes with the live camera?</strong><br>A: Yes, the camera scan supports common 1D and 2D barcode formats, including QR, EAN-13, UPC-A, Code 128, and more.</p>
     <p><strong>Why does OCR take a while the first time?</strong><br>A: The OCR engine (~5MB) downloads on first use. It's cached after that, so future OCR runs are much faster. You'll see a clear progress indicator throughout.</p>
@@ -779,7 +880,65 @@ h3 { margin-bottom: 16px !important; }
     </ul>
 
     <h3>Why Choose ColdMatrix Smart Scanner?</h3>
-    <p>Unlike single-purpose scanner apps, the ColdMatrix Smart Scanner offers a complete toolkit in one lightweight web page. It's fast, private, free, and works on any modern device — no installation required. The intuitive tabbed interface and premium design make it a joy to use, whether you're a business professional or a casual user.</p>
+    <p>Unlike single-purpose scanner apps, the ColdMatrix Smart Scanner offers a complete toolkit in one lightweight web page. It combines several common scanning and code-generation tasks in one browser page. Camera availability, OCR language downloads and performance depend on your device, browser and connection. The intuitive tabbed interface and premium design make it a joy to use, whether you're a business professional or a casual user.</p>
+
+
+    <h3>Understanding QR Codes, Barcodes and OCR</h3>
+    <p><strong>QR codes</strong> are two-dimensional symbols that store data across a square grid. They can contain website addresses, plain text, contact details, Wi-Fi configuration or other supported data. A QR code does not verify that a destination is safe: inspect an unfamiliar link before opening it, and never enter credentials on a page simply because a QR code directed you there.</p>
+    <p><strong>Linear barcodes</strong> encode data in patterns of bars and spaces. Different symbologies have different rules. EAN-13 and UPC-A are commonly used in retail product identification and require valid numeric lengths and check digits. Code 128 supports a broader character set and is often used for internal labels, logistics and asset references. Code 39 is another alphanumeric format used in industrial and inventory settings.</p>
+    <p><strong>Optical Character Recognition (OCR)</strong> estimates text from pixels in an image. It is not the same as decoding a barcode: OCR interprets the appearance of characters, so similar characters such as O/0, I/1 and S/5 can be confused. Always compare extracted text with the original image before using it in invoices, account details, serial numbers or legal records.</p>
+
+    <h3>Barcode Formats: Choosing the Right Type</h3>
+    <ul>
+      <li><strong>EAN-13:</strong> A 13-digit retail identifier. A valid final check digit is required; use an identifier assigned to your product through the appropriate GS1 process where retail distribution requires it.</li>
+      <li><strong>UPC-A:</strong> A 12-digit retail format commonly used in North America. It also uses a check digit and should not be treated as a random serial-number generator.</li>
+      <li><strong>Code 128:</strong> A compact, high-density format suitable for letters, numbers and many operational identifiers. Confirm that the scanner and receiving system support the chosen Code 128 data.</li>
+      <li><strong>Code 39:</strong> A more limited character set, often used for internal labels. Its symbols can be wider than equivalent Code 128 symbols.</li>
+    </ul>
+    <p>Generating a visually valid symbol does not automatically create a globally registered product identity. For retail product identification, follow the relevant GS1 allocation and labelling rules. Test printed labels at their final physical size with the actual scanners and software used in your workflow.</p>
+
+    <h3>Practical OCR Workflow for Documents and Receipts</h3>
+    <ol>
+      <li>Place the document on a flat surface and avoid shadows, glare and strong perspective distortion.</li>
+      <li>Capture the full page in focus. Keep the text large enough to read and avoid excessive compression.</li>
+      <li>Choose the closest available OCR language. Language selection affects character recognition and is especially important for scripts with similar-looking characters.</li>
+      <li>Run OCR, then proofread names, dates, decimal points, amounts, reference numbers and account details against the source.</li>
+      <li>Copy the corrected text into your own document or record. Do not treat OCR output as a verified transcription.</li>
+    </ol>
+    <p>Handwriting, stamps, tables, curved pages, low-resolution images, mixed languages and unusual fonts can reduce accuracy. OCR output may not preserve the original page layout, columns, tables or reading order.</p>
+
+    <h3>Privacy, Permissions and Safe Use</h3>
+    <p>Scanning and OCR are performed in the browser using the page's JavaScript libraries. The camera must be granted permission by the browser and generally requires a secure HTTPS connection. The first OCR run may download the processing engine and the selected language data from the configured content delivery network. This means the image is processed locally by the browser, but the page still depends on third-party library and language-data downloads. Avoid using a shared or public device for confidential documents, and close the page when finished.</p>
+    <ul>
+      <li>Only scan documents, labels and codes that you are authorized to access.</li>
+      <li>Do not use a QR code as proof of payment, identity or authenticity without independent verification.</li>
+      <li>Check the destination domain before opening a scanned URL.</li>
+      <li>For confidential records, consider whether the device, browser extensions and local environment are trusted.</li>
+      <li>Clear the session history and close the page when using a shared device.</li>
+    </ul>
+
+    <h3>Printing and Label Quality Checklist</h3>
+    <ul>
+      <li>Keep sufficient clear space around QR codes and barcodes; do not crop their quiet zones.</li>
+      <li>Use strong contrast, usually dark marks on a light background.</li>
+      <li>Avoid stretching, skewing or compressing a generated code.</li>
+      <li>Print at the intended size and test with the target scanner before producing labels in quantity.</li>
+      <li>For QR codes, retain enough error-correction capacity for the intended print and handling conditions.</li>
+      <li>For retail barcodes, follow the applicable industry specifications for size, placement and print quality.</li>
+    </ul>
+
+    <h3>Common Problems and Troubleshooting</h3>
+    <ul>
+      <li><strong>Camera does not start:</strong> Check browser camera permission, confirm the page is served over HTTPS, close other camera apps and reload the page.</li>
+      <li><strong>Code is not detected from an image:</strong> Use a sharper image, crop closer to the code while retaining its clear border, and improve contrast.</li>
+      <li><strong>Barcode generator rejects the value:</strong> Confirm the selected symbology, permitted characters, required length and check digit.</li>
+      <li><strong>QR code opens the wrong destination:</strong> Review the original text or URL before generating; scan the output with a second device to verify it.</li>
+      <li><strong>OCR misses or misreads text:</strong> Improve focus and lighting, select the correct language, straighten the page and proofread the output.</li>
+      <li><strong>OCR takes a long time:</strong> Large images and first-time engine/language downloads can take longer. Use a reasonably sized, clear image and a stable connection.</li>
+    </ul>
+
+    <h3>Accuracy and Scope Limitations</h3>
+    <p>This browser utility is designed for convenience, not as a certified barcode verifier, document-management system, inventory database or legally authoritative transcription service. A successful scan only means that the browser decoded data from the presented image or camera frame. It does not establish that the encoded information is genuine, current, safe or authorized. Validate important information independently before acting on it.</p>
 
     <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This studio combines a full-featured scanner with a professional-grade generator — everything you need in one premium tool.</p>
   </div>
@@ -882,7 +1041,7 @@ h3 { margin-bottom: 16px !important; }
       {fps:10,qrbox:250},
       (txt)=>{
         document.getElementById('liveResult').style.display='block';
-        document.getElementById('liveResult').innerHTML=`<strong>Detected:</strong> ${txt}`;
+        document.getElementById('liveResult').textContent='Detected: ' + txt;
         stopScanner();
       },
       ()=>{}
@@ -891,11 +1050,14 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('liveResult').innerHTML='⚠️ Camera access denied. Please allow camera permission.';
     });
   }
+  window.startScanner = startScanner;
   function stopScanner(){
     if(html5QrCode){
       html5QrCode.stop().then(()=>{html5QrCode.clear();html5QrCode=null;}).catch(()=>{});
     }
   }
+
+  window.stopScanner = stopScanner;
 
   // ============================================
   // Upload Scanner
@@ -904,13 +1066,13 @@ h3 { margin-bottom: 16px !important; }
     const file=e.target.files[0]; if(!file) return;
     const reader=new FileReader();
     reader.onload=function(ev){
-      document.getElementById('uploadPreview').src=ev.target.result;
-      document.getElementById('uploadPreview').style.display='block';
+      document.getElementById('uploadPreviewImage').src=ev.target.result;
+      document.getElementById('uploadPreviewImage').style.display='block';
       const scanner=new Html5Qrcode("uploadPreview");
       scanner.scanFile(file,true)
         .then(txt=>{
           document.getElementById('uploadResult').style.display='block';
-          document.getElementById('uploadResult').innerHTML=`<strong>Detected:</strong> ${txt}`;
+          document.getElementById('uploadResult').textContent='Detected: ' + txt;
         })
         .catch(()=>{
           document.getElementById('uploadResult').style.display='block';
@@ -926,7 +1088,8 @@ h3 { margin-bottom: 16px !important; }
   function generateQR(){
     const txt=document.getElementById('qrText').value; if(!txt) return;
     document.getElementById('qrcode').innerHTML='';
-    new QRCodeStyling({width:200,height:200,data:txt,dotsOptions:{type:'rounded',color:'#0B0F14'},backgroundOptions:{color:'#ffffff'}}).append(document.getElementById('qrcode'));
+    const size=Number(document.getElementById('cmSsQrSize')?.value||300); const color=document.getElementById('cmSsQrColor')?.value||'#0B0F14';
+     window.cmQrInstance=new QRCodeStyling({width:size,height:size,data:txt,dotsOptions:{type:'rounded',color},backgroundOptions:{color:'#ffffff'},qrOptions:{errorCorrectionLevel:'H'}}); window.cmQrInstance.append(document.getElementById('qrcode')); const qrDl=document.getElementById('cmSsDownloadQr'); if(qrDl)qrDl.disabled=false;
   }
 
   // ============================================
@@ -939,6 +1102,7 @@ h3 { margin-bottom: 16px !important; }
     document.getElementById('barcodeSvg').innerHTML='';
     try{
       JsBarcode("#barcodeSvg",txt,{format:type,lineColor:"#0A0F14",background:"#ffffff",width:2,height:100,displayValue:true});
+      [ "cmSsDownloadBarcodeSvg", "cmSsDownloadBarcodePng" ].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false;});
     }catch(e){
       alert('Invalid barcode number for selected type');
     }
@@ -962,7 +1126,8 @@ h3 { margin-bottom: 16px !important; }
     resultEl.style.display = 'none';
 
     try {
-      const result = await Tesseract.recognize(file, 'eng', {
+      const selectedLang = document.getElementById('cmSsOcrLang')?.value || 'eng';
+      const result = await Tesseract.recognize(file, selectedLang, {
         logger: (m) => {
           // Map Tesseract phases to friendly messages
           if (m.status === 'loading tesseract core' || m.status === 'loading tesseract core language') {
@@ -999,14 +1164,16 @@ h3 { margin-bottom: 16px !important; }
   // ============================================
   function resetAll() {
     stopScanner();
-    document.getElementById('qrcode').innerHTML = '';
+    document.getElementById('qrcode').innerHTML = ''; if(document.getElementById('cmSsDownloadQr'))document.getElementById('cmSsDownloadQr').disabled=true;
     document.getElementById('qrText').value = 'https://yourdomain.com';
-    document.getElementById('barcodeSvg').innerHTML = '';
+    document.getElementById('barcodeSvg').innerHTML = ''; ['cmSsDownloadBarcodeSvg','cmSsDownloadBarcodePng'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).disabled=true;});
     document.getElementById('barcodeText').value = '123456789012';
     document.getElementById('ocrInput').value = '';
+    if(document.getElementById('cmSsOcrLang')) document.getElementById('cmSsOcrLang').value='eng';
     document.getElementById('ocrResult').style.display = 'none';
     document.getElementById('ocrStatus').style.display = 'none';
     document.getElementById('uploadInput').value = '';
+    document.getElementById('uploadPreview').innerHTML = '';
     document.getElementById('uploadResult').style.display = 'none';
     document.getElementById('uploadPreview').style.display = 'none';
     document.getElementById('liveResult').style.display = 'none';
@@ -1151,5 +1318,153 @@ document.addEventListener("DOMContentLoaded", function() {
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
+<script id="cm-smart-scanner-report-engine">
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const state = {items:[], cameraStarted:false, lastObjectUrl:null};
+  const status = message => { const el=$('cmSsReportStatus'); if(el) el.textContent=message; };
+  const safeText = value => String(value == null ? '' : value);
+  function addRecord(type, value, detail){
+    const text=safeText(value).trim();
+    if(!text) return;
+    state.items.unshift({type, value:text, detail:safeText(detail), time:new Date()});
+    renderHistory();
+    status('Recorded ' + type.toLowerCase() + '. ' + state.items.length + ' item(s) in this session.');
+  }
+  function renderHistory(){
+    const host=$('cmSsHistory'); if(!host) return;
+    host.replaceChildren();
+    if(!state.items.length){const empty=document.createElement('div');empty.className='cm-ss-empty';empty.textContent='Your scan and generation history will appear here.';host.appendChild(empty);return;}
+    state.items.forEach((item,index)=>{
+      const card=document.createElement('div');card.className='cm-ss-history-item';
+      const heading=document.createElement('strong');heading.textContent=item.type+' · '+item.time.toLocaleString();
+      const body=document.createElement('div');body.textContent=item.value.length>500?item.value.slice(0,500)+'…':item.value;
+      const actions=document.createElement('div');actions.className='cm-ss-result-tools';
+      const copy=document.createElement('button');copy.type='button';copy.textContent='Copy';copy.addEventListener('click',()=>copyText(item.value));
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{state.items.splice(index,1);renderHistory();status('History item removed.');});
+      actions.append(copy,remove);card.append(heading,body);if(item.detail){const d=document.createElement('small');d.textContent=item.detail;card.appendChild(d);}card.appendChild(actions);host.appendChild(card);
+    });
+  }
+  async function copyText(text){
+    try{if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}status('Copied to clipboard.');}
+    catch(e){status('Copy was blocked by the browser. Select the text and copy it manually.');}
+  }
+  function reportData(){
+    return {title:$('cmSsReportTitleInput')?.value.trim()||'ColdMatrix Smart Scanner Report',notes:$('cmSsReportNotes')?.value.trim()||'',items:state.items.slice().reverse(),created:new Date()};
+  }
+  function reportText(){
+    const r=reportData();let out=r.title+'\nColdMatrix Tools · '+r.created.toLocaleString()+'\n\n';
+    if(r.notes) out+='NOTES\n'+r.notes+'\n\n';
+    out+='RESULTS\n';
+    if(!r.items.length)out+='No scan or generation results were recorded in this session.\n';
+    r.items.forEach((x,i)=>out+=(i+1)+'. '+x.type+' — '+x.time.toLocaleString()+'\n'+x.value+'\n'+(x.detail?x.detail+'\n':'')+'\n');
+    out+='\nImportant: Scanned and OCR data should be independently checked before use.';
+    return out;
+  }
+  function wrapLines(ctx,text,maxWidth){
+    const words=String(text).split(/\s+/);const lines=[];let line='';
+    words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});if(line)lines.push(line);return lines;
+  }
+  function makeReportCanvas(){
+    const r=reportData(),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+    const width=1240,pad=76,content=width-pad*2,lineH=34;
+    ctx.font='26px Arial';let estimated=420;
+    const all=[r.title,'COLDMATRIX TOOLS  |  SMART SCANNER REPORT','Created: '+r.created.toLocaleString(),r.notes?'NOTES: '+r.notes:'',...r.items.flatMap((x,i)=>[''+(i+1)+'. '+x.type+' · '+x.time.toLocaleString(),x.value,x.detail||''])];
+    all.filter(Boolean).forEach(t=>{ctx.font=t.length<80?'26px Arial':'23px Arial';estimated+=Math.max(1,wrapLines(ctx,t,content).length)*lineH+14;});
+    canvas.width=width;canvas.height=Math.max(1500,estimated+180);
+    ctx.fillStyle='#F3F5F7';ctx.fillRect(0,0,width,canvas.height);
+    ctx.fillStyle='#101923';ctx.fillRect(0,0,width,220);
+    ctx.fillStyle='#FFD700';ctx.font='bold 24px Arial';ctx.fillText('COLDMATRIX TOOLS',pad,70);
+    ctx.fillStyle='#FFFFFF';ctx.font='bold 42px Arial';wrapLines(ctx,r.title,content).forEach((line,i)=>ctx.fillText(line,pad,132+i*50));
+    ctx.fillStyle='#56616D';ctx.font='22px Arial';ctx.fillText('Created: '+r.created.toLocaleString(),pad,255);
+    let y=320;
+    function section(label){ctx.fillStyle='#D4AF37';ctx.fillRect(pad,y,content,3);y+=42;ctx.fillStyle='#17212B';ctx.font='bold 27px Arial';ctx.fillText(label,pad,y);y+=42;}
+    function paragraph(text,bold){if(!text)return;ctx.font=bold?'bold 24px Arial':'23px Arial';ctx.fillStyle=bold?'#805F12':'#202A34';const lines=wrapLines(ctx,text,content);lines.forEach(line=>{ctx.fillText(line,pad,y);y+=lineH;});y+=16;}
+    if(r.notes){section('USER NOTES');paragraph(r.notes,false);}
+    section('SCAN & GENERATION RESULTS');
+    if(!r.items.length)paragraph('No results were recorded in this session.',false);
+    r.items.forEach((x,i)=>{paragraph((i+1)+'. '+x.type+' · '+x.time.toLocaleString(),true);paragraph(x.value,false);if(x.detail)paragraph(x.detail,false);ctx.fillStyle='#D9DEE4';ctx.fillRect(pad,y,content,1);y+=20;});
+    y+=18;ctx.fillStyle='#56616D';ctx.font='18px Arial';wrapLines(ctx,'Review decoded content and OCR text against the original source before relying on it. This report was generated locally by ColdMatrix Smart Scanner.',content).forEach(line=>{ctx.fillText(line,pad,y);y+=25;});
+    ctx.fillStyle='#17212B';ctx.fillRect(0,canvas.height-70,width,70);ctx.fillStyle='#FFD700';ctx.font='bold 18px Arial';ctx.fillText('coldmatrixtools.com',pad,canvas.height-28);
+    return canvas;
+  }
+  function downloadCanvas(format){
+    const canvas=makeReportCanvas(),mime=format==='jpg'?'image/jpeg':'image/png';
+    canvas.toBlob(blob=>{if(!blob){status('Could not create the image report in this browser.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='coldmatrix-smart-scanner-report.'+(format==='jpg'?'jpg':'png');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status(format.toUpperCase()+' report created.');},mime,.94);
+  }
+  function printA4(){
+    const r=reportData(),popup=window.open('','_blank');
+    if(!popup){status('Pop-up blocked. Allow pop-ups to print or save the A4 report.');return;}
+    const escapeHtml=s=>safeText(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const rows=r.items.map((x,i)=>'<article><h3>'+(i+1)+'. '+escapeHtml(x.type)+' <small>'+escapeHtml(x.time.toLocaleString())+'</small></h3><pre>'+escapeHtml(x.value)+'</pre>'+(x.detail?'<p>'+escapeHtml(x.detail)+'</p>':'')+'</article>').join('');
+    popup.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+escapeHtml(r.title)+'</title><style>@page{size:A4;margin:18mm}*{box-sizing:border-box}body{font:11pt Arial,sans-serif;color:#18212b;line-height:1.55}header{border-bottom:4px solid #d4af37;padding-bottom:12px;margin-bottom:22px}header b{color:#8a6a16;letter-spacing:1px}h1{font-size:22pt;margin:10px 0}h2{font-size:14pt;border-bottom:1px solid #d4af37;padding-bottom:6px;margin-top:24px}h3{font-size:11pt;color:#805f12;margin-bottom:6px}small{font-weight:normal;color:#66717c}article{break-inside:avoid;border:1px solid #d8dde2;border-radius:6px;padding:10px;margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:10pt Arial;margin:6px 0}footer{margin-top:28px;border-top:1px solid #d4af37;padding-top:10px;font-size:9pt;color:#68737e}@media screen{body{max-width:800px;margin:30px auto;padding:24px}}</style></head><body><header><b>COLDMATRIX TOOLS</b><h1>'+escapeHtml(r.title)+'</h1><div>Created: '+escapeHtml(r.created.toLocaleString())+'</div></header>'+(r.notes?'<h2>User Notes</h2><p>'+escapeHtml(r.notes).replace(/\n/g,'<br>')+'</p>':'')+'<h2>Scan &amp; Generation Results</h2>'+(rows||'<p>No results recorded in this session.</p>')+'<footer>Review decoded content and OCR text against the original source before relying on it.<br>coldmatrixtools.com</footer><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>
+<style id="cm-ss-education-width-fix">
+/* Match the report/tool panel and guide panel edges on mobile; brighten both surfaces. */
+.cm-ss-extra,
+.detail-section {
+  background-color: #E8ECF1 !important;
+  background-image: linear-gradient(145deg, #F4F6F8 0%, #E6EAF0 52%, #DDE3EA 100%) !important;
+  border: 2px solid #E3B82F !important;
+  box-shadow: 0 0 0 1px rgba(255,215,0,.30),
+              0 0 12px rgba(255,215,0,.34),
+              0 8px 24px rgba(0,0,0,.38),
+              inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+@media (max-width: 600px) {
+  /* The .container supplies the same 14px page gutters for both panels. */
+  .container > .cm-ss-extra,
+  .container > .detail-section {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 18px 0 !important;
+    box-sizing: border-box !important;
+  }
+  .container > .detail-section { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+
+</body></html>');
+    popup.document.close();status('A4 print view opened. Choose “Save as PDF” in the print dialog.');
+  }
+  async function shareImage(){
+    const canvas=makeReportCanvas();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob){status('Could not create the report image.');return;}
+    const file=new File([blob],'coldmatrix-smart-scanner-report.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){try{await navigator.share({files:[file],title:'ColdMatrix Smart Scanner Report',text:'Smart Scanner results'});status('Report sharing sheet opened. Choose WhatsApp or another app.');return;}catch(e){if(e.name==='AbortError'){status('Sharing cancelled.');return;}}}
+    downloadCanvas('png');status('This browser cannot attach an image directly to WhatsApp. The report image was downloaded; attach it in WhatsApp manually.');
+  }
+  function observeResults(){
+    const live=$('liveResult'),upload=$('uploadResult'),ocr=$('ocrResult');
+    const watch=(el,type)=>{if(!el)return;new MutationObserver(()=>{if(el.style.display!=='none'&&el.textContent.trim())addRecord(type,el.textContent.trim());}).observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style']});};
+    watch(live,'Camera scan');watch(upload,'Image scan');watch(ocr,'OCR text');
+    const qr=$('qrcode');let lastQr='';if(qr)new MutationObserver(()=>{if(qr.querySelector('canvas,svg')){const value=$('qrText')?.value||'QR code';if(value!==lastQr){lastQr=value;addRecord('QR generated',value,'QR code generated; verify by scanning before use.');}}else{lastQr='';}}).observe(qr,{childList:true,subtree:true});
+    const barcode=$('barcodeSvg');let lastBarcode='';if(barcode)new MutationObserver(()=>{const value=($('barcodeText')?.value||'')+' · '+($('barcodeType')?.value||'');if(barcode.querySelector('path,rect')&&value!==lastBarcode){lastBarcode=value;addRecord('Barcode generated',value,'Generated barcode; test at final print size.');}else if(!barcode.querySelector('path,rect'))lastBarcode='';}).observe(barcode,{childList:true,subtree:true});
+  }
+  function addResultCopyButtons(){
+    [['liveResult','liveResult'],['uploadResult','uploadResult'],['ocrResult','ocrResult']].forEach(([id])=>{const el=$(id);if(!el)return;const wrap=document.createElement('div');wrap.className='cm-ss-result-tools cm-ss-no-print';const b=document.createElement('button');b.type='button';b.textContent='Copy result';b.addEventListener('click',()=>copyText(el.textContent));wrap.appendChild(b);el.insertAdjacentElement('afterend',wrap);});
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    $('cmSsCopyAll')?.addEventListener('click',()=>copyText(reportText()));
+    $('cmSsClearHistory')?.addEventListener('click',()=>{state.items=[];renderHistory();status('Session history cleared.');});
+    $('cmSsPdf')?.addEventListener('click',printA4);
+    $('cmSsJpg')?.addEventListener('click',()=>downloadCanvas('jpg'));
+    $('cmSsPng')?.addEventListener('click',()=>downloadCanvas('png'));
+    $('cmSsWhatsApp')?.addEventListener('click',shareImage);
+    $('cmSsDownloadQr')?.addEventListener('click',async()=>{if(!window.cmQrInstance)return;try{await window.cmQrInstance.download({name:'coldmatrix-qr-code',extension:'png'});status('QR code PNG downloaded.');}catch(e){status('QR download failed in this browser.');}});
+    $('cmSsDownloadBarcodeSvg')?.addEventListener('click',()=>{const svg=$('barcodeSvg');if(!svg||!svg.querySelector('path,rect'))return;const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='coldmatrix-barcode.svg';a.click();URL.revokeObjectURL(url);status('Barcode SVG downloaded.');});
+    $('cmSsDownloadBarcodePng')?.addEventListener('click',()=>{const svg=$('barcodeSvg');if(!svg||!svg.querySelector('path,rect'))return;const markup=new XMLSerializer().serializeToString(svg),url=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'})),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=Math.max(600,img.width*2);c.height=Math.max(240,img.height*2);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(blob=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='coldmatrix-barcode.png';a.click();URL.revokeObjectURL(u);status('Barcode PNG downloaded.');},'image/png');};img.onerror=()=>{URL.revokeObjectURL(url);status('Could not convert the barcode to PNG.');};img.src=url;});
+    observeResults();addResultCopyButtons();
+    $('cmSsStartCamera')?.addEventListener('click',()=>{if(typeof window.startScanner==='function')window.startScanner();else status('Camera scanner is not available. Reload the page and try again.');});
+    $('cmSsStopCamera')?.addEventListener('click',()=>{if(typeof window.stopScanner==='function')window.stopScanner();status('Camera scan stopped.');});
+    // Add a clear explanation to the live scanner without changing its camera controls.
+    const reader=$('reader');if(reader&&!reader.querySelector('.cm-ss-muted')){const hint=document.createElement('p');hint.className='cm-ss-muted';hint.textContent='Camera scanning requires permission and a secure HTTPS connection. Keep the code in focus and within the scanning frame.';reader.insertAdjacentElement('afterend',hint);}
+  });
+})();
+</script>
+
 </body>
-</html>
+</html> 
