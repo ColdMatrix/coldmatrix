@@ -66,25 +66,44 @@
     .nav-links a:hover, .nav-links a.active { color:#FFD700; }
     .back-link { display:inline-block; margin:14px 0 4px; color:var(--gold); text-decoration:none; font-weight:600; font-size:0.85rem; }
 
-    /* GOLDEN INSTALL BAR */
-    .install-bar {
-      display: block;
-      background: linear-gradient(135deg, #D4AF37, #FFD700);
-      color: #0A0F14; text-align: center;
-      padding: 10px 16px; border-radius: 10px; margin: 14px 0;
-      font-weight: 700; font-size: 0.85rem;
-      border: 1px solid #FFD700;
-      box-shadow: 0 3px 10px rgba(212,175,55,0.35);
-    }
-    .install-bar button {
-      background: #0A0F14; color: #FFD700; border: 2px solid #FFD700;
-      padding: 5px 16px; border-radius: 6px; margin-left: 10px;
-      font-weight: 800; cursor: pointer; font-size: 0.8rem;
-    }
+/* ===== NUCLEAR INSTALL BAR FIX v2 ===== */
+.install-bar, #cmInstallBar {
+    background: linear-gradient(135deg, #E8C96A 0%, #D4AF37 50%, #B8860B 100%) !important; /* Hardcoded gold */
+    color: #0A0F14 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: fit-content !important;
+    max-width: 95% !important;
+    margin: 15px auto !important;
+    padding: 6px 16px !important;
+    border-radius: 50px !important;
+    font-weight: 700 !important;
+    font-size: 0.8rem !important;
+    border: 1px solid #FFD700 !important;
+    box-shadow: 0 3px 10px rgba(212,175,55,0.45) !important;
+    box-sizing: border-box !important;
+    line-height: 1.2 !important;
+    align-self: center !important; /* Forces it to stop stretching if parent is flex */
+    float: none !important; /* Kills any leftover float */
+}
 
-    h1 { font-size:1.7rem; font-weight:800; margin-bottom:6px; line-height:1.25; }
-    h1 span { color: var(--gold-bright); }
-    .subtitle { color:#EAEDF0; font-size:0.95rem; font-weight:500; margin-bottom:20px; }
+.install-bar button, #cmInstallBar button {
+    background: #0A0F14 !important;
+    color: #FFD700 !important;
+    border: 2px solid #FFD700 !important;
+    padding: 5px 14px !important;
+    border-radius: 50px !important;
+    margin: 0 !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    font-size: 0.75rem !important;
+    width: auto !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    flex: 0 0 auto !important; /* Prevents button from stretching */
+}
 
     /* GET QUOTE STRIP */
     .get-quote-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
@@ -374,6 +393,32 @@
       .nav-links { gap:10px; }
       .nav-links a { font-size:0.78rem; }
     }
+  
+/* ColdMatrix Electricity Calculator: estimator, advanced tariff and mobile alignment */
+.cm-helper { color:#4a4d55; font-size:.88rem; font-weight:600; margin:-4px 0 14px; }
+.cm-estimator-actions { margin-top:4px; }
+.cm-estimate-result, .cm-calculation-notes {
+  margin-top:14px; padding:14px 16px; background:#fff; color:#0A0F14;
+  border:1.5px solid var(--gold); border-radius:10px; font-weight:600;
+}
+.cm-estimate-result strong { color:#8b6b12; }
+.cm-use-estimate { margin-top:10px; }
+.cm-use-estimate:disabled { opacity:.55; cursor:not-allowed; }
+#tieredTariffFields[hidden] { display:none !important; }
+#tariffSlabs { width:100%; min-height:112px; padding:12px 14px; border:2px solid var(--gold); border-radius:10px; background:#fff; color:#0A0F14; font:600 .9rem/1.6 monospace; }
+.cm-calculation-notes { line-height:1.65; font-size:.88rem; }
+.cm-calculation-notes:empty { display:none; }
+@media (max-width:600px) {
+  .container > .detail-section,
+  .container > .pakistani-block,
+  .container > .related-tools-section,
+  .container > .lead-capture,
+  .container > .disclaimer-box {
+    width:100% !important; max-width:none !important;
+    margin-left:0 !important; margin-right:0 !important;
+  }
+}
+
   </style>
 <link rel="stylesheet" href="global-fixes.css">
 </head>
@@ -449,11 +494,31 @@ h3 { margin-bottom: 16px !important; }
 
 
 
+
+    <!-- APPLIANCE ENERGY ESTIMATOR -->
+    <div class="card cm-estimator-card">
+      <h2>🔌 Appliance Energy Estimator</h2>
+      <p class="cm-helper">Estimate monthly consumption from appliance power and daily usage. You can transfer the result directly into the bill calculator.</p>
+      <div class="row2">
+        <div class="field"><label for="applianceWatts">Appliance power (watts)</label><input type="number" id="applianceWatts" min="0" step="any" value="1500" placeholder="e.g. 1500"></div>
+        <div class="field"><label for="applianceQty">Quantity</label><input type="number" id="applianceQty" min="1" step="1" value="1"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="applianceHours">Hours used per day</label><input type="number" id="applianceHours" min="0" max="24" step="any" value="5"></div>
+        <div class="field"><label for="applianceDays">Days used per month</label><input type="number" id="applianceDays" min="0" max="31" step="1" value="30"></div>
+      </div>
+      <div class="cm-estimator-actions">
+        <button type="button" class="btn-calc" onclick="estimateApplianceUsage()">Estimate Appliance Units</button>
+      </div>
+      <div id="applianceEstimate" class="cm-estimate-result" aria-live="polite">Enter appliance details and select Estimate to calculate monthly kWh.</div>
+      <button type="button" class="btn-reset cm-use-estimate" id="useApplianceEstimate" onclick="useApplianceEstimate()" disabled>Use Estimated Units in Bill Calculator</button>
+    </div>
+
     <!-- COUNTRY PRESET CARD -->
     <div class="card">
       <h2>🌍 Quick Setup by Country</h2>
       <div class="field">
-        <label>Select Country (auto-fills typical rates — edit as needed)</label>
+        <label>Select Country (fills illustrative starting values — verify and edit)</label>
         <select id="countryPreset" onchange="applyCountryPreset()">
           <option value="custom">Custom / Other Country</option>
           <option value="PK">🇵🇰 Pakistan (K-Electric / WAPDA)</option>
@@ -466,7 +531,7 @@ h3 { margin-bottom: 16px !important; }
           <option value="AU">🇦🇺 Australia</option>
           <option value="CA">🇨🇦 Canada</option>
         </select>
-        <small>Presets use typical residential rates. Your actual bill may differ based on slab, season, and provider.</small>
+        <small>Presets are editable examples, not live or official tariffs. Verify your current provider rate, slab, tax and billing rules before relying on an estimate.</small>
       </div>
     </div>
 
@@ -481,17 +546,99 @@ h3 { margin-bottom: 16px !important; }
         <div class="field">
           <label>💱 Currency</label>
           <select id="currency">
-            <option value="PKR" selected>🇵🇰 PKR</option>
-            <option value="INR">🇮🇳 INR</option>
-            <option value="AED">🇦🇪 AED</option>
-            <option value="SAR">🇸🇦 SAR</option>
-            <option value="USD">🇺🇸 USD</option>
-            <option value="EUR">🇪🇺 EUR</option>
-            <option value="GBP">🇬🇧 GBP</option>
-            <option value="AUD">🇦🇺 AUD</option>
-            <option value="CAD">🇨🇦 CAD</option>
+            <optgroup label="Americas">
+              <option value="USD">$ USD — US Dollar</option>
+              <option value="CAD">C$ CAD — Canadian Dollar</option>
+              <option value="MXN">MX$ MXN — Mexican Peso</option>
+              <option value="BRL">R$ BRL — Brazilian Real</option>
+              <option value="ARS">$ ARS — Argentine Peso</option>
+              <option value="CLP">$ CLP — Chilean Peso</option>
+              <option value="COP">$ COP — Colombian Peso</option>
+            </optgroup>
+            <optgroup label="Europe">
+              <option value="EUR">€ EUR — Euro</option>
+              <option value="GBP">£ GBP — British Pound</option>
+              <option value="CHF">CHF — Swiss Franc</option>
+              <option value="TRY">₺ TRY — Turkish Lira</option>
+              <option value="PLN">zł PLN — Polish Złoty</option>
+              <option value="SEK">kr SEK — Swedish Krona</option>
+              <option value="NOK">kr NOK — Norwegian Krone</option>
+              <option value="DKK">kr DKK — Danish Krone</option>
+              <option value="CZK">Kč CZK — Czech Koruna</option>
+              <option value="HUF">Ft HUF — Hungarian Forint</option>
+              <option value="RON">lei RON — Romanian Leu</option>
+              <option value="UAH">₴ UAH — Ukrainian Hryvnia</option>
+            </optgroup>
+            <optgroup label="Asia & Pacific">
+              <option value="PKR" selected>₨ PKR — Pakistani Rupee</option>
+              <option value="INR">₹ INR — Indian Rupee</option>
+              <option value="BDT">৳ BDT — Bangladeshi Taka</option>
+              <option value="LKR">Rs LKR — Sri Lankan Rupee</option>
+              <option value="NPR">रू NPR — Nepalese Rupee</option>
+              <option value="CNY">¥ CNY — Chinese Yuan</option>
+              <option value="JPY">¥ JPY — Japanese Yen</option>
+              <option value="KRW">₩ KRW — South Korean Won</option>
+              <option value="HKD">HK$ HKD — Hong Kong Dollar</option>
+              <option value="TWD">NT$ TWD — Taiwan Dollar</option>
+              <option value="SGD">S$ SGD — Singapore Dollar</option>
+              <option value="MYR">RM MYR — Malaysian Ringgit</option>
+              <option value="THB">฿ THB — Thai Baht</option>
+              <option value="IDR">Rp IDR — Indonesian Rupiah</option>
+              <option value="PHP">₱ PHP — Philippine Peso</option>
+              <option value="VND">₫ VND — Vietnamese Dong</option>
+              <option value="AUD">A$ AUD — Australian Dollar</option>
+              <option value="NZD">NZ$ NZD — New Zealand Dollar</option>
+            </optgroup>
+            <optgroup label="Middle East">
+              <option value="AED">د.إ AED — UAE Dirham</option>
+              <option value="SAR">﷼ SAR — Saudi Riyal</option>
+              <option value="QAR">ر.ق QAR — Qatari Riyal</option>
+              <option value="KWD">د.ك KWD — Kuwaiti Dinar</option>
+              <option value="BHD">د.ب BHD — Bahraini Dinar</option>
+              <option value="OMR">ر.ع. OMR — Omani Rial</option>
+              <option value="JOD">د.ا JOD — Jordanian Dinar</option>
+              <option value="ILS">₪ ILS — Israeli New Shekel</option>
+            </optgroup>
+            <optgroup label="Africa">
+              <option value="ZAR">R ZAR — South African Rand</option>
+              <option value="NGN">₦ NGN — Nigerian Naira</option>
+              <option value="EGP">E£ EGP — Egyptian Pound</option>
+              <option value="KES">KSh KES — Kenyan Shilling</option>
+              <option value="GHS">₵ GHS — Ghanaian Cedi</option>
+              <option value="MAD">د.م. MAD — Moroccan Dirham</option>
+            </optgroup>
           </select>
         </div>
+      </div>
+
+
+      <div class="row2">
+        <div class="field">
+          <label for="billingDays">📅 Billing period (days)</label>
+          <input type="number" id="billingDays" value="30" min="1" max="366" step="1">
+          <small>Used to calculate the daily average.</small>
+        </div>
+        <div class="field">
+          <label for="previousUnits">📉 Previous-period units (optional)</label>
+          <input type="number" id="previousUnits" value="" min="0" step="any" placeholder="e.g. 275">
+          <small>Compare this period's consumption with the previous period.</small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tariffMode">🧮 Tariff calculation method</label>
+        <select id="tariffMode" onchange="toggleTieredTariff()">
+          <option value="flat" selected>Flat rate — one rate for every unit</option>
+          <option value="tiered">Progressive slabs — different rates by usage band</option>
+        </select>
+        <small>Choose the method used by your utility. Slab mode applies each rate only to the units within that band.</small>
+      </div>
+      <div class="field" id="tieredTariffFields" hidden>
+        <label for="tariffSlabs">Progressive tariff slabs</label>
+        <textarea id="tariffSlabs" rows="5" spellcheck="false">100,18
+200,22
+300,28
+Infinity,35</textarea>
+        <small>One slab per line: upper unit limit,rate. Limits must increase. Use Infinity for the final open-ended slab. Example rates are illustrative; enter your provider's actual tariff.</small>
       </div>
 
       <div class="field">
@@ -540,9 +687,10 @@ h3 { margin-bottom: 16px !important; }
         <div class="result-item"><div class="val" id="rTax">—</div><div class="lbl">Tax Amount</div></div>
         <div class="result-item"><div class="val" id="rExtra">—</div><div class="lbl">Additional Charges</div></div>
         <div class="result-item"><div class="val" id="rAvgUnit">—</div><div class="lbl">Effective Rate / Unit</div></div>
-        <div class="result-item"><div class="val" id="rMonthly">—</div><div class="lbl">Daily Average</div></div>
+        <div class="result-item"><div class="val" id="rMonthly">—</div><div class="lbl">Average Daily Bill</div></div>
         <div class="result-item highlight"><div class="val" id="rTotal">—</div><div class="lbl">Total Bill</div></div>
       </div>
+      <div class="cm-calculation-notes" id="calculationNotes" aria-live="polite"></div>
 
       <div class="report-label">💎 Take Your Bill Summary</div>
       <div class="action-buttons">
@@ -580,16 +728,17 @@ h3 { margin-bottom: 16px !important; }
 
       <h3>3. Country-by-Country Differences</h3>
       <table>
-        <tr><th>Country</th><th>Typical Rate (per kWh)</th><th>Notable Feature</th></tr>
-        <tr><td>🇵🇰 Pakistan</td><td>PKR 25-45</td><td>Slab-based + FPA + taxes</td></tr>
-        <tr><td>🇮🇳 India</td><td>INR 6-10</td><td>State slabs + fixed charges</td></tr>
-        <tr><td>🇦🇪 UAE</td><td>AED 0.30-0.45</td><td>DEWA/ADDC slabs + fuel surcharge</td></tr>
-        <tr><td>🇸🇦 Saudi Arabia</td><td>SAR 0.18-0.32</td><td>Tiered residential rates</td></tr>
-        <tr><td>🇺🇸 USA</td><td>$0.12-0.25</td><td>State-by-state tiered pricing</td></tr>
-        <tr><td>🇬🇧 UK</td><td>£0.25-0.35</td><td>Standing charge + unit rate + VAT</td></tr>
-        <tr><td>🇩🇪 Germany</td><td>€0.30-0.45</td><td>High taxes & grid fees</td></tr>
-        <tr><td>🇦🇺 Australia</td><td>AUD 0.25-0.40</td><td>State-based tariffs</td></tr>
+        <tr><th>Market</th><th>Examples of bill components</th><th>What to verify</th></tr>
+        <tr><td>🇵🇰 Pakistan</td><td>Energy slabs, fixed charges, adjustments and applicable taxes</td><td>Distribution company, consumer category, protected status and current tariff schedule</td></tr>
+        <tr><td>🇮🇳 India</td><td>State or distribution-company slabs, fixed charges and duties</td><td>State, supply company, sanctioned load and subsidy eligibility</td></tr>
+        <tr><td>🇦🇪 UAE</td><td>Utility-specific consumption rates, service charges and applicable fees</td><td>Emirate, utility provider, customer type and applicable fuel adjustments</td></tr>
+        <tr><td>🇸🇦 Saudi Arabia</td><td>Consumption tariff bands and applicable service or tax items</td><td>Customer category and current regulator/provider schedule</td></tr>
+        <tr><td>🇺🇸 USA</td><td>Energy supply, delivery, fixed charges and possible time-of-use pricing</td><td>Utility, state, plan, season and time-of-use period</td></tr>
+        <tr><td>🇬🇧 UK</td><td>Unit rate, standing charge and applicable VAT</td><td>Supplier, tariff plan, payment method and price-cap period</td></tr>
+        <tr><td>🇩🇪 Germany</td><td>Energy price, network charges, taxes and levies</td><td>Supplier contract, region and current statutory charges</td></tr>
+        <tr><td>🇦🇺 Australia</td><td>Usage rates, supply charges and possible time-of-use periods</td><td>State, retailer, distribution area and plan conditions</td></tr>
       </table>
+      <p><strong>Important:</strong> These are examples of billing structures, not current rate quotations. There is no single national rate that applies to every customer in a country. Check the latest tariff sheet from your own provider before entering values.
 
       <h3>4. Understanding Tiered Tariff Structures</h3>
       <p>Most countries use a slab system where the rate per unit increases as you consume more. For example, in Pakistan:</p>
@@ -607,7 +756,7 @@ h3 { margin-bottom: 16px !important; }
         <li>Remaining 50 units: 50 × 28 = 1,400</li>
         <li><strong>Total energy charge: 5,400</strong></li>
       </ul>
-      <p>Our calculator uses a flat rate for simplicity — but you can enter your average effective rate to match your actual bill.</p>
+      <p>Choose the flat-rate method for a single effective rate, or use Progressive slabs to calculate each consumption band separately.</p>
 
       <h3>5. Common Additional Charges Worldwide</h3>
       <ul>
@@ -649,7 +798,7 @@ h3 { margin-bottom: 16px !important; }
         <li><strong>Unplug idle electronics:</strong> Phantom load can waste 5-10% of electricity</li>
         <li><strong>Use energy-efficient appliances:</strong> Look for 5-star or Energy Star ratings</li>
         <li><strong>Optimize air conditioner use:</strong> Set to 24-26°C, clean filters monthly</li>
-        <li><strong>Install solar panels:</strong> Payback in 3-5 years in sunny climates</li>
+        <li><strong>Assess solar options:</strong> Compare system cost, generation estimates, export credits, maintenance and your utility tariff before deciding on payback.</li>
         <li><strong>Shift heavy loads off-peak:</strong> If your provider offers time-of-use rates</li>
         <li><strong>Insulate your home:</strong> Reduces cooling and heating costs dramatically</li>
       </ul>
@@ -659,10 +808,55 @@ h3 { margin-bottom: 16px !important; }
       <p><strong>Q: Can I use this calculator for any country?</strong><br>A: Yes. Select your country preset or enter custom rates. The formula is universal.</p>
       <p><strong>Q: Why does my bill go up in summer?</strong><br>A: Air conditioners and fans run longer in hot weather — consumption can double.</p>
       <p><strong>Q: Does this include all taxes?</strong><br>A: It has a tax field and an additional charges field. Enter your tax % and any surcharges to match your bill structure.</p>
-      <p><strong>Q: Can I use this for commercial buildings?</strong><br>A: Yes — select "Commercial" as utility type. Rates are usually higher than residential.</p>
-      <p><strong>Q: Is my data private?</strong><br>A: Yes — everything runs in your browser. Nothing is uploaded.</p>
+      <p><strong>Q: Can I use this for commercial buildings?</strong><br>A: Yes — select Commercial or Industrial to label the estimate, then enter the tariff and charges that apply to that account. The utility-type selector does not automatically change rates.</p>
+      <p><strong>Q: Is my data private?</strong><br>A: The bill calculation runs in your browser; the entered bill values are not sent to ColdMatrix by the calculation itself. The page may load third-party libraries and analytics depending on your cookie choice, and the separate enquiry form sends data only if you submit it.</p>
 
       <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our calculator, gives you complete clarity on your electricity costs — anywhere in the world.</p>
+
+      <h3>10. How to Read a Utility Bill Before Entering Values</h3>
+      <p>Use the billed energy units (kWh) for the same billing period shown on the bill. Identify the energy or consumption charge separately from fixed service charges, taxes, duties, fuel adjustments and other surcharges. Do not enter a total bill amount as the unit rate. If your provider uses several slabs, time-of-use periods or demand charges, use the matching tariff method and enter the relevant charges separately where this calculator supports them.</p>
+
+      <h3>11. Flat Rates Versus Progressive Slabs</h3>
+      <p>A flat tariff multiplies every unit by one rate. A progressive tariff divides consumption into bands and applies each band's rate only to the units inside that band. For example, if the first 100 units cost 18 and the next 100 cost 22, consumption of 150 units is charged as (100 × 18) + (50 × 22), not 150 × 22. Enter slab upper limits in ascending order and finish with an open-ended <strong>Infinity</strong> slab.</p>
+
+      <h3>12. Estimate Consumption from Appliances</h3>
+      <p>The appliance estimator uses this relationship:</p>
+      <p style="text-align:center;font-weight:800;background:rgba(0,0,0,0.05);padding:12px;border-radius:8px;">Monthly kWh = (Watts × Quantity × Hours per day × Days) ÷ 1,000</p>
+      <p>For example, a 1,500 W appliance used for 5 hours a day over 30 days consumes 225 kWh. Actual consumption may be lower for thermostatically controlled appliances, variable-speed motors and devices that cycle on and off. Use measured or nameplate input power where possible.</p>
+
+      <h3>13. Understanding Effective Cost per Unit</h3>
+      <p>The effective cost per unit is the total estimated bill divided by the units consumed. It can be higher than the advertised energy rate because fixed charges, taxes and surcharges are included in the total. It is a useful comparison metric, but it is not necessarily the tariff rate used by your utility.</p>
+
+      <h3>14. Billing Period and Daily Average</h3>
+      <p>Electricity bills do not always cover exactly 30 days. Enter the actual number of days in the billing period to calculate a more meaningful daily average. A daily average is the total estimated bill divided by the entered billing days; it is not a separate charge on the utility bill.</p>
+
+      <h3>15. Peak, Off-Peak and Demand Charges</h3>
+      <p>Some commercial and residential tariffs distinguish peak and off-peak energy, while some commercial accounts also include maximum-demand charges measured in kW or kVA. A single flat rate cannot reproduce these structures exactly. For a simple estimate, calculate the energy portions separately using their respective rates and combine them, then enter other billed charges in the additional-charge field. Demand charges should be entered as a fixed additional amount for the billing period.</p>
+
+      <h3>16. Taxes and Surcharges: Avoid Double Counting</h3>
+      <p>This calculator applies the entered tax percentage to energy charges only. Fixed charges and additional charges are added afterward. Actual utility bills may apply taxes to a different taxable base, include multiple taxes, or calculate taxes after other adjustments. If your bill's tax base differs, use the calculator as an estimate and adjust the inputs only when the underlying bill calculation is clear. Do not enter a surcharge both in the additional-charge field and in the tariff rate.</p>
+
+      <h3>17. Practical Accuracy Checklist</h3>
+      <ul>
+        <li>Use kWh units from the correct billing period, not the meter's lifetime reading.</li>
+        <li>Confirm whether the rate is per kWh and whether it is inclusive or exclusive of taxes.</li>
+        <li>Check whether the tariff is flat, progressive, time-of-use or demand-based.</li>
+        <li>Enter fixed charges and one-time adjustments separately.</li>
+        <li>Use the actual billing-day count for daily averages.</li>
+        <li>Compare the calculated result with the utility bill and investigate any unexplained difference.</li>
+      </ul>
+
+      <h3>18. Limitations of This Estimate</h3>
+      <p>The calculator does not connect to utility accounts, retrieve live tariffs, read smart meters, or automatically determine eligibility for subsidies, protected-consumer rates, lifeline rates or seasonal adjustments. Country presets are editable starting examples, not official or live tariff quotations. Your provider's current tariff schedule and actual bill remain the authority.</p>
+
+      <h3>19. Additional Frequently Asked Questions</h3>
+      <p><strong>Q: Does the country preset guarantee my current rate?</strong><br>A: No. It fills editable example values only. Tariffs can vary by provider, region, consumer category, consumption slab and date.</p>
+      <p><strong>Q: Can the calculator handle progressive slabs?</strong><br>A: Yes. Select Progressive slabs and enter each upper unit limit and its rate, one pair per line. The final slab should use Infinity.</p>
+      <p><strong>Q: Why is my utility bill different from this estimate?</strong><br>A: Your provider may use a different tax base, slab rules, time-of-use rates, demand charges, minimum charges, adjustments, arrears or rounding rules.</p>
+      <p><strong>Q: Does the appliance estimator predict my exact meter reading?</strong><br>A: No. It is a planning estimate based on entered power and usage hours. Real appliance consumption changes with load, efficiency, temperature and operating cycles.</p>
+      <p><strong>Q: What does the daily average mean?</strong><br>A: It divides the estimated total bill by the number of billing days you enter. It is an average for comparison, not a daily invoice.</p>
+
+      <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ Use the calculator as a transparent estimate, verify the tariff inputs against your utility's current schedule, and compare the result with your actual bill.</p>
     </div>
 
 
@@ -711,7 +905,7 @@ h3 { margin-bottom: 16px !important; }
     <!-- DISCLAIMER -->
     <!-- ============================================ -->
     <div class="disclaimer-box">
-      <strong>⚠️ Disclaimer:</strong> This calculator provides estimates based on the values you enter. Actual electricity bills depend on your utility provider's rates, slab structure, taxes, and seasonal adjustments. Country presets use typical residential rates and should be treated as approximate. Always verify with your official bill or utility company.
+      <strong>⚠️ Disclaimer:</strong> This calculator provides estimates based on the values you enter. Actual electricity bills depend on your utility provider's rates, slab structure, taxes, and seasonal adjustments. Country presets are editable examples, not official or live tariffs. Verify current provider rates and billing rules. Always verify with your official bill or utility company.
     </div>
 
   </div>
@@ -721,6 +915,7 @@ h3 { margin-bottom: 16px !important; }
     <div style="background:#fff;color:#111;border-radius:12px;padding:28px;font-family:'Inter',sans-serif;width:400px;">
       <div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:12px;">⚡ <span style="color:#D4AF37;">ColdMatrix</span> Electricity Bill</div>
       <div style="font-size:0.9rem;color:#555;margin-bottom:14px;" id="pvUtilityLine"></div>
+      <div style="font-size:0.78rem;color:#666;margin-bottom:12px;" id="pvMetaLine"></div>
       <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
         <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Units Consumed</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvUnits"></td></tr>
         <tr><td style="padding:8px 0;border-bottom:1px solid #eee;">Energy Charges</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;" id="pvEnergy"></td></tr>
@@ -803,8 +998,12 @@ h3 { margin-bottom: 16px !important; }
   // CURRENCY SYMBOL
   // ============================================
   const currencySymbols = {
-    PKR: '₨', INR: '₹', AED: 'د.إ', SAR: '﷼',
-    USD: '$', EUR: '€', GBP: '£', AUD: 'A$', CAD: 'C$'
+    PKR:'₨', INR:'₹', BDT:'৳', LKR:'Rs', NPR:'रू',
+    USD:'$', CAD:'C$', MXN:'MX$', BRL:'R$', ARS:'$', CLP:'$', COP:'$',
+    EUR:'€', GBP:'£', CHF:'CHF', TRY:'₺', PLN:'zł', SEK:'kr', NOK:'kr', DKK:'kr', CZK:'Kč', HUF:'Ft', RON:'lei', UAH:'₴',
+    CNY:'¥', JPY:'¥', KRW:'₩', HKD:'HK$', TWD:'NT$', SGD:'S$', MYR:'RM', THB:'฿', IDR:'Rp', PHP:'₱', VND:'₫',
+    AED:'د.إ', SAR:'﷼', QAR:'ر.ق', KWD:'د.ك', BHD:'د.ب', OMR:'ر.ع.', JOD:'د.ا', ILS:'₪',
+    AUD:'A$', NZD:'NZ$', ZAR:'R', NGN:'₦', EGP:'E£', KES:'KSh', GHS:'₵', MAD:'د.م.'
   };
 
   let lastBillValues = null;
@@ -812,39 +1011,148 @@ h3 { margin-bottom: 16px !important; }
   // ============================================
   // MAIN CALCULATION
   // ============================================
-  function calculateBill() {
-    const units = parseFloat(document.getElementById('units').value) || 0;
-    const rate = parseFloat(document.getElementById('rate').value) || 0;
-    const fixed = parseFloat(document.getElementById('fixed').value) || 0;
-    const tax = parseFloat(document.getElementById('tax').value) || 0;
-    const extra = parseFloat(document.getElementById('extra').value) || 0;
-    const currency = document.getElementById('currency').value;
-    const utility = document.getElementById('utilityType').value;
-
-    if (units < 0 || rate < 0) {
-      alert('Please enter valid positive values.');
-      return;
+  function readNumber(id, label, options = {}) {
+    const raw = document.getElementById(id).value.trim();
+    if (raw === '' && options.optional) return null;
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < (options.min ?? 0) || (options.max !== undefined && value > options.max)) {
+      throw new Error(label + ' must be a valid number' + (options.max !== undefined ? ' between ' + (options.min ?? 0) + ' and ' + options.max : ' of ' + (options.min ?? 0) + ' or more') + '.');
     }
+    return value;
+  }
 
-    const sym = currencySymbols[currency] || currency;
-    const energy = units * rate;
-    const taxAmt = energy * (tax / 100);
-    const total = energy + fixed + taxAmt + extra;
-    const avgUnit = units > 0 ? total / units : 0;
-    const daily = total / 30;
+  function toggleTieredTariff() {
+    const isTiered = document.getElementById('tariffMode').value === 'tiered';
+    document.getElementById('tieredTariffFields').hidden = !isTiered;
+    document.getElementById('rate').disabled = isTiered;
+    document.getElementById('rate').closest('.field').style.opacity = isTiered ? '.55' : '1';
+  }
 
-    lastBillValues = { units, energy, fixed, taxAmt, extra, total, avgUnit, daily, currency, utility, sym };
+  function parseTariffSlabs() {
+    const lines = document.getElementById('tariffSlabs').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    if (!lines.length) throw new Error('Enter at least one tariff slab.');
+    const slabs = [];
+    let previousLimit = 0;
+    for (let i = 0; i < lines.length; i++) {
+      const parts = lines[i].split(',').map(x => x.trim());
+      if (parts.length !== 2) throw new Error('Slab line ' + (i + 1) + ' must use: upper-limit,rate.');
+      const limit = parts[0].toLowerCase() === 'infinity' ? Infinity : Number(parts[0]);
+      const rate = Number(parts[1]);
+      if ((!Number.isFinite(limit) && limit !== Infinity) || limit <= previousLimit || !Number.isFinite(rate) || rate < 0) {
+        throw new Error('Check slab line ' + (i + 1) + ': limits must increase and rates cannot be negative.');
+      }
+      slabs.push({ limit, rate });
+      previousLimit = limit;
+    }
+    if (slabs[slabs.length - 1].limit !== Infinity) throw new Error('The final slab must end with Infinity so all units are covered.');
+    return slabs;
+  }
 
-    document.getElementById('rEnergy').textContent = sym + ' ' + energy.toFixed(2);
-    document.getElementById('rFixed').textContent = sym + ' ' + fixed.toFixed(2);
-    document.getElementById('rTax').textContent = sym + ' ' + taxAmt.toFixed(2);
-    document.getElementById('rExtra').textContent = sym + ' ' + extra.toFixed(2);
-    document.getElementById('rAvgUnit').textContent = sym + ' ' + avgUnit.toFixed(2);
-    document.getElementById('rMonthly').textContent = sym + ' ' + daily.toFixed(2);
-    document.getElementById('rTotal').textContent = sym + ' ' + total.toFixed(2);
+  function calculateTieredEnergy(units, slabs) {
+    let remaining = units, lower = 0, energy = 0;
+    const breakdown = [];
+    for (const slab of slabs) {
+      const capacity = slab.limit === Infinity ? remaining : Math.max(0, slab.limit - lower);
+      const used = Math.min(remaining, capacity);
+      if (used > 0) {
+        const amount = used * slab.rate;
+        energy += amount;
+        breakdown.push({ units: used, rate: slab.rate, amount });
+        remaining -= used;
+      }
+      if (remaining <= 0) break;
+      lower = slab.limit;
+    }
+    if (remaining > 0) throw new Error('The entered slabs do not cover all consumed units.');
+    return { energy, breakdown };
+  }
 
-    document.getElementById('resultCard').style.display = 'block';
-    document.getElementById('resultCard').scrollIntoView({behavior: 'smooth'});
+  function formatMoney(value, currency) {
+    try {
+      return new Intl.NumberFormat(undefined, { style:'currency', currency, minimumFractionDigits:2, maximumFractionDigits:2 }).format(value);
+    } catch (_) {
+      return (currencySymbols[currency] || currency) + ' ' + value.toFixed(2);
+    }
+  }
+
+  function calculateBill() {
+    try {
+      const units = readNumber('units', 'Units');
+      const tariffMode = document.getElementById('tariffMode').value;
+      const rate = tariffMode === 'flat' ? readNumber('rate', 'Tariff rate') : 0;
+      const fixed = readNumber('fixed', 'Fixed charges');
+      const tax = readNumber('tax', 'Tax percentage', { max:1000 });
+      const extra = readNumber('extra', 'Additional charges');
+      const billingDays = readNumber('billingDays', 'Billing period', { min:1, max:366 });
+      const previousUnits = readNumber('previousUnits', 'Previous-period units', { optional:true });
+      const currency = document.getElementById('currency').value;
+      const utility = document.getElementById('utilityType').value;
+      const sym = currencySymbols[currency] || currency;
+      let energy, slabBreakdown = [];
+      if (tariffMode === 'tiered') {
+        const tiered = calculateTieredEnergy(units, parseTariffSlabs());
+        energy = tiered.energy;
+        slabBreakdown = tiered.breakdown;
+      } else {
+        energy = units * rate;
+      }
+      // The entered tax percentage is intentionally applied to energy charges only.
+      const taxAmt = energy * (tax / 100);
+      const total = energy + fixed + taxAmt + extra;
+      const avgUnit = units > 0 ? total / units : 0;
+      const daily = total / billingDays;
+      const dailyUnits = units / billingDays;
+      const difference = previousUnits === null ? null : units - previousUnits;
+      lastBillValues = { units, energy, fixed, taxAmt, extra, total, avgUnit, daily, dailyUnits, billingDays, previousUnits, difference, currency, utility, sym, tariffMode, slabBreakdown, taxRate:tax };
+
+      document.getElementById('rEnergy').textContent = formatMoney(energy, currency);
+      document.getElementById('rFixed').textContent = formatMoney(fixed, currency);
+      document.getElementById('rTax').textContent = formatMoney(taxAmt, currency);
+      document.getElementById('rExtra').textContent = formatMoney(extra, currency);
+      document.getElementById('rAvgUnit').textContent = formatMoney(avgUnit, currency);
+      document.getElementById('rMonthly').textContent = formatMoney(daily, currency);
+      document.getElementById('rTotal').textContent = formatMoney(total, currency);
+      const note = document.getElementById('calculationNotes');
+      const comparison = difference === null ? 'No previous-period comparison entered.' :
+        (difference > 0 ? 'Usage increased by ' : difference < 0 ? 'Usage decreased by ' : 'Usage is unchanged by ') +
+        Math.abs(difference).toFixed(2) + ' kWh (' + (previousUnits > 0 ? (Math.abs(difference) / previousUnits * 100).toFixed(1) + '%' : 'baseline was zero') + ').';
+      const slabText = slabBreakdown.length ? '<br><strong>Slab breakdown:</strong> ' + slabBreakdown.map(x => x.units + ' kWh × ' + formatMoney(x.rate,currency) + ' = ' + formatMoney(x.amount,currency)).join('; ') : '';
+      note.innerHTML = '<strong>Billing period:</strong> ' + billingDays + ' days · <strong>Average daily use:</strong> ' + dailyUnits.toFixed(2) + ' kWh/day · <strong>Average daily cost:</strong> ' + formatMoney(daily,currency) + '<br><strong>Usage comparison:</strong> ' + comparison + slabText +
+        '<br><small>Tax is calculated on energy charges only in this estimate. Check your provider’s tax base.</small>';
+      document.getElementById('resultCard').style.display = 'block';
+      document.getElementById('resultCard').scrollIntoView({behavior:'smooth', block:'start'});
+    } catch (error) {
+      alert(error.message || 'Please check the entered values.');
+    }
+  }
+
+  let applianceEstimateKwh = null;
+  function estimateApplianceUsage() {
+    try {
+      const watts = readNumber('applianceWatts','Appliance power');
+      const qty = readNumber('applianceQty','Quantity',{min:1});
+      const hours = readNumber('applianceHours','Hours per day',{max:24});
+      const days = readNumber('applianceDays','Days per month',{max:31});
+      applianceEstimateKwh = watts * qty * hours * days / 1000;
+      const rate = Number(document.getElementById('rate').value) || 0;
+      const currency = document.getElementById('currency').value;
+      const estimatedCost = applianceEstimateKwh * rate;
+      document.getElementById('applianceEstimate').innerHTML =
+        '<strong>Estimated monthly consumption: ' + applianceEstimateKwh.toFixed(2) + ' kWh</strong><br>' +
+        'Average daily consumption: ' + (applianceEstimateKwh / 30).toFixed(2) + ' kWh/day<br>' +
+        'Energy-only cost at the current flat rate: ' + formatMoney(estimatedCost,currency) +
+        '<br><small>Cost excludes fixed charges, taxes and additional fees. The cost preview uses the flat rate field.</small>';
+      document.getElementById('useApplianceEstimate').disabled = false;
+    } catch(error) {
+      alert(error.message || 'Please check appliance details.');
+    }
+  }
+
+  function useApplianceEstimate() {
+    if (applianceEstimateKwh === null) return;
+    document.getElementById('units').value = applianceEstimateKwh.toFixed(2);
+    document.getElementById('countryPreset').value = 'custom';
+    document.getElementById('units').scrollIntoView({behavior:'smooth',block:'center'});
   }
 
   // ============================================
@@ -859,9 +1167,17 @@ h3 { margin-bottom: 16px !important; }
     document.getElementById('fixed').value = 150;
     document.getElementById('tax').value = 10;
     document.getElementById('extra').value = 0;
+    document.getElementById('billingDays').value = 30;
+    document.getElementById('previousUnits').value = '';
+    document.getElementById('tariffMode').value = 'flat';
+    document.getElementById('tariffSlabs').value = '';
+    toggleTieredTariff();
     document.getElementById('utilityType').value = 'residential';
     document.getElementById('resultCard').style.display = 'none';
     lastBillValues = null;
+    applianceEstimateKwh = null;
+    document.getElementById('useApplianceEstimate').disabled = true;
+    document.getElementById('applianceEstimate').textContent = 'Enter appliance details and select Estimate to calculate monthly kWh.';
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
@@ -871,69 +1187,88 @@ h3 { margin-bottom: 16px !important; }
   async function captureCanvas() {
     if (!lastBillValues) return null;
     const v = lastBillValues;
-    document.getElementById('pvUtilityLine').textContent =
-      document.getElementById('utilityType').selectedOptions[0].text + ' — ' + v.currency;
-    document.getElementById('pvUnits').textContent = v.units + ' kWh';
-    document.getElementById('pvEnergy').textContent = v.sym + ' ' + v.energy.toFixed(2);
-    document.getElementById('pvFixed').textContent = v.sym + ' ' + v.fixed.toFixed(2);
-    document.getElementById('pvTax').textContent = v.sym + ' ' + v.taxAmt.toFixed(2);
-    document.getElementById('pvExtra').textContent = v.sym + ' ' + v.extra.toFixed(2);
-    document.getElementById('pvTotal').textContent = v.sym + ' ' + v.total.toFixed(2);
+    const utilityLabel = document.getElementById('utilityType').selectedOptions[0].text;
+    document.getElementById('pvUtilityLine').textContent = utilityLabel + ' — ' + v.currency;
+    document.getElementById('pvMetaLine').textContent =
+      'Generated ' + new Date().toLocaleString() + ' · ' + v.billingDays + ' billing days · ' +
+      (v.tariffMode === 'tiered' ? 'Progressive slab tariff' : 'Flat tariff');
+    document.getElementById('pvUnits').textContent = v.units.toFixed(2) + ' kWh';
+    document.getElementById('pvEnergy').textContent = formatMoney(v.energy,v.currency);
+    document.getElementById('pvFixed').textContent = formatMoney(v.fixed,v.currency);
+    document.getElementById('pvTax').textContent = formatMoney(v.taxAmt,v.currency);
+    document.getElementById('pvExtra').textContent = formatMoney(v.extra,v.currency);
+    document.getElementById('pvTotal').textContent = formatMoney(v.total,v.currency);
 
     const el = document.getElementById('shareCapture');
-    el.style.display = 'block';
-    const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2 });
-    el.style.display = 'none';
-    return canvas;
+    const oldStyle = { display:el.style.display, position:el.style.position, left:el.style.left, top:el.style.top, zIndex:el.style.zIndex };
+    try {
+      el.style.setProperty('display','block','important');
+      el.style.setProperty('position','fixed','important');
+      el.style.setProperty('left','-10000px','important');
+      el.style.setProperty('top','0','important');
+      el.style.setProperty('z-index','-1','important');
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return await html2canvas(el, { backgroundColor:'#ffffff', scale:2, useCORS:true, logging:false });
+    } finally {
+      Object.entries(oldStyle).forEach(([key,value]) => { el.style[key] = value; });
+    }
   }
 
   async function downloadBill(type) {
-    if (!lastBillValues) {
-      alert('Please calculate first.');
-      return;
-    }
-    const canvas = await captureCanvas();
-    if (!canvas) return;
-    if (type === 'pdf') {
-      const { jsPDF } = window.jspdf;
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      const pdf = new jsPDF({
-        orientation: canvas.width > canvas.height ? 'l' : 'p',
-        unit: 'px',
-        format: [canvas.width, canvas.height]
-      });
-      pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-      pdf.save('ColdMatrix-Electricity-Bill.pdf');
-    } else {
-      const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-      const link = document.createElement('a');
-      link.download = 'ColdMatrix-Electricity-Bill.' + type;
-      link.href = canvas.toDataURL(mime, 0.95);
-      link.click();
+    if (!lastBillValues) { alert('Please calculate first.'); return; }
+    try {
+      const canvas = await captureCanvas();
+      if (!canvas) return;
+      if (type === 'pdf') {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation:'p', unit:'mm', format:'a4', compress:true });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const ratio = Math.min((pageW - margin * 2) / canvas.width, (pageH - margin * 2) / canvas.height);
+        const width = canvas.width * ratio;
+        const height = canvas.height * ratio;
+        pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',(pageW-width)/2,(pageH-height)/2,width,height);
+        pdf.save('ColdMatrix-Electricity-Bill-A4.pdf');
+      } else {
+        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
+        const link = document.createElement('a');
+        link.download = 'ColdMatrix-Electricity-Bill.' + type;
+        link.href = canvas.toDataURL(mime,0.95);
+        link.click();
+      }
+    } catch(error) {
+      console.error('Bill export failed:',error);
+      alert('The report could not be created. Please check that the export libraries loaded and try again.');
     }
   }
 
   async function shareBill() {
-    if (!lastBillValues) {
-      alert('Please calculate first.');
-      return;
-    }
-    const canvas = await captureCanvas();
-    if (!canvas) return;
-    canvas.toBlob(async (blob) => {
-      const file = new File([blob], 'ColdMatrix-Electricity-Bill.png', { type: 'image/png' });
+    if (!lastBillValues) { alert('Please calculate first.'); return; }
+    try {
+      const canvas = await captureCanvas();
+      if (!canvas) return;
+      const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
+      if (!blob) throw new Error('Image creation was unsuccessful.');
+      const file = new File([blob],'ColdMatrix-Electricity-Bill.png',{type:'image/png'});
       const v = lastBillValues;
-      const caption = `⚡ Electricity Bill Summary\n\nUnits: ${v.units} kWh\nEnergy: ${v.sym} ${v.energy.toFixed(2)}\nFixed: ${v.sym} ${v.fixed.toFixed(2)}\nTax: ${v.sym} ${v.taxAmt.toFixed(2)}\n\nTotal Bill: ${v.sym} ${v.total.toFixed(2)}\n\n🔗 coldmatrixtools.com/electricity-bill-calculator.html`;
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: 'Electricity Bill', text: caption }); } catch (e) {}
+      const caption = `⚡ Electricity Bill Summary\n\nUnits: ${v.units.toFixed(2)} kWh\nEnergy: ${formatMoney(v.energy,v.currency)}\nFixed: ${formatMoney(v.fixed,v.currency)}\nTax: ${formatMoney(v.taxAmt,v.currency)}\nAdditional: ${formatMoney(v.extra,v.currency)}\n\nTotal Bill: ${formatMoney(v.total,v.currency)}\n\n🔗 coldmatrixtools.com/electricity-bill-calculator.html`;
+      if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+        await navigator.share({files:[file],title:'Electricity Bill',text:caption});
       } else {
         const link = document.createElement('a');
         link.download = 'ColdMatrix-Electricity-Bill.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
-        window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
+        window.open('https://wa.me/?text=' + encodeURIComponent(caption),'_blank');
+        alert('Your report image has been downloaded. Attach the downloaded PNG in WhatsApp to send it as an image.');
       }
-    });
+    } catch(error) {
+      if (error.name !== 'AbortError') {
+        console.error('Bill sharing failed:',error);
+        alert('Sharing was unavailable. Please use the JPG/PNG export buttons instead.');
+      }
+    }
   }
 
   // ============================================
@@ -945,6 +1280,8 @@ h3 { margin-bottom: 16px !important; }
   function copyToolLink() {
     navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!')).catch(() => alert(window.location.href));
   }
+
+  toggleTieredTariff();
 
   // ============================================
   // PWA INSTALL
@@ -1042,15 +1379,7 @@ if ('serviceWorker' in navigator) {
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
 
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
+
 </style>
 
 <div id="cookie-notice">
@@ -1088,5 +1417,281 @@ document.addEventListener("DOMContentLoaded", function() {
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
+<style id="cm-electricity-mobile-alignment">
+@media (max-width:600px) {
+  .container > .detail-section,
+  .container > .pakistani-block,
+  .container > .related-tools-section,
+  .container > .lead-capture,
+  .container > .disclaimer-box {
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    box-sizing:border-box !important;
+  }
+}
+</style>
+
+
+<style id="cm-premium-silver-gold-ui-v2">
+/* ColdMatrix premium silver workspace: compact gutters and consistent panel edges.
+   Scoped to the page content; navbar and install bar are intentionally excluded. */
+body { overflow-x:hidden; }
+body > .container:not(.nav-inner) {
+  width:calc(100% - 8px);
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:0;
+  padding-right:0;
+  box-sizing:border-box;
+}
+body > .container:not(.nav-inner) > .card,
+body > .container:not(.nav-inner) > .detail-section,
+body > .container:not(.nav-inner) > .pakistani-block,
+body > .container:not(.nav-inner) > .related-tools-section,
+body > .container:not(.nav-inner) > .lead-capture,
+body > .container:not(.nav-inner) > .disclaimer-box {
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+  margin-left:0;
+  margin-right:0;
+  border:2px solid #D4AF37;
+  background-color:#E9EDF1;
+  background-image:linear-gradient(145deg,#F4F6F8 0%,#E5E9EE 52%,#DCE2E8 100%);
+  box-shadow:0 5px 16px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.95), 0 0 8px rgba(212,175,55,.28);
+}
+body > .container:not(.nav-inner) > .card {
+  padding:17px 16px;
+  margin-bottom:12px;
+  border-radius:13px;
+}
+body > .container:not(.nav-inner) > .detail-section,
+body > .container:not(.nav-inner) > .pakistani-block,
+body > .container:not(.nav-inner) > .related-tools-section,
+body > .container:not(.nav-inner) > .lead-capture,
+body > .container:not(.nav-inner) > .disclaimer-box {
+  padding:20px 18px;
+  margin-top:12px;
+  margin-bottom:12px;
+  border-radius:14px;
+}
+body > .container:not(.nav-inner) > .card h2,
+body > .container:not(.nav-inner) > .detail-section h2 {
+  border-bottom-color:#D4AF37;
+}
+body > .container:not(.nav-inner) .btn-stack {
+  gap:10px;
+  margin-top:10px;
+}
+/* Primary action: unmistakable premium gold, full-width and comfortably tall. */
+body > .container:not(.nav-inner) .btn-calc {
+  width:100%;
+  min-height:76px;
+  padding:19px 20px;
+  border:2px solid #FFE27A;
+  border-radius:13px;
+  background:linear-gradient(135deg,#B98508 0%,#E4B923 28%,#FFD84A 58%,#D5A515 100%);
+  color:#10151C;
+  font-family:'Oswald',sans-serif;
+  font-size:1.22rem;
+  font-weight:900;
+  letter-spacing:.8px;
+  box-shadow:0 5px 13px rgba(0,0,0,.28),0 0 16px rgba(255,215,0,.38),inset 0 1px 0 rgba(255,255,255,.65);
+  text-shadow:0 1px 0 rgba(255,255,255,.25);
+}
+body > .container:not(.nav-inner) .btn-calc:hover,
+body > .container:not(.nav-inner) .btn-calc:focus-visible {
+  background:linear-gradient(135deg,#D09A0A,#FFE16A,#E3B51D);
+  border-color:#FFF0A8;
+  box-shadow:0 7px 18px rgba(0,0,0,.3),0 0 22px rgba(255,215,0,.52);
+  transform:translateY(-1px);
+}
+/* Secondary reset: refined silver face with a clear gold edge. */
+body > .container:not(.nav-inner) .btn-reset {
+  width:100%;
+  min-height:56px;
+  padding:13px 18px;
+  border:2px solid #D4AF37;
+  border-radius:12px;
+  background:linear-gradient(145deg,#F7F8FA,#DDE2E8);
+  color:#18202A;
+  font-family:'Oswald',sans-serif;
+  font-size:1rem;
+  font-weight:800;
+  letter-spacing:.65px;
+  box-shadow:0 4px 10px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.95),0 0 7px rgba(212,175,55,.2);
+}
+body > .container:not(.nav-inner) .btn-reset:hover,
+body > .container:not(.nav-inner) .btn-reset:focus-visible {
+  background:linear-gradient(145deg,#FFFFFF,#E7D9A8);
+  border-color:#FFD700;
+  box-shadow:0 5px 14px rgba(0,0,0,.24),0 0 14px rgba(212,175,55,.38);
+  transform:translateY(-1px);
+}
+body > .container:not(.nav-inner) .field input,
+body > .container:not(.nav-inner) .field select,
+body > .container:not(.nav-inner) #tariffSlabs {
+  border-color:#D4AF37;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.04);
+}
+@media (max-width:600px) {
+  body > .container:not(.nav-inner) { width:calc(100% - 8px); }
+  body > .container:not(.nav-inner) > .card,
+  body > .container:not(.nav-inner) > .detail-section,
+  body > .container:not(.nav-inner) > .pakistani-block,
+  body > .container:not(.nav-inner) > .related-tools-section,
+  body > .container:not(.nav-inner) > .lead-capture,
+  body > .container:not(.nav-inner) > .disclaimer-box {
+    width:100%;
+    margin-left:0 !important;
+    margin-right:0 !important;
+  }
+  body > .container:not(.nav-inner) > .card { padding:15px 13px; }
+  body > .container:not(.nav-inner) > .detail-section,
+  body > .container:not(.nav-inner) > .pakistani-block,
+  body > .container:not(.nav-inner) > .related-tools-section,
+  body > .container:not(.nav-inner) > .lead-capture,
+  body > .container:not(.nav-inner) > .disclaimer-box { padding:17px 14px !important; }
+  body > .container:not(.nav-inner) .btn-calc { min-height:74px; font-size:1.18rem; }
+  body > .container:not(.nav-inner) .btn-reset { min-height:54px; }
+}
+</style>
+
+
+<style id="cm-compact-premium-ui-v3">
+/* Compact premium treatment for calculator content only.
+   Navbar, install bar, floating WhatsApp and all existing behavior are excluded. */
+body > .container:not(.nav-inner) {
+  width:calc(100% - 12px);
+  padding:0;
+}
+body > .container:not(.nav-inner) > .card,
+body > .container:not(.nav-inner) > .detail-section,
+body > .container:not(.nav-inner) > .pakistani-block,
+body > .container:not(.nav-inner) > .related-tools-section,
+body > .container:not(.nav-inner) > .lead-capture,
+body > .container:not(.nav-inner) > .disclaimer-box {
+  margin-top:10px !important;
+  margin-bottom:10px !important;
+  padding:15px 14px !important;
+  border-radius:12px;
+  border:1.5px solid #D4AF37;
+  background:linear-gradient(145deg,#F0F2F5 0%,#E3E7EC 100%);
+  box-shadow:0 3px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.9),0 0 5px rgba(212,175,55,.2);
+}
+body > .container:not(.nav-inner) > .card h2,
+body > .container:not(.nav-inner) > .detail-section h2 {
+  margin-bottom:11px !important;
+  padding-bottom:8px;
+}
+body > .container:not(.nav-inner) .field { margin-bottom:10px; }
+body > .container:not(.nav-inner) .field input,
+body > .container:not(.nav-inner) .field select {
+  min-height:48px;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+body > .container:not(.nav-inner) .btn-stack {
+  gap:8px;
+  margin-top:8px;
+}
+body > .container:not(.nav-inner) .btn-calc {
+  min-height:64px;
+  padding:14px 16px;
+  border:1.5px solid #FFE27A;
+  border-radius:11px;
+  background:linear-gradient(110deg,#D6A514,#FFD84A 52%,#E1B21E);
+  color:#111820;
+  font-size:1.12rem;
+  letter-spacing:.55px;
+  box-shadow:0 3px 8px rgba(0,0,0,.2),0 0 8px rgba(255,215,0,.24),inset 0 1px 0 rgba(255,255,255,.5);
+}
+body > .container:not(.nav-inner) .btn-reset {
+  min-height:46px;
+  padding:10px 15px;
+  border:1.5px solid #C49B2C;
+  border-radius:10px;
+  background:linear-gradient(145deg,#F5F6F8,#DDE2E8);
+  color:#17202A;
+  font-size:.92rem;
+  box-shadow:0 2px 6px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.95);
+}
+body > .container:not(.nav-inner) .share-tool-card {
+  padding:11px 12px;
+  margin-bottom:12px;
+}
+body > .container:not(.nav-inner) .share-tool-title {
+  margin-bottom:8px;
+  font-size:.84rem;
+}
+body > .container:not(.nav-inner) .share-tool-btn {
+  min-height:44px;
+  padding:8px 10px;
+}
+body > .container:not(.nav-inner) .detail-section {
+  line-height:1.72;
+  font-size:.92rem;
+}
+@media(max-width:600px) {
+  body > .container:not(.nav-inner) { width:calc(100% - 12px); }
+  body > .container:not(.nav-inner) > .card,
+  body > .container:not(.nav-inner) > .detail-section,
+  body > .container:not(.nav-inner) > .pakistani-block,
+  body > .container:not(.nav-inner) > .related-tools-section,
+  body > .container:not(.nav-inner) > .lead-capture,
+  body > .container:not(.nav-inner) > .disclaimer-box {
+    padding:13px 12px !important;
+  }
+  body > .container:not(.nav-inner) .btn-calc { min-height:62px; }
+  body > .container:not(.nav-inner) .btn-reset { min-height:44px; }
+}
+</style>
+
+
+<style>
+/* ===== SLIGHTLY SMALLER INSTALL BAR ===== */
+#cmInstallBar.install-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: fit-content !important; 
+    max-width: 85% !important; /* Makes the overall width slightly narrower */
+    margin: 12px auto !important; /* Slightly less top/bottom margin */
+    padding: 4px 14px !important; /* Slimmer height */
+    border-radius: 50px !important; 
+    min-height: 0 !important; 
+    height: auto !important;
+    box-sizing: border-box !important;
+    border: 1px solid #FFD700 !important;
+    box-shadow: 0 3px 10px rgba(212,175,55,0.45) !important;
+    font-size: 0.75rem !important; /* Slightly smaller text to prevent wrapping */
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-transform: none !important;
+    white-space: nowrap !important; /* Forces text to stay on one line */
+}
+
+#cmInstallBar.install-bar button {
+    width: auto !important;
+    min-width: 0 !important; 
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 4px 12px !important; /* Smaller button padding */
+    margin: 0 !important;
+    border-radius: 50px !important;
+    background: #0A0F14 !important;
+    color: #FFD700 !important;
+    border: 2px solid #FFD700 !important;
+    font-size: 0.7rem !important; /* Slightly smaller button text */
+    flex: 0 0 auto !important;
+}
+</style>
+
 </body>
 </html>
