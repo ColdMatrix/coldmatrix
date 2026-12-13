@@ -19,7 +19,7 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR Business Card Generator | Free Digital Card</title>
+  <title>ColdMatrix QR Business Card Generator — Free Digital Business Card with QR Code</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ColdMatrix Tools">
   <meta property="og:title" content="ColdMatrix QR Business Card Generator — Free Digital Business Card">
@@ -39,10 +39,56 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <style>
-    :root {
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ColdMatrix QR Business Card Generator",
+    "url": "https://coldmatrixtools.com/qr-business-card.html",
+    "applicationCategory": "UtilityApplication",
+    "description": "Create a scannable digital business card with a QR code that saves your contact straight to any phone. Free, shareable, downloadable.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is this different from the QR Code Generator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This tool is purpose-built for business cards specifically, with layout and design options. The QR Code Generator is for general links, text, or WiFi codes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this on my printed business card?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Download the QR code and add it to your print design."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work with all phones?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most recent iPhone and Android camera apps can scan vCard QR codes. The save prompt varies by phone and camera app."
+        }
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="global-fixes.css">
+<style>
+:root {
       --bg:#0B0F14; --surface:#12181F; --surface2:#1B232C; --border:#2A3540;
       --text:#EAEDF0; --muted:#8B98A5;
       --gold:#D4AF37; --gold-bright:#FFD700; --gold-glow:rgba(212,175,55,0.45);
@@ -69,18 +115,20 @@
 
     /* GOLDEN INSTALL BAR */
     .install-bar {
-      display: block;
-      background: linear-gradient(135deg, #D4AF37, #FFD700);
-      color: #0A0F14; text-align: center;
-      padding: 12px 16px; border-radius: 10px; margin: 14px 0;
-      font-weight: 700; font-size: 0.85rem;
-      border: 1px solid #FFD700;
-      box-shadow: 0 3px 10px rgba(212,175,55,0.35);
+      display:flex; align-items:center; justify-content:center; flex-wrap:nowrap;
+      width:fit-content; max-width:calc(100% - 20px); margin:14px auto;
+      gap:10px; padding:8px 12px 8px 16px; box-sizing:border-box;
+      background:linear-gradient(135deg,#D4AF37,#FFD700); color:#0A0F14;
+      text-align:center; border:1px solid #FFD700; border-radius:999px;
+      font-weight:700; font-size:0.85rem; line-height:1.25;
+      box-shadow:0 3px 10px rgba(212,175,55,0.25);
     }
     .install-bar button {
-      background: #0A0F14; color: #FFD700; border: 2px solid #FFD700;
-      padding: 5px 16px; border-radius: 6px; margin-left: 10px;
-      font-weight: 800; cursor: pointer; font-size: 0.8rem;
+      flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+      background:#0A0F14; color:#FFD700; border:1px solid #FFD700;
+      padding:6px 14px; border-radius:999px; margin:0;
+      font-weight:800; cursor:pointer; font-size:0.8rem; line-height:1.2;
+      white-space:nowrap;
     }
 
     h1 { font-size:1.7rem; font-weight:800; margin-bottom:6px; line-height:1.25; }
@@ -385,79 +433,8 @@
       .nav-links { gap:10px; }
       .nav-links a { font-size:0.78rem; }
     }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ColdMatrix QR Business Card Generator",
-    "url": "https://coldmatrixtools.com/qr-business-card.html",
-    "applicationCategory": "UtilityApplication",
-    "description": "Create a scannable digital business card with a QR code that saves your contact straight to any phone. Free, shareable, downloadable.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How is this different from the QR Code Generator?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "This tool is purpose-built for business cards specifically, with layout and design options. The QR Code Generator is for general links, text, or WiFi codes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use this on my printed business card?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! Download the QR code and add it to your print design."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does it work with all phones?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, any modern smartphone camera can scan the QR code and save the contact."
-        }
-      }
-    ]
-  }
-  </script>
-<link rel="stylesheet" href="global-fixes.css">
-</head>
-<body>
-  <!-- GOLDEN NAVBAR -->
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="logo">❄️ ColdMatrix</a>
-      <ul class="nav-links">
-        <li><a href="index.html">🏠 Home</a></li>
-        <li><a href="index.html#tools">🛠️ Tools</a></li>
-        <li><a href="solutions.html">❄️ Cold Matrix</a></li>
-        <li><a href="blog.html">📝 Blog</a></li>
-        <li><a href="about.html">ℹ️ About</a></li>
-        <li><a href="contact.html">📞 Contact</a></li>
-      </ul>
-    </div>
-  </nav>
 
-  <div class="container">
-    <a href="index.html#tools" class="back-link">← Back to Tools</a>
-
-  <div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
-
-    <h1>📱 ColdMatrix <span>QR Business Card Generator</span></h1>
-<!-- ========================================== -->
-<!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
-<!-- ========================================== -->
-<style>
-  .cm-byline-wrapper { display: flex; align-items: center; gap: 14px; margin: 16px 0 24px 0; padding: 10px 14px; background: #11151C; border: 2px solid #D4AF37; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; }
+.cm-byline-wrapper { display: flex; align-items: center; gap: 14px; margin: 16px 0 24px 0; padding: 10px 14px; background: #11151C; border: 2px solid #D4AF37; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; }
   .cm-byline-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #D4AF37); color: #0A0F14; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Oswald', sans-serif; font-size: 1.2rem; flex-shrink: 0; border: 2px solid #FFF; }
   .cm-byline-content { display: flex; flex-direction: column; gap: 3px; line-height: 1.4; }
   .cm-byline-name { color: #FFD700; font-weight: 800; font-size: 0.9rem; text-decoration: none; transition: color 0.2s; }
@@ -486,12 +463,123 @@ body { font-size: 1rem; line-height: 1.6; }
 }
 h2 { margin-bottom: 24px !important; }
 h3 { margin-bottom: 16px !important; }
-</style>
+
+/* 1. Premium Cookie Banner */
+  #cookie-notice {
+    position: fixed !important; bottom: 20px !important; left: 50% !important;
+    transform: translateX(-50%) !important; width: 95% !important; max-width: 900px !important;
+    background: #E8EBEF !important; border: 2px solid #D4AF37 !important; border-radius: 12px !important;
+    padding: 18px 24px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+    z-index: 99999 !important; display: flex !important; flex-direction: row !important;
+    flex-wrap: wrap !important; justify-content: center !important; align-items: center !important;
+    gap: 15px !important; font-family: 'Inter', sans-serif !important;
+  }
+  #cookie-notice p { color: #0A0F14 !important; font-size: 0.9rem !important; font-weight: 600 !important; line-height: 1.5 !important; margin: 0 !important; text-align: center !important; width: 100% !important; }
+  #cookie-notice a { color: #A07828 !important; text-decoration: underline !important; }
+  #cookieAcceptBtn, #cookieDeclineBtn { padding: 10px 30px !important; font-weight: 800 !important; border-radius: 8px !important; cursor: pointer !important; font-size: 0.85rem !important; min-width: 120px !important; display: inline-block !important; }
+  #cookieAcceptBtn { background: #D4AF37 !important; color: #0A0F14 !important; border: 2px solid #A07828 !important; }
+  #cookieDeclineBtn { background: #FFFFFF !important; color: #0A0F14 !important; border: 2px solid #0A0F14 !important; }
+
+  /* 2. Fix Educational Content Margins */
+  .edu-section, .coldmatrix-note, .local-bridge {
+    background-color: #E8EBEF !important; color: #0A0F14 !important; padding: 24px !important;
+    border: 2px solid #D4AF37 !important; border-radius: 12px !important; margin: 0 auto 24px auto !important;
+    width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
+  }
+  .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
+#cookie-notice[style*="display: none"] { display: none !important; }
+
+:root{--cm-gold:#d4af37;--cm-gold-hi:#ffe078}
+.container{width:100%;max-width:1120px;padding-left:10px;padding-right:10px}
+.nav-inner{max-width:1120px;padding-left:10px;padding-right:10px}
+.tool-heading{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
+.tool-heading-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f5f7fa,#cbd3dc);border:2px solid var(--cm-gold);color:#9a7418;font-size:1.35rem;box-shadow:0 5px 15px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+.tool-heading h1{font-family:'Oswald',sans-serif!important;font-size:clamp(1.55rem,3vw,2.35rem)!important;line-height:1.12!important;margin:0!important;color:#f5f7fa}
+.tool-heading h1 span{color:#ffd84c}
+.subtitle{max-width:900px;color:#f0f5fa;font-size:clamp(.9rem,1.5vw,1.05rem);line-height:1.55;margin:0 0 18px}
+.card{width:100%;max-width:none;padding:clamp(18px,2.5vw,28px);border-radius:18px;background:linear-gradient(145deg,#f0f3f6,#cbd3dc);border:2px solid #d4af37;box-shadow:0 12px 28px rgba(0,0,0,.34),inset 0 1px 0 #fff}
+.card h2{font-size:1.35rem;color:#111b25;border-bottom:2px solid #d4af37}
+.field label{color:#17212b}
+.field input{min-height:48px;border:1.5px solid #b18a22;border-radius:10px;background:#fff;color:#111b25}
+.field input:focus{border-color:#8b6815;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+.form-note{margin:8px 0 12px;color:#243746;font-size:.82rem;font-weight:600}
+.form-note i{color:#927018;margin-right:5px}
+.btn-primary{min-height:66px;background:linear-gradient(115deg,#fff0a6 0%,#f4ce4e 45%,#d9ad28 100%);border:2px solid #fff0a6;color:#15191e;border-radius:13px;font-size:1.15rem;box-shadow:0 7px 20px rgba(173,128,12,.24),inset 0 1px 0 #fff}
+.btn-primary:hover{background:linear-gradient(115deg,#fff5c6,#f8d85d,#e4b82e);transform:translateY(-2px)}
+.btn-secondary{min-height:48px;background:linear-gradient(145deg,#f5f7f9,#d6dde4);color:#17212b;border:1.5px solid #b18a22}
+#bizCardPreview{background:linear-gradient(135deg,#101a24,#1d2b39);border:2px solid #d4af37;border-radius:18px;padding:clamp(20px,4vw,34px);max-width:900px;margin:22px auto;box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 18px rgba(212,175,55,.13)}
+.bc-inner{min-height:230px;align-items:center;flex-wrap:nowrap}
+.bc-name{font-family:'Oswald',sans-serif;font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;overflow-wrap:anywhere}
+.bc-title{color:#ffdf70;font-size:1rem}
+.bc-detail{font-size:.92rem;overflow-wrap:anywhere}
+.bc-qr{flex:0 0 auto;padding:10px;border:2px solid #d4af37;background:#fff;border-radius:12px}
+.bc-qr img,.bc-qr canvas{display:block;width:220px!important;height:220px!important;max-width:100%;image-rendering:pixelated}
+.bc-brand{color:#ffdf70}
+.share-bar{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.share-btn{min-width:0;min-height:76px;padding:12px 6px;border-radius:12px;font-size:.76rem}
+.share-vcf{color:#17634b}.share-vcf i{color:#16865f}
+.detail-section,.pakistani-block,.lead-capture,.disclaimer-box{width:100%;max-width:none;background:linear-gradient(145deg,#f0f3f6,#cbd3dc);color:#101820;border:2px solid #d4af37;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 1px 0 #fff;line-height:1.8}
+.detail-section h2,.pakistani-block h2,.lead-capture h3{color:#111b25;border-bottom:2px solid #d4af37;padding-bottom:10px}
+.detail-section h3{color:#243f50}
+.detail-section p,.detail-section li,.detail-section strong,.pakistani-block p,.pakistani-block strong,.lead-capture p,.disclaimer-box{color:#17212b}
+.detail-section a{color:#77580e}
+.related-tools-section{width:100%;max-width:none}
+@media(max-width:700px){
+ .container{padding-left:6px;padding-right:6px}
+ .nav-inner{padding-left:8px;padding-right:8px}
+ .tool-heading{gap:9px;margin:12px 0 6px}
+ .tool-heading-icon{width:40px;height:40px;flex-basis:40px;font-size:1.1rem}
+ .tool-heading h1{font-size:1.45rem!important}
+ .subtitle{font-size:.9rem;margin-bottom:15px}
+ .card{padding:17px 13px}
+ .grid2{gap:8px}
+ .share-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bc-inner{flex-direction:column;text-align:center;gap:16px}
+ .bc-qr img,.bc-qr canvas{width:200px!important;height:200px!important}
+ .detail-section,.pakistani-block,.lead-capture,.disclaimer-box{margin:16px 0!important;padding:18px 14px!important}
+ .detail-section h2{font-size:1.2rem!important}
+}
+@media(min-width:701px){
+ .grid2{gap:18px}
+ .detail-section,.pakistani-block,.lead-capture,.disclaimer-box{padding:30px}
+}
+
+    @media (max-width:600px) {
+      .install-bar { max-width:calc(100% - 20px); gap:8px; padding:7px 10px 7px 12px; font-size:.78rem; }
+      .install-bar button { padding:6px 12px; font-size:.76rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- GOLDEN NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">❄️ ColdMatrix</a>
+      <ul class="nav-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="index.html#tools">🛠️ Tools</a></li>
+        <li><a href="solutions.html">❄️ Cold Matrix</a></li>
+        <li><a href="blog.html">📝 Blog</a></li>
+        <li><a href="about.html">ℹ️ About</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <a href="index.html#tools" class="back-link">← Back to Tools</a>
+
+  <div class="install-bar" id="cmInstallBar">📱 Add ColdMatrix to Home Screen <button onclick="cmInstallApp()">Install</button></div>
+
+    <div class="tool-heading"><span class="tool-heading-icon" aria-hidden="true"><i class="fa-solid fa-address-card"></i></span><h1>ColdMatrix <span>QR Business Card Generator</span></h1></div>
+<!-- ========================================== -->
+<!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
+<!-- ========================================== -->
 
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
-    <p class="subtitle">Create a professional digital business card with a scannable QR code — anyone can scan it with their phone camera to instantly save your name, phone, email, and company details for digital sharing.</p>
+    <p class="subtitle">Create a polished digital contact card. Scan its QR code to save your details directly to a phone.</p>
 
     <div class="share-tool-card">
       <div class="share-tool-title">Share This Tool</div>
@@ -501,28 +589,27 @@ h3 { margin-bottom: 16px !important; }
       </div>
     </div>
 
-
-
     <!-- DETAILS FORM -->
     <div class="card">
       <h2>👤 Your Details</h2>
       <div class="grid2">
-        <div class="field"><label>Full Name</label><input id="bcName" placeholder="Wasi Ahmed"></div>
-        <div class="field"><label>Job Title</label><input id="bcTitle" placeholder="Founder"></div>
+        <div class="field"><label for="bcName">Full Name</label><input id="bcName" autocomplete="name" maxlength="80" placeholder="Your full name"></div>
+        <div class="field"><label for="bcTitle">Job Title</label><input id="bcTitle" autocomplete="organization-title" maxlength="80" placeholder="Founder / Director"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label>Company</label><input id="bcCompany" placeholder="ColdMatrix Contracting"></div>
-        <div class="field"><label>Phone</label><input id="bcPhone" placeholder="+92 333 3228470"></div>
+        <div class="field"><label for="bcCompany">Company</label><input id="bcCompany" autocomplete="organization" maxlength="100" placeholder="Company name"></div>
+        <div class="field"><label for="bcPhone">Phone</label><input id="bcPhone" type="tel" autocomplete="tel" maxlength="40" placeholder="+92 300 1234567"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label>Email</label><input id="bcEmail" type="email" placeholder="you@email.com"></div>
-        <div class="field"><label>Website</label><input id="bcWebsite" placeholder="coldmatrixtools.com"></div>
+        <div class="field"><label for="bcEmail">Email</label><input id="bcEmail" type="email" autocomplete="email" maxlength="120" placeholder="you@company.com"></div>
+        <div class="field"><label for="bcWebsite">Website</label><input id="bcWebsite" type="text" inputmode="url" autocomplete="url" maxlength="180" placeholder="https://example.com"></div>
       </div>
-      <div class="field"><label>Address (optional)</label><input id="bcAddress" placeholder="City, Country"></div>
+      <div class="field"><label for="bcAddress">Address (optional)</label><input id="bcAddress" autocomplete="street-address" maxlength="180" placeholder="City, Country"></div>
 
+      <p class="form-note"><i class="fa-solid fa-shield-halved"></i> Your contact details are encoded in your browser, not sent to a QR-image service.</p>
       <div class="btn-stack">
-        <button class="btn-primary" onclick="generateCard()">📱 Generate My QR Business Card</button>
-        <button class="btn-secondary" onclick="resetForm()">↺ Reset</button>
+        <button class="btn-primary" type="button" onclick="generateCard()"><i class="fa-solid fa-qrcode"></i> Generate My QR Business Card</button>
+        <button class="btn-secondary" type="button" onclick="resetForm()"><i class="fa-solid fa-rotate-left"></i> Reset Form</button>
       </div>
     </div>
 
@@ -544,13 +631,12 @@ h3 { margin-bottom: 16px !important; }
     </div>
 
     <div class="share-bar" id="shareBarWrap" style="display:none;">
-      <span>📤 Share or save your business card</span>
+      <span>Share, print or save your business card</span>
       <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
       <button class="share-btn share-pdf" onclick="downloadResult('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
       <button class="share-btn share-jpg" onclick="downloadResult('jpg')"><i class="fa-solid fa-image"></i> JPG</button>
       <button class="share-btn share-png" onclick="downloadResult('png')"><i class="fa-solid fa-image"></i> PNG</button>
     </div>
-
 
     <!-- EDUCATIONAL -->
     <div class="detail-section">
@@ -561,9 +647,9 @@ h3 { margin-bottom: 16px !important; }
       <ul>
         <li><strong>Digital Business Card:</strong> Create a complete vCard with name, title, company, phone, email, website, and address.</li>
         <li><strong>QR Code Generation:</strong> Automatically generates a scannable QR code containing all your contact details.</li>
-        <li><strong>Download &amp; Share:</strong> Export as PDF, JPG, or PNG, and share on WhatsApp.</li>
+        <li><strong>Download &amp; Share:</strong> Export a print-ready A4 PDF, JPG, PNG, or standard VCF contact file; share the card image where your device supports file sharing.</li>
         <li><strong>Print-Ready:</strong> Use on printed cards, email signatures, or digital profiles.</li>
-        <li><strong>Universal Compatibility:</strong> Works with all modern smartphone cameras — no special app needed.</li>
+        <li><strong>Broad Phone Compatibility:</strong> Most recent iPhone and Android camera apps can read vCard QR codes; the save-contact experience varies by device.</li>
         <li><strong>100% Free:</strong> No registration, no hidden fees, no watermarks.</li>
       </ul>
 
@@ -595,9 +681,40 @@ h3 { margin-bottom: 16px !important; }
         <li><strong>Keep it updated:</strong> Regenerate your QR code if your contact details change.</li>
       </ul>
 
+      <h3>What Is Stored in the QR Code?</h3>
+      <p>The QR code contains a vCard 3.0 contact record. It can include the name, role, company, telephone number, email address, website and work address you enter. A compatible phone may offer to create a contact. The QR code does not host an online profile and will not update automatically when your details change.</p>
+      <h3>Privacy and Safe Sharing</h3>
+      <ul>
+        <li><strong>Share deliberately:</strong> Anyone who receives a photo or print of the QR code can scan and copy its contact details.</li>
+        <li><strong>Browser-side generation:</strong> Contact details are encoded by the page's QR library rather than sent to a remote QR image API.</li>
+        <li><strong>Test before publishing:</strong> Scan the generated code yourself and confirm every field before printing or sharing.</li>
+        <li><strong>Updates are not automatic:</strong> If your phone or email changes, generate and distribute a replacement card.</li>
+      </ul>
+      <h3>Print and Scan Quality Checklist</h3>
+      <ol>
+        <li>Keep the QR code square and leave a clear margin around all four sides.</li>
+        <li>Use a dark code on a light background with strong contrast.</li>
+        <li>Do not place text, logos or decorative elements over the QR modules.</li>
+        <li>Test both the exported image and a physical proof at its final size.</li>
+      </ol>
+      <h3>Troubleshooting</h3>
+      <ul>
+        <li><strong>QR code does not appear:</strong> Check the connection so the QR library can load, then refresh and try again.</li>
+        <li><strong>Phone opens text instead of a contact:</strong> Use a camera or QR scanner that supports vCard contact records.</li>
+        <li><strong>Some fields are missing:</strong> Shorten unusually long entries and regenerate; contact apps may display fields differently.</li>
+        <li><strong>Website does not open:</strong> Enter a valid domain or full https:// address.</li>
+        <li><strong>WhatsApp cannot attach the image:</strong> Download the PNG and attach it manually if your browser does not support file sharing.</li>
+      </ul>
+      <h3>Export Formats Explained</h3>
+      <ul>
+        <li><strong>A4 PDF:</strong> Places the card on an A4 sheet, centered at a standard 3.5 × 2 inch card size.</li>
+        <li><strong>PNG:</strong> Lossless image, useful when sharp QR edges and text matter.</li>
+        <li><strong>JPG:</strong> Compressed image with a smaller file size; PNG is preferable when QR sharpness is the priority.</li>
+        <li><strong>VCF:</strong> A contact file recipients can import without scanning the QR code.</li>
+      </ul>
       <h3>Common Questions</h3>
       <p><strong>How is this different from the QR Code Generator?</strong><br>This tool is purpose-built for business cards specifically, with layout and design options. The <a href="qr-code-generator.html">QR Code Generator</a> is for general links, text, or WiFi codes.</p>
-      <p><strong>Can I use this on my printed business card?</strong><br>Yes! Download the QR code and add it to your print design. The QR code works perfectly in print as long as it's at least 2cm × 2cm.</p>
+      <p><strong>Can I use this on my printed business card?</strong><br>Yes! Download the QR code and add it to your print design. For print, use a high-contrast code with a clear quiet margin and test a proof at its final printed size. Larger codes are safer for longer contact details.</p>
       <p><strong>Does it work with all phones?</strong><br>Yes, any modern smartphone camera can scan the QR code and save the contact — both iPhone and Android.</p>
       <p><strong>Can I edit my card after generating?</strong><br>Yes, simply change the fields and click "Generate" again to update the QR code.</p>
       <p><strong>Is there a limit on how many cards I can create?</strong><br>No limit — create as many cards as you need for different roles or businesses.</p>
@@ -685,89 +802,155 @@ h3 { margin-bottom: 16px !important; }
   </footer>
 
   <script>
-    // ============================================
-    // GENERATE BUSINESS CARD
-    // ============================================
-    function generateCard(){
-      const name=document.getElementById('bcName').value.trim();
-      const title=document.getElementById('bcTitle').value.trim();
-      const company=document.getElementById('bcCompany').value.trim();
-      const phone=document.getElementById('bcPhone').value.trim();
-      const email=document.getElementById('bcEmail').value.trim();
-      const website=document.getElementById('bcWebsite').value.trim();
-      const address=document.getElementById('bcAddress').value.trim();
-      if(!name&&!phone){alert('Please enter at least your name or phone number.');return;}
+    // PRIVATE CLIENT-SIDE VCARD QR GENERATION
+    let currentVCard = '';
+    let currentCardName = 'Business-Card';
 
-      document.getElementById('pvName').textContent=name||'Your Name';
-      document.getElementById('pvTitle').textContent=title;
-      document.getElementById('pvCompany').textContent=company;
-      document.getElementById('pvPhone').textContent=phone?'📞 '+phone:'';
-      document.getElementById('pvEmail').textContent=email?'✉️ '+email:'';
-      document.getElementById('pvWebsite').textContent=website?'🌐 '+website:'';
-      document.getElementById('pvAddress').textContent=address?'📍 '+address:'';
-
-      const vcard=`BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nTITLE:${title}\nORG:${company}\nTEL:${phone}\nEMAIL:${email}\nURL:${website}\nADR:;;${address};;;;\nEND:VCARD`;
-      const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(vcard)}`;
-      document.getElementById('qrCanvas').innerHTML=`<img src="${qrUrl}" alt="QR Code" style="width:160px;height:160px;">`;
-
-      document.getElementById('bizCardPreview').style.display='block';
-      document.getElementById('shareBarWrap').style.display='grid';
-      showToast('✓ Business card generated');
+    function vcardEscape(value) {
+      return String(value || '').replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/,/g, '\\,').replace(/;/g, '\\;');
     }
-
-    // ============================================
-    // RESET
-    // ============================================
-    function resetForm(){
-      if(!confirm('Reset all fields to defaults?')) return;
-      document.getElementById('bcName').value='Wasi Ahmed';
-      document.getElementById('bcTitle').value='Founder';
-      document.getElementById('bcCompany').value='ColdMatrix Contracting';
-      document.getElementById('bcPhone').value='+92 333 3228470';
-      document.getElementById('bcEmail').value='';
-      document.getElementById('bcWebsite').value='';
-      document.getElementById('bcAddress').value='';
-      document.getElementById('bizCardPreview').style.display='none';
-      document.getElementById('shareBarWrap').style.display='none';
-      showToast('↺ Reset complete');
-    }
-
-    // ============================================
-    // CAPTURE / DOWNLOAD / SHARE
-    // ============================================
-    async function captureCanvas(){
-      await new Promise(r=>setTimeout(r,300));
-      return await html2canvas(document.getElementById('shareCapture'),{backgroundColor:'#0A0F14',scale:2});
-    }
-
-    async function downloadResult(type){
-      const canvas=await captureCanvas();
-      if(type==='pdf'){
-        const{jsPDF}=window.jspdf;
-        const imgData=canvas.toDataURL('image/jpeg',0.95);
-        const pdf=new jsPDF({orientation:canvas.width>canvas.height?'l':'p',unit:'px',format:[canvas.width,canvas.height]});
-        pdf.addImage(imgData,'JPEG',0,0,canvas.width,canvas.height);
-        pdf.save('ColdMatrix-Business-Card.pdf');
-      }else{
-        const mime=type==='jpg'?'image/jpeg':'image/png';
-        const link=document.createElement('a');
-        link.download='ColdMatrix-Business-Card.'+type;
-        link.href=canvas.toDataURL(mime,0.95);
-        link.click();
+    function cleanWebsite(value) {
+      const raw = String(value || '').trim();
+      if (!raw) return '';
+      const candidate = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : 'https://' + raw;
+      try {
+        const url = new URL(candidate);
+        if (!['http:', 'https:'].includes(url.protocol)) throw new Error();
+        return url.href;
+      } catch (_) {
+        throw new Error('Please enter a valid website address, such as https://example.com.');
       }
     }
-
-    async function shareWhatsApp(){
-      const canvas=await captureCanvas();
-      canvas.toBlob(async(blob)=>{
-        const file=new File([blob],'ColdMatrix-Business-Card.png',{type:'image/png'});
-        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-          try{await navigator.share({files:[file],title:'My Business Card',text:'Here is my digital business card'});}catch(e){}
-        }else{
-          const link=document.createElement('a');link.download='Card.png';link.href=canvas.toDataURL('image/png');link.click();
-          window.open('https://wa.me/?text='+encodeURIComponent('ColdMatrix Tools — contact@coldmatrixtools.com | +92 333 3228470'),'_blank');
-        }
+    function getCardData() {
+      const data = {
+        name: document.getElementById('bcName').value.trim(),
+        title: document.getElementById('bcTitle').value.trim(),
+        company: document.getElementById('bcCompany').value.trim(),
+        phone: document.getElementById('bcPhone').value.trim(),
+        email: document.getElementById('bcEmail').value.trim(),
+        website: cleanWebsite(document.getElementById('bcWebsite').value),
+        address: document.getElementById('bcAddress').value.trim()
+      };
+      if (!data.name && !data.phone) throw new Error('Please enter at least your full name or phone number.');
+      if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error('Please enter a valid email address.');
+      if (data.phone && !/^[+0-9().\-\s]{5,40}$/.test(data.phone)) throw new Error('Please check the phone number format.');
+      if ([data.name,data.title,data.company,data.phone,data.email,data.website,data.address].join('').length > 650)
+        throw new Error('These details are too long for a reliably scannable contact QR. Please shorten some fields.');
+      return data;
+    }
+    function makeVCard(d) {
+      const lines = ['BEGIN:VCARD','VERSION:3.0','FN:' + vcardEscape(d.name),'N:' + vcardEscape(d.name) + ';;;;'];
+      if (d.title) lines.push('TITLE:' + vcardEscape(d.title));
+      if (d.company) lines.push('ORG:' + vcardEscape(d.company));
+      if (d.phone) lines.push('TEL;TYPE=CELL,VOICE:' + vcardEscape(d.phone));
+      if (d.email) lines.push('EMAIL;TYPE=INTERNET:' + vcardEscape(d.email));
+      if (d.website) lines.push('URL:' + vcardEscape(d.website));
+      if (d.address) lines.push('ADR;TYPE=WORK:;;' + vcardEscape(d.address) + ';;;;');
+      lines.push('END:VCARD');
+      return lines.join('\r\n');
+    }
+    function generateCard() {
+      try {
+        if (typeof QRCode === 'undefined') throw new Error('The QR library could not load. Check your internet connection and try again.');
+        const d = getCardData();
+        currentVCard = makeVCard(d);
+        currentCardName = (d.name || d.company || 'Business-Card').replace(/[^\p{L}\p{N}_-]+/gu,'-').replace(/^-|-$/g,'') || 'Business-Card';
+        const setText = (id,value) => {
+          const el = document.getElementById(id);
+          el.textContent = value;
+          el.style.display = value ? 'block' : 'none';
+        };
+        setText('pvName',d.name || 'Contact Card');
+        setText('pvTitle',d.title);
+        setText('pvCompany',d.company);
+        setText('pvPhone',d.phone ? '☎ ' + d.phone : '');
+        setText('pvEmail',d.email ? '✉ ' + d.email : '');
+        setText('pvWebsite',d.website ? '↗ ' + d.website : '');
+        setText('pvAddress',d.address ? '⌖ ' + d.address : '');
+        const host = document.getElementById('qrCanvas');
+        host.replaceChildren();
+        new QRCode(host,{text:currentVCard,width:220,height:220,colorDark:'#101820',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M});
+        document.getElementById('bizCardPreview').style.display='block';
+        document.getElementById('shareBarWrap').style.display='grid';
+        document.getElementById('bizCardPreview').scrollIntoView({behavior:'smooth',block:'center'});
+        showToast('Business card and private QR code generated');
+      } catch(e) { alert(e.message || 'Unable to generate this business card. Please review your details.'); }
+    }
+    function resetForm() {
+      if (!confirm('Clear all business-card details and the generated preview?')) return;
+      ['bcName','bcTitle','bcCompany','bcPhone','bcEmail','bcWebsite','bcAddress'].forEach(id => document.getElementById(id).value='');
+      document.getElementById('bizCardPreview').style.display='none';
+      document.getElementById('shareBarWrap').style.display='none';
+      document.getElementById('qrCanvas').replaceChildren();
+      currentVCard=''; currentCardName='Business-Card';
+      showToast('Form cleared');
+    }
+    async function captureCanvas() {
+      if (!currentVCard || !document.getElementById('bizCardPreview').getClientRects().length) throw new Error('Generate your business card first.');
+      if (typeof html2canvas !== 'function') throw new Error('The image export library could not load. Refresh and try again.');
+      await new Promise(resolve=>setTimeout(resolve,250));
+      const source=document.getElementById('shareCapture');
+      const exportNode=source.cloneNode(true);
+      Object.assign(exportNode.style,{
+        display:'flex',flexDirection:'row',flexWrap:'nowrap',alignItems:'center',justifyContent:'space-between',
+        gap:'30px',width:'760px',minHeight:'300px',padding:'38px',boxSizing:'border-box',
+        background:'linear-gradient(135deg,#0A0F14,#1B232C)',border:'2px solid #D4AF37',
+        borderRadius:'22px',color:'#FFFFFF',position:'fixed',left:'-10000px',top:'0',
+        overflow:'hidden'
       });
+      const qr=exportNode.querySelector('.bc-qr');
+      if(qr) Object.assign(qr.style,{flex:'0 0 244px',width:'244px',height:'244px',boxSizing:'border-box'});
+      document.body.appendChild(exportNode);
+      try {
+        const canvas=await html2canvas(exportNode,{backgroundColor:'#0A0F14',scale:3,useCORS:true,logging:false,width:760,height:300});
+        if (!canvas.width || !canvas.height) throw new Error('The business-card image could not be created.');
+        return canvas;
+      } finally { exportNode.remove(); }
+    }
+    function downloadBlob(blob,filename) {
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+    async function downloadResult(type) {
+      try {
+        const canvas=await captureCanvas();
+        if(type==='pdf') {
+          if(!window.jspdf?.jsPDF) throw new Error('The PDF export library could not load. Refresh and try again.');
+          const {jsPDF}=window.jspdf, pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+          const data=canvas.toDataURL('image/jpeg',0.96),w=88.9,h=50.8,x=(210-w)/2,y=(297-h)/2;
+          pdf.setFillColor(255,255,255);pdf.rect(0,0,210,297,'F');
+          pdf.addImage(data,'JPEG',x,y,w,h,undefined,'FAST');
+          pdf.setDrawColor(190,155,50);pdf.setLineWidth(.25);pdf.roundedRect(x-1.5,y-1.5,w+3,h+3,2,2,'S');
+          pdf.save(currentCardName+'-A4-Print-Sheet.pdf');
+        } else {
+          const mime=type==='jpg'?'image/jpeg':'image/png';
+          const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Image export failed.')),mime,.96));
+          downloadBlob(blob,currentCardName+'.'+type);
+        }
+        showToast(type==='pdf'?'A4 print sheet downloaded':type.toUpperCase()+' image downloaded');
+      } catch(e) { alert(e.message || 'The export could not be completed. Please try again.'); }
+    }
+    function downloadVCard() {
+      if(!currentVCard){alert('Generate your business card first.');return;}
+      downloadBlob(new Blob([currentVCard],{type:'text/vcard;charset=utf-8'}),currentCardName+'.vcf');
+      showToast('Contact file downloaded');
+    }
+    async function shareWhatsApp() {
+      try {
+        const canvas=await captureCanvas();
+        const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Image could not be prepared.')),'image/png'));
+        const file=new File([blob],currentCardName+'.png',{type:'image/png'});
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})) {
+          await navigator.share({files:[file],title:'My digital business card',text:'Scan the QR code to save my contact details.'});
+          showToast('Share sheet opened');
+        } else {
+          downloadBlob(blob,currentCardName+'.png');
+          window.open('https://wa.me/?text='+encodeURIComponent('Here is my digital business card. I have downloaded the card image to attach.'),'_blank','noopener');
+          showToast('Card image downloaded; attach it in WhatsApp');
+        }
+      } catch(e) { if(e.name!=='AbortError') alert(e.message || 'Sharing is not available in this browser.'); }
     }
 
     // ============================================
@@ -810,48 +993,9 @@ window.cmInstallApp = function(){
     // DEFAULT VALUES
     // ============================================
     document.addEventListener("DOMContentLoaded", function() {
-      document.getElementById('bcName').value = 'Wasi Ahmed';
-      document.getElementById('bcPhone').value = '+92 333 3228470';
-      document.getElementById('bcCompany').value = 'ColdMatrix Contracting';
-      document.getElementById('bcTitle').value = 'Founder';
+      ['bcName','bcPhone','bcCompany','bcTitle'].forEach(id => document.getElementById(id).value = '');
     });
   </script>
-<!-- ===== COLDMATRIX ULTIMATE INLINE FIX ===== -->
-<style>
-  /* 1. Premium Cookie Banner */
-  #cookie-notice {
-    position: fixed !important; bottom: 20px !important; left: 50% !important;
-    transform: translateX(-50%) !important; width: 95% !important; max-width: 900px !important;
-    background: #E8EBEF !important; border: 2px solid #D4AF37 !important; border-radius: 12px !important;
-    padding: 18px 24px !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
-    z-index: 99999 !important; display: flex !important; flex-direction: row !important;
-    flex-wrap: wrap !important; justify-content: center !important; align-items: center !important;
-    gap: 15px !important; font-family: 'Inter', sans-serif !important;
-  }
-  #cookie-notice p { color: #0A0F14 !important; font-size: 0.9rem !important; font-weight: 600 !important; line-height: 1.5 !important; margin: 0 !important; text-align: center !important; width: 100% !important; }
-  #cookie-notice a { color: #A07828 !important; text-decoration: underline !important; }
-  #cookieAcceptBtn, #cookieDeclineBtn { padding: 10px 30px !important; font-weight: 800 !important; border-radius: 8px !important; cursor: pointer !important; font-size: 0.85rem !important; min-width: 120px !important; display: inline-block !important; }
-  #cookieAcceptBtn { background: #D4AF37 !important; color: #0A0F14 !important; border: 2px solid #A07828 !important; }
-  #cookieDeclineBtn { background: #FFFFFF !important; color: #0A0F14 !important; border: 2px solid #0A0F14 !important; }
-
-  /* 2. Fix Educational Content Margins */
-  .edu-section, .coldmatrix-note, .local-bridge {
-    background-color: #E8EBEF !important; color: #0A0F14 !important; padding: 24px !important;
-    border: 2px solid #D4AF37 !important; border-radius: 12px !important; margin: 0 auto 24px auto !important;
-    width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
-  }
-  .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
-
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
-</style>
 
 <div id="cookie-notice">
   <p>We use cookies to improve your experience and serve relevant ads. Read our <a href="privacy-policy.html">Privacy Policy</a> and <a href="cookie-policy.html">Cookie Policy</a>.</p>
@@ -883,10 +1027,8 @@ document.addEventListener("DOMContentLoaded", function() {
   };
 });
 </script>
-<!-- ===== END ULTIMATE INLINE FIX ===== -->
-<!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
+
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
-<!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
 </body>
 </html>
