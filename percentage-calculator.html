@@ -40,32 +40,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
-    :root {
-      --bg:#0B0F14; --surface:#12181F; --surface2:#1B232C; --border:#2A3540;
-      --text:#EAEDF0; --muted:#8B98A5; --accent:#D4AF37; --accent2:#FFD700;
-      --gold:#D4AF37; --gold-bright:#FFD700; --gold-glow:rgba(212,175,55,0.45);
-      --silver-bg: #C8CDD4;
-      --silver-bg-hover: #D5D9DE;
-      --silver-gradient: linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      --whatsapp-green:#25D366;
-    }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { overflow-x: hidden;
-      background: radial-gradient(circle at 20% 0%, rgba(79,195,247,0.06), transparent 55%), radial-gradient(circle at 90% 100%, rgba(212,175,55,0.06), transparent 55%), var(--bg);
-      color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; min-height: 100vh;
-    }
-    .container { max-width: 800px; margin:0 auto; padding:30px 20px; }
-
-    .navbar { position:sticky; top:0; z-index:100; background:rgba(10,15,20,0.94); backdrop-filter:blur(14px); border-bottom:2px solid #D4AF37; }
-    .nav-inner { display:flex; justify-content:space-between; align-items:center; padding:14px 0; flex-wrap:wrap; gap:12px; max-width:900px; margin:0 auto; padding-left:20px; padding-right:20px; }
-    .logo { font-size:1.25rem; font-weight:800; color:#FFD700; text-decoration:none; display:flex; align-items:center; gap:8px; letter-spacing:0.5px; }
-    .nav-links { display:flex; gap:18px; list-style:none; flex-wrap:wrap; align-items:center; }
-    .nav-links a { color:#8B98A5; text-decoration:none; font-weight:600; font-size:0.85rem; transition:color 0.2s; white-space:nowrap; }
-    .nav-links a:hover, .nav-links a.active { color:#FFD700; }
-    .back-link { display:inline-block; margin:14px 0 4px; color:var(--gold); text-decoration:none; font-weight:600; font-size:0.85rem; }
-
-    /* GOLDEN INSTALL BAR */
-    .install-bar {
+:root{--bg:#080d16;--panel:#101a29;--panel2:#142238;--ink:#101827;--muted:#a9b6c8;--gold:#d9ad45;--gold2:#ffe29a;--silver:#e9edf2;--silver2:#d9e0e8;--cyan:#5bd7e8;--green:#22b879;--line:rgba(255,255,255,.12);--shadow:0 24px 70px rgba(0,0,0,.34)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,rgba(63,139,185,.17),transparent 34%),radial-gradient(ellipse at 88% 34%,rgba(217,173,69,.12),transparent 32%),linear-gradient(150deg,#070b12,#0b1422 55%,#080d16);color:#edf3fb;font-family:Inter,system-ui,sans-serif;line-height:1.65;min-height:100vh}
+.container{width:calc(100% - 36px);max-width:1440px;margin:0 auto;padding:22px 0 38px}.navbar{position:sticky;top:0;z-index:100;background:rgba(7,12,20,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(217,173,69,.55)}.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1440px;margin:auto;padding:12px 18px}.logo{font-size:1.15rem;font-weight:900;color:var(--gold2);text-decoration:none;letter-spacing:.4px}.nav-links{display:flex;gap:clamp(9px,1.8vw,22px);list-style:none;flex-wrap:wrap}.nav-links a{color:#aebbd0;text-decoration:none;font-size:.8rem;font-weight:700}.nav-links a:hover,.nav-links a.active{color:var(--gold2)}.back-link{display:inline-flex;margin:0 0 14px;color:var(--gold2);text-decoration:none;font-weight:700;font-size:.84rem}
+/* Original installation bar: exact supplied declarations retained. */
+.install-bar {
       display: block;
       background: linear-gradient(135deg, #D4AF37, #FFD700);
       color: #0A0F14; text-align: center;
@@ -79,381 +58,25 @@
       padding: 5px 16px; border-radius: 6px; margin-left: 10px;
       font-weight: 800; cursor: pointer; font-size: 0.8rem;
     }
-
-    h1 { font-family:'Oswald',sans-serif; font-size:1.9rem; font-weight:700; margin-bottom:6px; letter-spacing:-0.3px; color:#fff; line-height:1.25; }
-    h1 span { color: var(--gold-bright); }
-    .subtitle { color:#EAEDF0; font-size:0.98rem; font-weight:500; margin-bottom:24px; }
-
-    .share-tool-card {
-      background:linear-gradient(160deg,#0a0d13,#101a2c 55%,#0a0d13);
-      border:2px solid;
-      border-image:linear-gradient(135deg,#E8B93A,#16294a 45%,#4d8cff 55%,#E8B93A) 1;
-      border-radius:12px;
-      padding:16px 18px;
-      margin-bottom:22px;
-      box-shadow:0 10px 34px rgba(0,0,0,0.55);
-    }
-    .share-tool-title { font-weight:800; font-size:0.9rem; color:#E8B93A; text-align:center; letter-spacing:0.6px; margin-bottom:12px; text-transform:uppercase; }
-    .share-tool-buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .share-tool-btn {
-      display:flex; align-items:center; justify-content:center; gap:8px;
-      padding:11px; border-radius:8px; font-weight:700; font-size:0.82rem; cursor:pointer;
-      background:rgba(15,20,30,0.75); color:#EAEDF0;
-      border:1.5px solid rgba(200,168,78,0.45);
-      transition:all 0.25s ease;
-    }
-    .share-tool-btn:hover { border-color:#E8B93A; box-shadow: 0 0 15px rgba(232,185,58,0.35); }
-    .share-tool-btn.wa { border-color:rgba(37,211,102,0.55); }
-    .share-tool-btn.wa:hover { border-color:#25D366; box-shadow: 0 0 15px rgba(37,211,102,0.4); }
-    .share-tool-btn i { font-size:0.95rem; }
-
-    /* ============================================ */
-    /* SILVER PREMIUM CARD */
-    /* ============================================ */
-    .card {
-      background: #C8CDD4;
-      background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 24px 22px;
-      margin-bottom: 22px;
-      position: relative;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
-    }
-    .card h2 {
-      font-family:'Oswald',sans-serif;
-      font-size:1rem;
-      font-weight:700;
-      margin-bottom:18px;
-      color:#0A0F14;
-      text-transform:uppercase;
-      letter-spacing:0.6px;
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 10px;
-    }
-
-    /* ============================================ */
-    /* PREMIUM MODE TABS — Silver with golden accents */
-    /* ============================================ */
-    .mode-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
-    .mode-tab {
-      flex:1; min-width:130px;
-      padding:16px 12px;
-      border:2px solid var(--gold);
-      background: #FFFFFF;
-      color:#0A0F14;
-      border-radius:12px;
-      font-family: 'Oswald', sans-serif;
-      font-weight:800;
-      font-size:0.82rem;
-      cursor:pointer;
-      text-align:center;
-      transition:all 0.25s;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:5px;
-      letter-spacing:0.4px;
-      text-transform: uppercase;
-    }
-    .mode-tab i { font-size:1.3rem; color: var(--gold); transition: color 0.25s; }
-    .mode-tab small { font-size:0.65rem; opacity:0.75; font-weight:500; color:#333; font-family:'Inter',sans-serif; text-transform:none; letter-spacing:0; }
-    .mode-tab:hover:not(.active) {
-      background: #F5F5F5;
-      border-color: var(--gold-bright);
-      transform:translateY(-2px);
-      box-shadow: 0 5px 15px rgba(212,175,55,0.35);
-    }
-    .mode-tab.active {
-      background: var(--gold);
-      color:#0A0F14;
-      border-color: var(--gold-bright);
-      box-shadow: 0 5px 18px rgba(212,175,55,0.6);
-      transform:translateY(-3px);
-    }
-    .mode-tab.active i { color: #0A0F14; }
-    .mode-tab.active small { color: rgba(10,15,20,0.85); font-weight:700; }
-
-    /* INPUT FIELDS — White with golden border on silver card */
-    .field { margin-bottom:16px; }
-    .field label { display:block; font-size:0.85rem; color:#0A0F14; font-weight:700; margin-bottom:6px; }
-    .field input {
-      width:100%;
-      background: #FFFFFF;
-      border: 2px solid var(--gold);
-      color: #0A0F14;
-      padding:14px 16px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      outline: none;
-      transition: all 0.25s;
-    }
-    .field input:focus { border-color: var(--gold-bright); box-shadow: 0 0 15px var(--gold-glow); }
-    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-
-    /* ============================================ */
-    /* STACKED BUTTONS — Calculate tall, Reset short */
-    /* ============================================ */
-    .btn-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-    .btn-calc {
-      width:100%;
-      background: var(--silver-bg);
-      color:#0A0F14;
-      border: 2px solid var(--gold);
-      min-height: 64px;
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-family:'Oswald',sans-serif;
-      font-weight: 900;
-      font-size: 1.15rem;
-      cursor:pointer;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35), 0 0 15px var(--gold-glow);
-      transition:all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-calc:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); box-shadow:0 0 22px var(--gold-glow); transform:translateY(-2px); }
-
-    .btn-reset {
-      width:100%;
-      background: var(--silver-bg);
-      color:#0A0F14;
-      border: 2px solid var(--gold);
-      min-height: 46px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-family:'Oswald',sans-serif;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor:pointer;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-      transition:all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-reset:hover { background: var(--silver-bg-hover); border-color: var(--gold-bright); transform:translateY(-2px); }
-
-    .result-box {
-      background: #FFFFFF;
-      border: 2px solid var(--gold-bright);
-      border-radius: 12px;
-      padding: 22px;
-      margin-top: 22px;
-      text-align: center;
-      display: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 20px rgba(212,175,55,0.3);
-    }
-    .result-value { font-family:'Oswald',sans-serif; font-size:2.2rem; font-weight:800; color:#0A0F14; line-height:1.2; }
-    .result-label { font-size:0.9rem; color:#0A0F14; margin-top:8px; font-weight:700; }
-
-    .share-bar { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:20px 0; }
-    .share-btn {
-      display:flex; align-items:center; gap:7px;
-      padding:12px 20px; border-radius:10px;
-      font-family: 'Oswald', sans-serif;
-      font-weight: 700; font-size:0.82rem; cursor:pointer; text-decoration:none; color:#fff;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition:all 0.25s;
-    }
-    .share-whatsapp { background: var(--whatsapp-green); border: none; }
-    .share-pdf { background:#E53935; border: none; }
-    .share-jpg, .share-png { background: var(--silver-bg); color:#0A0F14; border: 2px solid var(--gold); }
-    .share-btn:hover { transform:translateY(-2px); }
-
-    #shareCapture { display:none; }
-
-    .note { font-size:0.75rem; color:var(--muted); margin-top:18px; border-top:1px solid rgba(212,175,55,0.2); padding-top:14px; text-align:center; }
-
-    footer { text-align:center; color:var(--muted); font-size:0.8rem; padding:40px 0 20px; border-top:2px solid var(--gold); margin-top:50px; }
-    footer a { color:var(--gold-bright); text-decoration:none; font-weight:600; }
-
-    .whatsapp-float { position:fixed; bottom:22px; right:22px; z-index:999; width:52px; height:52px; background:var(--whatsapp-green); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,0.45); text-decoration:none; color:#fff; font-size:1.5rem; border:2px solid rgba(255,255,255,0.15); transition:all 0.25s; }
-    .whatsapp-float:hover { transform:scale(1.08); }
-
-    @media (max-width:600px){
-      .row2{grid-template-columns:1fr;}
-      .mode-tabs{flex-direction:column;}
-      .mode-tab{min-width:auto; flex-direction:row; gap:10px; justify-content:flex-start; padding:14px 16px;}
-      .mode-tab small { margin-left:auto; }
-      h1{font-size:1.5rem;}
-      .edu-content {
-  margin: 30px 0;
-  padding: 30px 24px;
-  background: #C8CDD4;
-  background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
-  border: 2px solid #D4AF37;
-  border-radius: 16px;
-  color: #0A0F14;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
-  line-height: 1.85;
-  font-size: 0.95rem;
-}
-.edu-content h2 {
-  color: #0A0F14;
-  font-family: 'Oswald', sans-serif;
-  font-size: 1.35rem;
-  margin-bottom: 16px;
-  border-bottom: 2px solid #D4AF37;
-  padding-bottom: 10px;
-  font-weight: 800;
-}
-.edu-content h3 {
-  color: #0A0F14;
-  font-size: 1.1rem;
-  margin: 22px 0 10px;
-  font-weight: 800;
-}
-.edu-content p, .edu-content li, .edu-content ul, .edu-content ol {
-  color: #0A0F14;
-  font-weight: 500;
-}
-.edu-content ul, .edu-content ol {
-  padding-left: 24px;
-  margin-bottom: 14px;
-}
-.edu-content li { margin-bottom: 6px; }
-.edu-content strong { color: #0A0F14; font-weight: 800; }
-.edu-content p { margin-bottom: 14px; }
-
-.pakistani-block {
-  margin: 30px 0;
-  padding: 24px 20px;
-  background: #C8CDD4;
-  background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
-  border: 2px solid #D4AF37;
-  border-radius: 16px;
-  color: #0A0F14;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.7);
-  line-height: 1.8;
-  font-size: 0.95rem;
-}
-.pakistani-block h2 {
-  color: #0A0F14;
-  font-family: 'Oswald', sans-serif;
-  font-size: 1.2rem;
-  margin-bottom: 12px;
-  font-weight: 800;
-}
-.pakistani-block p {
-  color: #0A0F14;
-  font-weight: 500;
-  margin-top: 10px;
-}
-.pakistani-block strong { color: #0A0F14; font-weight: 800; }
-
-.related-tools-section {
-  margin: 20px 0 10px;
-  padding: 20px;
-  background: rgba(255,255,255,0.03);
-  border: 2px solid #D4AF37;
-  border-radius: 12px;
-}
-.related-tools-section h3 {
-  color: #FFD700;
-  font-size: 1rem;
-  margin-bottom: 10px;
-}
-.related-tools-section a {
-  color: #4FC3F7;
-  text-decoration: none;
-  background: rgba(79,195,247,0.1);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  display: inline-block;
-  margin: 4px 4px 4px 0;
-}
-
-.disclaimer-box {
-  margin-top: 20px;
-  padding: 16px 18px;
-  background: #C8CDD4;
-  background-image: linear-gradient(145deg, #D5D9DE, #C8CDD4);
-  border: 2px solid #D4AF37;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  color: #0A0F14;
-  line-height: 1.7;
-  font-weight: 500;
-}
-.disclaimer-box strong { color: #0A0F14; font-weight: 800; }
-    }
-    /* ============================================ */
-/* FIX 1 — Constrain width (mobile-friendly) */
-/* ============================================ */
-.edu-content,
-.pakistani-block,
-.related-tools-section,
-.disclaimer-box {
-  max-width: 760px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (max-width: 800px) {
-  .edu-content,
-  .pakistani-block,
-  .related-tools-section,
-  .disclaimer-box {
-    margin-left: 20px;
-    margin-right: 20px;
-  }
-}
-
-/* ============================================ */
-/* FIX 2 — Table readable (dark text on silver) */
-/* ============================================ */
-.edu-content table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0;
-  font-size: 0.85rem;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.edu-content table th {
-  background: #0A0F14 !important;
-  color: #FFD700 !important;
-  text-align: left;
-  padding: 10px 8px;
-  font-weight: 800;
-  font-size: 0.8rem;
-  letter-spacing: 0.3px;
-}
-
-.edu-content table td {
-  color: #0A0F14 !important;
-  padding: 10px 8px;
-  border-bottom: 1px solid rgba(212,175,55,0.3);
-  font-weight: 600;
-  background: transparent;
-}
-
-.edu-content table tr:last-child td {
-  border-bottom: none;
-}
-  
-    /* NAV MOBILE FIX */
-    @media (max-width: 600px) {
-      .nav-inner { padding-left:14px; padding-right:14px; }
-      .nav-links { gap:10px; }
-      .nav-links a { font-size:0.78rem; }
-    }
+.page-heading{display:flex;align-items:center;gap:16px;margin:10px 0 8px}.heading-mark{width:58px;height:58px;display:grid;place-items:center;flex:0 0 58px;border-radius:18px;background:linear-gradient(145deg,#fff0c5,#d8a83d 54%,#8d6420);color:#111827;font-size:1.7rem;box-shadow:0 10px 30px rgba(217,173,69,.24),inset 0 1px 0 #fff}.page-heading h1{font-family:Oswald,Inter,sans-serif;font-size:clamp(1.65rem,3.5vw,2.8rem);line-height:1.12;letter-spacing:-.5px;color:#f7f9fc}.page-heading h1 span{color:var(--gold2)}.subtitle{color:#b9c7d9;font-size:clamp(.88rem,1.3vw,1rem);margin:0 0 20px 74px;max-width:850px}.cm-byline-wrapper{display:flex;align-items:center;gap:12px;margin:12px 0 20px;padding:10px 14px;background:linear-gradient(110deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(217,173,69,.38);border-radius:14px;max-width:100%}.cm-byline-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe7a7,#c9952f);color:#172033;font-weight:900}.cm-byline-content{display:flex;flex-direction:column;line-height:1.35}.cm-byline-name{color:var(--gold2);font-weight:800;text-decoration:none;font-size:.86rem}.cm-byline-role{color:#d2dce8;font-size:.75rem}.cm-byline-date{color:#91a1b5;font-size:.7rem}
+.share-tool-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;margin:0 0 18px;border:1px solid rgba(91,215,232,.25);border-radius:16px;background:linear-gradient(110deg,rgba(20,38,59,.96),rgba(12,24,39,.96));box-shadow:0 12px 34px rgba(0,0,0,.18)}.share-tool-title{font-size:.76rem;color:#b9d9e4;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}.share-tool-buttons{display:flex;gap:9px}.share-tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(217,173,69,.42);color:#f4f7fb;font:700 .78rem Inter;cursor:pointer;transition:.2s}.share-tool-btn:hover{transform:translateY(-2px);border-color:var(--gold2);background:rgba(255,255,255,.12)}.share-tool-btn.wa{border-color:rgba(34,184,121,.55)}
+.card{position:relative;overflow:hidden;padding:clamp(18px,2.5vw,34px);margin:0 0 18px;border-radius:24px;border:1px solid rgba(255,224,153,.72);background:linear-gradient(135deg,#f2f4f7 0%,#dce2e9 48%,#cbd4df 100%);color:var(--ink);box-shadow:var(--shadow),inset 0 1px 0 #fff}.card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#8b6420,#f8d982,#fff1c5,#b27c24)}.card h2{font:800 .9rem Oswald,Inter,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:#243249;margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid rgba(30,48,72,.18)}.mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}.mode-tab{min-width:0;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 15px;border:1px solid #b4bfcc;border-radius:15px;background:linear-gradient(145deg,#fff,#e7ebf0);color:#243249;cursor:pointer;transition:all .22s;box-shadow:0 5px 13px rgba(20,34,54,.08)}.mode-tab i{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#e9eef4;color:#9b7025;font-size:1.05rem;flex:0 0 36px}.mode-tab>small{display:block;margin-left:auto;color:#68778a;font-size:.68rem;font-weight:700;white-space:nowrap}.mode-tab:hover{transform:translateY(-2px);border-color:#c49a42}.mode-tab.active{background:linear-gradient(135deg,#17283d,#263e59);border-color:#f1cf7c;color:#fff;box-shadow:0 10px 22px rgba(20,38,60,.22)}.mode-tab.active i{background:linear-gradient(135deg,#ffe7a7,#d5a23c);color:#172238}.mode-tab.active small{color:#e6d4a7}.mode-content{animation:modeIn .25s ease}@keyframes modeIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{margin:0 0 15px}.field label{display:block;color:#2a3a50;font-size:.82rem;font-weight:800;margin-bottom:7px}.field input{width:100%;min-height:58px;padding:13px 16px;border:1px solid #aeb9c7;border-radius:13px;background:rgba(255,255,255,.92);color:#15243a;font:700 1.15rem Inter;outline:none;box-shadow:inset 0 2px 4px rgba(20,35,55,.04);transition:.2s}.field input:focus{border-color:#b8892f;box-shadow:0 0 0 4px rgba(217,173,69,.2),inset 0 2px 4px rgba(20,35,55,.04)}.field input[aria-invalid="true"]{border-color:#c94a4a;box-shadow:0 0 0 3px rgba(201,74,74,.13)}.field-hint{display:block;margin-top:5px;color:#718095;font-size:.7rem}.btn-stack{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;margin-top:9px}.btn-calc{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:66px;padding:16px 24px;border:1px solid #ffe7a7;border-radius:16px;background:linear-gradient(110deg,#8c621c 0%,#d5a43b 25%,#ffe7a0 50%,#d7a63e 76%,#986b20 100%);background-size:200% 100%;color:#111c2c;font:900 1.06rem Oswald,Inter,sans-serif;letter-spacing:1.15px;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 22px rgba(139,98,28,.27),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(89,57,9,.18);transition:transform .2s,box-shadow .2s,background-position .35s}.btn-calc:before{content:"";position:absolute;z-index:-1;top:-60%;left:-30%;width:30%;height:220%;transform:rotate(22deg);background:rgba(255,255,255,.42);filter:blur(8px);transition:left .55s}.btn-calc:hover{transform:translateY(-3px);background-position:100% 0;box-shadow:0 16px 30px rgba(139,98,28,.34),inset 0 1px 0 #fff}.btn-calc:hover:before{left:120%}.btn-calc:active{transform:translateY(0) scale(.995)}.btn-reset{min-height:52px;align-self:center;padding:12px 16px;border:1px solid #aab5c2;border-radius:13px;background:linear-gradient(145deg,#fff,#e5eaf0);color:#35445a;font:800 .78rem Inter;cursor:pointer;transition:.2s}.btn-reset:hover{border-color:#b98a34;background:#fff}.result-box{display:none;position:relative;margin-top:22px;padding:clamp(20px,3vw,34px);border:1px solid rgba(255,255,255,.75);border-radius:20px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.98),rgba(238,242,247,.96) 70%);box-shadow:0 12px 30px rgba(19,37,58,.13)}.result-kicker{font-size:.68rem;font-weight:900;letter-spacing:1.7px;color:#718096;text-transform:uppercase}.result-value{font:800 clamp(2.1rem,6vw,3.7rem)/1.1 Oswald,Inter,sans-serif;color:#15283f;overflow-wrap:anywhere;margin:9px 0}.result-label{font-size:.88rem;color:#4c5d72;font-weight:700}.result-meta{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}.result-chip{padding:6px 11px;border-radius:30px;background:#e3eaf1;color:#40536b;font-size:.7rem;font-weight:800}.error-message{display:none;margin:12px 0;padding:10px 13px;border:1px solid #d98b8b;border-radius:10px;background:#fff0f0;color:#8f2929;font-size:.8rem;font-weight:700}.share-bar{display:none;justify-content:center;flex-wrap:wrap;gap:9px;margin:15px 0 22px}.share-bar>span{width:100%;text-align:center;color:#aebdd0;font-size:.75rem}.share-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid transparent;border-radius:11px;color:#fff;text-decoration:none;font:800 .75rem Oswald,Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:.2s}.share-btn:hover{transform:translateY(-2px)}.share-whatsapp{background:#159b63}.share-pdf{background:#b43e3e}.share-jpg,.share-png{background:#e8edf2;border-color:#c4ced9;color:#26364b}.note{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 0;padding:22px clamp(18px,3vw,32px);overflow:hidden;border:1px solid rgba(232,196,112,.62);border-radius:20px;background:radial-gradient(ellipse at 12% 0%,rgba(255,226,154,.16),transparent 42%),linear-gradient(115deg,rgba(25,35,51,.98),rgba(12,22,36,.98) 58%,rgba(28,34,43,.98));color:#f2e7c9;text-align:left;font-size:clamp(.88rem,1.35vw,1.02rem);font-weight:600;line-height:1.75;box-shadow:0 14px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.09)}.note:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#fff0bd,#c99532,#fff0bd)}.note-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid rgba(255,226,154,.65);border-radius:15px;background:linear-gradient(145deg,#fff0bd,#d4a33d 58%,#8d6420);color:#172235;font-size:1.25rem;box-shadow:0 7px 20px rgba(212,163,61,.22),inset 0 1px 0 rgba(255,255,255,.75)}.note-copy{max-width:900px;color:#f0e7d5;text-shadow:0 1px 12px rgba(255,226,154,.08)}@media(max-width:520px){.note{gap:12px;padding:18px 15px;border-radius:17px}.note-mark{width:42px;height:42px;flex-basis:42px;border-radius:13px;font-size:1.1rem}}
+.edu-content,.pakistani-block,.disclaimer-box{width:100%;max-width:none;margin:20px 0;padding:clamp(20px,3vw,38px);border:1px solid #e7c36f;border-radius:22px;background:linear-gradient(140deg,#f0f3f6,#dce2e9 65%,#d0d9e3);color:#17263a;box-shadow:0 18px 45px rgba(0,0,0,.22),inset 0 1px 0 #fff}.edu-content{line-height:1.8;font-size:.92rem}.edu-content h2,.pakistani-block h2{font:800 clamp(1.25rem,2vw,1.65rem) Oswald,Inter,sans-serif;color:#1b2c42;margin:0 0 17px;padding-bottom:12px;border-bottom:2px solid #c79b3f}.edu-content h3{font:800 1.05rem Inter,sans-serif;color:#253b56;margin:25px 0 8px}.edu-content p,.edu-content li,.pakistani-block p,.disclaimer-box{color:#27384d}.edu-content p{margin:0 0 12px}.edu-content ul,.edu-content ol{padding-left:24px;margin:8px 0 16px}.edu-content li{margin-bottom:6px}.edu-content strong,.pakistani-block strong,.disclaimer-box strong{color:#101d30;font-weight:850}.edu-content table{width:100%;border-collapse:separate;border-spacing:0;margin:17px 0;border:1px solid #b8c3cf;border-radius:12px;overflow:hidden;font-size:.84rem}.edu-content table th{background:#17283e!important;color:#ffe19a!important;text-align:left;padding:12px 10px;font-weight:800}.edu-content table td{padding:11px 10px;color:#24364d!important;border-bottom:1px solid #c7d0da;background:rgba(255,255,255,.34);font-weight:600}.edu-content table tr:last-child td{border-bottom:0}.pakistani-block p{margin:10px 0}.related-tools-section{width:100%;margin:20px 0;padding:20px;border:1px solid rgba(217,173,69,.5);border-radius:18px;background:linear-gradient(120deg,rgba(20,36,55,.95),rgba(11,22,37,.95))}.related-tools-section h3{color:var(--gold2);font-size:1rem;margin-bottom:12px}.related-tools-section a{display:inline-block;margin:4px;padding:9px 13px;border:1px solid rgba(91,215,232,.23);border-radius:30px;background:rgba(91,215,232,.08);color:#bcebf1;text-decoration:none;font-size:.78rem;font-weight:700}.related-tools-section a:hover{border-color:var(--gold2);color:var(--gold2)}.disclaimer-box{font-size:.82rem;line-height:1.7}.whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:999;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1eae70;color:#fff;text-decoration:none;font-size:1.45rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}footer{margin-top:35px;padding:30px 0 20px;border-top:1px solid rgba(217,173,69,.5);color:#91a1b5;text-align:center;font-size:.8rem}footer a{color:var(--gold2);text-decoration:none}
+#shareCapture{display:none;position:fixed;left:-10000px;top:0;width:900px;background:#fff;color:#17263a}#shareCapture .capture-inner{padding:54px;font-family:Inter,sans-serif;background:linear-gradient(145deg,#fff,#edf1f5);border:10px solid #d9ad45}#shareCapture .capture-brand{font-size:30px;font-weight:900;color:#17263a}#shareCapture .capture-result{font-size:64px;font-weight:900;color:#9a7026;margin:28px 0 8px}#shareCapture .capture-label{font-size:22px;color:#526176}#shareCapture .capture-foot{margin-top:44px;padding-top:20px;border-top:1px solid #d8dee6;color:#6d7a8c;font-size:16px}
+@media(max-width:760px){.container{width:calc(100% - 18px);padding:14px 0 28px}.nav-inner{padding:10px 10px}.nav-links{gap:8px}.nav-links a{font-size:.69rem}.page-heading{gap:11px}.heading-mark{width:46px;height:46px;flex-basis:46px;border-radius:14px;font-size:1.35rem}.page-heading h1{font-size:1.65rem}.subtitle{margin-left:57px;margin-bottom:15px;font-size:.82rem}.share-tool-card{align-items:flex-start;flex-direction:column;padding:13px}.share-tool-buttons{width:100%}.share-tool-btn{flex:1}.card{border-radius:18px;padding:18px 14px}.mode-tabs{grid-template-columns:1fr;gap:8px}.mode-tab{padding:11px 12px}.mode-tab>small{font-size:.66rem}.row2{grid-template-columns:1fr;gap:0}.field input{min-height:54px}.btn-stack{grid-template-columns:1fr 104px;gap:8px}.btn-calc{min-height:60px;padding:13px 8px;font-size:.96rem}.btn-reset{padding:10px 8px}.edu-content,.pakistani-block,.disclaimer-box{padding:20px 15px;border-radius:17px}.edu-content table{display:block;overflow-x:auto;white-space:nowrap}.edu-content table th,.edu-content table td{padding:9px 8px}.share-btn{padding:10px 12px}.cm-byline-wrapper{margin:10px 0 16px}}
+@media(max-width:390px){.page-heading h1{font-size:1.42rem}.subtitle{margin-left:0}.btn-stack{grid-template-columns:1fr}.btn-reset{width:100%}.result-value{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
 <link rel="stylesheet" href="global-fixes.css">
+<style id="percentage-calculator-micro-polish">
+/* Focused visual refinements requested: install capsule, subtitle, and share heading only. */
+#cmInstallBar.install-bar{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:auto!important;max-width:calc(100% - 12px)!important;min-height:46px!important;margin:12px auto 14px!important;padding:7px 9px 7px 18px!important;border-radius:999px!important;line-height:1.2!important;font-size:.82rem!important;font-weight:800!important;white-space:nowrap!important;box-shadow:0 5px 18px rgba(212,175,55,.22),inset 0 1px 0 rgba(255,255,255,.55)!important}
+#cmInstallBar.install-bar button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:32px!important;margin:0!important;padding:6px 17px!important;border:1px solid rgba(255,226,154,.9)!important;border-radius:999px!important;background:linear-gradient(145deg,#101827,#26364d)!important;color:#ffe29a!important;font-size:.78rem!important;font-weight:850!important;line-height:1.1!important;box-shadow:0 2px 7px rgba(0,0,0,.2)!important}
+#cmInstallBar.install-bar button:active{transform:scale(.97)}
+.subtitle{color:#e1ebf8!important;text-shadow:0 1px 12px rgba(91,215,232,.16)!important;font-weight:500!important}
+.share-tool-title{color:#ffe29a!important;background:linear-gradient(90deg,#fff0bd 0%,#e5bd61 48%,#f7e8bf 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;text-shadow:0 0 18px rgba(217,173,69,.16)!important;font-size:.8rem!important;letter-spacing:1.25px!important}
+@media(max-width:420px){#cmInstallBar.install-bar{gap:8px!important;padding:6px 7px 6px 13px!important;font-size:.75rem!important}#cmInstallBar.install-bar button{padding:6px 13px!important;font-size:.74rem!important}}
+</style>
 </head>
 <body>
   <nav class="navbar">
@@ -475,42 +98,10 @@
 
     <div class="install-bar" id="cmInstallBar">📱 Add to Home Screen <button onclick="cmInstallApp()">Install</button></div>
 
-    <h1><span>ColdMatrix</span> Percentage Calculator</h1>
+    <div class="page-heading"><div class="heading-mark" aria-hidden="true"><i class="fa-solid fa-percent"></i></div><h1><span>ColdMatrix</span><br>Percentage Calculator</h1></div>
 <!-- ========================================== -->
 <!-- COLDMATRIX PREMIUM BYLINE BLOCK            -->
 <!-- ========================================== -->
-<style>
-  .cm-byline-wrapper { display: flex; align-items: center; gap: 14px; margin: 16px 0 24px 0; padding: 10px 14px; background: #11151C; border: 2px solid #D4AF37; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-family: 'Inter', sans-serif; }
-  .cm-byline-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #D4AF37); color: #0A0F14; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Oswald', sans-serif; font-size: 1.2rem; flex-shrink: 0; border: 2px solid #FFF; }
-  .cm-byline-content { display: flex; flex-direction: column; gap: 3px; line-height: 1.4; }
-  .cm-byline-name { color: #FFD700; font-weight: 800; font-size: 0.9rem; text-decoration: none; transition: color 0.2s; }
-  .cm-byline-name:hover { color: #FFFFFF; text-decoration: underline; }
-  .cm-byline-role { color: #C8CDD4; font-size: 0.78rem; font-weight: 600; }
-  .cm-byline-date { color: #8B98A5; font-size: 0.72rem; font-weight: 500; margin-top: 2px; }
-  @media (max-width: 500px) {
-    .cm-byline-wrapper { padding: 12px 14px; gap: 10px; }
-    .cm-byline-avatar { width: 40px; height: 40px; font-size: 1rem; }
-    .cm-byline-name { font-size: 0.85rem; }
-    .cm-byline-role { font-size: 0.72rem; }
-  }
-/* ===== TYPOGRAPHY SCALE (SITE-WIDE) ===== */
-h1 { font-size: 2.4rem !important; font-weight: 800 !important; letter-spacing: -0.01em !important; line-height: 1.2 !important; }
-h2 { font-size: 1.6rem !important; font-weight: 700 !important; line-height: 1.3 !important; }
-h3 { font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.35 !important; }
-body { font-size: 1rem; line-height: 1.6; }
-@media (max-width: 600px) {
-  h1 { font-size: 1.9rem !important; }
-  h2 { font-size: 1.35rem !important; }
-  h3 { font-size: 1.1rem !important; }
-}
-/* ===== SPACING SYSTEM (SITE-WIDE, 8px GRID) ===== */
-.edu-section, .related-tools-section, .coldmatrix-note, .local-bridge, .disclaimer-silver .inner, .disclaimer-box {
-  padding: 24px !important;
-}
-h2 { margin-bottom: 24px !important; }
-h3 { margin-bottom: 16px !important; }
-</style>
-
 <!-- ========================================== -->
 <!-- END COLDMATRIX PREMIUM BYLINE BLOCK        -->
 <!-- ========================================== -->
@@ -526,25 +117,25 @@ h3 { margin-bottom: 16px !important; }
 
     <div class="card">
       <h2>📐 Calculation Mode</h2>
-      <div class="mode-tabs" id="modeTabs">
-        <button class="mode-tab active" data-mode="findPercent">
+      <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Percentage calculation modes">
+        <button class="mode-tab active" id="tab-findPercent" role="tab" aria-selected="true" aria-controls="mode-findPercent" data-mode="findPercent">
           <i class="fas fa-search"></i>
           Find % of Number
           <small>Most used</small>
         </button>
-        <button class="mode-tab" data-mode="reverse">
+        <button class="mode-tab" id="tab-reverse" role="tab" aria-selected="false" aria-controls="mode-reverse" data-mode="reverse">
           <i class="fas fa-undo"></i>
           Reverse %
           <small>Part to whole</small>
         </button>
-        <button class="mode-tab" data-mode="change">
+        <button class="mode-tab" id="tab-change" role="tab" aria-selected="false" aria-controls="mode-change" data-mode="change">
           <i class="fas fa-chart-line"></i>
           % Change
           <small>Increase/Decrease</small>
         </button>
       </div>
 
-      <div id="mode-findPercent" class="mode-content">
+      <div id="mode-findPercent" class="mode-content" role="tabpanel" aria-labelledby="tab-findPercent">
         <div class="row2">
           <div class="field"><label>Percentage (%)</label><input type="number" id="fpPercent" value="15" step="any"></div>
           <div class="field"><label>of Total Amount</label><input type="number" id="fpTotal" value="400000" step="any"></div>
@@ -555,7 +146,7 @@ h3 { margin-bottom: 16px !important; }
         </div>
       </div>
 
-      <div id="mode-reverse" class="mode-content" style="display:none;">
+      <div id="mode-reverse" class="mode-content" role="tabpanel" aria-labelledby="tab-reverse" style="display:none;">
         <div class="row2">
           <div class="field"><label>Part Amount</label><input type="number" id="rvPart" value="150000" step="any"></div>
           <div class="field"><label>Total Amount</label><input type="number" id="rvTotal" value="700000" step="any"></div>
@@ -566,7 +157,7 @@ h3 { margin-bottom: 16px !important; }
         </div>
       </div>
 
-      <div id="mode-change" class="mode-content" style="display:none;">
+      <div id="mode-change" class="mode-content" role="tabpanel" aria-labelledby="tab-change" style="display:none;">
         <div class="row2">
           <div class="field"><label>Old Value</label><input type="number" id="chOld" value="500" step="any"></div>
           <div class="field"><label>New Value</label><input type="number" id="chNew" value="650" step="any"></div>
@@ -577,25 +168,16 @@ h3 { margin-bottom: 16px !important; }
         </div>
       </div>
 
-      <div class="result-box" id="resultBox">
+      <div class="error-message" id="calcError" role="alert" aria-live="polite"></div>
+      <div class="result-box" id="resultBox" aria-live="polite">
+        <div class="result-kicker">Your calculated result</div>
         <div class="result-value" id="resultValue">0</div>
         <div class="result-label" id="resultLabel"></div>
+        <div class="result-meta"><span class="result-chip" id="resultModeChip">Calculation complete</span><span class="result-chip">ColdMatrix precision tool</span></div>
       </div>
     </div>
 
-    <div id="shareCapture">
-      <div style="background:#fff;color:#111;border-radius:12px;padding:28px;font-family:'Inter',sans-serif;width:360px;">
-        <div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:12px;">❄️ <span style="color:#D4AF37;">ColdMatrix</span> Percentage Calculator</div>
-        <div style="font-size:1rem;font-weight:700;color:#111;margin-bottom:4px;" id="pvResult">—</div>
-        <div style="font-size:0.85rem;color:#555;margin-bottom:16px;" id="pvLabel"></div>
-        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;border-top:1px solid #eee;padding-top:10px;">
-          <tr><td style="padding:6px 0;">Result</td><td style="padding:6px 0;text-align:right;font-weight:700;color:#D4AF37;" id="pvValue"></td></tr>
-        </table>
-        <div style="font-size:0.7rem;color:#888;margin-top:16px;border-top:1px solid #eee;padding-top:12px;">
-          🙏 Thank you for using ColdMatrix Tools — your 24/7 business companion.<br>
-          📧 contact@coldmatrixtools.com &nbsp;|&nbsp; 💬 +92 333 3228470
-        </div>
-      </div>
+    <div id="shareCapture"><div class="capture-inner"><div class="capture-brand">❄️ COLDMATRIX <span style="color:#b4862f">PERCENTAGE REPORT</span></div><div style="margin-top:10px;color:#7a8798;font-size:17px;font-weight:700;letter-spacing:2px">CALCULATION SUMMARY</div><div class="capture-result" id="pvResult">—</div><div class="capture-label" id="pvLabel"></div><div style="margin-top:30px;padding:18px 22px;background:#f4f6f8;border-left:5px solid #d9ad45;font-size:20px;color:#25364d"><strong>Final result</strong><div id="pvValue" style="font-size:28px;font-weight:900;color:#946b25;margin-top:6px"></div></div><div class="capture-foot">Generated with ColdMatrix Tools · coldmatrixtools.com<br>contact@coldmatrixtools.com · +92 333 3228470</div></div></div>
     </div>
 
     <div class="share-bar" id="shareBarWrap" style="display:none;">
@@ -606,7 +188,7 @@ h3 { margin-bottom: 16px !important; }
       <button class="share-btn share-png" onclick="downloadResult('png')"><i class="fa-solid fa-image"></i> PNG</button>
     </div>
 
-    <div class="note">ℹ️ Accurate percentage calculations for business, education, and daily use. Results are instant and reliable.</div>
+    <div class="note" role="note"><span class="note-mark" aria-hidden="true"><i class="fa-solid fa-gem"></i></span><span class="note-copy">Accurate percentage calculations for business, education, and daily use. Results are instant and reliable.</span></div>
   </div>
 
 <!-- ⬇️⬇️⬇️ CONTINUE WITH PART 2 IN NEXT MESSAGE ⬇️⬇️⬇️ -->
@@ -682,6 +264,21 @@ h3 { margin-bottom: 16px !important; }
       <p><strong>Q: Can percentages be negative?</strong><br>A: Yes — in percentage change, a negative result means a decrease from the old value.</p>
 
       <p style="margin-top:18px; font-weight:800; color:#0A0F14;">✅ This guide, combined with our free calculator, gives you everything needed for accurate percentage work — from basic discounts to compound growth calculations.</p>
+      <h3>8. Percentage Points vs Percentage Change</h3>
+      <p>A percentage point measures the direct difference between two percentage rates. Percentage change measures that difference relative to the starting rate. If a rate moves from 20% to 25%, it rises by <strong>5 percentage points</strong>, while the relative increase is <strong>25%</strong> (5 ÷ 20 × 100). These describe different things and should not be used interchangeably.</p>
+      <h3>9. Work Backwards from a Discounted Price</h3>
+      <p>When a final price is known after a discount, divide the final price by the remaining proportion. For a 20% discount, the customer pays 80% of the original price. If the discounted price is PKR 4,000, the original price was 4,000 ÷ 0.80 = <strong>PKR 5,000</strong>.</p>
+      <h3>10. Practical Checks Before Using a Result</h3>
+      <ul>
+        <li>Confirm the base amount: a percentage is always relative to a stated reference value.</li>
+        <li>For a discount, subtract the saving from the original price; for a tax or surcharge, add it.</li>
+        <li>For percentage change, use the original value as the denominator. If the original value is zero, the percentage change is undefined.</li>
+        <li>Keep intermediate values unrounded where possible and round only the final displayed result.</li>
+        <li>For profit analysis, distinguish gross margin (profit ÷ selling price) from markup (profit ÷ cost).</li>
+      </ul>
+      <h3>11. Worked Business Example</h3>
+      <p>A contractor purchases material for PKR 800,000 and sells it for PKR 1,000,000. The gross profit is PKR 200,000. The markup is 200,000 ÷ 800,000 × 100 = <strong>25%</strong>, while the gross margin is 200,000 ÷ 1,000,000 × 100 = <strong>20%</strong>. The same transaction therefore has two different valid percentages because the reference bases differ.</p>
+
     </div>
 
     <!-- ============================================ -->
@@ -760,120 +357,80 @@ h3 { margin-bottom: 16px !important; }
     let currentMode = 'findPercent';
     let lastResultValue = '';
     let lastResultLabel = '';
+    const modeNames = {findPercent:'Percentage of a number',reverse:'Part as a percentage of total',change:'Percentage increase or decrease'};
 
     document.getElementById('modeTabs').addEventListener('click', function(e) {
-      const tab = e.target.closest('.mode-tab');
-      if (!tab) return;
-      currentMode = tab.dataset.mode;
-      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      document.querySelectorAll('.mode-content').forEach(c => c.style.display = 'none');
-      document.getElementById('mode-' + currentMode).style.display = 'block';
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('shareBarWrap').style.display = 'none';
+      const tab = e.target.closest('.mode-tab'); if (!tab) return; activateMode(tab.dataset.mode);
     });
-
-    function resetFindPercent() {
-      document.getElementById('fpPercent').value = 15;
-      document.getElementById('fpTotal').value = 400000;
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('shareBarWrap').style.display = 'none';
+    document.getElementById('modeTabs').addEventListener('keydown', function(e){
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      const tabs=[...this.querySelectorAll('.mode-tab')], index=tabs.indexOf(document.activeElement);
+      let next=index; if(e.key==='ArrowRight') next=(index+1)%tabs.length; if(e.key==='ArrowLeft') next=(index-1+tabs.length)%tabs.length; if(e.key==='Home') next=0; if(e.key==='End') next=tabs.length-1;
+      e.preventDefault(); tabs[next].focus(); activateMode(tabs[next].dataset.mode);
+    });
+    function activateMode(mode){
+      currentMode=mode;
+      document.querySelectorAll('.mode-tab').forEach(t=>{const active=t.dataset.mode===mode;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+      document.querySelectorAll('.mode-content').forEach(c=>c.style.display=c.id==='mode-'+mode?'block':'none');
+      hideResult();
     }
-    function resetReverse() {
-      document.getElementById('rvPart').value = 150000;
-      document.getElementById('rvTotal').value = 700000;
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('shareBarWrap').style.display = 'none';
+    function hideResult(){document.getElementById('resultBox').style.display='none';document.getElementById('shareBarWrap').style.display='none';document.getElementById('calcError').style.display='none';document.querySelectorAll('.field input').forEach(i=>i.removeAttribute('aria-invalid'));}
+    function resetInputs(ids,values){ids.forEach((id,i)=>document.getElementById(id).value=values[i]);hideResult();}
+    function resetFindPercent(){resetInputs(['fpPercent','fpTotal'],[15,400000]);}
+    function resetReverse(){resetInputs(['rvPart','rvTotal'],[150000,700000]);}
+    function resetChange(){resetInputs(['chOld','chNew'],[500,650]);}
+    function readNumber(id,label){const input=document.getElementById(id),raw=input.value.trim();if(raw===''){input.setAttribute('aria-invalid','true');throw new Error(label+' is required.');}const n=Number(raw);if(!Number.isFinite(n)){input.setAttribute('aria-invalid','true');throw new Error(label+' must be a valid finite number.');}return n;}
+    function calculate(mode){
+      hideResult();let value,label,detail;
+      try{
+        if(mode==='findPercent'){
+          const percent=readNumber('fpPercent','Percentage'),total=readNumber('fpTotal','Total amount');
+          value=(percent/100)*total;label=`${formatNum(percent)}% of ${formatNum(total)} = ${formatNum(value)}`;detail='Percentage of a number';
+        }else if(mode==='reverse'){
+          const part=readNumber('rvPart','Part amount'),total=readNumber('rvTotal','Total amount');
+          if(total===0){document.getElementById('rvTotal').setAttribute('aria-invalid','true');throw new Error('Total amount cannot be zero because division by zero is undefined.');}
+          value=(part/total)*100;label=`${formatNum(part)} is ${formatNum(value)}% of ${formatNum(total)}`;detail='Part as a percentage of total';
+        }else if(mode==='change'){
+          const oldVal=readNumber('chOld','Old value'),newVal=readNumber('chNew','New value');
+          if(oldVal===0){document.getElementById('chOld').setAttribute('aria-invalid','true');throw new Error('Old value cannot be zero; percentage change needs a non-zero starting value.');}
+          value=((newVal-oldVal)/Math.abs(oldVal))*100;
+          const direction=value>0?'increase':value<0?'decrease':'no change';
+          label=`From ${formatNum(oldVal)} to ${formatNum(newVal)}: ${Math.abs(value).toFixed(2)}% ${direction}`;detail=direction==='no change'?'No percentage change':`Percentage ${direction}`;
+        }else{throw new Error('Please select a valid calculation mode.');}
+        if(!Number.isFinite(value)) throw new Error('This calculation is outside the supported numeric range. Check the values and try again.');
+      }catch(err){const box=document.getElementById('calcError');box.textContent=err.message;box.style.display='block';return;}
+      const displayValue=mode==='findPercent'?formatNum(value):`${mode==='change'&&value>0?'+':''}${value.toFixed(2)}%`;
+      document.getElementById('resultValue').textContent=displayValue;
+      document.getElementById('resultLabel').textContent=label;
+      document.getElementById('resultModeChip').textContent=detail;
+      document.getElementById('resultBox').style.display='block';
+      document.getElementById('shareBarWrap').style.display='flex';
+      lastResultValue=displayValue;lastResultLabel=label;
+      document.getElementById('pvResult').textContent=displayValue;document.getElementById('pvLabel').textContent=label;document.getElementById('pvValue').textContent=displayValue;
     }
-    function resetChange() {
-      document.getElementById('chOld').value = 500;
-      document.getElementById('chNew').value = 650;
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('shareBarWrap').style.display = 'none';
+    function formatNum(n){return new Intl.NumberFormat(undefined,{maximumFractionDigits:2}).format(n);}
+    async function captureCanvas(){
+      const el=document.getElementById('shareCapture');if(!lastResultValue)throw new Error('Calculate a result before exporting.');
+      el.style.display='block';try{return await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true});}finally{el.style.display='none';}
     }
-
-    function calculate(mode) {
-      let value, label;
-      if (mode === 'findPercent') {
-        const percent = parseFloat(document.getElementById('fpPercent').value) || 0;
-        const total = parseFloat(document.getElementById('fpTotal').value) || 0;
-        value = (percent / 100) * total;
-        label = `${percent}% of ${formatNum(total)} = ${formatNum(value)}`;
-      } else if (mode === 'reverse') {
-        const part = parseFloat(document.getElementById('rvPart').value) || 0;
-        const total = parseFloat(document.getElementById('rvTotal').value) || 0;
-        if (total === 0) { alert('Total amount cannot be zero.'); return; }
-        value = (part / total) * 100;
-        label = `${formatNum(part)} is ${value.toFixed(2)}% of ${formatNum(total)}`;
-      } else if (mode === 'change') {
-        const oldVal = parseFloat(document.getElementById('chOld').value) || 0;
-        const newVal = parseFloat(document.getElementById('chNew').value) || 0;
-        if (oldVal === 0) { alert('Old value cannot be zero.'); return; }
-        value = ((newVal - oldVal) / oldVal) * 100;
-        const direction = value >= 0 ? 'increase' : 'decrease';
-        label = `Change from ${formatNum(oldVal)} to ${formatNum(newVal)} = ${Math.abs(value).toFixed(2)}% ${direction}`;
-      }
-
-      const displayValue = (mode === 'reverse' || mode === 'change') ? Math.abs(value).toFixed(2) + '%' : formatNum(value);
-      document.getElementById('resultValue').textContent = displayValue;
-      document.getElementById('resultLabel').textContent = label;
-      document.getElementById('resultBox').style.display = 'block';
-      document.getElementById('shareBarWrap').style.display = 'flex';
-
-      lastResultValue = displayValue;
-      lastResultLabel = label;
-
-      document.getElementById('pvResult').textContent = displayValue;
-      document.getElementById('pvLabel').textContent = label;
-      document.getElementById('pvValue').textContent = displayValue;
+    async function downloadResult(type){
+      try{const canvas=await captureCanvas();
+        if(type==='pdf'){
+          const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+          const pageW=210,pageH=297,margin=14,maxW=pageW-margin*2,maxH=pageH-margin*2;
+          const ratio=Math.min(maxW/canvas.width,maxH/canvas.height),w=canvas.width*ratio,h=canvas.height*ratio;
+          pdf.setFillColor(248,249,251);pdf.rect(0,0,pageW,pageH,'F');pdf.addImage(canvas.toDataURL('image/jpeg',.96),'JPEG',(pageW-w)/2,(pageH-h)/2,w,h);pdf.save('ColdMatrix-Percentage-Report.pdf');
+        }else{const mime=type==='jpg'?'image/jpeg':'image/png';const link=document.createElement('a');link.download='ColdMatrix-Percentage-Result.'+type;link.href=canvas.toDataURL(mime,.96);link.click();}
+      }catch(err){alert('The report could not be created. Please try again. '+err.message);}
     }
-
-    function formatNum(n) {
-      return n.toLocaleString(undefined, { maximumFractionDigits: 2 });
-    }
-
-    async function captureCanvas() {
-      const el = document.getElementById('shareCapture');
-      el.style.display = 'block';
-      const canvas = await html2canvas(el, { backgroundColor: '#ffffff', scale: 2 });
-      el.style.display = 'none';
-      return canvas;
-    }
-
-    async function downloadResult(type) {
-      const canvas = await captureCanvas();
-      if (type === 'pdf') {
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l' : 'p', unit: 'px', format: [canvas.width, canvas.height] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-        pdf.save('ColdMatrix-Percentage-Result.pdf');
-      } else {
-        const mime = type === 'jpg' ? 'image/jpeg' : 'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Percentage-Result.' + type;
-        link.href = canvas.toDataURL(mime, 0.95);
-        link.click();
-      }
-    }
-
-    async function shareWhatsApp() {
-      const canvas = await captureCanvas();
-      canvas.toBlob(async (blob) => {
-        const file = new File([blob], 'ColdMatrix-Percentage-Result.png', { type: 'image/png' });
-        const caption = 'Thank you for using ColdMatrix Tools — your 24/7 business companion.\n📧 contact@coldmatrixtools.com  |  💬 +92 333 3228470';
-        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: 'Percentage Result', text: caption });
-          } catch (e) {}
-        } else {
-          const link = document.createElement('a');
-          link.download = 'ColdMatrix-Percentage-Result.png';
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
-        }
-      });
+    async function shareWhatsApp(){
+      try{const canvas=await captureCanvas();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob)throw new Error('Image conversion was not available.');
+        const file=new File([blob],'ColdMatrix-Percentage-Result.png',{type:'image/png'});
+        const caption='ColdMatrix Percentage Calculator\n'+lastResultLabel+'\nResult: '+lastResultValue+'\nhttps://coldmatrixtools.com/percentage-calculator.html';
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Percentage calculation result',text:caption});}
+        else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);window.open('https://wa.me/?text='+encodeURIComponent(caption),'_blank');}
+      }catch(err){if(err.name!=='AbortError')alert('Image sharing is unavailable right now. '+err.message);}
     }
 
 window.deferredPrompt = null;
@@ -981,16 +538,6 @@ if ('serviceWorker' in navigator) {
     width: 95% !important; max-width: 95% !important; box-sizing: border-box !important; overflow-wrap: break-word !important;
   }
   .edu-section h2, .edu-section h3, .edu-section p, .edu-section li, .coldmatrix-note, .local-bridge p { color: #0A0F14 !important; }
-
-  /* 3. Fix Sleek Install Button */
-  .install-bar, #cmInstallBar {
-    width: 95% !important; max-width: 500px !important; margin: 20px auto !important;
-    padding: 12px 20px !important; border-radius: 50px !important; display: flex !important;
-    flex-direction: row !important; justify-content: center !important; align-items: center !important;
-    gap: 12px !important; box-sizing: border-box !important; height: auto !important;
-  }
-  .install-bar { font-size: 0.85rem !important; font-weight: 700 !important; }
-  .install-bar button, #cmInstallBar button { padding: 6px 16px !important; font-size: 0.8rem !important; border-radius: 6px !important; white-space: nowrap !important; width: auto !important; height: auto !important; min-height: 30px !important; }
 </style>
 
 <div id="cookie-notice">
