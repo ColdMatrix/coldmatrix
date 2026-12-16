@@ -5,16 +5,18 @@
   <script>if(location.protocol==='file:'||(location.hostname!=='coldmatrixtools.com'&&location.hostname!=='www.coldmatrixtools.com')){window['ga-disable-G-DCJ7K7LSCF']=true;}</script>
   <script>
   (function(){
-    if (localStorage.getItem('cookieChoice') === 'accepted') {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-DCJ7K7LSCF');
-    }
+    try {
+      if (localStorage.getItem('cookieChoice') === 'accepted') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DCJ7K7LSCF';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DCJ7K7LSCF');
+      }
+    } catch (e) { /* Storage may be unavailable in private or restricted contexts. */ }
   })();
 </script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -133,15 +135,6 @@
     .field input::placeholder{color:#8B98A5;font-weight:500}
     .field select option{background:#FFFFFF;color:#0A0F14}
 
-/* COMPACT GOLDEN DROPDOWN ARROW — smaller, leaves room for date text */
-.field select{
-  appearance:none; -webkit-appearance:none; -moz-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 28 18'%3E%3Cpath d='M3 4 L14 14 L25 4' fill='none' stroke='%23D4AF37' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat; background-position:right 10px center; background-size:14px 10px;
-  padding-right:30px;
-  text-overflow: ellipsis;
-}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 /* 3-column grid for Day / Month / Year */
 .row3{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px}
 /* Compact the Day/Month/Year selects so full values are visible */
@@ -525,6 +518,442 @@
     }
   </style>
 <link rel="stylesheet" href="global-fixes.css">
+
+<style id="cm-age-modern-interface">
+  :root{
+    --cm-cyan:#42D9F5; --cm-blue:#568BFF; --cm-violet:#A78BFA;
+    --cm-panel:rgba(15,25,42,.94); --cm-panel2:rgba(20,33,54,.92);
+    --cm-line:rgba(91,174,235,.28); --cm-copy:#EAF3FC; --cm-muted:#A9B9CC;
+    --accent:var(--cm-cyan); --accent2:var(--cm-blue);
+    --gold:var(--cm-cyan); --gold-bright:var(--cm-blue);
+    --gold-glow:rgba(66,217,245,.22);
+    --gradient:linear-gradient(120deg,var(--cm-cyan),var(--cm-blue));
+    --surface2:rgba(26,43,67,.92);
+    --muted:var(--cm-muted);
+  }
+  body{background:radial-gradient(ellipse at 50% -12%,#17314c 0%,#0a1220 48%,#070d17 100%);color:var(--cm-copy)}
+  .navbar{border-bottom:1px solid rgba(66,217,245,.48);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+  .logo,.nav-links a:hover,.nav-links a.active{color:var(--cm-cyan)}
+  .back-link{color:var(--cm-cyan)}
+  h1 .coldmatrix,h1 .title{color:#EAF5FF}
+  h1 .title{background:linear-gradient(100deg,#EAF5FF,#6CDDF4 65%,#8EAFFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{color:#B7C8DA}
+  .cm-byline-wrapper{background:rgba(16,29,47,.9)!important;border:1px solid var(--cm-line)!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
+  .cm-byline-avatar{background:linear-gradient(135deg,var(--cm-cyan),var(--cm-blue))!important}
+  .cm-byline-name{color:var(--cm-cyan)!important}
+  .cm-byline-role{color:#C7D5E5!important}
+  .card{
+    background:linear-gradient(155deg,rgba(19,33,53,.98),rgba(11,20,34,.98))!important;
+    border:1px solid rgba(94,174,230,.42)!important;border-radius:22px!important;
+    box-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.055)!important;
+  }
+  .card h2{color:#EAF5FF!important;border-bottom:1px solid rgba(66,217,245,.35)!important}
+  .field label,.theme-toggle-label{color:#DCEBFA!important}
+  .field input,.field select{
+    background:#0B1728!important;color:#F2F7FC!important;
+    border:1px solid rgba(111,170,220,.48)!important;border-radius:12px!important;
+    min-height:50px;box-shadow:inset 0 2px 8px rgba(0,0,0,.18)
+  }
+  .field input:focus,.field select:focus{border-color:var(--cm-cyan)!important;box-shadow:0 0 0 3px rgba(66,217,245,.14)!important}
+  .field select option{background:#0B1728;color:#F2F7FC}
+  .field input::placeholder{color:#8197AE}
+  .theme-toggle-wrap{border-bottom:1px solid rgba(66,217,245,.22)!important}
+  .theme-toggle{background:#091626!important;border:1px solid var(--cm-line)!important;border-radius:12px!important}
+  .theme-opt{color:#C6D8EA!important;font-family:'Inter',sans-serif!important}
+  .theme-opt.active{background:linear-gradient(120deg,#1C7895,#315BB4)!important;color:white!important;box-shadow:0 4px 16px rgba(44,153,214,.28)!important}
+  .btn-calc,.btn-reset{
+    background:linear-gradient(115deg,#167E9C,#285CC0)!important;color:#fff!important;
+    border:1px solid rgba(119,220,255,.55)!important;border-radius:13px!important;
+    font-family:'Inter',sans-serif!important;letter-spacing:.2px!important;text-transform:none!important;
+    box-shadow:0 8px 22px rgba(20,105,165,.25)!important
+  }
+  .btn-calc{min-height:58px;font-size:1rem!important}
+  .btn-reset{background:rgba(31,48,71,.9)!important;border-color:rgba(134,166,202,.32)!important}
+  .btn-calc:hover,.btn-reset:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .age-box,.total-box,.info-card{
+    background:linear-gradient(145deg,rgba(27,48,73,.98),rgba(16,30,49,.98))!important;
+    border:1px solid rgba(87,170,225,.34)!important;border-radius:15px!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.16)!important
+  }
+  .age-box .num{background:linear-gradient(120deg,#6CEBFA,#80A8FF)!important;-webkit-background-clip:text!important;background-clip:text!important}
+  .age-box .lbl,.total-box .lbl,.info-card .lbl{color:#AFC1D5!important}
+  .total-box .num,.info-card .val{color:#73DDF4!important}
+  .compliment-box{background:rgba(42,112,143,.14)!important;border:1px solid rgba(66,217,245,.4)!important;color:#DDEFFA!important}
+  .share-tool-card{background:linear-gradient(145deg,#0D1B2C,#142842)!important;border:1px solid rgba(66,217,245,.38)!important;border-radius:16px!important}
+  .share-tool-title{color:#78E4F7!important}
+  .share-tool-btn{background:rgba(9,20,34,.82)!important;border-color:rgba(111,170,220,.35)!important}
+  .share-tool-btn:hover{border-color:var(--cm-cyan)!important}
+  .edu-content,.pakistani-block,.disclaimer-box{
+    background:linear-gradient(145deg,#17283D,#101D30)!important;color:#DCE9F7!important;
+    border:1px solid rgba(91,174,235,.3)!important;border-radius:18px!important;
+    box-shadow:0 12px 30px rgba(0,0,0,.2)!important
+  }
+  .edu-content h2,.edu-content h3,.edu-content p,.edu-content li,.edu-content ul,.edu-content ol,
+  .edu-content strong,.pakistani-block h2,.pakistani-block p,.pakistani-block strong,
+  .disclaimer-box,.disclaimer-box strong{color:#DCE9F7!important}
+  .edu-content h2{border-color:rgba(66,217,245,.35)!important}
+  .related-tools-section{border:1px solid rgba(91,174,235,.3)!important}
+  .related-tools-section h3{color:#78E4F7!important}
+  .related-tools-section a{background:rgba(57,143,190,.14)!important;color:#8DE6F5!important}
+  .share-btn{font-family:'Inter',sans-serif!important;text-transform:none!important}
+  footer{border-color:rgba(91,174,235,.22)!important}
+  footer a{color:#78DDF2!important}
+  .whatsapp-float{bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  #cookie-notice{background:#13243A!important;color:#EAF3FC!important;border:1px solid rgba(66,217,245,.35)!important}
+  #cookie-notice button{border-radius:9px}
+  body.female-theme{
+    --accent:#D7A5F5;--accent2:#A78BFA;--gold:#D7A5F5;--gold-bright:#C4B5FD;
+    --gradient:linear-gradient(120deg,#D7A5F5,#A78BFA);
+    background:radial-gradient(ellipse at 30% 10%,#28183D 0%,#0B1020 65%)!important
+  }
+  body.female-theme .card{border-color:rgba(215,165,245,.42)!important}
+  body.female-theme .card h2{border-color:rgba(215,165,245,.34)!important}
+  body.female-theme .btn-calc{background:linear-gradient(120deg,#8656B8,#6556C9)!important}
+  body.female-theme .age-box .num{background:linear-gradient(120deg,#F0C8FF,#BDA7FF)!important;-webkit-background-clip:text!important;background-clip:text!important}
+  @media(max-width:520px){
+    .container{padding-left:14px;padding-right:14px}
+    .card{padding:20px 15px!important}
+    .age-row{gap:8px}
+    .age-box{padding:14px 4px}
+    .age-box .lbl{font-size:.6rem;letter-spacing:.5px}
+    .total-box,.info-card{padding:13px 6px}
+    .share-tool-buttons{gap:8px}
+    .share-tool-btn{padding:11px 7px;font-size:.78rem}
+    .edu-content,.pakistani-block{padding:20px 16px!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+
+
+<style id="cm-age-compact-purple-refinement">
+  :root{
+    --cm-cyan:#65E5F5;--cm-blue:#7C8CFF;--cm-violet:#B46CFF;
+    --cm-panel:rgba(18,20,43,.94);--cm-panel2:rgba(26,25,55,.92);
+    --cm-line:rgba(174,112,255,.30);--cm-copy:#F2EEFF;--cm-muted:#B9B2D2;
+    --accent:#B46CFF;--accent2:#65DFF5;--gold:#B46CFF;--gold-bright:#65DFF5;
+    --gold-glow:rgba(180,108,255,.22);
+    --gradient:linear-gradient(115deg,#9B5DE5,#6C63FF 55%,#48DDF2);
+  }
+  body{
+    background:radial-gradient(ellipse at 50% -12%,#30204C 0%,#111329 42%,#080D19 100%)!important;
+    color:#F2EEFF;
+  }
+  .navbar{border-bottom:1px solid rgba(180,108,255,.42)!important}
+  .logo{font-size:1.08rem!important;color:#BFA0FF!important}
+  .nav-inner{padding-top:10px!important;padding-bottom:10px!important;gap:8px!important}
+  .nav-links{gap:clamp(7px,1.5vw,14px)!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-size:.73rem!important}
+  .container{max-width:760px;padding-left:15px;padding-right:15px}
+  .back-link{margin:10px 0 2px!important;font-size:.8rem!important}
+  h1{font-size:1.65rem!important;line-height:1.16!important;gap:7px!important;margin:8px 0 4px!important}
+  h1 .icon{font-size:1.55rem!important}
+  h1 .coldmatrix,h1 .title{font-family:'Inter',sans-serif!important;font-weight:800!important}
+  h1 .coldmatrix{color:#F1E9FF!important}
+  h1 .title{background:linear-gradient(100deg,#E9D5FF,#B78BFF 55%,#68E5F5)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+  .subtitle{font-size:.88rem!important;line-height:1.45!important;margin:0 auto 15px!important;max-width:560px;color:#C8C2E0!important}
+  .share-tool-card{padding:13px 14px!important;margin-bottom:15px!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(25,24,55,.96),rgba(14,25,48,.96))!important;border-color:rgba(180,108,255,.42)!important;box-shadow:0 8px 24px rgba(87,52,155,.15)!important}
+  .share-tool-title{font-size:.84rem!important;letter-spacing:.45px!important;margin-bottom:9px!important;color:#D6B8FF!important}
+  .share-tool-buttons{gap:8px!important}
+  .share-tool-btn{padding:9px 8px!important;min-height:42px;font-size:.77rem!important;border-radius:10px!important}
+  .card{padding:18px 16px!important;margin-bottom:16px!important;border-radius:17px!important;background:linear-gradient(150deg,rgba(27,25,57,.97),rgba(12,22,41,.98))!important;border-color:rgba(166,125,255,.36)!important;box-shadow:0 12px 32px rgba(0,0,0,.28),0 0 22px rgba(123,87,220,.07)!important}
+  .card h2{font-size:1rem!important;margin-bottom:12px!important;padding-bottom:8px!important;color:#E9DCFF!important;border-color:rgba(180,108,255,.34)!important}
+  .field{margin-bottom:13px!important}
+  .field label{font-size:.79rem!important;margin-bottom:5px!important;color:#D8D1ED!important}
+  .field input,.field select{min-height:44px!important;padding:10px 13px!important;font-size:.88rem!important;border-radius:10px!important;background-color:#111A32!important;border-color:rgba(157,137,224,.42)!important;color:#F4F0FF!important}
+    .field select option{background:#15152D!important;color:#F4F0FF!important}
+  .row2{gap:11px!important}
+  .row3{gap:8px!important}
+  .row3 .field select{padding:9px 30px 9px 9px!important;font-size:.81rem!important;background-position:right 8px center!important}
+  .theme-toggle-wrap{margin-bottom:13px!important;padding-bottom:12px!important}
+  .theme-toggle-label{font-size:.75rem!important;color:#D8D1ED!important}
+  .theme-toggle{padding:2px!important;border-radius:9px!important;border-color:rgba(180,108,255,.35)!important}
+  .theme-opt{padding:6px 10px!important;font-size:.7rem!important}
+  .theme-opt.active{background:linear-gradient(110deg,#8651C9,#5C63D9)!important;box-shadow:0 3px 12px rgba(145,91,224,.24)!important}
+  .btn-stack{gap:9px!important;margin-top:5px!important}
+  .btn-calc{min-height:49px!important;padding:12px 15px!important;font-size:.94rem!important;border-radius:11px!important;background:linear-gradient(110deg,#8751C9,#5D62D8 60%,#278FAF)!important;border-color:rgba(205,173,255,.48)!important;box-shadow:0 6px 17px rgba(112,75,194,.22)!important}
+  .btn-reset{min-height:40px!important;padding:8px 14px!important;font-size:.82rem!important;border-radius:10px!important;background:rgba(33,35,66,.9)!important}
+  .age-box,.total-box,.info-card{padding:12px 5px!important;border-radius:11px!important;background:linear-gradient(145deg,rgba(34,31,70,.98),rgba(17,27,51,.98))!important;border-color:rgba(174,128,255,.32)!important}
+  .age-box .num,.total-box .num,.info-card .val{color:#C5A0FF!important}
+  .age-box .lbl,.total-box .lbl,.info-card .lbl{font-size:.59rem!important;color:#B9B2D2!important}
+  .compliment-box{padding:12px!important;margin-top:14px!important;border-color:rgba(180,108,255,.35)!important;background:rgba(115,75,176,.12)!important}
+  .pink-extras .pink-title{color:#D6B4FF!important}
+  .pink-card{padding:13px 14px!important}
+  .kids-celebration{padding:19px 15px!important}
+  #starsCrystals{opacity:.5!important}
+  .sparkle-item{color:#C8A5FF!important;opacity:.42!important;font-size:.75rem!important;animation-duration:5s!important}
+  .music-toggle{background:linear-gradient(135deg,#8B55D7,#5B65D8)!important;border:1px solid rgba(219,190,255,.65)!important;width:42px!important;height:42px!important;box-shadow:0 5px 16px rgba(111,75,184,.3)!important}
+  .whatsapp-float{width:44px!important;height:44px!important;right:14px!important;bottom:14px!important}
+  .edu-content,.pakistani-block,.disclaimer-box{padding:21px 17px!important;border-radius:15px!important}
+  .related-tools-section{padding:16px!important}
+  @media(max-width:600px){
+    .nav-inner{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}
+    .nav-links{width:100%!important;justify-content:flex-start!important;padding:2px 0 4px!important}
+    .nav-links a{font-size:.71rem!important}
+    .container{padding-left:13px!important;padding-right:13px!important}
+    h1{font-size:1.42rem!important;line-height:1.18!important}
+    .subtitle{font-size:.82rem!important;margin-bottom:12px!important}
+    .share-tool-card{padding:11px!important}
+    .share-tool-title{font-size:.77rem!important}
+    .share-tool-btn{font-size:.72rem!important;padding:9px 5px!important}
+    .card{padding:15px 12px!important;border-radius:15px!important}
+    .card h2{font-size:.92rem!important}
+    .field input,.field select{min-height:42px!important;font-size:.84rem!important}
+    .row2{grid-template-columns:1fr 1fr!important;gap:9px!important}
+    .row3{grid-template-columns:1fr 1.25fr 1fr!important;gap:7px!important}
+    .row3 .field select{font-size:.76rem!important;padding-left:7px!important;padding-right:25px!important}
+    .age-row{gap:7px!important}
+  }
+  @media(max-width:360px){.row2{grid-template-columns:1fr!important}}
+  @media(prefers-reduced-motion:reduce){#starsCrystals{display:none!important}}
+</style>
+
+
+<style id="cm-age-user-priority-refinement">
+  /* Compact title so the calculator form gets the first-screen space. */
+  h1{font-size:1.28rem!important;line-height:1.12!important;gap:6px!important;margin:7px 0 2px!important}
+  h1 .icon{font-size:1.25rem!important}
+  .subtitle{font-size:.78rem!important;line-height:1.35!important;margin:0 auto 10px!important}
+  /* Bring the actual form ahead of the optional share panel. */
+  .card{padding:16px 14px!important;margin-bottom:13px!important;border-radius:16px!important}
+  .card h2{font-size:1rem!important;margin-bottom:13px!important;padding-bottom:9px!important;color:#F4ECFF!important}
+  .theme-toggle-wrap{margin-bottom:12px!important;padding-bottom:10px!important}
+  .theme-toggle-label{font-size:.76rem!important}
+  .field{margin-bottom:12px!important}
+  .field label{font-size:.88rem!important;font-weight:750!important;color:#F0E8FF!important;margin-bottom:6px!important}
+  .field input,.field select{
+    min-height:52px!important;padding:12px 14px!important;font-size:.96rem!important;font-weight:650!important;
+    border-radius:12px!important;background:linear-gradient(145deg,#211B3B,#171D38)!important;
+    border:1.5px solid rgba(190,151,255,.72)!important;color:#FFFFFF!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 3px 12px rgba(92,56,155,.12)!important;
+  }
+  .field input::placeholder{color:#B8AECF!important;opacity:1!important}
+  .field input:focus,.field select:focus{border-color:#D3A8FF!important;box-shadow:0 0 0 3px rgba(177,111,255,.19)!important}
+.row2{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .row3{grid-template-columns:1fr 1.25fr 1fr!important;gap:9px!important}
+  .row3 .field label{font-size:.78rem!important}
+  .row3 .field select{min-height:50px!important;font-size:.86rem!important;padding:10px 31px 10px 10px!important;background-position:right 8px center!important}
+  .btn-calc{min-height:52px!important;font-size:1rem!important}
+  /* Keep the stars gold as requested; use purple for crystals only. */
+  .sparkle-star{color:#FFD447!important;text-shadow:0 0 9px rgba(255,212,71,.45)!important}
+  .sparkle-crystal{color:#C39BFF!important}
+  #starsCrystals{opacity:.42!important}
+  .sparkle-item{font-size:.82rem!important;opacity:.55!important}
+  /* Share panel stays available, but is secondary to entering the details. */
+  .share-tool-card{padding:11px 12px!important;margin:13px 0 16px!important;border-radius:13px!important}
+  .share-tool-title{font-size:.76rem!important;margin-bottom:8px!important}
+  .share-tool-btn{min-height:40px!important;padding:8px!important;font-size:.75rem!important}
+  @media(max-width:600px){
+.install-bar button,#cmInstallBar button{padding:5px 10px!important;font-size:.69rem!important;min-height:28px!important}
+    h1{font-size:1.18rem!important;line-height:1.12!important}
+    .subtitle{font-size:.74rem!important;margin-bottom:8px!important}
+    .card{padding:14px 11px!important}
+    .field label{font-size:.84rem!important}
+    .field input,.field select{min-height:50px!important;font-size:.91rem!important;padding:11px 12px!important}
+    .row2{grid-template-columns:1fr 1fr!important;gap:9px!important}
+    .row3{grid-template-columns:1fr 1.25fr 1fr!important;gap:7px!important}
+    .row3 .field select{min-height:48px!important;font-size:.79rem!important;padding-left:8px!important;padding-right:27px!important;background-position:right 7px center!important}
+  }
+  @media(max-width:360px){
+.install-bar button,#cmInstallBar button{padding:4px 8px!important}
+    .row2{grid-template-columns:1fr 1fr!important}
+    .row3{grid-template-columns:1fr 1.15fr 1fr!important}
+    .row3 .field select{font-size:.73rem!important}
+  }
+</style>
+<script>
+  // Put the share shortcuts after the form so the name, gender and DOB fields
+  // are immediately accessible without scrolling past a promotional panel.
+  document.addEventListener('DOMContentLoaded', function(){
+    var share = document.querySelector('.share-tool-card');
+    var formCard = document.querySelector('.container > .card');
+    if (share && formCard && share.parentNode === formCard.parentNode) {
+      formCard.insertAdjacentElement('afterend', share);
+    }
+  });
+</script>
+
+
+<style id="cm-age-consolidated-presentation">
+.age-results-stage{display:none;margin-top:24px;padding:clamp(16px,3vw,28px);border:1px solid rgba(174,112,255,.42);border-radius:22px;background:linear-gradient(145deg,rgba(25,24,55,.98),rgba(12,23,43,.98));box-shadow:0 18px 46px rgba(0,0,0,.28),0 0 28px rgba(150,105,245,.10)}
+  .age-results-stage.is-visible{display:block;animation:ageStageIn .65s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes ageStageIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.results-kicker{display:inline-block;color:#BFA5FF;font-size:.68rem;font-weight:800;letter-spacing:2px;margin-bottom:7px}
+.results-heading p{font-size:.88rem;color:#BEB8D5;line-height:1.55}
+.age-spotlight:before,.age-spotlight:after{content:'✦';position:absolute;color:rgba(255,226,151,.72);font-size:1.2rem;animation:spotlightTwinkle 3s ease-in-out infinite}
+@keyframes spotlightTwinkle{50%{opacity:.35;transform:scale(1.35) rotate(18deg)}}
+.spotlight-name{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,3vw,1.65rem);font-weight:700;color:#FFF;margin:7px 0}
+.spotlight-caption{color:#C6C5E2;font-size:.78rem;margin-top:8px}
+  .age-results-stage .welcome-msg{margin:16px 0 8px;line-height:1.7}
+  .age-results-stage .welcome-msg .greet{color:#F4EEFF;font-size:1.12rem}
+  .age-results-stage .welcome-msg .greet .highlight{color:#D6B8FF;font-size:1.25rem}
+  .age-results-stage .welcome-msg .date-time,.age-results-stage .welcome-msg .age-intro{color:#C2C9DC}
+  .age-results-stage .age-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:15px}
+  .age-results-stage .age-box{padding:20px 8px;border-radius:16px;background:linear-gradient(150deg,rgba(47,42,91,.98),rgba(22,39,65,.98));border:1px solid rgba(183,145,255,.48);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+  .age-results-stage .age-box .num{font-size:clamp(1.35rem,3vw,2rem);background:linear-gradient(120deg,#FFE7A3,#C9B2FF 65%,#7BE5F2);-webkit-background-clip:text;background-clip:text}
+  .age-results-stage .age-box .lbl{font-size:.7rem;color:#D0C8E8;letter-spacing:1.1px}
+  .age-results-stage .compliment-box{margin:18px 0;padding:17px 19px;border-radius:15px;background:linear-gradient(110deg,rgba(125,83,180,.2),rgba(42,133,157,.14));border:1px solid rgba(184,157,255,.42);color:#F0EAFE;font-style:normal;font-size:.95rem}
+  .age-results-stage .total-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}
+  .age-results-stage .total-box{min-width:0;padding:17px 9px;border-radius:15px;background:linear-gradient(150deg,rgba(30,49,78,.98),rgba(27,27,60,.98));border:1px solid rgba(103,194,231,.35);box-shadow:0 7px 18px rgba(0,0,0,.17)}
+  .age-results-stage .total-box .total-icon{font-size:1.15rem;margin-bottom:4px}
+  .age-results-stage .total-box .num{font-size:clamp(1rem,2.3vw,1.45rem);line-height:1.25;color:#8BE8F5!important;overflow-wrap:anywhere;word-break:normal}
+  .age-results-stage .total-box .lbl{font-size:.67rem;color:#C6CBE0;letter-spacing:.7px}
+  .age-results-stage .info-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
+  .age-results-stage .info-card{padding:14px 8px;border-radius:14px;background:rgba(42,35,76,.8);border:1px solid rgba(184,157,255,.32)}
+  .age-results-stage .info-card .lbl{font-size:.65rem;color:#C5B9E0}
+  .age-results-stage .info-card .val{font-size:.88rem;color:#E0C9FF;overflow-wrap:anywhere}
+  .age-results-stage .kids-celebration{margin-top:20px}
+  .age-results-stage .pink-extras{margin-top:20px}
+  @media(max-width:700px){
+    .age-results-stage{padding:15px 11px;margin-top:18px;border-radius:17px}
+  .age-results-stage .age-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .age-results-stage .age-box{padding:15px 4px}
+    .age-results-stage .age-box .num{font-size:1.35rem}
+    .age-results-stage .age-box .lbl{font-size:.58rem;letter-spacing:.45px}
+    .age-results-stage .total-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .age-results-stage .total-box{padding:14px 6px}
+    .age-results-stage .total-box .num{font-size:1rem}
+    .age-results-stage .info-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  }
+  @media(prefers-reduced-motion:reduce){.age-results-stage.is-visible{animation:none}.age-spotlight:before,.age-spotlight:after{animation:none}}
+
+
+/* COLDMATRIX AGE CALCULATOR — CONSOLIDATED PRESENTATION STYLES
+   Single source for the final install bar, report, inputs and dropdown controls. */
+/* Refined, cool-glass installation strip: slim and coordinated with the purple/blue theme. */
+  .install-bar,#cmInstallBar{
+    min-height:34px!important;height:auto!important;width:100%!important;max-width:100%!important;
+    margin:8px auto 12px!important;padding:4px 12px!important;gap:8px!important;
+    border-radius:10px!important;flex-wrap:nowrap!important;
+    background:linear-gradient(110deg,rgba(57,126,171,.24),rgba(117,105,190,.22) 55%,rgba(66,190,210,.18))!important;
+    color:#EAF5FF!important;border:1px solid rgba(133,205,239,.34)!important;
+    box-shadow:0 4px 16px rgba(33,132,183,.10),inset 0 1px 0 rgba(255,255,255,.12)!important;
+    backdrop-filter:blur(14px) saturate(145%)!important;-webkit-backdrop-filter:blur(14px) saturate(145%)!important;
+    font-size:.72rem!important;font-weight:650!important;line-height:1.2!important;
+  }
+  .install-bar button,#cmInstallBar button{
+    min-height:25px!important;padding:3px 11px!important;margin:0!important;border-radius:7px!important;
+    background:linear-gradient(130deg,rgba(73,151,198,.34),rgba(120,112,205,.34))!important;
+    color:#F3FAFF!important;border:1px solid rgba(169,221,246,.48)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important;font-size:.68rem!important;
+  }
+  .install-bar button:hover,#cmInstallBar button:hover{filter:brightness(1.16)!important}
+  @media(min-width:900px){
+    .container{max-width:1160px!important;padding-left:28px!important;padding-right:28px!important}
+    .age-results-stage{width:100%;padding:32px 34px;border-radius:25px}
+    .age-results-stage .age-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+    .age-results-stage .total-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .age-results-stage .info-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .age-results-stage .compliment-box{font-size:1.05rem;padding:20px 24px}
+  }
+  @media(min-width:1200px){
+    .container{max-width:1240px!important}
+    .age-results-stage{padding:36px 42px}
+    .age-results-stage .age-row{gap:18px}
+    .age-results-stage .total-row{gap:17px}
+  }
+  @media(max-width:600px){
+    .install-bar,#cmInstallBar{min-height:32px!important;padding:4px 8px!important;font-size:.66rem!important;gap:6px!important}
+    .install-bar button,#cmInstallBar button{min-height:24px!important;padding:3px 9px!important;font-size:.64rem!important}
+  }
+
+/* Sophisticated exact-age panel: clean glass, without floating decorative stars. */
+.age-results-stage .age-spotlight:before,.age-results-stage .age-spotlight:after{content:none!important;display:none!important}
+  .age-results-stage .spotlight-label{font-size:.72rem;letter-spacing:2.4px;color:#C9DDF4}
+  .age-results-stage .spotlight-name{font-family:'Inter',sans-serif!important;font-size:clamp(1.35rem,2.5vw,1.8rem)!important;font-weight:750!important;letter-spacing:.1px;color:#FFF!important;margin:10px 0 8px!important}
+  .age-results-stage .spotlight-age{display:block;max-width:100%;font-size:clamp(1.55rem,3.5vw,2.35rem)!important;line-height:1.3!important;letter-spacing:-.35px!important;background:linear-gradient(100deg,#FFF,#D9E9FF 55%,#A8F0F2)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+  .age-results-stage .spotlight-caption{color:#D0E0F0;font-size:.82rem;margin-top:10px}
+  /* Clearer input controls on both desktop and mobile. */
+  .card .field label{color:#F0EAFE!important;font-weight:750!important}
+  .card .field input,.card .field select{color:#FFF!important;background:linear-gradient(145deg,#1D2341,#151D36)!important;border:1.5px solid rgba(169,151,231,.68)!important;border-radius:12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 12px rgba(5,10,25,.14)!important;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease!important}
+  .card .field input:focus,.card .field select:focus{border-color:#8BDCF3!important;box-shadow:0 0 0 3px rgba(103,202,239,.17),0 4px 14px rgba(0,0,0,.16)!important;background:linear-gradient(145deg,#202949,#17233F)!important}
+  .card .field input::placeholder{color:#B8C4D9!important;opacity:1!important}
+  .card .field select option{background:#171D38!important;color:#F5F4FF!important}
+  .card .field input,.card .field select{font-size:clamp(.9rem,1.2vw,1rem)!important;font-weight:650!important}
+  .btn-calc{min-height:56px!important;font-size:1.02rem!important;box-shadow:0 8px 22px rgba(103,91,218,.28),inset 0 1px 0 rgba(255,255,255,.2)!important}
+  .share-bar .share-btn{min-height:44px;justify-content:center}
+  .share-bar .share-image{background:linear-gradient(120deg,#477DAF,#5675B8)!important;color:#F7FBFF!important;border:1px solid rgba(165,213,244,.55)!important}
+  .share-bar .share-pdf{background:linear-gradient(120deg,#B94F78,#9D456F)!important;border:1px solid rgba(255,185,211,.4)!important}
+  @media(min-width:900px){
+    .card{padding:30px 34px!important}
+    .card .field input,.card .field select{min-height:56px!important;padding:14px 16px!important}
+    .row2{gap:18px!important}.row3{gap:14px!important}
+  .share-bar{gap:12px}
+  }
+  @media(max-width:600px){
+  .age-results-stage .spotlight-age{font-size:clamp(1.35rem,5.2vw,1.8rem)!important}
+    .card .field input,.card .field select{min-height:49px!important;font-size:.92rem!important}
+    .btn-calc{min-height:54px!important}
+    .share-bar .share-btn{flex:1 1 42%;min-height:43px;padding:10px 12px}
+  }
+
+/* Rebuild the report title and subtitle as one unified glass header. */
+  .age-results-stage .results-heading{
+    max-width:none!important;width:100%!important;margin:0 0 20px!important;
+    padding:22px 20px 20px!important;border-radius:17px!important;
+    border:1px solid rgba(151,190,239,.34)!important;
+    background:linear-gradient(125deg,rgba(49,49,102,.72),rgba(30,68,105,.68) 58%,rgba(24,91,108,.62))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.15)!important;
+    backdrop-filter:blur(12px) saturate(135%)!important;-webkit-backdrop-filter:blur(12px) saturate(135%)!important;
+  }
+  .age-results-stage .results-heading h2{
+    border:0!important;border-bottom:0!important;box-shadow:none!important;
+    margin:4px 0 8px!important;padding:0!important;
+    font-size:clamp(1.4rem,2.7vw,2rem)!important;line-height:1.2!important;
+    color:#F6F3FF!important;text-shadow:0 2px 14px rgba(147,174,255,.22)!important;
+  }
+  .age-results-stage .results-heading p{
+    margin:0!important;padding:0!important;border:0!important;
+    color:#D7E6F8!important;font-size:clamp(.84rem,1.25vw,.98rem)!important;line-height:1.55!important
+  }
+  .age-results-stage .results-kicker{color:#C8B6FF!important;letter-spacing:2.1px!important}
+  /* Richer exact-age glass card with brighter, cleaner type and no decorative star shapes. */
+  .age-results-stage .age-spotlight{
+    min-height:220px!important;padding:32px clamp(18px,4vw,42px)!important;
+    border-radius:22px!important;border:1px solid rgba(137,218,242,.55)!important;
+    background:linear-gradient(135deg,rgba(54,57,119,.98),rgba(38,79,129,.97) 52%,rgba(20,111,127,.96))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(105,227,245,.13),0 16px 34px rgba(0,0,0,.25),0 0 22px rgba(77,184,230,.12)!important;
+  }
+  .age-results-stage .age-spotlight:before,.age-results-stage .age-spotlight:after{display:none!important;content:none!important}
+  .age-results-stage .spotlight-label{color:#D9EEFF!important;font-size:.73rem!important;letter-spacing:2.5px!important}
+  .age-results-stage .spotlight-name{
+    color:#FFFFFF!important;font-family:'Inter',sans-serif!important;
+    font-size:clamp(1.45rem,2.6vw,1.9rem)!important;font-weight:800!important;
+    margin:11px 0 9px!important;text-shadow:0 2px 12px rgba(0,0,0,.2)!important
+  }
+  .age-results-stage .spotlight-age{
+    font-size:clamp(1.6rem,3.6vw,2.45rem)!important;line-height:1.3!important;
+    font-weight:900!important;letter-spacing:-.45px!important;
+    background:linear-gradient(100deg,#FFFFFF 0%,#DFF5FF 42%,#A9F4F0 75%,#D9C7FF 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;filter:drop-shadow(0 2px 8px rgba(111,224,244,.16))
+  }
+  .age-results-stage .spotlight-caption{color:#D8EAF7!important;font-size:.84rem!important}
+  /* Native select chevrons: avoid custom SVG backgrounds that tile on Android focus. */
+  .card .field select,.card .field select#inputGender{
+    appearance:auto!important;-webkit-appearance:auto!important;-moz-appearance:auto!important;
+    background-image:none!important;color-scheme:dark;padding-right:14px!important;
+  }
+  .card .field select:focus{
+    background-image:none!important;
+    outline:2px solid rgba(105,220,245,.22)!important;outline-offset:1px!important;
+  }
+  .row3 .field select{padding-right:10px!important}
+  .row3 .field label{padding-left:1px!important}
+  @media(min-width:900px){
+    .age-results-stage .results-heading{padding:25px 28px 23px!important}
+.row3 .field select{min-height:56px!important}
+  }
+  @media(max-width:600px){
+    .age-results-stage .results-heading{padding:18px 12px 17px!important;margin-bottom:15px!important;border-radius:15px!important}
+    .age-results-stage .results-heading h2{font-size:1.35rem!important}
+.age-results-stage .spotlight-age{font-size:clamp(1.38rem,5.3vw,1.85rem)!important}
+    .row3 .field select{padding-right:34px!important;background-position:right 9px center,center!important;background-size:14px 10px,100% 100%!important}
+  }
+</style>
+
 </head>
 <body>
   <div id="starsCrystals"></div>
@@ -613,15 +1042,15 @@ h3 { margin-bottom: 16px !important; }
       <div class="field" style="margin-bottom:12px"><label>📅 Date of Birth</label></div>
       <div class="row3" style="margin-bottom:18px">
         <div class="field" style="margin-bottom:0">
-          <label style="font-size:0.78rem">📆 Day</label>
+          <label style="font-size:0.78rem">Day</label>
           <select id="dobDay"></select>
         </div>
         <div class="field" style="margin-bottom:0">
-          <label style="font-size:0.78rem">📆 Month</label>
+          <label style="font-size:0.78rem">Month</label>
           <select id="dobMonth"></select>
         </div>
         <div class="field" style="margin-bottom:0">
-          <label style="font-size:0.78rem">📆 Year</label>
+          <label style="font-size:0.78rem">Year</label>
           <select id="dobYear"></select>
         </div>
       </div>
@@ -631,13 +1060,25 @@ h3 { margin-bottom: 16px !important; }
         <button class="btn-reset" onclick="resetAgeForm()">↺ Reset</button>
       </div>
 
-      <div class="welcome-msg" id="welcomeMsg">
-        <div class="greet">Welcome, <span class="highlight" id="greetingName"></span>! ✨</div>
-        <span class="date-time" id="currentDateTime"></span>
-        <span class="age-intro" id="ageIntro"></span>
-      </div>
+      <section class="age-results-stage" id="ageResultsStage" aria-live="polite">
+        <div class="results-heading">
+          <span class="results-kicker">COLDMATRIX · PERSONAL AGE REPORT</span>
+          <h2>✨ Your Life, In Numbers</h2>
+          <p>A beautiful snapshot of the time you've lived and the milestones ahead.</p>
+        </div>
+        <div class="age-spotlight" id="ageSpotlight">
+          <span class="spotlight-label">YOUR EXACT AGE</span>
+          <div class="spotlight-name" id="spotlightName"></div>
+          <div class="spotlight-age" id="spotlightAge"></div>
+          <div class="spotlight-caption">Every year, month and day tells part of your story.</div>
+        </div>
+        <div class="welcome-msg" id="welcomeMsg">
+          <div class="greet">Welcome, <span class="highlight" id="greetingName"></span>! ✨</div>
+          <span class="date-time" id="currentDateTime"></span>
+          <span class="age-intro" id="ageIntro"></span>
+        </div>
 
-      <div class="age-row" id="ageRow" style="display:none"></div>
+        <div class="age-row" id="ageRow" style="display:none"></div>
       <div class="compliment-box" id="complimentBox"></div>
 
       <div class="total-row" id="totalRow" style="display:none"></div>
@@ -672,23 +1113,16 @@ h3 { margin-bottom: 16px !important; }
           <div class="pink-text" id="pinkSpecial"></div>
         </div>
       </div>
+      </section>
     </div>
 
-    <div id="shareCapture">
-      <div style="background:#fff;color:#111;border-radius:16px;padding:28px;font-family:'Inter',sans-serif;width:380px;text-align:center">
-        <div style="font-size:1.3rem;font-weight:800;color:#0A0F14;margin-bottom:12px">🎂 <span style="color:#D4AF37">ColdMatrix</span> Premium Age Report</div>
-        <div style="font-size:1rem;font-weight:700;color:#111;margin-bottom:4px" id="pvName"></div>
-        <div style="font-size:0.85rem;color:#555;margin-bottom:10px" id="pvDob"></div>
-        <div style="font-size:1.1rem;font-weight:800;color:#D4AF37;margin-bottom:6px" id="pvAge"></div>
-        <div style="font-size:0.85rem;color:#555" id="pvExtra"></div>
-        <div style="font-size:0.7rem;color:#888;margin-top:16px;border-top:1px solid #eee;padding-top:12px">❄️ Thank you for using ColdMatrix Tools<br>📧 contact@coldmatrixtools.com &nbsp;|&nbsp; 📞 +92 333 3228470</div>
-      </div>
-    </div>
+    <div id="shareCapture" aria-hidden="true"></div>
 
     <div class="share-bar" id="shareBarWrap" style="display:none">
       <span style="width:100%;text-align:center;font-size:0.8rem;color:var(--muted);margin-bottom:4px">🎂 Take your age report:</span>
       <button class="share-btn share-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
-      <button class="share-btn share-image" onclick="downloadResult('jpg')"><i class="fa-solid fa-image"></i> Download Image</button>
+      <button class="share-btn share-image" onclick="downloadResult('jpg')"><i class="fa-solid fa-image"></i> Download JPG</button>
+      <button class="share-btn share-image" onclick="downloadResult('png')"><i class="fa-solid fa-file-image"></i> Download PNG</button>
       <button class="share-btn share-pdf" onclick="downloadResult('pdf')"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
     </div>
 
@@ -727,7 +1161,7 @@ h3 { margin-bottom: 16px !important; }
       <p>Our premium theme toggle lets you decide how the tool feels. Choose <strong>Auto</strong> and the tool matches your selected gender — a classic dark/gold experience for male, and a soft sparkle/pink experience for female (with daily affirmations and lucky color surprises). Choose <strong>Classic</strong> or <strong>Pink</strong> to lock your favorite look regardless of gender. Your choice is remembered for next time.</p>
 
       <h3>Privacy First — Always</h3>
-      <p>All calculations happen <strong>entirely in your browser</strong>. No date of birth, name, or any other information is uploaded, stored, or shared. There is no signup, no tracking, and no data collection of any kind. Your data never leaves your device.</p>
+      <p>All age calculations happen <strong>locally in your browser</strong>. The name and date of birth you enter are used to produce the report and are not sent to ColdMatrix by this calculator. The page may save your theme choice and cookie-consent preference in your browser's local storage. If you accept cookies, the site's Google Analytics tag may load to measure site usage. You can decline or reset your cookie choice at any time using Cookie Settings. Do not enter information you do not wish to display in a report you choose to share.</p>
 
       <h3>Frequently Asked Questions</h3>
       <p><strong>Q: How accurate is this age calculator?</strong><br>A: It calculates age down to the minute, using precise date arithmetic. Leap years and month-length variations are fully accounted for.</p>
@@ -736,7 +1170,7 @@ h3 { margin-bottom: 16px !important; }
       <p><strong>Q: Is there something special for young children?</strong><br>A: Yes! Children under 10 get an automatic Superstar Report with confetti, fun statistics, and a "reveal your superpower" game — for both boys and girls.</p>
       <p><strong>Q: Can I pick my own theme?</strong><br>A: Yes — the toggle at the top of the form lets you choose Auto, Classic, or Pink. Your choice is saved for next time.</p>
       <p><strong>Q: Why is soft music playing in female mode?</strong><br>A: It's a small luxury feature — soft, ambient music to enhance the premium experience. You can toggle it off with the music button in the bottom-left corner.</p>
-      <p><strong>Q: Does this tool store my date of birth?</strong><br>A: Never. Everything runs in your browser. Nothing is uploaded or stored.</p>
+      <p><strong>Q: Does this tool send or save my date of birth?</strong><br>A: The calculator uses your name and date of birth locally to create the result; it does not send those inputs to ColdMatrix. Your selected theme and cookie-consent preference may be saved locally in your browser. Analytics may load only after you accept cookies.</p>
       <p><strong>Q: Can I share my age report?</strong><br>A: Yes — you can share via WhatsApp, or download as a high-quality image (JPG) or PDF.</p>
       <p><strong>Q: Does this work offline?</strong><br>A: Yes, after the first load it works offline for all calculations.</p>
       <p><strong>Q: What about zodiac accuracy?</strong><br>A: Zodiac signs are calculated using the standard Western zodiac date ranges. For a few days at the start/end of a sign, the sun's actual position may vary — but the standard dates are universally accepted.</p>
@@ -846,7 +1280,7 @@ h3 { margin-bottom: 16px !important; }
       const female = isFemaleThemeActive();
       document.body.classList.toggle('female-theme', female);
       renderParticles(female);
-      if(female){ startFemaleMusic(); } else { stopFemaleMusic(); }
+      if(!female) stopFemaleMusic();
     }
 
     function applyGenderTheme(){ applyTheme(); }
@@ -858,8 +1292,8 @@ h3 { margin-bottom: 16px !important; }
       const container = document.getElementById('starsCrystals');
       container.innerHTML = '';
       if(!active) return;
-      const emojis = ['🎉','🎈','✨','🌟','🌈','🎂'];
-      for(let i=0; i<24; i++){
+      const emojis = ['✦','✧','✨','⋆','✺'];
+      for(let i=0; i<8; i++){
         const span = document.createElement('span');
         span.className = 'sparkle-item ' + (i % 3 === 0 ? 'sparkle-crystal' : 'sparkle-star');
         span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
@@ -872,31 +1306,40 @@ h3 { margin-bottom: 16px !important; }
       }
     }
 
-    function startFemaleMusic(){
+    async function startFemaleMusic(){
       if(musicPlaying) return;
       if(!audioCtx){
-        try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return; }
+        try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+        catch(e){ alert('Audio is not available in this browser.'); return; }
       }
-      if(audioCtx.state === 'suspended') audioCtx.resume();
-      musicPlaying = true;
-      document.getElementById('musicToggle').innerHTML = '<i class="fa-solid fa-volume-high"></i>';
-      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23];
-      let idx = 0;
-      function playNote(){
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[idx % notes.length];
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.95);
-        idx++;
+      try {
+        if(audioCtx.state === 'suspended') await audioCtx.resume();
+        if(audioCtx.state !== 'running') return;
+        musicPlaying = true;
+        document.getElementById('musicToggle').innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+        const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23];
+        let idx = 0;
+        function playNote(){
+          if(!audioCtx || audioCtx.state !== 'running') return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[idx % notes.length];
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.9);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.95);
+          idx++;
+        }
+        playNote();
+        musicTimer = setInterval(playNote, 900);
+      } catch(e) {
+        musicPlaying = false;
+        document.getElementById('musicToggle').innerHTML = '<i class="fa-solid fa-music"></i>';
       }
-      musicTimer = setInterval(playNote, 700);
     }
 
     function stopFemaleMusic(){
@@ -932,6 +1375,20 @@ h3 { margin-bottom: 16px !important; }
       yrSel.innerHTML = yrHtml;
     }
 
+    function updateDayOptions(){
+      const daySel = document.getElementById('dobDay');
+      const month = Number(document.getElementById('dobMonth').value);
+      const year = Number(document.getElementById('dobYear').value);
+      if(!month || !year) return;
+      const maxDay = new Date(year, month, 0).getDate();
+      Array.from(daySel.options).forEach((option, index) => {
+        if(index === 0) return;
+        const day = Number(option.value);
+        option.disabled = day > maxDay;
+        if(day > maxDay && daySel.value === option.value) daySel.value = '';
+      });
+    }
+
     function getDOBFromDropdowns(){
       const d = document.getElementById('dobDay').value;
       const m = document.getElementById('dobMonth').value;
@@ -959,12 +1416,17 @@ h3 { margin-bottom: 16px !important; }
     function getFormattedDateTime(){const now=new Date();return now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' at '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true})}
 
     function resetAgeForm(){
+      if(ageTickerInterval){clearInterval(ageTickerInterval);ageTickerInterval=null;}
+      activeAgeDOB=null;
       document.getElementById('inputName').value='';
       document.getElementById('dobDay').value='';
       document.getElementById('dobMonth').value='';
       document.getElementById('dobYear').value='';
       document.getElementById('inputGender').value='male';
       document.getElementById('welcomeMsg').style.display='none';
+      document.getElementById('ageResultsStage').classList.remove('is-visible');
+      document.getElementById('spotlightName').textContent='';
+      document.getElementById('spotlightAge').textContent='';
       document.getElementById('ageRow').style.display='none';
       document.getElementById('complimentBox').style.display='none';
       document.getElementById('totalRow').style.display='none';
@@ -1088,6 +1550,69 @@ h3 { margin-bottom: 16px !important; }
       el.style.display = 'block';
     }
 
+
+    // ========== LIVE AGE TICKER ==========
+    let ageTickerInterval = null;
+    let activeAgeDOB = null;
+    let activeAgeName = 'Friend';
+    let activeAgeGender = 'male';
+
+    function getLiveAgeParts(dob, now){
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+      if(days < 0){ months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+      if(months < 0){ years--; months += 12; }
+      const elapsed = Math.max(0, now.getTime() - dob.getTime());
+      const totalSeconds = Math.floor(elapsed / 1000);
+      const totalMinutes = Math.floor(elapsed / 60000);
+      const totalHours = Math.floor(elapsed / 3600000);
+      const totalDays = Math.floor(elapsed / 86400000);
+      return {
+        years, months, days,
+        hours: Math.floor(totalHours % 24),
+        minutes: Math.floor(totalMinutes % 60),
+        totalMonths: years * 12 + months,
+        totalWeeks: Math.floor(totalDays / 7),
+        totalDays, totalHours, totalMinutes, totalSeconds
+      };
+    }
+
+    function refreshLiveAge(){
+      const stage = document.getElementById('ageResultsStage');
+      if(!activeAgeDOB || !stage || !stage.classList.contains('is-visible')) return;
+      const now = new Date();
+      const a = getLiveAgeParts(activeAgeDOB, now);
+      const ageText = `${a.years} ${a.years===1?'year':'years'} · ${a.months} ${a.months===1?'month':'months'} · ${a.days} ${a.days===1?'day':'days'}`;
+      const spotlight = document.getElementById('spotlightAge');
+      if(spotlight) spotlight.textContent = ageText;
+      const ageValues = [a.years,a.months,a.days,a.hours,a.minutes];
+      document.querySelectorAll('#ageRow .age-box .num').forEach((el,i)=>{ if(i<ageValues.length) el.textContent=ageValues[i].toLocaleString(); });
+      const totals = [a.totalMonths,a.totalWeeks,a.totalDays,a.totalHours,a.totalMinutes,a.totalSeconds];
+      document.querySelectorAll('#totalRow .total-box .num').forEach((el,i)=>{ if(i<totals.length) el.textContent=totals[i].toLocaleString(); });
+      const nextBirthday = new Date(now.getFullYear(),activeAgeDOB.getMonth(),activeAgeDOB.getDate());
+      const todayStart = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      if(nextBirthday < todayStart) nextBirthday.setFullYear(now.getFullYear()+1);
+      const info = document.querySelector('#infoRow .info-card .val');
+      if(info) info.textContent = Math.round((nextBirthday-todayStart)/86400000)+' days';
+      const compliment = document.getElementById('complimentBox');
+      if(compliment) compliment.textContent = activeAgeGender==='female'
+        ? `${activeAgeName}, you are ${a.years} years, ${a.months} months, and ${a.days} days young. May your life be adorned with sparkles, crystals, and endless joy! 🔮✨🌈`
+        : `${activeAgeName}, you are ${a.years} years, ${a.months} months, and ${a.days} days old. Stay bold, stay brilliant, and may success follow every step you take! 🍀✨`;
+      const dateTime=document.getElementById('currentDateTime');
+      if(dateTime) dateTime.textContent='Today is '+getFormattedDateTime()+'.';
+      const pvAge=document.getElementById('pvAge');
+      if(pvAge) pvAge.textContent=`${a.years} years, ${a.months} months, ${a.days} days`;
+    }
+
+    function startLiveAgeTicker(dob,name,gender){
+      if(ageTickerInterval){clearInterval(ageTickerInterval);ageTickerInterval=null;}
+      activeAgeDOB=new Date(dob.getFullYear(),dob.getMonth(),dob.getDate());
+      activeAgeName=name||'Friend';activeAgeGender=gender||'male';
+      refreshLiveAge();
+      ageTickerInterval=setInterval(refreshLiveAge,1000);
+    }
+
     // ========== CALCULATE AGE ==========
     function calculateAge(){
       const name = document.getElementById('inputName').value.trim() || 'Friend';
@@ -1120,15 +1645,20 @@ h3 { margin-bottom: 16px !important; }
       if(adjMins<0){ adjHrs--; adjMins+=60; }
       if(adjHrs<0) adjHrs+=24;
 
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
-      if(nextBday <= now) nextBday.setFullYear(now.getFullYear()+1);
-      const daysToBday = Math.ceil((nextBday-now)/(1000*60*60*24));
+      if(nextBday < todayStart) nextBday = new Date(now.getFullYear()+1, dob.getMonth(), dob.getDate());
+      const daysToBday = Math.round((nextBday-todayStart)/(1000*60*60*24));
 
       const zodiac = getZodiac(dob.getMonth()+1, dob.getDate());
       const chineseZ = chineseZodiac[dob.getFullYear()%12];
       const dayName = getDayName(dob);
 
       document.getElementById('greetingName').textContent = name;
+      document.getElementById('spotlightName').textContent = name;
+      document.getElementById('spotlightAge').textContent =
+        `${years} ${years===1?'year':'years'} · ${months} ${months===1?'month':'months'} · ${days} ${days===1?'day':'days'}`;
+      document.getElementById('ageResultsStage').classList.add('is-visible');
       document.getElementById('currentDateTime').textContent = 'Today is ' + getFormattedDateTime() + '.';
       document.getElementById('ageIntro').textContent = gender==='female'
         ? "It's a pleasure to have you here. Your graceful age is..."
@@ -1152,10 +1682,16 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('complimentBox').style.display = 'block';
 
       let totalHtml = '';
-      [{v:totalDays,l:'Total Days'},{v:totalHours,l:'Total Hours'},{v:totalMinutes,l:'Total Minutes'}].forEach(p=>{
-        totalHtml += `<div class="total-box"><div class="num">${p.v.toLocaleString()}</div><div class="lbl">${p.l}</div></div>`;
+      [
+        {v:years * 12 + months,l:'Total Months',icon:'🗓️'},
+        {v:Math.floor(totalDays / 7),l:'Total Weeks',icon:'📆'},
+        {v:totalDays,l:'Total Days',icon:'🌍'},
+        {v:totalHours,l:'Total Hours',icon:'⏰'},
+        {v:totalMinutes,l:'Total Minutes',icon:'⌛'},
+        {v:totalSeconds,l:'Total Seconds',icon:'✨'}
+      ].forEach(p=>{
+        totalHtml += `<div class="total-box"><div class="total-icon">${p.icon}</div><div class="num">${p.v.toLocaleString()}</div><div class="lbl">${p.l}</div></div>`;
       });
-      totalHtml += `<div class="total-box wide"><div class="num">${totalSeconds.toLocaleString()}</div><div class="lbl">Total Seconds</div></div>`;
       document.getElementById('totalRow').innerHTML = totalHtml;
       document.getElementById('totalRow').style.display = 'grid';
 
@@ -1175,6 +1711,7 @@ h3 { margin-bottom: 16px !important; }
       refreshPinkExtras();
 
       document.getElementById('shareBarWrap').style.display = 'flex';
+      startLiveAgeTicker(dob, name, gender);
 
       document.getElementById('pvName').textContent = name;
       document.getElementById('pvDob').textContent = 'Born: ' + dobStr;
@@ -1182,37 +1719,75 @@ h3 { margin-bottom: 16px !important; }
       document.getElementById('pvExtra').textContent = 'Zodiac: ' + zodiac.name + ' | Chinese: ' + chineseZ + ' | Next Bday: ' + daysToBday + ' days';
     }
 
-    // ========== SHARE ==========
+    // ========== FULL AGE REPORT EXPORTS ==========
+    // Captures the complete results stage: title, exact-age spotlight, age units,
+    // compliment, lifetime totals, birthday/zodiac details and applicable extras.
     async function captureCanvas(){
-      const el = document.getElementById('shareCapture');
-      el.style.display = 'block';
-      const canvas = await html2canvas(el, {backgroundColor:'#ffffff', scale:2});
-      el.style.display = 'none';
-      return canvas;
+      const el = document.getElementById('ageResultsStage');
+      if(!el || !el.classList.contains('is-visible')) {
+        throw new Error('Please calculate an age first to create your complete report.');
+      }
+      if(typeof html2canvas !== 'function') {
+        throw new Error('The report image library did not load. Please check your internet connection and try again.');
+      }
+      return await html2canvas(el, {
+        backgroundColor:'#111329',
+        scale:Math.min(3,Math.max(2,window.devicePixelRatio||2)),
+        useCORS:true,logging:false,
+        width:el.scrollWidth,height:el.scrollHeight,
+        windowWidth:Math.max(document.documentElement.clientWidth,el.scrollWidth),
+        windowHeight:Math.max(document.documentElement.clientHeight,el.scrollHeight),
+        scrollX:0,scrollY:0
+      });
     }
 
     function getShareText(){
-      const name = document.getElementById('inputName').value || 'Friend';
-      const yrs = document.querySelector('#ageRow .age-box:first-child .num')?.textContent || '';
-      return `🎂 My Age Report\n👤 ${name}\n🎄 ${yrs} years old\n\n✨ Calculated with ColdMatrix Premium Age Calculator\nhttps://coldmatrixtools.com/age-calculator.html`;
+      const name=document.getElementById('inputName').value.trim()||'Friend';
+      const exactAge=document.getElementById('spotlightAge')?.textContent||'';
+      return `🎂 ${name}'s Complete Age Report\n${exactAge}\n\nIncludes exact age, total months, weeks, days, hours, minutes, seconds, next birthday and zodiac details.\n\nCreated with ColdMatrix Premium Age Calculator\nhttps://coldmatrixtools.com/age-calculator.html`;
     }
 
-    function shareWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent(getShareText()),'_blank'); }
+    async function shareWhatsApp(){
+      try{
+        const canvas=await captureCanvas();
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        if(!blob) throw new Error('Could not prepare the report image. Please try downloading it instead.');
+        const file=new File([blob],'ColdMatrix-Complete-Age-Report.png',{type:'image/png'});
+        if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'ColdMatrix Complete Age Report',text:getShareText()});
+          return;
+        }
+        const url=URL.createObjectURL(blob);
+        const link=document.createElement('a');
+        link.href=url;link.download='ColdMatrix-Complete-Age-Report.png';link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+        window.open('https://wa.me/?text='+encodeURIComponent(getShareText()+'\n\nPlease attach the downloaded complete age-report image.'),'_blank');
+      }catch(error){
+        if(error&&error.name==='AbortError') return;
+        alert(error.message||'Could not prepare the WhatsApp report. Please try again.');
+      }
+    }
 
     async function downloadResult(type){
-      const canvas = await captureCanvas();
-      if(type==='pdf'){
-        const {jsPDF} = window.jspdf;
-        const img = canvas.toDataURL('image/jpeg',0.95);
-        const pdf = new jsPDF({orientation:canvas.width>canvas.height?'l':'p',unit:'px',format:[canvas.width,canvas.height]});
-        pdf.addImage(img,'JPEG',0,0,canvas.width,canvas.height);
-        pdf.save('ColdMatrix-Age-Report.pdf');
-      } else {
-        const mime = type==='jpg'?'image/jpeg':'image/png';
-        const link = document.createElement('a');
-        link.download = 'ColdMatrix-Age-Report.'+type;
-        link.href = canvas.toDataURL(mime,0.95);
-        link.click();
+      try{
+        const canvas=await captureCanvas();
+        if(type==='pdf'){
+          if(!window.jspdf||!window.jspdf.jsPDF) throw new Error('The PDF library did not load. Please try again when online.');
+          const {jsPDF}=window.jspdf;
+          const img=canvas.toDataURL('image/jpeg',0.96);
+          const pdf=new jsPDF({orientation:canvas.width>canvas.height?'l':'p',unit:'px',format:[canvas.width,canvas.height],compress:true});
+          pdf.addImage(img,'JPEG',0,0,canvas.width,canvas.height,undefined,'FAST');
+          pdf.save('ColdMatrix-Complete-Age-Report.pdf');
+        }else{
+          const extension=type==='jpg'?'jpg':'png';
+          const mime=type==='jpg'?'image/jpeg':'image/png';
+          const link=document.createElement('a');
+          link.download='ColdMatrix-Complete-Age-Report.'+extension;
+          link.href=canvas.toDataURL(mime,type==='jpg'?0.96:undefined);
+          link.click();
+        }
+      }catch(error){
+        alert(error.message||'Could not create the report. Please try again.');
       }
     }
 
@@ -1225,10 +1800,31 @@ window.cmInstallApp = function(){
     if('serviceWorker' in navigator){ navigator.serviceWorker.register('/service-worker.js').catch(()=>{}); }
 
     function shareToolWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent('Check out this Age Calculator from ColdMatrix Tools! '+window.location.href),'_blank'); }
-    function copyToolLink(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('Link copied!')).catch(()=>{ alert(window.location.href); }); }
+    async function copyToolLink(){
+      const url = window.location.href;
+      try {
+        if(navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = url;
+          field.setAttribute('readonly','');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if(!copied) throw new Error('Copy unavailable');
+        }
+        alert('Link copied!');
+      } catch(e) { prompt('Copy this link:', url); }
+    }
 
     // ========== INIT ==========
     populateDateDropdowns();
+    document.getElementById('dobMonth').addEventListener('change', updateDayOptions);
+    document.getElementById('dobYear').addEventListener('change', updateDayOptions);
     updateThemeToggleUI();
     applyTheme();
   </script>
@@ -1320,31 +1916,35 @@ window.cmInstallApp = function(){
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   var banner = document.getElementById('cookie-notice');
-  var choice = localStorage.getItem('cookieChoice');
-  var choiceTime = localStorage.getItem('cookieTime');
-  var now = Date.now();
+  var accept = document.getElementById('cookieAcceptBtn');
+  var decline = document.getElementById('cookieDeclineBtn');
+  if (!banner) return;
+  var choice = null, choiceTime = null;
+  try {
+    choice = localStorage.getItem('cookieChoice');
+    choiceTime = Number(localStorage.getItem('cookieTime'));
+  } catch (e) {}
   var sevenDays = 7 * 24 * 60 * 60 * 1000;
-
-  if (choice && choiceTime && (now - parseInt(choiceTime)) < sevenDays) {
-    banner.style.display = 'none';
+  var validChoice = (choice === 'accepted' || choice === 'declined') &&
+                    Number.isFinite(choiceTime) && choiceTime > 0 &&
+                    (Date.now() - choiceTime) >= 0 && (Date.now() - choiceTime) < sevenDays;
+  if (validChoice) banner.hidden = true;
+  function saveChoice(value) {
+    try {
+      localStorage.setItem('cookieChoice', value);
+      localStorage.setItem('cookieTime', String(Date.now()));
+    } catch (e) {}
+    banner.hidden = true;
+    if (value === 'accepted') location.reload();
   }
-  document.getElementById('cookieAcceptBtn').onclick = function() {
-    localStorage.setItem('cookieChoice', 'accepted');
-    localStorage.setItem('cookieTime', now);
-    banner.style.display = 'none';
-    location.reload();
-  };
-  document.getElementById('cookieDeclineBtn').onclick = function() {
-    localStorage.setItem('cookieChoice', 'declined');
-    localStorage.setItem('cookieTime', now);
-    banner.style.display = 'none';
-  };
+  if (accept) accept.onclick = function(){ saveChoice('accepted'); };
+  if (decline) decline.onclick = function(){ saveChoice('declined'); };
 });
 </script>
 <!-- ===== END ULTIMATE INLINE FIX ===== -->
 <!-- ===== COMPATIBILITY ADDITIONS (needed so the block above works with the page) ===== -->
-<style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
-<script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
+<style>#cookie-notice[hidden] { display:none !important; }</style>
+<script>function resetCookieConsent() { try { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); } catch(e) {} location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
 </body>
 </html>
