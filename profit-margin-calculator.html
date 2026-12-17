@@ -425,7 +425,7 @@
         "name": "What is profit margin?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Profit margin is the percentage of revenue that remains as profit after all costs are deducted. Formula: Margin = (Revenue - Cost) / Revenue × 100."
+          "text": "Gross profit margin is gross profit divided by revenue. It is calculated before fixed operating expenses, financing costs and tax unless those costs are explicitly included in the cost basis. Formula: Gross margin = (Revenue - Direct cost) / Revenue × 100."
         }
       },
       {
@@ -441,13 +441,420 @@
         "name": "How do I calculate break-even?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Break-even revenue = Fixed costs / Margin %. Break-even units = Fixed costs / Profit per unit."
+          "text": "Break-even units = Fixed costs / Contribution per unit, where contribution per unit is selling price minus variable cost per unit. Break-even revenue = Break-even units × selling price."
         }
       }
     ]
   }
   </script>
 <link rel="stylesheet" href="global-fixes.css">
+<style id="cm-scope-locked-refinements-v2">
+/* ColdMatrix: only share toolbar, author byline and site footer presentation. */
+html body .share-tool-card {
+  display:flex !important; flex-direction:column !important; align-items:center !important;
+  justify-content:center !important; gap:9px !important;
+  width:calc(100% - 36px) !important; max-width:560px !important; min-width:0 !important;
+  box-sizing:border-box !important; margin:24px auto 26px !important;
+  padding:12px 14px !important; border-radius:13px !important; overflow:hidden !important;
+}
+html body .share-tool-card .share-tool-title {
+  display:block !important; width:100% !important; margin:0 !important; padding:0 !important;
+  text-align:center !important; font-size:.92rem !important; line-height:1.3 !important;
+  font-weight:650 !important; overflow-wrap:anywhere !important;
+}
+html body .share-tool-card .share-tool-buttons {
+  display:flex !important; flex-flow:row wrap !important; align-items:center !important;
+  justify-content:center !important; gap:9px !important; width:100% !important;
+  min-width:0 !important; margin:0 !important;
+}
+html body .share-tool-card .share-tool-btn {
+  flex:1 1 120px !important; width:auto !important; max-width:180px !important;
+  min-width:0 !important; min-height:38px !important; box-sizing:border-box !important;
+  margin:0 !important; padding:9px 12px !important; white-space:nowrap !important;
+  line-height:1.2 !important; font-size:.86rem !important; justify-content:center !important;
+}
+html body .cm-byline-standard {
+  display:flex !important; flex-flow:row wrap !important; align-items:center !important;
+  justify-content:center !important; gap:4px 8px !important;
+  width:calc(100% - 32px) !important; max-width:700px !important; min-width:0 !important;
+  box-sizing:border-box !important; margin:16px auto 12px !important;
+  padding:7px 12px !important; border-radius:12px !important;
+  font-size:.75rem !important; line-height:1.35 !important; text-align:center !important;
+  overflow-wrap:anywhere !important;
+}
+html body footer:not(.report-footer) {
+  box-sizing:border-box !important; margin-top:14px !important;
+  padding-top:11px !important; padding-bottom:9px !important; line-height:1.35 !important;
+}
+html body footer:not(.report-footer) > div:first-child { margin-bottom:8px !important; }
+html body footer:not(.report-footer) > div[style*="display:flex"],
+html body footer:not(.report-footer) .legal-links,
+html body footer:not(.report-footer) .cm-footer-links {
+  gap:7px 12px !important; margin-top:5px !important; margin-bottom:7px !important;
+  padding-top:7px !important;
+}
+html body footer:not(.report-footer) p {
+  margin-top:3px !important; margin-bottom:3px !important; line-height:1.35 !important;
+}
+html body footer:not(.report-footer) .cm-footer-brand { margin-bottom:7px !important; }
+html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !important; }
+@media (max-width:600px) {
+  html body .share-tool-card {
+    width:calc(100% - 32px) !important; max-width:560px !important;
+    margin:19px auto 22px !important; padding:11px 12px !important; gap:8px !important;
+  }
+  html body .share-tool-card .share-tool-buttons { gap:8px !important; }
+  html body .share-tool-card .share-tool-btn {
+    flex:1 1 112px !important; max-width:none !important; min-height:38px !important;
+    padding:9px 8px !important; font-size:.82rem !important;
+  }
+  html body .cm-byline-standard {
+    width:calc(100% - 28px) !important; margin:12px auto 9px !important;
+    padding:6px 9px !important; gap:4px 7px !important; line-height:1.3 !important;
+  }
+  html body footer:not(.report-footer) {
+    margin-top:11px !important; padding:10px 12px 8px !important;
+  }
+  html body footer:not(.report-footer) > div[style*="display:flex"],
+  html body footer:not(.report-footer) .legal-links,
+  html body footer:not(.report-footer) .cm-footer-links {
+    gap:6px 9px !important; padding-top:6px !important; margin-bottom:6px !important;
+  }
+}
+</style>
+
+<style id="cm-profit-premium-interface">
+/* ColdMatrix Profit Margin Calculator — dedicated responsive visual refinement */
+:root {
+  --pm-ink:#14283D;
+  --pm-ink-2:#203B55;
+  --pm-muted:#52677C;
+  --pm-paper:#F8FBFF;
+  --pm-paper-2:#EEF4FA;
+  --pm-line:#D3DFEA;
+  --pm-gold:#D6AC35;
+  --pm-gold-light:#FFE69A;
+}
+
+/* Give desktop users a real dashboard width while retaining mobile gutters. */
+html body .container {
+  width:min(100% - 40px, 1080px) !important;
+  max-width:1080px !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+html body .nav-inner {
+  max-width:1180px !important;
+}
+html body .nav-links { gap:clamp(10px,1.6vw,22px) !important; }
+html body .nav-links a { font-size:.9rem !important; }
+
+/* Intro hierarchy */
+html body h1 {
+  max-width:1000px !important;
+  margin:20px auto 12px !important;
+  font-size:clamp(2rem,4.2vw,3.25rem) !important;
+  line-height:1.12 !important;
+  letter-spacing:-.035em !important;
+}
+html body .subtitle {
+  max-width:900px !important;
+  margin:0 auto 28px !important;
+  color:#C8D8E6 !important;
+  font-size:clamp(1rem,1.6vw,1.16rem) !important;
+  line-height:1.75 !important;
+}
+html body .back-link { margin-top:20px !important; font-size:.95rem !important; }
+html body .install-bar {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  width:min(calc(100% - 28px),520px) !important;
+  max-width:520px !important;
+  margin:18px auto 22px !important;
+  border-radius:999px !important;
+  padding:10px 16px !important;
+  box-shadow:0 8px 24px rgba(212,175,55,.22) !important;
+  box-sizing:border-box !important;
+}
+html body .install-bar button {
+  flex:0 0 auto !important;
+  margin-left:8px !important;
+}
+
+/* Calculator and results: bright, clean, readable panels */
+html body .card {
+  width:100% !important;
+  max-width:1000px !important;
+  margin:24px auto !important;
+  padding:clamp(20px,3vw,34px) !important;
+  background:linear-gradient(145deg,#FFFFFF 0%,#F5F9FD 58%,#EDF3F9 100%) !important;
+  border:1px solid #D7B85D !important;
+  border-top:4px solid #D6AC35 !important;
+  border-radius:22px !important;
+  color:var(--pm-ink) !important;
+  box-shadow:0 18px 46px rgba(0,0,0,.25), inset 0 1px 0 #FFFFFF !important;
+}
+html body .card h2 {
+  color:#142B43 !important;
+  font-size:clamp(1.35rem,2.3vw,1.8rem) !important;
+  line-height:1.25 !important;
+  letter-spacing:.015em !important;
+  border-bottom:2px solid #E2C66F !important;
+  padding-bottom:15px !important;
+  margin-bottom:22px !important;
+}
+html body .field { margin-bottom:18px !important; min-width:0 !important; }
+html body .field label {
+  color:#1B344D !important;
+  font-size:.94rem !important;
+  font-weight:750 !important;
+  margin-bottom:8px !important;
+}
+html body .field input,
+html body .field select,
+html body .lead-capture input[type="email"] {
+  min-height:50px !important;
+  background:#FFFFFF !important;
+  color:#172D43 !important;
+  border:1.5px solid #B9CAD9 !important;
+  border-radius:12px !important;
+  padding:12px 15px !important;
+  box-shadow:inset 0 1px 2px rgba(20,40,61,.04),0 2px 7px rgba(20,40,61,.04) !important;
+  font-size:1rem !important;
+  font-weight:600 !important;
+}
+html body .field select {
+  border-color:#B9CAD9 !important;
+  background-color:#FFFFFF !important;
+}
+html body .field input:hover,
+html body .field select:hover { border-color:#91A9BF !important; }
+html body .field input:focus,
+html body .field select:focus {
+  border-color:#C59A26 !important;
+  box-shadow:0 0 0 4px rgba(214,172,53,.18) !important;
+  outline:none !important;
+}
+html body .field input::placeholder { color:#8193A4 !important; }
+html body .field select option,
+html body .field select optgroup { background:#FFFFFF !important; color:#172D43 !important; }
+html body .row2 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:18px !important; }
+html body .row3 { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:18px !important; }
+html body .btn-stack { gap:12px !important; margin-top:14px !important; }
+html body .btn-calc {
+  min-height:58px !important;
+  border:1px solid #F8DF8D !important;
+  border-radius:14px !important;
+  background:linear-gradient(115deg,#FFE99C 0%,#EBC653 52%,#D5A52E 100%) !important;
+  color:#17283B !important;
+  font-size:1.12rem !important;
+  box-shadow:0 9px 22px rgba(179,133,25,.25),inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+html body .btn-calc:hover { filter:brightness(1.04) !important; transform:translateY(-2px) !important; }
+html body .btn-reset {
+  min-height:48px !important;
+  border:1.5px solid #B9CAD9 !important;
+  border-radius:13px !important;
+  background:linear-gradient(180deg,#FFFFFF,#EAF1F7) !important;
+  color:#28435D !important;
+  box-shadow:0 4px 12px rgba(20,40,61,.08) !important;
+}
+html body .btn-reset:hover { background:#E4EDF5 !important; color:#14283D !important; }
+
+/* Result dashboard */
+html body #resultCard {
+  background:linear-gradient(145deg,#FFFFFF,#F2F7FC) !important;
+  border:1px solid #D6B454 !important;
+  border-top:4px solid #D6AC35 !important;
+}
+html body #resultCard h2 { color:#142B43 !important; border-bottom-color:#E2C66F !important; }
+html body .result-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:14px !important; }
+html body .result-item {
+  min-width:0 !important;
+  background:linear-gradient(145deg,#FFFFFF,#EDF4FA) !important;
+  border:1px solid #D0DCE7 !important;
+  border-radius:14px !important;
+  padding:18px 12px !important;
+  box-shadow:0 5px 15px rgba(20,40,61,.07) !important;
+}
+html body .result-item .val { color:#142B43 !important; font-size:clamp(1.05rem,2vw,1.45rem) !important; overflow-wrap:anywhere !important; }
+html body .result-item .lbl { color:#52677C !important; font-size:.72rem !important; font-weight:800 !important; }
+html body .result-item.highlight {
+  background:linear-gradient(135deg,#FFF4CF,#F8E4A2) !important;
+  border:1px solid #D6AC35 !important;
+}
+html body .result-item.highlight .val { color:#17283B !important; }
+html body .note { color:#52677C !important; border-color:#D7E1EA !important; }
+
+/* Export controls and general share toolbar */
+html body .share-bar { gap:10px !important; margin:18px auto 22px !important; }
+html body .share-btn {
+  min-height:44px !important; min-width:130px !important;
+  justify-content:center !important; border-radius:11px !important;
+  padding:11px 16px !important; box-shadow:0 5px 13px rgba(0,0,0,.16) !important;
+}
+html body .share-tool-card {
+  width:min(calc(100% - 24px),620px) !important;
+  margin:24px auto 30px !important;
+  padding:15px 18px !important;
+  border:1px solid rgba(224,190,94,.85) !important;
+  border-radius:16px !important;
+  background:linear-gradient(145deg,#111F30,#172A40) !important;
+  box-shadow:0 12px 28px rgba(0,0,0,.22) !important;
+}
+html body .share-tool-title { color:#FFE18A !important; letter-spacing:.08em !important; }
+html body .share-tool-btn {
+  background:#142A40 !important; color:#F6FAFF !important;
+  border:1px solid #647F99 !important; border-radius:10px !important;
+  min-height:42px !important; font-weight:750 !important;
+}
+html body .share-tool-btn.wa { background:#0D4937 !important; border-color:#20B96B !important; }
+html body .share-tool-btn:hover { filter:brightness(1.12) !important; }
+
+/* Educational and supporting content — pale, not grey-on-grey */
+html body .edu-content,
+html body .pakistani-block,
+html body .lead-capture,
+html body .disclaimer-box {
+  background:linear-gradient(145deg,#FFFFFF 0%,#F7FAFD 60%,#EDF4FA 100%) !important;
+  color:#1A3047 !important;
+  border:1px solid #D4B65A !important;
+  border-radius:20px !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.20),inset 0 1px 0 #FFFFFF !important;
+}
+html body .edu-content {
+  max-width:1000px !important;
+  margin:30px auto !important;
+  padding:clamp(22px,3.2vw,40px) !important;
+  font-size:1rem !important;
+  line-height:1.82 !important;
+}
+html body .edu-content h2,
+html body .pakistani-block h2,
+html body .lead-capture h3 {
+  color:#142B43 !important;
+  border-color:#D6AC35 !important;
+}
+html body .edu-content h3 { color:#1D4565 !important; margin-top:26px !important; }
+html body .edu-content p,
+html body .edu-content li,
+html body .edu-content strong,
+html body .pakistani-block p,
+html body .pakistani-block strong,
+html body .lead-capture p,
+html body .disclaimer-box,
+html body .disclaimer-box strong { color:#263F57 !important; }
+html body .formula-box {
+  background:linear-gradient(110deg,#F0F5FA,#FFFFFF) !important;
+  border-left:4px solid #D2A832 !important;
+  color:#18334D !important;
+  border-radius:10px !important;
+  padding:14px 17px !important;
+  box-shadow:inset 0 0 0 1px #E0E8F0 !important;
+}
+html body .formula-box strong { color:#142B43 !important; }
+html body .pakistani-block,
+html body .lead-capture,
+html body .disclaimer-box { padding:clamp(20px,3vw,32px) !important; margin:24px auto !important; }
+html body .pakistani-block h2,
+html body .lead-capture h3 { font-size:1.35rem !important; }
+html body .lead-capture button {
+  min-height:48px !important;
+  background:linear-gradient(115deg,#FFE99C,#D5A52E) !important;
+  color:#17283B !important;
+  border:1px solid #D4AD43 !important;
+  border-radius:12px !important;
+}
+html body .related-tools-section {
+  max-width:1000px !important;
+  margin:24px auto !important;
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(214,172,53,.65) !important;
+  border-radius:16px !important;
+  padding:22px !important;
+}
+html body .related-tools-section a {
+  background:rgba(79,195,247,.12) !important;
+  border:1px solid rgba(79,195,247,.28) !important;
+}
+
+/* Byline and footer contrast */
+html body .cm-byline-standard {
+  width:min(calc(100% - 28px),900px) !important;
+  margin:24px auto 16px !important;
+  border-radius:14px !important;
+  padding:11px 16px !important;
+  background:linear-gradient(135deg,#14283D,#203B55) !important;
+  border:1px solid rgba(226,190,91,.72) !important;
+  color:#E7EEF5 !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2) !important;
+}
+html body .cm-byline-standard span { color:#E7EEF5 !important; }
+html body .cm-byline-standard a { color:#FFE18A !important; }
+html body footer:not(.report-footer) {
+  margin-top:24px !important;
+  padding:26px 18px 20px !important;
+  background:linear-gradient(145deg,#0D2638,#12364D) !important;
+  border-top:3px solid #D6AC35 !important;
+  border-radius:18px 18px 0 0 !important;
+  color:#E5EDF5 !important;
+}
+html body footer:not(.report-footer) p { color:#D7E2EC !important; }
+html body footer:not(.report-footer) a { color:#FFE18A !important; }
+html body footer:not(.report-footer) a[href^="tel:"] { color:#8FD7FF !important; }
+
+/* Tablet */
+@media (max-width:800px) {
+  html body .container { width:calc(100% - 32px) !important; }
+  html body .row3 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  html body .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+
+/* Mobile: comfortable edge spacing, stacked fields, no horizontal overflow */
+@media (max-width:600px) {
+  html body .container { width:calc(100% - 28px) !important; }
+  html body .nav-inner { padding:12px 14px !important; gap:10px !important; }
+  html body .nav-links { gap:9px 12px !important; }
+  html body .nav-links a { font-size:.78rem !important; }
+  html body h1 { font-size:clamp(1.85rem,8vw,2.35rem) !important; margin-top:16px !important; }
+  html body .subtitle { font-size:1rem !important; margin-bottom:20px !important; }
+  html body .install-bar {
+    width:calc(100% - 24px) !important;
+    max-width:460px !important;
+    border-radius:16px !important;
+    padding:10px 11px !important;
+    font-size:.76rem !important;
+    line-height:1.3 !important;
+  }
+  html body .install-bar button { margin-left:4px !important; padding:5px 12px !important; }
+  html body .card { padding:19px 16px !important; border-radius:17px !important; margin:18px auto !important; }
+  html body .card h2 { font-size:1.35rem !important; margin-bottom:18px !important; }
+  html body .row2, html body .row3 { grid-template-columns:minmax(0,1fr) !important; gap:0 !important; }
+  html body .field input, html body .field select { min-height:49px !important; font-size:16px !important; }
+  html body .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; }
+  html body .result-item { padding:13px 8px !important; }
+  html body .result-item .val { font-size:1.05rem !important; }
+  html body .result-item .lbl { font-size:.64rem !important; }
+  html body .share-bar { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  html body .share-btn { min-width:0 !important; width:100% !important; padding:10px 7px !important; font-size:.78rem !important; }
+  html body .share-tool-card { width:calc(100% - 12px) !important; margin:20px auto 24px !important; padding:13px 12px !important; }
+  html body .share-tool-buttons { gap:8px !important; }
+  html body .share-tool-btn { flex:1 1 110px !important; max-width:none !important; }
+  html body .edu-content { padding:21px 17px !important; font-size:.94rem !important; line-height:1.75 !important; }
+  html body .edu-content h2 { font-size:1.3rem !important; }
+  html body .edu-content h3 { font-size:1.06rem !important; }
+  html body .pakistani-block, html body .lead-capture, html body .disclaimer-box { padding:20px 17px !important; }
+  html body .cm-byline-standard { width:calc(100% - 24px) !important; border-radius:13px !important; }
+  html body footer:not(.report-footer) { padding:22px 14px 18px !important; }
+}
+@media (max-width:360px) {
+  html body .container { width:calc(100% - 22px) !important; }
+  html body .result-grid { grid-template-columns:1fr !important; }
+}
+</style>
+
 </head>
 <body>
   <nav class="navbar">
@@ -511,13 +918,7 @@ h3 { margin-bottom: 16px !important; }
     <p class="subtitle">Professional multi-method profit calculation — cost, selling price, margin, markup, quantity, tax, fixed costs &amp; break-even analysis.</p>
 
 
-    <div class="share-tool-card">
-      <div class="share-tool-title">Share Profit Margin Calculator</div>
-      <div class="share-tool-buttons">
-        <button class="share-tool-btn wa" onclick="shareToolWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
-        <button class="share-tool-btn" onclick="copyToolLink()"><i class="fa-solid fa-link"></i> Copy Link</button>
-      </div>
-    </div>
+    
 
     <div class="card">
       <h2>🧮 Calculation Method</h2>
@@ -631,7 +1032,17 @@ h3 { margin-bottom: 16px !important; }
     <!-- ============================================ -->
     <!-- EDUCATIONAL CONTENT — MERGED, SILVER, NO DUPLICATION -->
     <!-- ============================================ -->
-    <div class="edu-content">
+    
+
+<div class="share-tool-card">
+      <div class="share-tool-title">Share this tool</div>
+      <div class="share-tool-buttons">
+        <button class="share-tool-btn wa" onclick="shareToolWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        <button class="share-tool-btn" onclick="copyToolLink()"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+
+<div class="edu-content">
 <h2>🧮 Complete Guide to Profit Margin, Markup & Business Pricing</h2>
 <p>This guide explains each calculation and its limits. Keep currency, unit basis and reporting period consistent. A per-unit cost and selling price must describe the same product or service scope.</p>
 <h3>1. Revenue, direct cost and gross profit</h3>
@@ -683,6 +1094,38 @@ h3 { margin-bottom: 16px !important; }
 <p><strong>Does the currency selector convert money?</strong><br>No. It changes the label only. Convert inputs consistently before calculating.</p>
 <p><strong>Can I use it for services and projects?</strong><br>Yes. Treat a job, project milestone or billable hour as the unit and include costs consistently.</p>
 <p style="margin-top:18px;font-weight:800;color:#0A0F14;">✅ Use this tool as a structured pricing aid. Validate assumptions and obtain qualified accounting or tax advice for formal reporting.</p>
+
+<h3>15. Contribution margin: the key to a reliable break-even result</h3>
+<p>Gross profit and contribution are often equal in a simple one-product model when all direct costs entered are variable costs. In a real business, confirm that the unit cost used for break-even represents costs that change with each additional unit. Contribution margin ratio is contribution per unit divided by selling price per unit. Break-even revenue can also be calculated as fixed costs divided by this ratio, provided the ratio is positive.</p>
+<div class="formula-box"><strong>Contribution margin ratio</strong> = (Selling price − Variable cost) ÷ Selling price<br><strong>Break-even revenue</strong> = Fixed costs ÷ Contribution margin ratio</div>
+<p>This calculator uses the entered unit cost as the variable cost for its break-even estimate. If the cost includes fixed overhead already, the result may double-count that overhead. Separate fixed and variable costs before relying on the estimate.</p>
+<h3>16. Margin sensitivity: what happens when price changes?</h3>
+<p>A small price reduction can have a disproportionate effect on profit when the original margin is thin. For example, if the selling price is PKR 1,000 and variable cost is PKR 900, contribution is PKR 100. A 5% discount reduces the price to PKR 950 and contribution to PKR 50 — a 50% reduction in contribution per unit, even though the selling price fell by only 5%.</p>
+<p>Before approving a discount, calculate the revised contribution and estimate how much additional volume would be needed to recover the lost contribution. Do not assume higher sales volume automatically compensates for a lower unit margin.</p>
+<h3>17. A practical cost checklist before setting a selling price</h3>
+<ul>
+<li><strong>Direct materials:</strong> purchase price, components, consumables, packaging and expected wastage.</li>
+<li><strong>Direct labour:</strong> production, fabrication, installation or service time directly attributable to the unit or job.</li>
+<li><strong>Delivery and handling:</strong> freight, loading, unloading, fuel, insurance and site access costs where applicable.</li>
+<li><strong>Commercial costs:</strong> commissions, payment gateway or bank fees, marketplace charges and sales-related expenses.</li>
+<li><strong>Warranty and after-sales:</strong> expected service visits, replacements, returns and rework.</li>
+<li><strong>Overheads:</strong> rent, administration, utilities, software, fixed salaries and other period costs. Allocate these consistently and avoid entering them twice.</li>
+</ul>
+<h3>18. How to interpret the result dashboard</h3>
+<ul>
+<li><strong>Gross profit:</strong> revenue less the direct cost entered for the selected quantity.</li>
+<li><strong>Gross margin:</strong> gross profit as a percentage of revenue. A negative value means the selling price is below direct cost.</li>
+<li><strong>Markup:</strong> gross profit as a percentage of direct cost. It is not interchangeable with margin.</li>
+<li><strong>Operating profit estimate:</strong> gross profit less the fixed costs entered for the selected period.</li>
+<li><strong>Estimated net profit:</strong> operating profit less the optional illustrative profit-tax estimate. It is not a full statutory tax calculation.</li>
+<li><strong>Break-even:</strong> the estimated sales volume or revenue required to cover entered fixed costs using the entered unit contribution.</li>
+</ul>
+<h3>19. Important model boundaries</h3>
+<p>The calculator is a planning aid, not a full accounting system. It does not automatically model inventory timing, credit terms, cash collection, depreciation, financing, multiple products, tiered pricing, returns, tax credits, exchange-rate conversion or changing costs at different production volumes. The currency selector changes the displayed currency label only; it does not fetch or apply foreign-exchange rates.</p>
+<p>For multiple products, calculate each product separately or use a weighted average contribution mix for a combined break-even estimate. If the sales mix changes, the combined break-even point changes too.</p>
+<h3>20. Quick validation examples</h3>
+<div class="formula-box"><strong>Example A — Margin:</strong> Cost PKR 700; selling price PKR 1,000. Gross profit = PKR 300; gross margin = 30%; markup = 42.86%.<br><strong>Example B — Target margin:</strong> Cost PKR 700; target margin 30%. Required price = 700 ÷ 0.70 = PKR 1,000.<br><strong>Example C — Break-even:</strong> Variable cost PKR 700; selling price PKR 1,000; fixed costs PKR 90,000. Contribution = PKR 300; break-even = 300 units and PKR 300,000 revenue.</div>
+<p><strong>Good practice:</strong> Keep a copy of the assumptions used for every important quote or price revision. Compare the calculated result with actual purchase invoices, labour records and delivery costs before treating it as a confirmed business margin.</p>
 </div>
 
     <!-- PAKISTANI SERVICES BLOCK — SILVER -->
@@ -1260,5 +1703,56 @@ document.addEventListener("DOMContentLoaded", function() {
 </style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
+<style id="cm-install-bar-final-override">
+/* Final targeted correction: legacy page CSS later in the file was
+   resetting the install bar to width:100% and max-width:none. */
+html body #cmInstallBar,
+html body .container #cmInstallBar {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  width: min(520px, calc(100% - 28px)) !important;
+  max-width:520px !important;
+  min-width:0 !important;
+  height:44px !important;
+  min-height:44px !important;
+  margin:18px auto 22px !important;
+  padding:5px 14px !important;
+  box-sizing:border-box !important;
+  border-radius:999px !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+html body #cmInstallBar button,
+html body .container #cmInstallBar button {
+  flex:0 0 auto !important;
+  width:auto !important;
+  height:30px !important;
+  min-height:30px !important;
+  margin:0 0 0 8px !important;
+  padding:5px 13px !important;
+  white-space:nowrap !important;
+}
+@media (max-width:600px) {
+  html body #cmInstallBar,
+  html body .container #cmInstallBar {
+    width: min(460px, calc(100% - 20px)) !important;
+    max-width:460px !important;
+    padding:5px 10px !important;
+    gap:7px !important;
+    font-size:.74rem !important;
+  }
+  html body #cmInstallBar button,
+  html body .container #cmInstallBar button {
+    margin-left:4px !important;
+    padding:5px 11px !important;
+    font-size:.76rem !important;
+  }
+}
+</style>
+
 </body>
 </html>

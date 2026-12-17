@@ -390,6 +390,80 @@
     }
   </style>
 <link rel="stylesheet" href="global-fixes.css">
+<style id="cm-scope-locked-refinements-v2">
+/* ColdMatrix: only share toolbar, author byline and site footer presentation. */
+html body .share-tool-card {
+  display:flex !important; flex-direction:column !important; align-items:center !important;
+  justify-content:center !important; gap:9px !important;
+  width:calc(100% - 36px) !important; max-width:560px !important; min-width:0 !important;
+  box-sizing:border-box !important; margin:24px auto 26px !important;
+  padding:12px 14px !important; border-radius:13px !important; overflow:hidden !important;
+}
+html body .share-tool-card .share-tool-title {
+  display:block !important; width:100% !important; margin:0 !important; padding:0 !important;
+  text-align:center !important; font-size:.92rem !important; line-height:1.3 !important;
+  font-weight:650 !important; overflow-wrap:anywhere !important;
+}
+html body .share-tool-card .share-tool-buttons {
+  display:flex !important; flex-flow:row wrap !important; align-items:center !important;
+  justify-content:center !important; gap:9px !important; width:100% !important;
+  min-width:0 !important; margin:0 !important;
+}
+html body .share-tool-card .share-tool-btn {
+  flex:1 1 120px !important; width:auto !important; max-width:180px !important;
+  min-width:0 !important; min-height:38px !important; box-sizing:border-box !important;
+  margin:0 !important; padding:9px 12px !important; white-space:nowrap !important;
+  line-height:1.2 !important; font-size:.86rem !important; justify-content:center !important;
+}
+html body .cm-byline-standard {
+  display:flex !important; flex-flow:row wrap !important; align-items:center !important;
+  justify-content:center !important; gap:4px 8px !important;
+  width:calc(100% - 32px) !important; max-width:700px !important; min-width:0 !important;
+  box-sizing:border-box !important; margin:16px auto 12px !important;
+  padding:7px 12px !important; border-radius:12px !important;
+  font-size:.75rem !important; line-height:1.35 !important; text-align:center !important;
+  overflow-wrap:anywhere !important;
+}
+html body footer:not(.report-footer) {
+  box-sizing:border-box !important; margin-top:14px !important;
+  padding-top:11px !important; padding-bottom:9px !important; line-height:1.35 !important;
+}
+html body footer:not(.report-footer) > div:first-child { margin-bottom:8px !important; }
+html body footer:not(.report-footer) > div[style*="display:flex"],
+html body footer:not(.report-footer) .legal-links,
+html body footer:not(.report-footer) .cm-footer-links {
+  gap:7px 12px !important; margin-top:5px !important; margin-bottom:7px !important;
+  padding-top:7px !important;
+}
+html body footer:not(.report-footer) p {
+  margin-top:3px !important; margin-bottom:3px !important; line-height:1.35 !important;
+}
+html body footer:not(.report-footer) .cm-footer-brand { margin-bottom:7px !important; }
+html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !important; }
+@media (max-width:600px) {
+  html body .share-tool-card {
+    width:calc(100% - 32px) !important; max-width:560px !important;
+    margin:19px auto 22px !important; padding:11px 12px !important; gap:8px !important;
+  }
+  html body .share-tool-card .share-tool-buttons { gap:8px !important; }
+  html body .share-tool-card .share-tool-btn {
+    flex:1 1 112px !important; max-width:none !important; min-height:38px !important;
+    padding:9px 8px !important; font-size:.82rem !important;
+  }
+  html body .cm-byline-standard {
+    width:calc(100% - 28px) !important; margin:12px auto 9px !important;
+    padding:6px 9px !important; gap:4px 7px !important; line-height:1.3 !important;
+  }
+  html body footer:not(.report-footer) {
+    margin-top:11px !important; padding:10px 12px 8px !important;
+  }
+  html body footer:not(.report-footer) > div[style*="display:flex"],
+  html body footer:not(.report-footer) .legal-links,
+  html body footer:not(.report-footer) .cm-footer-links {
+    gap:6px 9px !important; padding-top:6px !important; margin-bottom:6px !important;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -454,16 +528,11 @@ h3 { margin-bottom: 16px !important; }
     <p class="subtitle">Calculate true profit, marketplace fees, shipping, marketing, returns, break-even, and sales targets — for every online seller, everywhere.</p>
 
 
-    <div class="share-tool-card">
-      <div class="share-tool-title">Share E-Commerce Calculator</div>
-      <div class="share-tool-buttons">
-        <button class="share-tool-btn wa" onclick="shareToolWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
-        <button class="share-tool-btn" onclick="copyToolLink()"><i class="fa-solid fa-link"></i> Copy Link</button>
-      </div>
-    </div>
+    
 
 
 
+    <div class="ecom-input-grid" aria-label="E-commerce cost inputs">
     <!-- SECTION 1: PRODUCT -->
     <div class="card">
       <h2>1. 📦 Product</h2>
@@ -538,12 +607,31 @@ h3 { margin-bottom: 16px !important; }
         <div class="field"><label>Refund / Return Handling Cost</label><input type="number" id="returnHandling" value="3" step="any"></div>
       </div>
       <div class="field"><label>Lost Shipping Cost</label><input type="number" id="lostShip" value="5" step="any"></div>
+      <div class="field">
+        <label for="returnRecovery">Returned Inventory Recovery (%)</label>
+        <input type="number" id="returnRecovery" value="100" min="0" max="100" step="any">
+        <small class="field-help">Estimated share of returned product cost recoverable through resale or restocking.</small>
+      </div>
     </div>
 
     <!-- SECTION 6: SALES TARGET -->
     <div class="card">
       <h2>6. 🎯 Sales Target</h2>
-      <div class="field"><label>Desired Monthly Profit</label><input type="number" id="desiredProfit" value="5000" step="any"></div>
+      <div class="row2">
+        <div class="field">
+          <label for="monthlyUnits">Expected Monthly Orders</label>
+          <input type="number" id="monthlyUnits" value="100" min="1" step="1">
+          <small class="field-help">Used to allocate monthly overhead and estimate monthly results.</small>
+        </div>
+        <div class="field">
+          <label for="monthlyOverhead">Monthly Fixed Overhead</label>
+          <input type="number" id="monthlyOverhead" value="0" min="0" step="any">
+          <small class="field-help">Rent, salaries, subscriptions and other recurring business costs.</small>
+        </div>
+      </div>
+      <div class="field"><label for="desiredProfit">Desired Monthly Net Profit</label><input type="number" id="desiredProfit" value="5000" min="0" step="any"></div>
+    </div>
+
     </div>
 
     <div class="btn-stack">
@@ -589,7 +677,17 @@ h3 { margin-bottom: 16px !important; }
     <!-- ============================================ -->
     <!-- EDUCATIONAL CONTENT — SILVER -->
     <!-- ============================================ -->
-    <div class="detail-section">
+    
+
+<div class="share-tool-card">
+      <div class="share-tool-title">Share this tool</div>
+      <div class="share-tool-buttons">
+        <button class="share-tool-btn wa" onclick="shareToolWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        <button class="share-tool-btn" onclick="copyToolLink()"><i class="fa-solid fa-link"></i> Copy Link</button>
+      </div>
+    </div>
+
+<div class="detail-section">
       <h2>📚 Complete E-Commerce Profitability &amp; Seller Operations Guide</h2>
       <p>Successful online selling is not measured by revenue alone. A product can sell quickly and still lose money after product acquisition, marketplace commissions, payment processing, fulfilment, advertising, returns and recurring overhead are counted. This guide explains the assumptions behind the ColdMatrix calculator and how to use the results for pricing, product selection and monthly planning.</p>
 
@@ -822,7 +920,7 @@ h3 { margin-bottom: 16px !important; }
   function readNumber(id, label, min=0, max=Infinity) {
     const el = document.getElementById(id);
     const raw = el.value.trim();
-    if (raw === '') return 0;
+    if (raw === '') { if (min > 0) throw new Error(label + ' must be at least ' + min + '.'); return 0; }
     const value = Number(raw);
     if (!Number.isFinite(value) || value < min || value > max) {
       throw new Error(label + ' must be a valid number' +
@@ -904,21 +1002,21 @@ h3 { margin-bottom: 16px !important; }
       const marginBox=document.getElementById('marginBox');
       marginBox.className='result-item '+(margin>0?'highlight':'danger');
       document.getElementById('resultCard').style.display='block';
-      drawChart(recoveredProductCost,marketplaceCost,shippingCost,marketingCost,returnCost,Math.max(0,netProfit));
+      drawChart(recoveredProductCost,marketplaceCost,shippingCost,marketingCost,returnCost,allocatedOverhead,netProfit);
       if (options.scroll !== false) document.getElementById('resultCard').scrollIntoView({behavior:'smooth',block:'start'});
     } catch (error) {
       alert(error.message || 'Please review the entered values.');
     }
   }
 
-  function drawChart(product,marketplace,shipping,marketing,returns,profit) {
+  function drawChart(product,marketplace,shipping,marketing,returns,overhead,profit) {
     if (!window.Chart) return;
     const ctx=document.getElementById('costChart').getContext('2d');
     if(chartInstance) chartInstance.destroy();
-    const parts=[product,marketplace,shipping,marketing,returns,profit].map(n=>Math.max(0,n));
+    const parts=[product,marketplace,shipping,marketing,returns,overhead,Math.abs(profit)].map(n=>Math.max(0,n));
     chartInstance=new Chart(ctx,{
       type:'doughnut',
-      data:{labels:['Product & Packaging','Marketplace','Shipping & Fulfilment','Marketing','Returns','Allocated Overhead','Net Profit'],datasets:[{
+      data:{labels:['Product & Packaging','Marketplace','Shipping & Fulfilment','Marketing','Returns','Allocated Overhead','Net profit / loss'],datasets:[{
         data:parts,backgroundColor:['#4FC3F7','#D4AF37','#FFA726','#AB47BC','#FF6B6B','#64748B','#34D399'],
         borderColor:'#FFFFFF',borderWidth:2
       }]},
@@ -1330,5 +1428,164 @@ document.addEventListener("DOMContentLoaded", function() {
 <style>#cookie-notice[style*="display: none"] { display: none !important; }</style>
 <script>function resetCookieConsent() { localStorage.removeItem('cookieChoice'); localStorage.removeItem('cookieTime'); location.reload(); }</script>
 <!-- ===== END COMPATIBILITY ADDITIONS ===== -->
+
+<style id="cm-ecommerce-premium-refinement">
+/* ColdMatrix E-Commerce calculator — presentation layer only */
+html body { overflow-x:hidden; }
+html body .container { width:100%; max-width:1180px !important; padding-left:clamp(14px,2.2vw,28px) !important; padding-right:clamp(14px,2.2vw,28px) !important; }
+html body .navbar .nav-inner { max-width:1180px !important; }
+html body h1 { font-size:clamp(1.65rem,3.1vw,2.65rem) !important; line-height:1.16 !important; letter-spacing:-.035em !important; margin:18px 0 8px !important; }
+html body .subtitle { max-width:900px; color:#D7E2EC !important; font-size:clamp(.9rem,1.25vw,1.05rem) !important; line-height:1.65 !important; margin-bottom:24px !important; }
+html body .install-bar, html body #cmInstallBar {
+  display:flex !important; flex-flow:row nowrap !important; align-items:center !important; justify-content:space-between !important;
+  gap:8px !important; width:min(520px,calc(100% - 24px)) !important; max-width:520px !important;
+  margin:14px auto 18px !important; padding:7px 12px 7px 16px !important; min-height:0 !important;
+  border-radius:999px !important; box-sizing:border-box !important; line-height:1.2 !important;
+  background:linear-gradient(110deg,#F8DE79,#E8B900 52%,#FFD928) !important;
+  color:#101820 !important; box-shadow:0 5px 16px rgba(212,175,55,.22) !important;
+}
+html body #cmInstallBar span { flex:1 1 auto !important; min-width:0 !important; text-align:center !important; white-space:normal !important; font-size:.82rem !important; }
+html body #cmInstallBar button { flex:0 0 auto !important; margin:0 !important; padding:6px 14px !important; min-height:30px !important; border-radius:8px !important; }
+html body .ecom-input-grid {
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:18px !important; align-items:stretch !important; margin:18px 0 20px !important;
+}
+html body .ecom-input-grid > .card {
+  min-width:0 !important; margin:0 !important; padding:clamp(17px,2vw,25px) !important;
+  border:1px solid #D8E0E8 !important; border-top:4px solid #D4AF37 !important; border-radius:18px !important;
+  background:linear-gradient(155deg,#FFFFFF 0%,#F6F9FC 100%) !important; color:#172638 !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 #fff !important;
+}
+html body .ecom-input-grid .card h2 {
+  display:flex !important; align-items:center !important; gap:9px !important;
+  color:#12263A !important; font-family:'Inter',sans-serif !important; font-size:1rem !important;
+  font-weight:800 !important; letter-spacing:-.01em !important; text-transform:none !important;
+  border-bottom:1px solid #DCE4EC !important; padding-bottom:12px !important; margin:0 0 17px !important;
+}
+html body .ecom-input-grid .field { margin-bottom:15px !important; }
+html body .ecom-input-grid .field:last-child { margin-bottom:0 !important; }
+html body .ecom-input-grid .field label {
+  color:#243B50 !important; font-size:.82rem !important; font-weight:750 !important; margin-bottom:7px !important;
+}
+html body .ecom-input-grid .field input,
+html body .ecom-input-grid .field select {
+  min-height:46px !important; width:100% !important; padding:11px 13px !important;
+  border:1.5px solid #C8D4E0 !important; border-radius:11px !important;
+  background:#FFFFFF !important; color:#12263A !important; font:600 .94rem 'Inter',sans-serif !important;
+  box-shadow:0 2px 5px rgba(16,36,56,.04),inset 0 1px 2px rgba(16,36,56,.025) !important;
+  transition:border-color .18s ease,box-shadow .18s ease !important;
+}
+html body .ecom-input-grid .field input:focus,
+html body .ecom-input-grid .field select:focus {
+  outline:none !important; border-color:#C99D20 !important;
+  box-shadow:0 0 0 3px rgba(212,175,55,.18) !important;
+}
+html body .ecom-input-grid .field input::placeholder { color:#8493A2 !important; }
+html body .field-help { display:block; margin-top:6px; color:#637487; font-size:.72rem; line-height:1.45; font-weight:500; }
+html body .ecom-input-grid .row2, html body .ecom-input-grid .row3 { gap:12px !important; }
+html body .btn-stack { display:grid !important; grid-template-columns:1.4fr 1fr !important; gap:12px !important; margin:20px 0 24px !important; }
+html body .btn-calc { min-height:54px !important; padding:13px 18px !important; border-radius:13px !important; font-size:1rem !important; }
+html body .btn-reset { min-height:54px !important; padding:12px 18px !important; border-radius:13px !important; background:linear-gradient(145deg,#FFFFFF,#EAF0F5) !important; color:#21384D !important; border:1.5px solid #C8D4E0 !important; box-shadow:0 5px 14px rgba(0,0,0,.13) !important; }
+html body #resultCard {
+  margin:22px 0 24px !important; padding:clamp(18px,2.4vw,30px) !important;
+  border:1px solid #D8E0E8 !important; border-top:4px solid #D4AF37 !important; border-radius:19px !important;
+  background:linear-gradient(155deg,#FFFFFF,#F4F8FC) !important; color:#172638 !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.24) !important;
+}
+html body #resultCard h2 { color:#12263A !important; font-family:'Inter',sans-serif !important; font-weight:850 !important; text-transform:none !important; }
+html body .result-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:12px !important; }
+html body .result-item { min-width:0 !important; padding:17px 12px !important; border:1px solid #D7E0E8 !important; border-radius:14px !important; background:#FFFFFF !important; box-shadow:0 5px 15px rgba(20,40,60,.07) !important; }
+html body .result-item .val { color:#142B40 !important; font-size:clamp(1rem,1.7vw,1.45rem) !important; overflow-wrap:anywhere !important; }
+html body .result-item .lbl { color:#5B6D7E !important; font-size:.68rem !important; letter-spacing:.04em !important; }
+html body .result-item.highlight { background:linear-gradient(145deg,#FFF9E7,#FFF1C2) !important; border-color:#E3BD45 !important; }
+html body .result-item.success { background:linear-gradient(145deg,#ECFBF3,#DFF6EA) !important; border-color:#72C99A !important; }
+html body .result-item.danger { background:linear-gradient(145deg,#FFF1F1,#FFE5E5) !important; border-color:#E59A9A !important; }
+html body .chart-wrap { max-width:680px !important; margin:22px auto !important; padding:18px !important; border:1px solid #DCE4EC !important; border-radius:16px !important; box-shadow:0 5px 16px rgba(20,40,60,.06) !important; }
+html body .action-buttons { grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:10px !important; }
+html body .action-btn { min-height:46px !important; border-radius:11px !important; }
+html body .share-tool-card {
+  width:min(560px,calc(100% - 30px)) !important; max-width:560px !important; margin:22px auto 28px !important;
+  border-radius:15px !important; padding:14px 16px !important; box-sizing:border-box !important;
+}
+html body .detail-section, html body .pakistani-block, html body .disclaimer-box {
+  width:100% !important; max-width:100% !important; margin:24px auto !important;
+  padding:clamp(19px,2.6vw,32px) !important; border:1px solid #D8E1EA !important;
+  border-top:4px solid #D4AF37 !important; border-radius:18px !important;
+  background:linear-gradient(155deg,#FFFFFF 0%,#F4F7FA 100%) !important;
+  color:#24384B !important; box-shadow:0 12px 30px rgba(0,0,0,.18) !important;
+}
+html body .detail-section h2, html body .detail-section h3,
+html body .detail-section p, html body .detail-section li,
+html body .detail-section strong, html body .pakistani-block h2,
+html body .pakistani-block p, html body .pakistani-block strong,
+html body .disclaimer-box, html body .disclaimer-box strong { color:#24384B !important; }
+html body .detail-section h2 { font-size:clamp(1.2rem,2vw,1.55rem) !important; border-color:#D4AF37 !important; }
+html body .detail-section h3 { font-size:1.03rem !important; margin-top:24px !important; color:#163B59 !important; }
+html body .detail-section table { border-color:#D8E1EA !important; }
+html body .detail-section th { background:#12263A !important; color:#F6D56A !important; }
+html body .detail-section td { color:#24384B !important; }
+html body .related-tools-section { border:1px solid rgba(212,175,55,.6) !important; border-radius:16px !important; padding:20px !important; }
+html body .cm-byline-standard { margin:18px auto 14px !important; }
+html body footer { color:#D5DEE7 !important; border-top:1px solid rgba(212,175,55,.55) !important; padding:25px 12px 18px !important; margin-top:24px !important; }
+html body footer p { color:#D5DEE7 !important; }
+html body footer a { color:#FFD75E !important; }
+html body .whatsapp-float { box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 4px rgba(37,211,102,.13) !important; }
+@media (max-width:760px) {
+  html body .container { padding-left:14px !important; padding-right:14px !important; }
+  html body .ecom-input-grid { grid-template-columns:1fr !important; gap:14px !important; }
+  html body .ecom-input-grid > .card { padding:18px 16px !important; }
+  html body .result-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  html body .action-buttons { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  html body .detail-section, html body .pakistani-block, html body .disclaimer-box { padding:19px 16px !important; }
+}
+@media (max-width:420px) {
+  html body .container { padding-left:11px !important; padding-right:11px !important; }
+  html body .btn-stack { grid-template-columns:1fr 1fr !important; gap:8px !important; }
+  html body .btn-calc, html body .btn-reset { min-height:49px !important; padding:11px 8px !important; font-size:.88rem !important; }
+  html body .result-grid { gap:8px !important; }
+  html body .result-item { padding:13px 8px !important; }
+  html body .result-item .lbl { font-size:.62rem !important; }
+  html body .action-btn { padding:10px 7px !important; font-size:.76rem !important; }
+  html body #cmInstallBar { width:calc(100% - 18px) !important; padding:6px 9px !important; }
+  html body #cmInstallBar span { font-size:.72rem !important; }
+}
+</style>
+
+
+<style id="cm-ecommerce-grid-placement-fix">
+/* Explicit grid placement: prevent legacy card rules from shifting the first section */
+html body .ecom-input-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-flow:row !important;
+  align-items:stretch !important;
+}
+html body .ecom-input-grid > .card,
+html body .ecom-input-grid > .card:first-child,
+html body .ecom-input-grid > .card:nth-child(n) {
+  grid-column:auto !important;
+  grid-row:auto !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  float:none !important;
+  clear:none !important;
+  transform:none !important;
+  margin:0 !important;
+}
+@media (min-width:761px) and (max-width:1100px) {
+  html body .ecom-input-grid { gap:14px !important; }
+  html body .ecom-input-grid > .card { padding:17px 15px !important; }
+  html body .ecom-input-grid .row2,
+  html body .ecom-input-grid .row3 { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width:760px) {
+  html body .ecom-input-grid { grid-template-columns:minmax(0,1fr) !important; }
+  html body .ecom-input-grid > .card { grid-column:1 !important; }
+}
+</style>
+
 </body>
 </html>
