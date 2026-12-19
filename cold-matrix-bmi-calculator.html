@@ -377,6 +377,14 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
 .her-shape b{color:#7B1040}
 @media(max-width:480px){.her-in label{font-size:.72rem}}
 </style>
+<style id="title-deep-gold">
+html body h1 span.coldmatrix{font-weight:900!important;background:linear-gradient(180deg,#FFE066 0%,#FFC107 45%,#E69500 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#E69500!important;-webkit-text-stroke:1.2px #8A5A00!important;paint-order:stroke fill!important;animation:none!important;filter:drop-shadow(0 2px 0 rgba(120,80,0,.4))!important;text-shadow:none!important}
+.her-teaser{margin:8px 0 4px;padding:10px 14px;border-radius:12px;background:#FFF0F5;border:2px solid #E8A9BE;color:#7B1040;font-size:.85rem;font-weight:700;line-height:1.6}
+html body div.install-bar#cmInstallBar{width:min(100%,520px)!important;min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;background:linear-gradient(135deg,#B0B6C0 0%,#C8CDD4 50%,#9AA0AA 100%)!important;border:3px solid #D4AF37!important;color:#1A1A2E!important;padding:7px 16px!important;border-radius:999px!important;margin:14px auto 18px!important;font-weight:700!important;font-size:.82rem!important;letter-spacing:.3px!important;line-height:1.6!important;font-family:'Inter',sans-serif!important;text-transform:none!important;text-shadow:none!important;box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 20px rgba(255,215,0,.55),inset 0 1px 0 rgba(255,255,255,.6)!important}
+html body #cmInstallBar span{color:#1A1A2E!important;font-weight:700!important;font-size:inherit!important;letter-spacing:.3px!important;line-height:1.6!important;font-family:'Inter',sans-serif!important;text-transform:none!important;text-shadow:none!important}
+html body #cmInstallBar button{background:linear-gradient(135deg,#FFF4B8 0%,#FFD700 25%,#C8993A 50%,#FFD700 75%,#FFF4B8 100%)!important;background-size:200% 100%!important;color:#1A1A2E!important;border:2px solid #B8860B!important;padding:7px 15px!important;min-height:34px!important;border-radius:8px!important;font-weight:900!important;font-size:.76rem!important;letter-spacing:.8px!important;line-height:normal!important;font-family:revert!important;text-transform:uppercase!important;text-shadow:none!important;box-shadow:0 3px 12px rgba(255,215,0,.55),inset 0 1px 0 rgba(255,255,255,.5)!important;flex:0 0 auto!important;white-space:nowrap!important}
+@media (max-width:600px){html body div.install-bar#cmInstallBar{width:calc(100% - 8px)!important;min-height:48px!important;padding:6px 11px!important;gap:8px!important;margin:12px auto 16px!important;font-size:.73rem!important}html body #cmInstallBar button{padding:6px 12px!important;min-height:31px!important;font-size:.72rem!important}}
+</style>
 </head>
 <body>
 
@@ -426,12 +434,13 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
       </div>
 
       <div class="field">
-        <label>Sex used for energy estimate — Please Select</label>
+        <label>Gender used for energy estimate — Please Select</label>
         <div class="gender-row">
           <button type="button" class="gender-btn active" data-gender="male" onclick="setGender('male')"><i class="fa-solid fa-mars"></i> Male</button>
           <button type="button" class="gender-btn" data-gender="female" onclick="setGender('female')"><i class="fa-solid fa-venus"></i> Female</button>
         </div>
         <div class="hint">Adult BMI categories are the same across sexes. This selection is used only for the resting-energy estimate (shown for ages 20 and over).</div>
+        <div class="her-teaser" id="herTeaser" style="display:none;">💗 For women 18+: after you tap “Analyse My Health”, a private <b>Her Space</b> opens right below your result, with your personal proportion guide.</div>
         <div class="music-toggle" id="musicToggleRow" style="display:none;">
           <input type="checkbox" id="musicToggle" onchange="toggleSoftTone()">
           <label for="musicToggle" style="margin:0; color:var(--text-mid); font-weight:700; cursor:pointer;">🎵 Soft soothing tone for you — gentle background</label>
@@ -497,13 +506,6 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
           <div class="gauge-labels"><span>Under 16</span><span>18.5</span><span>25</span><span>30</span><span>35</span><span>40+</span></div>
         </div>
 
-        <div class="stat-grid" id="statGrid"></div>
-        <div class="recommend-box"><div class="l">💡 Gentle Direction For You</div><p id="resultTip"></p></div>
-        <div class="fitness-insight" id="fitnessInsight">
-          <div class="fitness-insight-title"><i class="fa-solid fa-heart-pulse"></i> Beyond the BMI Number</div>
-          <p id="fitnessInsightText">BMI is one starting point. Strength, stamina, mobility, sleep, nutrition and personal wellbeing also matter.</p>
-        </div>
-
         <div class="her-space" id="herSpace" style="display:none;">
           <button type="button" class="her-open" id="herOpenBtn" onclick="herToggle()" aria-expanded="false" aria-controls="herBody"><span>💗 Her Space — private, stays on your device</span><span id="herChev">▾</span></button>
           <div class="her-body" id="herBody" style="display:none;">
@@ -522,6 +524,13 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
             </div>
             <button type="button" class="her-hide" onclick="herHide()">🙈 Hide &amp; clear</button>
           </div>
+        </div>
+
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="recommend-box"><div class="l">💡 Gentle Direction For You</div><p id="resultTip"></p></div>
+        <div class="fitness-insight" id="fitnessInsight">
+          <div class="fitness-insight-title"><i class="fa-solid fa-heart-pulse"></i> Beyond the BMI Number</div>
+          <p id="fitnessInsightText">BMI is one starting point. Strength, stamina, mobility, sleep, nutrition and personal wellbeing also matter.</p>
         </div>
 
         <div class="share-bar" id="shareBarWrap">
@@ -675,7 +684,7 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
         <p>When tracking progress, compare like with like: use similar measurement conditions, record trends rather than reacting to a single day's reading, and include non-scale indicators such as stamina, strength, mobility, energy and comfort. Weight can fluctuate with hydration, meals, clothing, time of day and other normal factors.</p>
 
         <h3 style="color:#806016; margin:20px 0 8px;">21. Frequently asked questions</h3>
-        <p><strong>Does sex change my BMI?</strong> No. The adult BMI formula and category bands used here do not change by sex. The sex selection affects only the resting-energy equation.</p>
+        <p><strong>Does sex change my BMI?</strong> No. The adult BMI formula and category bands used here do not change by sex. The gender selection affects only the resting-energy equation.</p>
         <p><strong>Why is my BMI different from another calculator?</strong> Check the units, height and weight entered, rounding, and whether the other tool uses adult or age-specific child categories.</p>
         <p><strong>Does a normal BMI guarantee good health?</strong> No. BMI is one screening indicator and cannot rule out health conditions or replace a broader assessment.</p>
         <p><strong>Can I use the calorie estimate as a diet plan?</strong> No. It is a rough estimate, not an individual prescription. A registered dietitian or clinician can help set appropriate goals.</p>
@@ -830,6 +839,7 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
       document.querySelectorAll('.gender-btn').forEach(b => b.classList.toggle('active', b.dataset.gender === g));
       document.getElementById('musicToggleRow').style.display = g === 'female' ? 'flex' : 'none';
       if (g !== 'female') stopTone();
+      herTeaser();
     }
 
     function toggleSoftTone(){ const on = document.getElementById('musicToggle').checked; if (on) playTone(); else stopTone(); }
@@ -1051,6 +1061,12 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
       herRenderRef();
       if (document.getElementById('herMeas').style.display !== 'none') herAnalyze(true);
     }
+    function herTeaser(){
+      const t = document.getElementById('herTeaser'); if (!t) return;
+      const age = parseInt(document.getElementById('inputAge').value, 10);
+      t.style.display = (currentGender === 'female' && age >= 18) ? 'block' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', function(){ const a = document.getElementById('inputAge'); if (a) a.addEventListener('input', herTeaser); herTeaser(); });
     function herToggle(){
       const b = document.getElementById('herBody'), open = b.style.display === 'none';
       b.style.display = open ? 'block' : 'none';
@@ -1256,7 +1272,7 @@ html body footer:not(.report-footer) .cm-footer-bottom { margin-top:5px !importa
     "@type":"FAQPage",
     "mainEntity":[
       {"@type":"Question","name":"What is BMI and how is it calculated?","acceptedAnswer":{"@type":"Answer","text":"BMI is calculated as weight in kilograms divided by height in metres squared. It is a screening measure, not a diagnosis."}},
-      {"@type":"Question","name":"Does sex change adult BMI categories?","acceptedAnswer":{"@type":"Answer","text":"No. The adult BMI formula and category bands used here are the same across sexes. The sex selection affects only the resting-energy estimate."}},
+      {"@type":"Question","name":"Does sex change adult BMI categories?","acceptedAnswer":{"@type":"Answer","text":"No. The adult BMI formula and category bands used here are the same across sexes. The gender selection affects only the resting-energy estimate."}},
       {"@type":"Question","name":"Can this calculator assess children and teenagers?","acceptedAnswer":{"@type":"Answer","text":"Yes, anyone aged 2 or over can calculate a BMI here. Adults (20 and over) see the standard adult categories. For ages 2 to 19 the page shows the BMI number and points to age- and sex-specific growth-chart percentiles, because the healthy range changes with age."}},
       {"@type":"Question","name":"What are resting energy and daily energy needs?","acceptedAnswer":{"@type":"Answer","text":"Resting energy is estimated with the Mifflin–St Jeor equation. Daily energy is an approximate estimate using an activity factor. Neither is a calorie prescription."}},
       {"@type":"Question","name":"Is waist-to-height ratio a diagnosis?","acceptedAnswer":{"@type":"Answer","text":"No. Waist-to-height ratio is a screening measure and should be considered alongside BMI and other health information."}},
